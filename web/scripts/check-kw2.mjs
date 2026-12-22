@@ -549,8 +549,8 @@ const deniedHitScoped = (lang, s, slug) => {
     if (dman.publishable !== false) fail("kw-decisions manifest: publishable must stay false until publish");
     if (dman.displayable_today !== 0) fail("kw-decisions manifest: displayable_today must stay 0 until live markers verify");
     if (dman.snippet_only_installed !== 0) fail("kw-decisions manifest: snippet-only phrases must not be installed");
-    if (dman.conditional_candidates !== 48 || dman.nasdaq_composite_installed !== 9 || dman.nasdaq_100_excluded !== 38)
-      fail("kw-decisions manifest: candidate split must stay 48 = 10 Composite candidates (9 installed after native-review deletion) + 38 Nasdaq-100/both excluded");
+    if (dman.conditional_candidates !== 48 || dman.nasdaq_composite_installed !== 8 || dman.nasdaq_100_excluded !== 38)
+      fail("kw-decisions manifest: candidate split must stay 48 = 10 Composite candidates (8 installed after native-review + full-review deletions) + 38 Nasdaq-100/both excluded");
     if (dman.parallel_market_excluded !== 15 || dman.parallel_market_installed !== 0 || dman.parallel_market_removed_installed_2026_12_20 !== 44)
       fail("kw-decisions manifest: parallel-market must stay 15 excluded / 0 installed / 44 removed by linguistic audit");
     if (dman.ru_conditional_excluded !== 1 || dman.blocked_langs_installed !== 0)
@@ -686,7 +686,7 @@ const deniedHitScoped = (lang, s, slug) => {
       for (const [slug, m] of cited48) for (const [key, e] of m)
         if (!wired48.has(`${slug}|${key}`)) fail(`records/${slug}.json: cond48 citation declared but not wired in _cond48 (${e.lang}): ${e.form}`);
       const eq48 = (label, actual, expected) => { for (const k of new Set([...Object.keys(actual), ...Object.keys(expected ?? {})])) if ((actual[k] ?? 0) !== (expected?.[k] ?? 0)) fail(`kw-decisions manifest: ${label}[${k}] drift (manifest ${expected?.[k] ?? 0} vs actual ${actual[k] ?? 0})`); };
-      if (c48Total !== 9) fail(`_cond48: installed phrases ${c48Total}, expected 9 after native-review deletion`);
+      if (c48Total !== 8) fail(`_cond48: installed phrases ${c48Total}, expected 8 after native-review + full-review deletions`);
       if (dman.phrases !== c48Total) fail(`kw-decisions manifest: phrases drift (manifest ${dman.phrases} vs actual ${c48Total})`);
       eq48("by_lang", byLang48, dman.by_lang);
       eq48("by_slug", bySlug48, dman.by_slug);
@@ -996,7 +996,8 @@ const deniedHitScoped = (lang, s, slug) => {
   if (s16.local_forms_before - s16.removed_total !== s16.local_forms_after)
     fail("suspects121 manifest: local-forms equation must reconcile (before - removed = after)");
   const nativeDel16 = man16?.layers?.native_review_fix_2026_12_22?.deleted_total ?? 0;
-  if (s16.examined_after - nativeDel16 !== rows16.length)
+  const fullDel16 = man16?.layers?.full_review_fix_2026_12_22?.deleted_total ?? 0;
+  if (s16.examined_after - nativeDel16 - fullDel16 !== rows16.length)
     fail(`suspects121 manifest: examined_after ${s16.examined_after} - native-review deletions ${nativeDel16} vs actual installed ${rows16.length} — update the manifest layer in the same PR`);
   if (s16.publishable !== false || s16.displayable_today !== 0)
     fail("suspects121 manifest: publishable/displayable_today must stay false/0 until publish + live markers");
@@ -1067,8 +1068,8 @@ const deniedHitScoped = (lang, s, slug) => {
       }
     }
   }
-  if (excPatterns !== 7 || b17.denylist_exception_patterns !== 7)
-    fail(`big4-review guard: exception patterns must stay 7 (got ${excPatterns})`);
+  if (excPatterns !== 8 || b17.denylist_exception_patterns !== 8) // 7 big4 + aldi/maldives full-review 2026-12-22
+    fail(`big4-review guard: exception patterns must stay 8 (got ${excPatterns})`);
   if (b17.denylist_brands_added !== BRANDS17.length)
     fail("big4-review manifest: denylist_brands_added drift");
   // _phase3b positive validation, mirroring Phase 3 (section 12).
@@ -1468,8 +1469,9 @@ const deniedHitScoped = (lang, s, slug) => {
   }
   const man19 = JSON.parse(fs.readFileSync(path.join(root, "../docs/seo/phase-8/surfaces-coverage-manifest.json"), "utf8"));
   const n19 = man19.layers?.native_review_fix_2026_12_22 ?? {};
-  if (n19.installed_before - n19.deleted_total !== n19.installed_after || n19.installed_after !== rows19.length)
-    fail(`native-review manifest: installed equation 4834 - 564 = ${rows19.length} must reconcile (got ${n19.installed_before} - ${n19.deleted_total} = ${n19.installed_after})`);
+  const fullDel19 = man19.layers?.full_review_fix_2026_12_22?.deleted_total ?? 0;
+  if (n19.installed_before - n19.deleted_total !== n19.installed_after || n19.installed_after - fullDel19 !== rows19.length)
+    fail(`native-review manifest: installed equation 4834 - 564 - full-review ${fullDel19} = ${rows19.length} must reconcile (got ${n19.installed_before} - ${n19.deleted_total} = ${n19.installed_after})`);
   const delLang19 = Object.values(n19.deleted_by_lang ?? {}).reduce((n, v) => n + v, 0);
   const delLayer19 = Object.values(n19.deleted_by_layer ?? {}).reduce((n, v) => n + v, 0);
   if (delLang19 !== n19.deleted_total || delLayer19 !== n19.deleted_total)
@@ -1480,6 +1482,75 @@ const deniedHitScoped = (lang, s, slug) => {
       || n19.publishable !== false || n19.displayable_today !== 0 || n19.native_review_langs !== "0/97")
     fail("native-review manifest: corrected/suspected/publishable/displayable/native-review pins drift");
   console.log(`kw2 native-review guard: examined=${rows19.length} fail=${fail19} deleted=564 corrected=3 negative_tests=${NEG19.length} publishable=false displayable_today=0`);
+}
+
+// --- Full-review fix guard (section 20, 2026-12-22) ---
+// Comprehensive review (dict/installed/pages/ledger/kwdata) confirmed-safe
+// fixes: 97 installed phrases deleted (96 confirmed + 1 investing), kwdata
+// 49,309 confirmed rows deleted, denylist gaps plugged. This section pins
+// the plugged gaps with negative tests through the same deniedHit predicate
+// the engine mirrors, the installed equation, and the removed ko/th/bn
+// question stems (exchange-rate/rate stems used for every asset).
+{
+  const REQUIRED20 = {
+    "*": ["investing", "marketwatch", "shoprite", "walmart", "lidl", "aldi",
+      "carrefour", "costco", "starbucks", "home depot", "lowe's", "tesco",
+      "woolworths", "vanguard", "eurospin", "edeka", "flipkart", "jumia",
+      "petron", "mcdonald's", "mcdonalds", "cnbc", "gold era", "جولد إيرا",
+      "johnson matthey", "njuškalo", "matpriskollen", "phú quý"],
+    ms: ["prediksi", "perkiraan harga"],
+    ne: ["काला बाजार", "काला बाज़ार"],
+    th: ["แม็คโคร"],
+  };
+  for (const [lang, pats] of Object.entries(REQUIRED20))
+    for (const pat of pats)
+      if (!(deny[lang] ?? []).includes(pat)) fail(`full-review guard: denylist[${lang}] missing required pattern: ${pat}`);
+  if (!(deny._f7f?.ms ?? []).includes("prediksi") || !(deny._f7f?.ms ?? []).includes("perkiraan harga"))
+    fail("full-review guard: _f7f[ms] must index prediksi/perkiraan harga (gold forecast exception parity with id)");
+  const NEG20 = [
+    ["investing bare", "en", "aluminum price investing", true],
+    ["marketwatch", "en", "gold price marketwatch today", true],
+    ["shoprite", "en", "oranges price at shoprite", true],
+    ["walmart", "en", "bananas price walmart", true],
+    ["lidl", "de", "reis preis lidl", true],
+    ["aldi", "fr", "prix oranges aldi", true],
+    ["aldi maldives sound", "en", "sawnwood price today maldives", false],
+    ["aldi maldivian sound", "en", "gold price today maldivian rufiyaa", false],
+    ["carrefour", "fr", "prix riz carrefour", true],
+    ["costco", "es", "precio gasolina en costco hoy", true],
+    ["prediksi ms", "ms", "prediksi polkadot hari ini", true],
+    ["perkiraan ms", "ms", "perkiraan harga eur usd", true],
+    ["kala bazaar ne", "ne", "usd से inr तक आज काला बाजार", true],
+    ["makro th", "th", "ราคา แม็คโคร วันนี้", true],
+    ["sound gold en", "en", "gold price today", false],
+    ["sound emas ms", "ms", "harga emas hari ini", false],
+  ];
+  for (const [label, lang, phrase, mustFail] of NEG20) {
+    const hit = deniedHit(lang, phrase);
+    if (mustFail && !hit) fail(`full-review guard negative test not denied (${label}): ${phrase}`);
+    if (!mustFail && hit) fail(`full-review guard negative test wrongly denied (${label}): ${phrase}`);
+  }
+  for (const lang of ["ko", "th", "bn"])
+    if (qs[lang]) fail(`full-review guard: questions[${lang}] stem must stay removed until a documented stem exists`);
+  const man20 = JSON.parse(fs.readFileSync(path.join(root, "../docs/seo/phase-8/surfaces-coverage-manifest.json"), "utf8"));
+  const f20 = man20.layers?.full_review_fix_2026_12_22 ?? {};
+  const rows20 = [];
+  for (const [combo, bySlug] of Object.entries(forms)) {
+    if (combo.startsWith("_")) continue;
+    for (const arr of Object.values(bySlug)) if (Array.isArray(arr)) rows20.push(...arr);
+  }
+  for (const key of Object.keys(forms).filter((k) => /^_(phase|cond)/.test(k)))
+    for (const bySlug of Object.values(forms[key] ?? {}))
+      for (const arr of Object.values(bySlug)) if (Array.isArray(arr)) rows20.push(...arr);
+  if (f20.installed_before - f20.deleted_total !== f20.installed_after || f20.installed_after !== rows20.length)
+    fail(`full-review manifest: installed equation 4270 - 97 = ${rows20.length} must reconcile (got ${f20.installed_before} - ${f20.deleted_total} = ${f20.installed_after})`);
+  const delLayer20 = Object.values(f20.deleted_by_layer ?? {}).reduce((n, v) => n + v, 0);
+  const after20 = Object.values(f20.layers_after ?? {}).reduce((n, v) => n + v, 0);
+  if (delLayer20 !== f20.deleted_total || after20 !== f20.installed_after)
+    fail("full-review manifest: deleted_by_layer and layers_after must sum to deleted_total/installed_after");
+  if (f20.suspected_untouched !== true || f20.publishable !== false || f20.displayable_today !== 0 || f20.native_review_langs !== "0/97")
+    fail("full-review manifest: suspected/publishable/displayable/native-review pins drift");
+  console.log(`kw2 full-review guard: examined=${rows20.length} deleted=97 kwdata_rows_deleted=${f20.kwdata_rows_deleted} negative_tests=${NEG20.length} publishable=false displayable_today=0`);
 }
 
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA || "(none)"}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
