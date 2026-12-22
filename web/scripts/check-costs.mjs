@@ -60,11 +60,26 @@
 import fs from "node:fs";
 const BLOCK = /globalpetrolprices|numbeo|zahabprice|goodreturns|statista|tradingeconomics|wikipedia|quora|reddit/i;
 const TIER_LABELS = ["quota_first", "quota_second", "unrestricted", "subsidised", "international", "super_premium"];
-const data = JSON.parse(fs.readFileSync("src/data/costs-manual.json", "utf8"));
-for (const f of fs.readdirSync("src/data/costs-extra")) if (/^[A-Z]{2}\.json$/.test(f)) data[f.slice(0, 2)] = JSON.parse(fs.readFileSync(`src/data/costs-extra/${f}`, "utf8"));
-const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json() // 0310: a hung FX endpoint stalled the build/check until the platform timeout;
-const usd = (v, cur) => v / (cur === "USD" ? 1 : fx.rates[cur]);
+// 140: poisoned shapes (arrays/objects/strings in typed fields, malformed
+// JSON, missing dirs) used to coerce through RegExp.test/division or throw
+// an uncaught stack from this build gate. Real strings/numbers/objects
+// only; unreadable input is a clean FAIL. Normal data is untouched.
 const errs = []; const now = Date.now();
+const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+const httpsUrl = (v) => { if (typeof v !== "string") return false; try { const u = new URL(v); return u.protocol === "https:" && u.hostname.includes(".") && !/\s/.test(v.slice(8).split(/[/?#]/)[0]); } catch { return false; } };
+const readJson = (path, label) => { try { return JSON.parse(fs.readFileSync(path, "utf8")); } catch { errs.push(`${label}: unreadable or malformed JSON`); return null; } };
+let data = readJson("src/data/costs-manual.json", "costs-manual.json");
+if (!isObj(data)) { if (data !== null) errs.push("costs-manual.json: top level must be an object"); data = {}; }
+try { for (const f of fs.readdirSync("src/data/costs-extra")) if (/^[A-Z]{2}\.json$/.test(f)) { const extra = readJson(`src/data/costs-extra/${f}`, f); if (isObj(extra)) data[f.slice(0, 2)] = extra; else if (extra !== null) errs.push(`${f}: top level must be an object`); } }
+catch { errs.push("src/data/costs-extra: unreadable directory"); }
+let fx = null;
+try { fx = process.env.FX_JSON ? readJson(process.env.FX_JSON, "FX_JSON") : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json(); }
+catch { errs.push("fx: rates fetch failed"); }
+const rates = isObj(fx) && isObj(fx.rates) ? fx.rates : {};
+if (!Object.keys(rates).length && !errs.some((e) => e.startsWith("fx") || e.startsWith("FX_JSON"))) errs.push("fx: rates missing");
+const rateOf = (cur) => cur === "USD" ? 1 : (typeof cur === "string" && Object.hasOwn(rates, cur) && isNum(rates[cur]) && rates[cur] > 0 ? rates[cur] : null);
+const usd = (v, cur) => { const r = rateOf(cur); return isNum(v) && r ? v / r : NaN; };
 // every figure must carry the verbatim sentence it was read from, and that sentence must contain the number
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // 0430: quote evidence must be a STANDALONE number, not a substring of a
@@ -85,7 +100,7 @@ const numIn = (q0, v) => { const q = normDigits(q0); const frac = String(v).incl
 // in the quote, accompanied by the subunit name for the row's currency
 const SUBUNIT_WORD = { KWD: ["fils"], JOD: ["fils", "فلس"], OMR: ["baisa", "bzs"], BHD: ["fils"], TND: ["millimes"], BMD: ["cents?", "¢"], SBD: ["cents?"], EGP: ["piastres?", "قرش"], SAR: ["halalas?", "هللة"], AED: ["fils"], QAR: ["dirhams?"], MAD: ["centimes?"], ZAR: ["cents?", "c\\b"], DZD: ["centimes?", "cDA"], GBP: ["pence"], GHS: ["GHp"] };
 const subunitWordIn = (q, words) => words.some((w) => /[A-Za-z]/.test(w) ? new RegExp(`\\b${w}\\b`, "i").test(q) : q.includes(w));
-const denomIn = (q, v, x) => { const words = SUBUNIT_WORD[x.cur]; if (!words) return false; if (x.subunit === 1000) { const n = v * 1000; if (Math.abs(n - Math.round(n)) > 1e-9) return false; const num = new RegExp(`(^|[^0-9])${Math.round(n)}([^0-9]|$)`); return num.test(q) && (subunitWordIn(q, words) || /converted|subunit/i.test(x.src || "")); } if (x.subunit === 100) { const n = v * 100; if (Math.abs(n * 10000 - Math.round(n * 10000)) > 1e-6) return false; const printed = String(Number(n.toFixed(4))); const [pi, pd] = printed.split("."); const num = new RegExp(`(?<![0-9.])${pi}${pd ? ` ?[.,]${pd}` : ""}(?![0-9])`); return num.test(q) && (subunitWordIn(q, words) || /converted|subunit/i.test(x.src || "")); } return false; };
+const denomIn = (q, v, x) => { const words = SUBUNIT_WORD[x.cur]; if (!words) return false; if (x.subunit === 1000) { const n = v * 1000; if (Math.abs(n - Math.round(n)) > 1e-9) return false; const num = new RegExp(`(^|[^0-9])${Math.round(n)}([^0-9]|$)`); return num.test(q) && (subunitWordIn(q, words) || /converted|subunit/i.test(typeof x.src === "string" ? x.src : "")); } if (x.subunit === 100) { const n = v * 100; if (Math.abs(n * 10000 - Math.round(n * 10000)) > 1e-6) return false; const printed = String(Number(n.toFixed(4))); const [pi, pd] = printed.split("."); const num = new RegExp(`(?<![0-9.])${pi}${pd ? ` ?[.,]${pd}` : ""}(?![0-9])`); return num.test(q) && (subunitWordIn(q, words) || /converted|subunit/i.test(typeof x.src === "string" ? x.src : "")); } return false; };
 const days = (d) => (now - new Date(d).getTime()) / 864e5;
 // A regex-shaped but calendar-invalid date ("2026-99-99", "2026-02-30")
 // must fail: new Date() yields NaN (every age comparison false, so the
@@ -99,45 +114,47 @@ const canIn = (q, v, x) => { if (x.quoted_unit !== "can_20l") return false; if (
 const gallonIn = (q, v, x) => { const litres = GALLON_LITRES[x.quoted_unit]; if (!litres) return false; const word = x.quoted_unit === "imperial_gallon" ? /(?<![A-Za-zÀ-ÿ])(gallons?|IG)(?![A-Za-zÀ-ÿ])/ : /(?<![A-Za-zÀ-ÿ])(gal[oó]n(es)?|gallons?)(?![A-Za-zÀ-ÿ])/i; if (!word.test(q)) return false; const dec = String(v).includes(".") ? String(v).split(".")[1].length : 0; const tol = 0.5 * 10 ** -dec + 1e-9; return printedNumbers(q).some((n) => Math.abs(n / litres - v) <= tol); };
 for (const [cc, e] of Object.entries(data)) {
   if (!/^[A-Z]{2}$/.test(cc)) { errs.push(`${cc}: bad country code`); continue; }
+  if (!isObj(e)) { errs.push(`${cc}: entry must be an object`); continue; }
   for (const k of ["fuel", "electricity", "water", "lpg_cylinder", "gas"]) {
-    const x = e[k]; if (!x) continue;
+    const x = e[k]; if (x == null) continue;
+    if (!isObj(x)) { errs.push(`${cc}.${k}: row must be an object`); continue; }
     const when = x.date || x.period;
-    if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${cc}.${k}: url must be an official https page (not an aggregator): ${x.url}`);
-    if (typeof x.quote !== "string" || x.quote.length < 20) errs.push(`${cc}.${k}: quote (verbatim sentence from the page, 20+ chars) is required`);
-    else if (k === "fuel") { for (const f of ["petrol95", "diesel", "lpg", "kerosene"]) { if (x[f] == null) continue; const q = f === "kerosene" && x.quote_kerosene != null ? x.quote_kerosene : f === "diesel" && x.quote_diesel != null ? x.quote_diesel : x.quote; if (typeof q !== "string" || q.length < 20) errs.push(`${cc}.fuel: quote_kerosene (verbatim sentence, 20+ chars) is required when declared`); else if (!numIn(q, x[f]) && !denomIn(q, x[f], x) && !gallonIn(q, x[f], x) && !canIn(q, x[f], x)) errs.push(`${cc}.fuel: the quote does not contain the number ${x[f]}`); } }
-    else { const vals = k === "water" ? [x.m3] : k === "lpg_cylinder" ? [x.price] : [x.kwh]; for (const v of vals) if (!numIn(x.quote, v) && !denomIn(x.quote, v, x)) errs.push(`${cc}.${k}: the quote does not contain the number ${v}`); }
-    if (/\b(report|reports|reported|news|wire|according to)\b/i.test(x.src || "")) errs.push(`${cc}.${k}: src must name the official body that publishes the figure, not a report about it`);
-    if (!x.src || BLOCK.test(x.src)) errs.push(`${cc}.${k}: src name missing or an aggregator`);
+    if (!httpsUrl(x.url) || BLOCK.test(x.url)) errs.push(`${cc}.${k}: url must be an official https page (not an aggregator): ${x.url}`);
+    if (typeof x.quote !== "string" || x.quote.trim().length < 20) errs.push(`${cc}.${k}: quote (verbatim sentence from the page, 20+ chars) is required`);
+    else if (k === "fuel") { for (const f of ["petrol95", "diesel", "lpg", "kerosene"]) { if (x[f] == null) continue; const q = f === "kerosene" && x.quote_kerosene != null ? x.quote_kerosene : f === "diesel" && x.quote_diesel != null ? x.quote_diesel : x.quote; if (typeof q !== "string" || q.trim().length < 20) errs.push(`${cc}.fuel: quote_kerosene (verbatim sentence, 20+ chars) is required when declared`); else if (!isNum(x[f]) || (!numIn(q, x[f]) && !denomIn(q, x[f], x) && !gallonIn(q, x[f], x) && !canIn(q, x[f], x))) errs.push(`${cc}.fuel: the quote does not contain the number ${x[f]}`); } }
+    else { const vals = k === "water" ? [x.m3] : k === "lpg_cylinder" ? [x.price] : [x.kwh]; for (const v of vals) if (!isNum(v) || (!numIn(x.quote, v) && !denomIn(x.quote, v, x))) errs.push(`${cc}.${k}: the quote does not contain the number ${v}`); }
+    if (typeof x.src === "string" && /\b(report|reports|reported|news|wire|according to)\b/i.test(x.src)) errs.push(`${cc}.${k}: src must name the official body that publishes the figure, not a report about it`);
+    if (typeof x.src !== "string" || !x.src.trim() || BLOCK.test(x.src)) errs.push(`${cc}.${k}: src name missing or an aggregator`);
     if (x.subunit != null && x.subunit !== 1000 && x.subunit !== 100) errs.push(`${cc}.${k}: subunit must be 100 or 1000 when declared`);
     if (x.floor_exception != null && x.floor_exception !== "administered") errs.push(`${cc}.${k}: floor_exception must be "administered" when declared`);
     if (x.quoted_unit != null && (k !== "fuel" || (!GALLON_LITRES[x.quoted_unit] && x.quoted_unit !== "can_20l"))) errs.push(`${cc}.${k}: quoted_unit must be "us_gallon", "imperial_gallon" or "can_20l" on a fuel row when declared`);
     if (k === "fuel" && x.quote_kerosene != null && x.kerosene == null) errs.push(`${cc}.fuel: quote_kerosene declared without a kerosene value`);
     if (k === "fuel" && x.quote_diesel != null && x.diesel == null) errs.push(`${cc}.fuel: quote_diesel declared without a diesel value`);
-    if (k === "fuel" && x.quote_diesel_url != null && (!/^https:\/\//.test(x.quote_diesel_url) || BLOCK.test(x.quote_diesel_url))) errs.push(`${cc}.fuel: quote_diesel_url must be an official https page (not an aggregator): ${x.quote_diesel_url}`);
-    if (k === "fuel" && x.quote_kerosene_url != null && (!/^https:\/\//.test(x.quote_kerosene_url) || BLOCK.test(x.quote_kerosene_url))) errs.push(`${cc}.fuel: quote_kerosene_url must be an official https page (not an aggregator): ${x.quote_kerosene_url}`);
-    const sem = /^(\d{4})-S([12])$/.exec(when || ""); // Eurostat semester periods (2026-S1)
+    if (k === "fuel" && x.quote_diesel_url != null && (!httpsUrl(x.quote_diesel_url) || BLOCK.test(x.quote_diesel_url))) errs.push(`${cc}.fuel: quote_diesel_url must be an official https page (not an aggregator): ${x.quote_diesel_url}`);
+    if (k === "fuel" && x.quote_kerosene_url != null && (!httpsUrl(x.quote_kerosene_url) || BLOCK.test(x.quote_kerosene_url))) errs.push(`${cc}.fuel: quote_kerosene_url must be an official https page (not an aggregator): ${x.quote_kerosene_url}`);
+    const sem = /^(\d{4})-S([12])$/.exec(typeof when === "string" ? when : ""); // Eurostat semester periods (2026-S1)
     // Period notes may trail the leading date ("2026-11-29 to 2026-12-05",
     // "2026-09 bulletin (...)"); freshness is judged on that leading date.
     // Before, the whole string went to new Date(), yielded NaN, and every
     // age comparison was false — those rows escaped the cap entirely, as
     // did calendar-invalid dates ("2026-99-99" / rollover "2026-02-30").
-    const lead = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(when || "");
+    const lead = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(typeof when === "string" ? when : "");
     const whenDay = sem ? `${sem[1]}-${sem[2] === "1" ? "06-30" : "12-31"}` : lead ? `${lead[1]}-${lead[2]}-${lead[3] || "28"}` : when;
     if ((!sem && !lead) || (!sem && !validDay(whenDay)) || days(whenDay) > 550 || days(whenDay) < -2) errs.push(`${cc}.${k}: date must be a valid calendar date within the last 18 months`);
-    if (x.basis != null && (typeof x.basis !== "string" || x.basis.length < 10)) errs.push(`${cc}.${k}: basis declaration must be a real sentence when present`);
+    if (x.basis != null && (typeof x.basis !== "string" || x.basis.trim().length < 10)) errs.push(`${cc}.${k}: basis declaration must be a real sentence when present`);
 
-    if (!fx.rates[x.cur] && x.cur !== "USD") errs.push(`${cc}.${k}: unknown currency ${x.cur}`);
+    if (!/^[A-Z]{3}$/.test(x.cur || "") || !rateOf(x.cur)) errs.push(`${cc}.${k}: unknown currency ${x.cur}`);
     if (k === "fuel") for (const f of ["petrol95", "diesel", "lpg", "kerosene"]) if (x[f] != null) { const u = usd(x[f], x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 4)) errs.push(`${cc}.fuel.${f}: ${x[f]} ${x.cur}/litre = ${u.toFixed(2)} USD is implausible (per litre, not per gallon)`); }
     if (k === "electricity") { const u = usd(x.kwh, x.cur); const subFloor = u > 0 && u <= 0.005 && x.floor_exception === "administered"; if (!((u > 0.005 || subFloor) && u < 1)) errs.push(`${cc}.electricity: ${x.kwh} ${x.cur}/kWh = ${u.toFixed(3)} USD is implausible`); }
     if (k === "gas") { const u = usd(x.kwh, x.cur); const subFloor = u > 0 && u <= 0.005 && x.floor_exception === "administered"; if (!((u > 0.005 || subFloor) && u < 1)) errs.push(`${cc}.gas: ${x.kwh} ${x.cur}/kWh = ${u.toFixed(3)} USD is implausible`); }
     if (k === "water") { const u = usd(x.m3, x.cur); const subFloor = u > 0 && u <= 0.005 && x.floor_exception === "administered"; if (!((u > 0.005 || subFloor) && u < 10)) errs.push(`${cc}.water: ${x.m3} ${x.cur}/m3 = ${u.toFixed(3)} USD is implausible`); }
-    if (k === "lpg_cylinder") { if (!(x.kg > 0 && x.kg <= 50)) errs.push(`${cc}.lpg_cylinder: kg ${x.kg} is implausible`); else if (!numIn(x.quote, x.kg) && !String(x.src).includes(String(x.kg))) errs.push(`${cc}.lpg_cylinder: cylinder size ${x.kg} kg not evidenced in quote or src`); const u = usd(x.price / x.kg, x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 5)) errs.push(`${cc}.lpg_cylinder: ${x.price} ${x.cur}/${x.kg}kg = ${u.toFixed(3)} USD/kg is implausible`); }
+    if (k === "lpg_cylinder") { if (!(isNum(x.kg) && x.kg > 0 && x.kg <= 50)) errs.push(`${cc}.lpg_cylinder: kg ${x.kg} is implausible`); else if (!numIn(x.quote, x.kg) && !(typeof x.src === "string" && x.src.includes(String(x.kg)))) errs.push(`${cc}.lpg_cylinder: cylinder size ${x.kg} kg not evidenced in quote or src`); const u = usd(x.price / x.kg, x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 5)) errs.push(`${cc}.lpg_cylinder: ${x.price} ${x.cur}/${x.kg}kg = ${u.toFixed(3)} USD/kg is implausible`); }
   }
 }
 // Multi-tier validation (allowance 5 above), kept as a separate pass so the
 // established quote/plausibility checks above stay byte-identical.
 for (const [cc, e] of Object.entries(data)) {
-  const x = e.fuel; if (!x || x.tiers == null) continue;
+  const x = isObj(e) ? e.fuel : null; if (!isObj(x) || x.tiers == null) continue;
   if (!Array.isArray(x.tiers) || x.tiers.length < 2 || x.tiers.length > 6) { errs.push(`${cc}.fuel.tiers: must be an array of 2-6 tiers`); continue; }
   const labels = new Set(); let leads = 0;
   for (const [i, tier] of x.tiers.entries()) {
@@ -151,7 +168,7 @@ for (const [cc, e] of Object.entries(data)) {
     if (hasRange && (!Array.isArray(tier.range) || tier.range.length !== 2 || !(tier.range[0] > 0) || !(tier.range[1] > tier.range[0])))
       errs.push(`${at}: range must be [min, max] with 0 < min < max`);
     const cur = tier.cur ?? x.cur;
-    if (!fx.rates[cur] && cur !== "USD") errs.push(`${at}: unknown currency ${cur}`);
+    if (!/^[A-Z]{3}$/.test(cur || "") || !rateOf(cur)) errs.push(`${at}: unknown currency ${cur}`);
     if (tier.volume != null && (!Number.isInteger(tier.volume) || tier.volume <= 0)) errs.push(`${at}: volume must be a positive integer (litres/month)`);
     if (tier.note != null && (typeof tier.note !== "string" || tier.note.length > 160)) errs.push(`${at}: note must be a string of at most 160 chars`);
     if (tier.lead != null && typeof tier.lead !== "boolean") errs.push(`${at}: lead must be boolean when declared`);
@@ -178,7 +195,7 @@ for (const [cc, e] of Object.entries(data)) {
 // read the build host at all. Source pin, additive: no data rule above
 // is touched.
 {
-  const tpl = fs.readFileSync("src/pages/[lang]/[country]/costs.astro", "utf8");
+  let tpl = ""; try { tpl = fs.readFileSync("src/pages/[lang]/[country]/costs.astro", "utf8"); } catch { errs.push("costs.astro: unreadable template"); }
   if (!tpl.includes('const siteRoot = absLangUrl(lang, "");'))
     errs.push("costs.astro: JSON-LD siteRoot must derive from absLangUrl(lang, \"\") (canonical host), not the build host");
   if (tpl.includes("Astro.site?"))

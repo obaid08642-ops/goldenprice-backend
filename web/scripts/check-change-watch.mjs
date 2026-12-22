@@ -23,21 +23,44 @@ import { HARD_CAP_DAYS, loadAll, nextDue, parseDate, parseRowDate, iso, validDay
 
 const today = parseDate(process.env.CHANGE_WATCH_TODAY || iso(new Date()));
 if (Number.isNaN(today.getTime())) { console.log("FAIL\nCHANGE_WATCH_TODAY is not a calendar-valid YYYY-MM-DD date"); process.exit(1); }
-const { registry, data, auto } = loadAll(".");
 const errs = [];
+let registry, data, auto;
+try { ({ registry, data, auto } = loadAll(".")); }
+catch { console.log("FAIL\nfuel-watch registry/data is unreadable or malformed JSON"); process.exit(1); }
+// Poisoned shapes must fail cleanly, never throw a stack and never pass by
+// coercion: only plain objects, real strings, and own-property lookups
+// (a "constructor" row must not count as watched via the prototype chain).
+const isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+const httpsUrl = (v) => {
+  if (typeof v !== "string" || /\s/.test(v)) return false;
+  try { const u = new URL(v); return u.protocol === "https:" && u.hostname.includes("."); }
+  catch { return false; }
+};
+if (!isObj(registry) || !isObj(registry.countries)) { errs.push("fuel-watch registry countries is not an object"); registry = { countries: {} }; }
+if (!isObj(data)) { errs.push("fuel row data is not an object"); data = {}; }
+const autoFuel = isObj(auto) && isObj(auto.fuel) ? auto.fuel : null;
+if (!autoFuel) errs.push("automated fuel data is not an object");
 const CADENCES = ["weekly", "monthly", "quarterly", "annual", "frozen", "automated"];
 const MODES = ["auto", "due-list", "automated"];
 
 for (const [cc, e] of Object.entries(data)) {
+  if (!isObj(e)) { errs.push(`${cc}: fuel row entry is not an object`); continue; }
   if (!e.fuel) continue;
-  if (!registry.countries[cc]) errs.push(`${cc}: fuel row has no fuel-watch.json entry (unwatched local price)`);
+  if (!/^[A-Z]{2}$/.test(cc)) errs.push(`${cc}: fuel row country code is not two uppercase letters`);
+  if (!isObj(e.fuel)) errs.push(`${cc}: fuel row is not an object`);
+  if (!Object.hasOwn(registry.countries, cc)) errs.push(`${cc}: fuel row has no fuel-watch.json entry (unwatched local price)`);
 }
 for (const [cc, e] of Object.entries(registry.countries)) {
+  if (!/^[A-Z]{2}$/.test(cc)) errs.push(`${cc}: registry country code is not two uppercase letters`);
+  if (!isObj(e)) { errs.push(`${cc}: registry entry is not an object`); continue; }
+  if (typeof e.source !== "string" || !e.source.trim()) errs.push(`${cc}: source must name the official body`);
+  if (!httpsUrl(e.url)) errs.push(`${cc}: url must be an official https page with a dotted host`);
   if (!CADENCES.includes(e.cadence)) errs.push(`${cc}: bad cadence ${e.cadence}`);
   if (!MODES.includes(e.mode)) errs.push(`${cc}: bad mode ${e.mode}`);
   if ((e.cadence === "automated") !== (e.mode === "automated")) errs.push(`${cc}: cadence/mode automated mismatch`);
-  const row = e.mode === "automated" ? auto.fuel[cc] : data[cc]?.fuel;
+  const row = e.mode === "automated" ? autoFuel?.[cc] : (isObj(data[cc]) ? data[cc].fuel : undefined);
   if (!row) { if (e.mode !== "automated") errs.push(`${cc}: registry entry has no fuel row`); continue; }
+  if (!isObj(row)) { errs.push(`${cc}: fuel row is not an object`); continue; }
   if (e.rowDate !== row.date) errs.push(`${cc}: registry rowDate ${e.rowDate} != row date ${row.date} (registry drift)`);
   // Calendar validity first: NaN ages make every cap/future comparison
   // false, so a garbage row date used to sail past the 550-day hard cap.
@@ -47,12 +70,21 @@ for (const [cc, e] of Object.entries(registry.countries)) {
   for (const [k, v] of [["lastVerified", e.lastVerified], ["nextDue", e.nextDue], ...(e.dueAnchor ? [["dueAnchor", e.dueAnchor]] : [])])
     if (!validDay(v)) errs.push(`${cc}: ${k} ${v} is not a calendar-valid YYYY-MM-DD date`);
   if (parseDate(e.lastVerified) < parseRowDate(row.date)) errs.push(`${cc}: lastVerified ${e.lastVerified} predates row date ${row.date}`);
+  if (validDay(e.lastVerified) && (parseDate(e.lastVerified) - today) / 864e5 > 2) errs.push(`${cc}: lastVerified ${e.lastVerified} is in the future`);
+  if (e.dueAnchor && validDay(e.dueAnchor) && validDay(e.lastVerified) && parseDate(e.dueAnchor) > parseDate(e.lastVerified)) errs.push(`${cc}: dueAnchor ${e.dueAnchor} is after lastVerified ${e.lastVerified}`);
   if (e.nextDue !== nextDue(e)) errs.push(`${cc}: stored nextDue ${e.nextDue} != computed ${nextDue(e)}`);
   if (e.mode === "auto") {
-    if (!e.extract?.url) errs.push(`${cc}: auto mode without extract.url`);
-    for (const k of ["petrol95", "diesel", "quoteSpan", "effective", "month"])
-      if (e.extract?.[k]) try { new RegExp(e.extract[k], "i"); } catch { errs.push(`${cc}: extract.${k} does not compile`); }
-    if (!e.extract?.quoteSpan) errs.push(`${cc}: auto mode without extract.quoteSpan (no evidence quote possible)`);
+    if (!isObj(e.extract)) errs.push(`${cc}: auto mode without an extract object`);
+    else {
+      if (!httpsUrl(e.extract.url)) errs.push(`${cc}: extract.url must be an official https page with a dotted host`);
+      for (const k of ["petrol95", "diesel", "quoteSpan", "effective", "month"])
+        if (e.extract[k] != null) {
+          if (typeof e.extract[k] !== "string" || !e.extract[k] || e.extract[k].length > 2000)
+            errs.push(`${cc}: extract.${k} is not a bounded pattern string`);
+          else try { new RegExp(e.extract[k], "i"); } catch { errs.push(`${cc}: extract.${k} does not compile`); }
+        }
+      if (typeof e.extract.quoteSpan !== "string" || !e.extract.quoteSpan) errs.push(`${cc}: auto mode without extract.quoteSpan (no evidence quote possible)`);
+    }
   }
   if (e.mode !== "automated") {
     const age = (today - parseRowDate(row.date)) / 864e5; // month rows judged at month start (conservative cap)

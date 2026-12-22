@@ -8,9 +8,18 @@ const validDay = (s) => {
   const dt = new Date(Date.UTC(y, m - 1, d));
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 };
+// A source URL must be a real string whose host parses and is dotted;
+// spaces are allowed in the path (real tariff PDFs carry them) but never
+// in the host. Arrays/objects used to pass by implicit string coercion.
+const validUrl = (u) => {
+  if (typeof u !== "string") return false;
+  const m = /^https?:\/\/([^/?#\s]+)/.exec(u);
+  return !!m && m[1].includes(".");
+};
 const ccs = process.argv.slice(2);
 if (!ccs.length) { console.log("FAIL: no country codes given (vacuous pass refused)"); process.exit(1); }
 for (const cc of ccs) {
+  if (!/^[A-Z]{2}$/.test(cc)) { console.log(`${cc}: FAIL\n  country code must be two uppercase letters`); bad++; continue; }
   const errs = []; let d;
   try { d = JSON.parse(fs.readFileSync(`src/data/retail/${cc}.json`, "utf8")); } catch (e) { console.log(`${cc}: INVALID JSON ${e.message}`); bad++; continue; }
   if (!d || typeof d !== "object" || Array.isArray(d)) { console.log(`${cc}: FAIL\n  top level must be an object`); bad++; continue; }
@@ -20,16 +29,16 @@ for (const cc of ccs) {
   else if ((Date.now() - Date.parse(d.verifiedAt)) / 864e5 < -2) errs.push(`verifiedAt ${d.verifiedAt} is in the future`);
   if (!["low", "medium", "high"].includes(d.confidence)) errs.push("confidence low|medium|high");
   if (!Array.isArray(d.sources) || d.sources.length < (d.tier === 1 ? 3 : 1)) errs.push(`need >= ${d.tier === 1 ? 3 : 1} sources`);
-  else d.sources.forEach((s0, i) => { const s = s0 && typeof s0 === "object" ? s0 : {}; if (d.confidence !== "low" && (typeof s.quote !== "string" || s.quote.length < 20)) errs.push(`sources[${i}].quote (verbatim sentence read on the page, 20+ chars) is required unless confidence is low`); if (!/^https?:\/\//.test(s.url || "")) errs.push(`sources[${i}].url`); if (!s.what) errs.push(`sources[${i}].what`); });
+  else d.sources.forEach((s0, i) => { const s = s0 && typeof s0 === "object" && !Array.isArray(s0) ? s0 : {}; if (d.confidence !== "low" && (typeof s.quote !== "string" || s.quote.trim().length < 20)) errs.push(`sources[${i}].quote (verbatim sentence read on the page, 20+ chars) is required unless confidence is low`); if (!validUrl(s.url)) errs.push(`sources[${i}].url`); if (typeof s.what !== "string" || !s.what.trim()) errs.push(`sources[${i}].what`); });
   for (const m of ["gold", "silver"]) {
     const g = d[m]; if (!g || typeof g !== "object" || Array.isArray(g)) { errs.push(`missing ${m} object`); continue; }
     for (const k of ["vatJewelryPct", "vatBullionPct", "importDutyPct"]) if (!(k in g) || !num(g[k], 0, 40)) errs.push(`${m}.${k} must be number 0-40 or null`);
     for (const k of ["makingPct", "usedGoldDiscountPct"]) {
       const v = g[k]; if (v === undefined) { errs.push(`${m}.${k} missing (use null)`); continue; }
       if (v !== null && (typeof v !== "object" || Array.isArray(v))) errs.push(`${m}.${k} must be an object or null`);
-      else if (v !== null) { for (const f of ["typical", "min", "max"]) if (f in v && !num(v[f], 0, k === "makingPct" ? 35 : 60)) errs.push(`${m}.${k}.${f} out of range`); if (!("typical" in v)) errs.push(`${m}.${k}.typical required`); }
+      else if (v !== null) { for (const f of ["typical", "min", "max"]) if (f in v && !num(v[f], 0, k === "makingPct" ? 35 : 60)) errs.push(`${m}.${k}.${f} out of range`); if (typeof v.typical !== "number") errs.push(`${m}.${k}.typical required`); if (typeof v.min === "number" && typeof v.max === "number" && v.min > v.max) errs.push(`${m}.${k}.min > max`); if (typeof v.typical === "number" && typeof v.min === "number" && v.typical < v.min) errs.push(`${m}.${k}.typical < min`); if (typeof v.typical === "number" && typeof v.max === "number" && v.typical > v.max) errs.push(`${m}.${k}.typical > max`); }
     }
-    if (!g.barPremiumPct || typeof g.barPremiumPct !== "object") errs.push(`${m}.barPremiumPct must be an object (may be empty)`);
+    if (!g.barPremiumPct || typeof g.barPremiumPct !== "object" || Array.isArray(g.barPremiumPct)) errs.push(`${m}.barPremiumPct must be an object (may be empty)`);
     else {
       const entries = Object.entries(g.barPremiumPct).sort((a, b) => parseFloat(a[0]) - parseFloat(b[0]));
       for (const [k, v] of entries) {
@@ -51,12 +60,12 @@ for (const cc of ccs) {
       // Evidence + freshness: a coded ladder needs a sourced basis and
       // re-verification within 120 days (factors drift with tax/margin).
       if (entries.length >= 3) {
-        if (!Array.isArray(d.sources) || !d.sources.some((x) => /^https?:\/\//.test(x.url || "") && x.what)) errs.push(`${m}.barPremiumPct ladder lacks sourced evidence`);
+        if (!Array.isArray(d.sources) || !d.sources.some((x) => x && typeof x === "object" && validUrl(x.url) && typeof x.what === "string" && x.what.trim())) errs.push(`${m}.barPremiumPct ladder lacks sourced evidence`);
         const age = (Date.now() - Date.parse(d.verifiedAt)) / 864e5;
         if (!(age >= -1 && age <= 120)) errs.push(`${m}.barPremiumPct ladder stale: verifiedAt ${d.verifiedAt} (>120d)`);
       }
     }
-    if (g.barBuybackDiscountPct !== null && g.barBuybackDiscountPct !== undefined && (typeof g.barBuybackDiscountPct !== "object" || !num(g.barBuybackDiscountPct.typical, 0, 40))) errs.push(`${m}.barBuybackDiscountPct.typical`);
+    if (g.barBuybackDiscountPct !== null && g.barBuybackDiscountPct !== undefined && (typeof g.barBuybackDiscountPct !== "object" || Array.isArray(g.barBuybackDiscountPct) || typeof g.barBuybackDiscountPct.typical !== "number" || !num(g.barBuybackDiscountPct.typical, 0, 40))) errs.push(`${m}.barBuybackDiscountPct.typical`);
   }
   if (typeof d.notes !== "string" || d.notes.length > 400) errs.push("notes string <= 400 chars");
   console.log(errs.length ? `${cc}: FAIL\n  ` + errs.join("\n  ") : `${cc}: OK`); if (errs.length) bad++;

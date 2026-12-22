@@ -33,26 +33,46 @@ const validDay = (s) => {
   const dt = new Date(Date.UTC(y, m - 1, d));
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 };
-const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json() // 0310: a hung FX endpoint stalled the build/check until the platform timeout;
+const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const isStr = (v) => typeof v === "string" && v.trim().length > 0;
 const errs = []; let n = 0;
+let fx = null;
+try { fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json(); } // 0310: a hung FX endpoint stalled the build/check until the platform timeout;
+catch { errs.push("fx: unreadable FX data"); }
+const rates = isObj(fx) && isObj(fx.rates) ? fx.rates : null;
+if (!rates && !errs.length) errs.push("fx: rates must be an object");
 for (const kind of ["staples", "construction"]) {
   const data = {};
-  for (const f of fs.readdirSync(`src/data/${kind}`)) if (/^[A-Z]{2}\.json$/.test(f)) data[f.slice(0, 2)] = JSON.parse(fs.readFileSync(`src/data/${kind}/${f}`, "utf8"));
+  let files = [];
+  try { files = fs.readdirSync(`src/data/${kind}`); } catch { errs.push(`${kind}: data directory unreadable`); }
+  for (const f of files) if (/^[A-Z]{2}\.json$/.test(f)) {
+    try { data[f.slice(0, 2)] = JSON.parse(fs.readFileSync(`src/data/${kind}/${f}`, "utf8")); }
+    catch { errs.push(`${kind}.${f.slice(0, 2)}: unreadable JSON`); }
+  }
   let kindN = 0;
-  for (const [cc, e0] of Object.entries(data)) { const e = e0 && typeof e0 === "object" ? e0 : {};
+  for (const [cc, e0] of Object.entries(data)) {
+    if (!isObj(e0)) { errs.push(`${kind}.${cc}: entry must be an object`); continue; }
+    const e = e0;
     if (!/^[A-Z]{2}$/.test(cc)) { errs.push(`${kind}.${cc}: bad country code`); continue; }
-    const rate = e.cur === "USD" ? 1 : fx.rates[e.cur]; if (!rate) { errs.push(`${kind}.${cc}: unknown currency ${e.cur}`); continue; }
-    for (const [item, x0] of Object.entries(e.items && typeof e.items === "object" ? e.items : {})) {
-      const x = x0 && typeof x0 === "object" ? x0 : {};
-      n++; kindN++; const sp = SPEC[kind][item]; const id = `${kind}.${cc}.${item}`;
+    const rate = e.cur === "USD" ? 1 : (typeof e.cur === "string" && /^[A-Z]{3}$/.test(e.cur) && rates && Object.hasOwn(rates, e.cur) ? rates[e.cur] : undefined);
+    if (!(typeof rate === "number" && Number.isFinite(rate) && rate > 0)) { errs.push(`${kind}.${cc}: unknown currency ${e.cur}`); continue; }
+    if (!isObj(e.items)) { errs.push(`${kind}.${cc}: items must be an object`); continue; }
+    for (const [item, x0] of Object.entries(e.items)) {
+      if (!isObj(x0)) { errs.push(`${kind}.${cc}.${item}: row must be an object`); n++; kindN++; continue; }
+      const x = x0;
+      n++; kindN++; const sp = Object.hasOwn(SPEC[kind], item) ? SPEC[kind][item] : undefined; const id = `${kind}.${cc}.${item}`;
       if (!sp) { errs.push(`${id}: unknown item (allowed: ${Object.keys(SPEC[kind]).join(", ")})`); continue; }
       if (x.unit !== sp[0]) errs.push(`${id}: unit must be ${sp[0]}`);
       if (typeof x.value !== "number" || !Number.isFinite(x.value)) errs.push(`${id}: value must be a finite number`);
       const u = x.value / rate; if (!(u >= sp[1] && u <= sp[2])) errs.push(`${id}: ${x.value} ${e.cur} = ${u.toFixed(2)} USD per ${sp[0]} is outside ${sp[1]}-${sp[2]}`);
-      if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${id}: url must be an official https page`);
-      if (typeof x.quote !== "string" || x.quote.length < 20) errs.push(`${id}: quote (verbatim sentence from the page containing the number) is required`);
+      let urlOk = false;
+      if (typeof x.url === "string" && !/\s/.test(x.url.split("/")[2] || "")) {
+        try { const u = new URL(x.url); urlOk = u.protocol === "https:" && u.hostname.includes("."); } catch { urlOk = false; }
+      }
+      if (!urlOk || BLOCK.test(x.url)) errs.push(`${id}: url must be an official https page`);
+      if (typeof x.quote !== "string" || x.quote.trim().length < 20) errs.push(`${id}: quote (verbatim sentence from the page containing the number) is required`);
       else if (typeof x.value === "number" && Number.isFinite(x.value) && !numIn(x.quote, x.value)) errs.push(`${id}: quote does not contain the coded value ${x.value} as a standalone number`);
-      if (!x.src || BLOCK.test(x.src)) errs.push(`${id}: src missing or not primary`);
+      if (!isStr(x.src) || BLOCK.test(x.src)) errs.push(`${id}: src missing or not primary`);
       const age = (Date.now() - Date.parse(x.date)) / 864e5; if (!validDay(x.date) || age > 550 || age < -2) errs.push(`${id}: date must be a calendar-valid YYYY-MM-DD within the last 18 months`);
     }
   }
