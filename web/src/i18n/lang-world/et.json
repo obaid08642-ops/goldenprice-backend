@@ -151,8 +151,8 @@
     "gp_title": "Kulla grammi hind kohalikul turul — {country}",
     "gp_board": "Kohaliku turu hind",
     "gp_diff": "Erinevus globaalsest hinnast",
-    "gp_note_excl": "Turuhinnad ei sisalda {term} — valmistustasu, mille poed igale esemele lisavad — ega maksu. Erinevus võrdleb turuhinda tänasest Globaalne hind-hinnast tuletatud grammi hinnaga.",
-    "gp_note_incl": "Turuhinnad sisaldavad {term} (valmistustasu). Erinevus võrdleb turuhinda tänasest Globaalne hind-hinnast tuletatud grammi hinnaga.",
+    "gp_note_excl": "Turuhinnad ei sisalda {term} — valmistustasu, mille poed igale esemele lisavad — ega maksu.",
+    "gp_note_incl": "Turuhinnad sisaldavad {term} (valmistustasu).",
     "gp_range": "Tavaline {term}: {range}.",
     "gp_faq_q": "Mis on kulla grammi hind kohalikul turul riigis {country}?",
     "gp_faq_a": "{k}K kulla grammi turuhind riigis {country} on {date} seisuga {p} {cur} ({src}), enne {term} ja maksu.",
@@ -705,7 +705,7 @@
       "{site} — 323 hinnakirjet — 157 vara ja 166 valuutat USA dollari vastu — 215 riigis ja 97 keeles (49 radarprice.org-is ja veel 48 world.radarprice.org-is), kontrollitud kohalike hindade ja tasuta API-ga.",
       "Hinnad tulevad avalikest turuandmetest. Avatud lehed kontrollivad iga 30 sekundi järel uusimat hinda kiiretel turgudel (kuld, hõbe, energia, krüptovaluutad); teised hinnad võivad mõnikord hilineda. Mõned hinnad uuenevad avalikelt lehtedelt või käsitsi ja näitavad kuupäeva.",
       "Kohalikud jaehinnangud lisavad globaalsele hinnale tüüpilised maksud, valmistamistasud ja edasimüüjate lisatasud koos allikate ja kuupäevaga. Need on hinnangud, mitte pakkumised.",
-      "Pakume ka kalkulaatoreid kulla väärtuse, zakati, kasumi ja ühikute jaoks, valuutamuundurit ja hinnateavitusi. Radar Price on sõltumatu hinnateabe teenus: selle eesmärk on näidata ülemaailmseid hindu teie keeles ja valuutas koos algupärase kohaliku uurimusega — mida edasimüüjad, ühendused ja ametlikud allikad 198 riigis tegelikult küsivad, avaldatud koos allika ja kuupäevaga. Avaldame andmeid, mitte ennustusi faktidena; aadressile support@radarprice.org teatatud kinnitatud vead parandatakse ning metoodika leht selgitab, kuidas iga number koostatakse."
+      "Pakume ka kalkulaatoreid kulla väärtuse, zakati, kasumi ja ühikute jaoks, valuutamuundurit ja hinnateavitusi. Radar Price on sõltumatu hinnateabe teenus: selle eesmärk on näidata ülemaailmseid hindu teie keeles ja valuutas koos algupärase kohaliku uurimusega — mida edasimüüjad, ühendused ja ametlikud allikad 201 riigis tegelikult küsivad, avaldatud koos allika ja kuupäevaga. Avaldame andmeid, mitte ennustusi faktidena; aadressile support@radarprice.org teatatud kinnitatud vead parandatakse ning metoodika leht selgitab, kuidas iga number koostatakse."
     ],
     "privacy": [
       "Radar Price'i pakub Radar Price. Saidil pole kontosid ega sisselogimist. Kui kasutate kontaktivormi, määrate hinnateavituse või taotlete API võtit, salvestame teie antud andmed (näiteks teie e-posti aadressi) ainult selle funktsiooni käitamiseks. Teie keele-, riigi- ja teemavalikud salvestatakse teie brauserisse.",
@@ -732,7 +732,7 @@
       "Varasem tootlus ei ennusta tulevasi tulemusi. Metallidesse, aktsiatesse ja krüptovaluutadesse investeerimine on seotud riskiga, sealhulgas investeeritud raha kaotamisega."
     ],
     "cookies": [
-      "Kasutame ainult brauseri salvestusruumi, mis on vajalik teie keele, riigi ja teema meelespidamiseks.",
+      "Teie keele-, riigi- ja teemavalikud salvestatakse teie brauserisse.",
       "Reklaame, kui need on lubatud, edastab Google AdSense, Adsterra, Adcash, HilltopAds, Monetag, mis võib asjakohaste reklaamide näitamiseks seada küpsiseid. Saate seda hallata oma Google'i reklaamiseadetes. Kolmandad osapooled, sealhulgas Google, kasutavad küpsiseid isikupärastatud reklaamide edastamiseks teie varasemate külastuste põhjal; loobuda saate Google Ads Settings (adssettings.google.com) või aadressil aboutads.info.",
       "Külastajatelt piirkondades, kus on vaja nõusolekut, küsitakse enne reklaamiküpsiste kasutamist.",
       "Analüütikaküpsised: Google Analytics määrab küpsiseid (näiteks _ga), et loendada külastusi ja mõõta, kuidas saiti koondatud kujul kasutatakse. Euroopa Majanduspiirkonnas, Ühendkuningriigis ja Šveitsis jäävad need küpsised vaikimisi keelatuks."
@@ -748,7 +748,7 @@
       "Globaalsed võrdlushinnad pärinevad avalikest turuandmete voogudest (börsi futuurid ja hetkeviited). Tööstusmetallide hindu kontrollitakse enne näitamist rohkem kui ühe avaliku allika vastu ning krüptovaluutade hinnad pärinevad avalikest börsiandmetest. Kui voog teatab vara jaoks usutavast vahemikust väljaspool oleva väärtuse, lükatakse väärtus automaatselt tagasi ja viimane kontrollitud hind jääb paigale.",
       "Hinnajalugu säilitatakse püsivalt meie enda andmebaasis.",
       "Kohalik hind on globaalne võrdlushind, mis on konverteeritud praeguse vahetuskursiga ja väljendatud sellel turul kasutatavas ühikus (gramm, unts, tola, kilo, barrel, liiter ja muud). Kuld konverteeritakse täpse troiuntsiga 31.1034768 grammi ning karaadihinnad on puhta metalli hind, mis on skaleeritud puhtuse järgi (24, 21, 18 ja 14 karaati). Valuutakursid on viitekursid ja võivad mõnikord hilineda.",
-      "198 riigi puhul uurime, mida kohalikud edasimüüjad ja ametlikud allikad tegelikult küsivad — sealhulgas maksud, valmistamistasud ja tavalised lisatasud — ning näitame neid numbreid koos nende allikaga. Ülejäänud riikide puhul ning kangide ja müntide hindade puhul, kus uuritud näitajat ei ole, näitame uuritud riikide mediaanil põhinevat hinnangut ja märgime selle hinnanguna. Hinnangut ei esitata kunagi uuritud kohaliku hinnana.",
+      "201 riigi puhul uurime, mida kohalikud edasimüüjad ja ametlikud allikad tegelikult küsivad — sealhulgas maksud, valmistamistasud ja tavalised lisatasud — ning näitame neid numbreid koos nende allikaga. Ülejäänud riikide puhul ning kangide ja müntide hindade puhul, kus uuritud näitajat ei ole, näitame uuritud riikide mediaanil põhinevat hinnangut ja märgime selle hinnanguna. Hinnangut ei esitata kunagi uuritud kohaliku hinnana.",
       "Kuni turud on avatud, kontrollivad avatud lehed iga 30 sekundi järel uusimat hinda kiiretel turgudel (kuld, hõbe, energia, krüptovaluutad) ning Bitcoin ja Ethereum uuenevad iga 15 sekundi järel. Teised seeriad uuenevad harvemini ja võivad mõnikord hilineda, lehed ehitatakse uuesti fikseeritud ajakava järgi. Turud suletakse nädalavahetustel ja pühadel ning mõned seeriad on oma olemuselt igakuised — sellistel juhtudel näidatakse viimast saadaolevat väärtust koos selle kuupäevaga. Kui me ei saa hinna allikat leida, näitame seda kättesaamatuna: me ei leiuta kunagi hinda, ei täida seda ega kanna vana hinda edasi, esitades seda praegusena.",
       "Me ei avalda ennustusi faktidena. Saidi ainus prognoosileht loetleb nimetatud pankade ja institutsioonide avaldatud hinnasihid, igaüks koos allika ja kontrollimise kuupäevaga. Kui märkate viga, kirjutage aadressile support@radarprice.org — kinnitatud vead parandatakse andmetes ja kuna iga näitaja saidil genereeritakse nendest andmetest, ilmub parandus kõikjal, kus näitajat kuvatakse."
     ]
