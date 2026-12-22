@@ -475,7 +475,7 @@ export function renderGoldPremium(c: Ctx) {
   if (!rows) return "";
   let note = t(lang, gp.includesMaking ? "gp_note_incl" : "gp_note_excl", { term });
   if (gp.range) note += ` ${t(lang, "gp_range", { term, range: gpRangeLabel(c) })}`;
-  if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: sourceDbName(lang) })}`;
+  if (gp.wedge && (lang === "en" || (lang === "ar" && gp.wedge.whyAr))) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: sourceDbName(lang) })}`; // pages close-out: wedge why is English-only (whyAr for ar); do not leak it into other languages
   note += ` ${t(lang, "costs_asof", { date: gp.date })}${ageLabel(lang, gp.date, c.data.updated) ? ` (${ageLabel(lang, gp.date, c.data.updated)})` : ""} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}`;
   return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2>${tblRegion(t(lang, "gp_title", { country: countryName(lang, country.code) }))}<table class="ptbl"><thead><tr><th scope="col">${t(lang, "karat")}</th><th scope="col" class="n">${t(lang, "gp_board")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "global_price")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
@@ -570,7 +570,7 @@ export function renderLocalGram(c: Ctx) {
     // above the table when that renders; do not repeat it in the footnote.
     if (!(factor && hasEst && !gp.includesMaking)) note += t(lang, gp.includesMaking ? "gp_note_incl" : "gp_note_excl", { term });
     if (gp.range) note += ` ${t(lang, "gp_range", { term, range: gpRangeLabel(c) })}`;
-    if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: sourceDbName(lang) })}`;
+    if (gp.wedge && (lang === "en" || (lang === "ar" && gp.wedge.whyAr))) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: sourceDbName(lang) })}`;
     note += ` ${t(lang, "costs_asof", { date: gp.date })}${ageLabel(lang, gp.date, c.data.updated) ? ` (${ageLabel(lang, gp.date, c.data.updated)})` : ""} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}`;
   }
   if (boardEstAnchor != null) note += `${note ? " " : ""}${t(lang, "lg_board_est_note", { a: boardEstAnchor })}`;
@@ -703,7 +703,11 @@ export function renderMetalBoard(c: Ctx) {
   if (!Number.isFinite(board)) return "";
   const diff = board - spot, pctv = spot ? (diff / spot) * 100 : 0;
   const unitLbl = unitLabel(lang, unit);
-  const note = `${t(lang, "mb_note", { unit: unitLbl })} ${t(lang, "costs_asof", { date: mb.date ?? gp.date })}${ageLabel(lang, mb.date ?? gp.date, c.data.updated) ? ` (${ageLabel(lang, mb.date ?? gp.date, c.data.updated)})` : ""} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}`;
+  // Pages close-out: mb_note names GST in 87 languages — that is the
+  // Indian board's own tax (IN quote: "without 3% GST"); the only other
+  // metal board is PK, where GST wording is wrong. Show mb_note for IN
+  // only; PK keeps the as-of/source line.
+  const note = `${country.code === "IN" ? t(lang, "mb_note", { unit: unitLbl }) + " " : ""}${t(lang, "costs_asof", { date: mb.date ?? gp.date })}${ageLabel(lang, mb.date ?? gp.date, c.data.updated) ? ` (${ageLabel(lang, mb.date ?? gp.date, c.data.updated)})` : ""} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}`;
   return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2>${tblRegion(t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) }))}<table class="ptbl"><thead><tr><th scope="col">${t(lang, "purity")} ${mb.purity}</th><th scope="col" class="n">${t(lang, "gp_board")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "global_price")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><th scope="row">${unitLbl}</th><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
@@ -731,10 +735,14 @@ export function renderDisclosure(c: Ctx) {
 export function renderAdminNotice(c: Ctx) {
   const { lang, country, asset, notice: n } = c;
   if (!n) return "";
-  const label = lang === "ar" && n.labelAr ? n.labelAr : n.label;
+  // Pages close-out: label/season/note are English official/internal
+  // text. en keeps them; ar uses labelAr where present; other languages
+  // get the localized asset name, the season's year figures, no note.
+  const label = lang === "en" ? n.label : lang === "ar" && n.labelAr ? n.labelAr : assetName(lang, asset);
+  const season = lang === "en" ? n.season : (n.season.match(/\d{4}(?:[-/]\d{2,4})?/)?.[0] ?? n.date.slice(0, 4));
   const unit = n.unit.startsWith("bag") ? unitLabel(lang, n.unit) : n.unit === "litre" ? t(lang, "per_litre") : n.unit.startsWith("bushel") ? unitLabel(lang, "bushel") : unitLabel(lang, n.unit);
   const price = n.valueMax != null && n.valueMax !== n.value ? `${fmt(lang, n.value)}–${fmt(lang, n.valueMax)}` : fmt(lang, n.value);
-  const line = t(lang, "an_line", { label, price, cur: n.cur, unit, season: n.season, src: sourceDbName(lang), date: n.date });
+  const line = t(lang, "an_line", { label, price, cur: n.cur, unit, season, src: sourceDbName(lang), date: n.date });
   // per-tonne equivalent in the page currency, exact kg conversion only
   let equiv = "";
   if (n.kgPerUnit) {
@@ -742,7 +750,7 @@ export function renderAdminNotice(c: Ctx) {
     const conv = (perTon / (c.data.rates[n.cur] ?? NaN)) * rateOf(c);
     if (Number.isFinite(conv)) equiv = ` ≈ ${fmt(lang, conv)} ${country.cur} / ${t(lang, "u_ton")}`;
   }
-  return `<section class="card"><h2>${t(lang, "an_title", { asset: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="big n">${price} <span class="k">${n.cur} / ${unit}${equiv}</span></div><p>${line}</p><div class="k small">${t(lang, "an_note", { country: countryName(lang, country.code) })}${n.note ? ` ${n.note}` : ""}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "an_title", { asset: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="big n">${price} <span class="k">${n.cur} / ${unit}${equiv}</span></div><p>${line}</p><div class="k small">${t(lang, "an_note", { country: countryName(lang, country.code) })}${lang === "en" && n.note ? ` ${n.note}` : ""}</div></section>`;
 }
 
 export function renderSide(c: Ctx) {
