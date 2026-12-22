@@ -74,7 +74,9 @@ function singleFlight(build) {
   let inFlight = null;
   return (args) => {
     if (inFlight) return inFlight;
-    const run = build(args);
+    let run;
+    try { run = Promise.resolve(build(args)); }
+    catch (e) { run = Promise.reject(e); }
     inFlight = run;
     const clear = () => { if (inFlight === run) inFlight = null; };
     run.then(clear, clear);

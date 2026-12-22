@@ -10,8 +10,22 @@ const RIYADH = "Asia/Riyadh";
 // { publishedAt, publishedDate } — ISO instant + the Riyadh calendar
 // date (YYYY-MM-DD) — or {} when there is no usable date, so callers
 // omit the fields and the frontend hides the label gracefully.
+// JS Date silently rolls impossible calendar dates forward
+// ("2026-02-31" -> Mar 3), which would label an episode with a
+// publish date that never existed. Validate the YYYY-MM-DD head.
+function validCalendarHead(str) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str);
+  if (!m) return true; // no date head to validate; Date parse decides
+  const [y, mo, da] = [+m[1], +m[2], +m[3]];
+  const d = new Date(Date.UTC(y, mo - 1, da));
+  return d.getUTCFullYear() === y && d.getUTCMonth() === mo - 1 && d.getUTCDate() === da;
+}
+
 export function videoPublishFields(at) {
-  if (at == null || at === "") return {};
+  // Only a Date or an ISO string is a publish instant. Numbers and
+  // booleans used to become 1970-01-01 labels (new Date(true) = 1ms).
+  if (at == null || at === "" || !(at instanceof Date) && typeof at !== "string") return {};
+  if (typeof at === "string" && !validCalendarHead(at)) return {};
   const d = at instanceof Date ? at : new Date(at);
   if (Number.isNaN(d.getTime())) return {};
   // en-CA renders YYYY-MM-DD; the timeZone pins the calendar day to
@@ -29,7 +43,7 @@ export function videoPublishFields(at) {
 // missing/invalid input (label stays hidden). live.ts mirrors these
 // exact Intl options client-side with the page language.
 export function formatPublishDate(lang, value) {
-  if (!value || typeof value !== "string") return null;
+  if (!value || typeof value !== "string" || !validCalendarHead(value)) return null;
   const d = /^\d{4}-\d{2}-\d{2}$/.test(value)
     ? new Date(`${value}T12:00:00Z`)
     : new Date(value);
