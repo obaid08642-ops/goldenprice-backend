@@ -413,8 +413,8 @@
     "gp_title": "Harga gram emas pasar lokal di {country}",
     "gp_board": "Harga pasar lokal",
     "gp_diff": "Selisih terhadap harga global",
-    "gp_note_excl": "Harga papan tidak termasuk {term} — biaya pembuatan yang ditambahkan toko per potong — dan pajak. Selisih membandingkan harga papan dengan harga gram hari ini yang diturunkan dari harga Harga global.",
-    "gp_note_incl": "Harga papan sudah termasuk {term} (biaya pembuatan). Selisih membandingkan harga papan dengan harga gram hari ini yang diturunkan dari harga Harga global.",
+    "gp_note_excl": "Harga papan tidak termasuk {term} — biaya pembuatan yang ditambahkan toko per potong — dan pajak. Selisih membandingkan harga papan dengan harga gram hari ini yang diturunkan dari harga global.",
+    "gp_note_incl": "Harga papan sudah termasuk {term} (biaya pembuatan). Selisih membandingkan harga papan dengan harga gram hari ini yang diturunkan dari harga global.",
     "gp_range": "{term} yang umum: {range}.",
     "gp_faq_q": "Berapa harga gram emas pasar lokal di {country}?",
     "gp_faq_a": "Harga papan gram {k}K di {country} adalah {p} {cur} per {date} ({src}), sebelum {term} dan pajak.",
@@ -549,7 +549,7 @@
     "fuel_tier_super_premium": "Super Premium 97",
     "fuel_tiers_note": "Semua tingkatan harga per liter: {tiers}.",
     "mb_title": "Harga {metal} pasar lokal di {country}",
-    "mb_note": "Harga papan per {unit}, tidak termasuk GST dan biaya pembuatan. Selisihnya membandingkan harga papan dengan harga turunan Harga global hari ini.",
+    "mb_note": "Harga papan per {unit}, tidak termasuk GST dan biaya pembuatan. Selisihnya membandingkan harga papan dengan harga turunan harga global hari ini.",
     "gp_wedge": "Mengapa harga papan berbeda dari Harga global: {why} ({date}; sumber: {src}).",
     "lg_title": "Harga emas per gram di {country}",
     "lg_making": "ongkos pembuatan",
@@ -1381,7 +1381,7 @@
   },
   "legal": {
     "cookies": [
-      "Kami hanya menggunakan penyimpanan peramban yang diperlukan untuk mengingat bahasa, negara, dan tema Anda.",
+      "Pilihan bahasa, negara, dan tema Anda disimpan di peramban Anda.",
       "Iklan, bila diaktifkan, ditayangkan oleh Google AdSense, Adsterra, Adcash, HilltopAds, Monetag, yang dapat memasang cookie untuk menampilkan iklan yang relevan. Anda dapat mengelolanya di setelan iklan Google Anda. Vendor pihak ketiga, termasuk Google, menggunakan cookie untuk menayangkan iklan yang dipersonalisasi berdasarkan kunjungan Anda sebelumnya; Anda dapat memilih keluar di Google Ads Settings (adssettings.google.com) atau di aboutads.info.",
       "Pengunjung di wilayah yang mewajibkan persetujuan akan diminta izin sebelum cookie iklan digunakan.",
       "Cookie analitik: Google Analytics memasang cookie (seperti _ga) untuk menghitung kunjungan dan mengukur bagaimana situs digunakan secara agregat. Di Wilayah Ekonomi Eropa, Britania Raya, dan Swiss, cookie ini tetap dinonaktifkan secara default."
@@ -1395,7 +1395,7 @@
       "{site} — 323 catatan harga — 157 aset ditambah 166 mata uang terhadap dolar AS — di 215 negara dan 97 bahasa (49 di radarprice.org dan 48 lagi di world.radarprice.org), dengan harga lokal terverifikasi dan API gratis.",
       "Harga berasal dari data pasar publik. Halaman yang terbuka memeriksa harga terbaru setiap 30 detik di pasar yang bergerak cepat (emas, perak, energi, mata uang kripto); harga lain kadang dapat tertunda. Beberapa harga diperbarui dari halaman publik atau secara manual dan menampilkan tanggalnya.",
       "Estimasi harga eceran lokal menambahkan pajak, ongkos pembuatan, dan premi pedagang yang umum ke harga global, dengan sumber dan tanggal yang ditampilkan. Ini adalah estimasi, bukan penawaran harga.",
-      "Kami juga menawarkan kalkulator nilai emas, zakat, keuntungan dan unit, konverter mata uang, dan peringatan harga. Radar Price adalah layanan informasi harga independen: tujuannya menampilkan harga global dalam bahasa dan mata uang Anda, bersama riset lokal orisinal — berapa yang sebenarnya dikenakan dealer, asosiasi, dan sumber resmi di 198 negara, diterbitkan dengan sumber dan tanggal. Kami menerbitkan data, bukan prediksi sebagai fakta; kesalahan terkonfirmasi yang dilaporkan ke support@radarprice.org diperbaiki, dan halaman metodologi menjelaskan bagaimana setiap angka dibuat."
+      "Kami juga menawarkan kalkulator nilai emas, zakat, keuntungan dan unit, konverter mata uang, dan peringatan harga. Radar Price adalah layanan informasi harga independen: tujuannya menampilkan harga global dalam bahasa dan mata uang Anda, bersama riset lokal orisinal — berapa yang sebenarnya dikenakan dealer, asosiasi, dan sumber resmi di 201 negara, diterbitkan dengan sumber dan tanggal. Kami menerbitkan data, bukan prediksi sebagai fakta; kesalahan terkonfirmasi yang dilaporkan ke support@radarprice.org diperbaiki, dan halaman metodologi menjelaskan bagaimana setiap angka dibuat."
     ],
     "developers": [
       "API harga kami gratis untuk proyek kecil. Buat kunci di bawah dan kirimkan di header x-api-key.",
@@ -1427,7 +1427,7 @@
       "Harga acuan global berasal dari umpan data pasar publik (kontrak berjangka bursa dan referensi spot). Harga logam industri diperiksa silang terhadap lebih dari satu sumber publik sebelum ditampilkan, dan harga mata uang kripto berasal dari data bursa publik. Jika sebuah umpan melaporkan nilai di luar kisaran yang masuk akal untuk suatu aset, nilai tersebut ditolak secara otomatis dan harga terverifikasi terakhir tetap berlaku.",
       "Riwayat harga disimpan secara permanen di basis data kami sendiri.",
       "Harga lokal adalah acuan global yang dikonversi pada nilai tukar saat ini dan dinyatakan dalam satuan yang digunakan di pasar tersebut (gram, ons, tola, kilo, barel, liter, dan lainnya). Emas dikonversi pada ons troy yang tepat sebesar 31.1034768 gram, dan harga karat adalah harga logam murni yang diskalakan menurut kemurniannya (24, 21, 18, dan 14 karat). Kurs mata uang adalah kurs referensi dan kadang dapat tertunda.",
-      "Untuk 198 negara kami meneliti apa yang sebenarnya dikenakan oleh dealer lokal dan sumber resmi — termasuk pajak, biaya pembuatan, dan premi yang lazim — dan menampilkan angka-angka tersebut beserta sumbernya. Untuk negara lainnya, dan untuk harga batangan dan koin yang tidak memiliki angka hasil riset, kami menampilkan estimasi berdasarkan median negara-negara yang diteliti dan melabelinya sebagai estimasi. Estimasi tidak pernah disajikan sebagai harga lokal hasil riset.",
+      "Untuk 201 negara kami meneliti apa yang sebenarnya dikenakan oleh dealer lokal dan sumber resmi — termasuk pajak, biaya pembuatan, dan premi yang lazim — dan menampilkan angka-angka tersebut beserta sumbernya. Untuk negara lainnya, dan untuk harga batangan dan koin yang tidak memiliki angka hasil riset, kami menampilkan estimasi berdasarkan median negara-negara yang diteliti dan melabelinya sebagai estimasi. Estimasi tidak pernah disajikan sebagai harga lokal hasil riset.",
       "Selama pasar buka, halaman yang terbuka memeriksa harga terbaru setiap 30 detik di pasar yang bergerak cepat (emas, perak, energi, mata uang kripto), dan Bitcoin serta Ethereum diperbarui setiap 15 detik. Seri lain diperbarui lebih jarang dan kadang dapat tertunda, dan halaman dibangun ulang sesuai jadwal tetap. Pasar tutup pada akhir pekan dan hari libur, dan beberapa rangkaian bersifat bulanan — dalam kasus tersebut nilai terakhir yang tersedia ditampilkan beserta tanggalnya. Jika kami tidak dapat memperoleh harga dari sumber mana pun, kami menampilkannya sebagai tidak tersedia: kami tidak pernah mengarang harga, mengisinya, atau meneruskan harga lama dan menyajikannya sebagai harga terkini.",
       "Kami tidak menerbitkan prediksi sebagai fakta. Satu-satunya halaman perkiraan di situs ini mencantumkan target harga yang diterbitkan oleh bank dan lembaga yang disebutkan namanya, masing-masing dengan sumbernya dan tanggal pemeriksaannya. Jika Anda menemukan kesalahan, tulis ke support@radarprice.org — kesalahan yang terkonfirmasi diperbaiki dalam data, dan karena setiap angka di situs dihasilkan dari data tersebut, perbaikan itu muncul di mana pun angka tersebut ditampilkan."
     ]

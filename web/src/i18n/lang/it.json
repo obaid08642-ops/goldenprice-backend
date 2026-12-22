@@ -319,8 +319,8 @@
     "gp_title": "Prezzo locale di mercato del grammo d'oro in {country}",
     "gp_board": "Prezzo locale di mercato",
     "gp_diff": "Differenza rispetto al prezzo mondiale",
-    "gp_note_excl": "I prezzi di listino escludono {term} — il costo di lavorazione che i negozi aggiungono per pezzo — e le tasse. La differenza confronta il prezzo di listino con il prezzo al grammo di oggi derivato dallo Prezzo globale.",
-    "gp_note_incl": "I prezzi di listino includono {term} (il costo di lavorazione). La differenza confronta il prezzo di listino con il prezzo al grammo di oggi derivato dallo Prezzo globale.",
+    "gp_note_excl": "I prezzi di listino escludono {term} — il costo di lavorazione che i negozi aggiungono per pezzo — e le tasse. La differenza confronta il prezzo di listino con il prezzo al grammo di oggi derivato dallo prezzo globale.",
+    "gp_note_incl": "I prezzi di listino includono {term} (il costo di lavorazione). La differenza confronta il prezzo di listino con il prezzo al grammo di oggi derivato dallo prezzo globale.",
     "gp_range": "{term} tipico: {range}.",
     "gp_faq_q": "Qual è il prezzo locale di mercato del grammo d'oro in {country}?",
     "gp_faq_a": "Il prezzo di listino del grammo {k}K in {country} è {p} {cur} al {date} ({src}), prima di {term} e tasse.",
@@ -472,7 +472,7 @@
     "dev_key": "La tua chiave API (salvala ora, viene mostrata una sola volta)",
     "cat_crypto": "Cripto",
     "cmp_b": "Secondo asset",
-    "u_ounce": "oncia",
+    "u_ounce": "oncia troy",
     "u_rate": "tasso",
     "cat_agri": "Agricoltura",
     "dv_faq3_q": "Quali asset sono coperti?",
@@ -638,7 +638,7 @@
     "fuel_tier_super_premium": "Super Premium 97",
     "fuel_tiers_note": "Tutti i livelli di prezzo al litro: {tiers}.",
     "mb_title": "Prezzo locale di mercato di {metal} in {country}",
-    "mb_note": "Prezzo di listino per {unit}, esclusi GST e costi di lavorazione. La differenza confronta il prezzo di listino con il prezzo odierno derivato dallo Prezzo globale.",
+    "mb_note": "Prezzo di listino per {unit}, esclusi GST e costi di lavorazione. La differenza confronta il prezzo di listino con il prezzo odierno derivato dallo prezzo globale.",
     "gp_wedge": "Perché il prezzo di listino differisce dallo Prezzo globale: {why} ({date}; fonte: {src}).",
     "lg_title": "Prezzo dell'oro al grammo in {country}",
     "lg_making": "costo di lavorazione",
@@ -1411,10 +1411,10 @@
       "{site} — 323 registrazioni di prezzo — 157 attività più 166 valute rispetto al dollaro USA — in 215 paesi e 97 lingue (49 su radarprice.org e altre 48 su world.radarprice.org), con prezzi locali verificati e un'API gratuita.",
       "I prezzi provengono da dati pubblici di mercato. Le pagine aperte controllano il prezzo più recente ogni 30 secondi sui mercati rapidi (oro, argento, energia, criptovalute); altri prezzi a volte possono essere ritardati. Alcuni prezzi sono aggiornati da pagine pubbliche o a mano e mostrano la loro data.",
       "Le stime al dettaglio locali aggiungono al prezzo globale le tasse, i costi di lavorazione e i premi tipici dei rivenditori, con le fonti e la data indicate. Sono stime, non quotazioni.",
-      "Offriamo anche calcolatori per valore dell'oro, zakat, profitto e unità, un convertitore di valuta e avvisi sui prezzi. Radar Price è un servizio indipendente di informazioni sui prezzi: il suo scopo è mostrare i prezzi globali nella tua lingua e valuta, insieme a ricerca locale originale — quanto addebitano davvero rivenditori, associazioni e fonti ufficiali in 198 paesi, pubblicato con fonte e data. Pubblichiamo dati, non previsioni come fatti; gli errori confermati segnalati a support@radarprice.org vengono corretti e la pagina della metodologia spiega come viene prodotto ogni numero."
+      "Offriamo anche calcolatori per valore dell'oro, zakat, profitto e unità, un convertitore di valuta e avvisi sui prezzi. Radar Price è un servizio indipendente di informazioni sui prezzi: il suo scopo è mostrare i prezzi globali nella tua lingua e valuta, insieme a ricerca locale originale — quanto addebitano davvero rivenditori, associazioni e fonti ufficiali in 201 paesi, pubblicato con fonte e data. Pubblichiamo dati, non previsioni come fatti; gli errori confermati segnalati a support@radarprice.org vengono corretti e la pagina della metodologia spiega come viene prodotto ogni numero."
     ],
     "cookies": [
-      "Usiamo solo l'archiviazione del browser necessaria per ricordare la tua lingua, il Paese e il tema.",
+      "La tua scelta di lingua, paese e tema è memorizzata nel tuo browser.",
       "Gli annunci, quando attivi, sono serviti da Google AdSense, Adsterra, Adcash, HilltopAds, Monetag, che può impostare cookie per mostrare annunci pertinenti. Puoi gestirlo nelle impostazioni degli annunci Google. Fornitori terzi, incluso Google, usano cookie per servire annunci personalizzati in base alle tue visite precedenti; puoi rinunciarvi in Google Ads Settings (adssettings.google.com) o su aboutads.info.",
       "Ai visitatori delle regioni che richiedono il consenso sarà chiesto il permesso prima dell'uso dei cookie pubblicitari.",
       "Cookie analitici: Google Analytics imposta cookie (come _ga) per contare le visite e misurare in forma aggregata come viene utilizzato il sito. Nello Spazio economico europeo, nel Regno Unito e in Svizzera, questi cookie restano disattivati per impostazione predefinita."
@@ -1449,7 +1449,7 @@
       "I prezzi di riferimento globali provengono da flussi pubblici di dati di mercato (futures di borsa e riferimenti spot). I prezzi dei metalli industriali vengono verificati incrociando più di una fonte pubblica prima di essere mostrati, e i prezzi delle criptovalute provengono dai dati pubblici delle borse. Se un flusso segnala un valore al di fuori dell'intervallo plausibile per un'attività, il valore viene rifiutato automaticamente e resta in vigore l'ultimo prezzo verificato.",
       "Lo storico dei prezzi è conservato in modo permanente nel nostro database.",
       "Un prezzo locale è il riferimento globale convertito al tasso di cambio corrente ed espresso nell'unità usata in quel mercato (grammo, oncia, tola, chilo, barile, litro e altre). L'oro è convertito all'oncia troy esatta di 31.1034768 grammi, e i prezzi per carato sono il prezzo del metallo puro scalato in base alla finezza (24, 21, 18 e 14 carati). I tassi di cambio sono tassi di riferimento e a volte possono essere ritardati.",
-      "Per 198 paesi ricerchiamo quanto addebitano effettivamente i rivenditori locali e le fonti ufficiali — incluse tasse, costi di lavorazione e premi tipici — e mostriamo quelle cifre insieme alla loro fonte. Per i paesi rimanenti, e per i prezzi di lingotti e monete per i quali non esiste una cifra ricercata, mostriamo una stima basata sulla mediana dei paesi ricercati e la etichettiamo come stima. Una stima non viene mai presentata come un prezzo locale ricercato.",
+      "Per 201 paesi ricerchiamo quanto addebitano effettivamente i rivenditori locali e le fonti ufficiali — incluse tasse, costi di lavorazione e premi tipici — e mostriamo quelle cifre insieme alla loro fonte. Per i paesi rimanenti, e per i prezzi di lingotti e monete per i quali non esiste una cifra ricercata, mostriamo una stima basata sulla mediana dei paesi ricercati e la etichettiamo come stima. Una stima non viene mai presentata come un prezzo locale ricercato.",
       "Mentre i mercati sono aperti, le pagine aperte controllano il prezzo più recente ogni 30 secondi sui mercati rapidi (oro, argento, energia, criptovalute) e Bitcoin ed Ethereum si aggiornano ogni 15 secondi. Altre serie si aggiornano meno spesso e a volte possono essere ritardate, e le pagine sono ricostruite secondo un calendario fisso. I mercati chiudono nei fine settimana e nei giorni festivi, e alcune serie sono mensili per natura — in questi casi viene mostrato l'ultimo valore disponibile con la sua data. Se non riusciamo a reperire un prezzo, lo mostriamo come non disponibile: non inventiamo mai un prezzo, non lo completiamo e non riportiamo un vecchio prezzo presentandolo come attuale.",
       "Non pubblichiamo previsioni come fatti. L'unica pagina di previsioni del sito elenca obiettivi di prezzo pubblicati da banche e istituzioni nominate, ciascuno con la sua fonte e la data in cui è stato verificato. Se noti un errore, scrivi a support@radarprice.org — gli errori confermati vengono corretti nei dati e, poiché ogni cifra del sito è generata da quei dati, la correzione appare ovunque la cifra venga mostrata."
     ]
