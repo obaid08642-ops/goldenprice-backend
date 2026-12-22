@@ -45717,11 +45717,6 @@
    "citation": "Phase-1 research / Lane-1 wiring (pre-B1, already in local-forms.json); re-verified present in the harvest or the Phase-1 verified set"
   },
   {
-   "combo": "en-in",
-   "form": "gold price per 10 gram today in India",
-   "citation": "Phase-1 research / Lane-1 wiring (pre-B1, already in local-forms.json); re-verified present in the harvest or the Phase-1 verified set"
-  },
-  {
    "combo": "en-np",
    "form": "gold price in nepal today per tola",
    "citation": "Phase-1 research / Lane-1 wiring (pre-B1, already in local-forms.json); re-verified present in the harvest or the Phase-1 verified set"
@@ -45760,11 +45755,6 @@
    "combo": "pt-br",
    "form": "preço ouro 24k hoje",
    "citation": "S1 Layer A pt-br rank 5, harvested 2026-12-06 corpus"
-  },
-  {
-   "combo": "en-in",
-   "form": "gold price today 22 carat",
-   "citation": "S1 Layer A en-in rank 5, harvested 2026-12-06 corpus"
   },
   {
    "combo": "en-in",
@@ -45865,111 +45855,387 @@
   "denied_restored": 3
  },
  "phase3": [
-  {"lang": "ar", "form": "حاسبة سعر الذهب", "intent": "converter-calculator", "anchor": "gold-calc", "strength": "strong", "citation": "https://goldpricesa.com/karat-24.html"},
-  {"lang": "ar", "form": "كم سعر سبائك الذهب عيار 24؟", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://goldpricesa.com/karat-24.html"},
-  {"lang": "bn", "form": "আজ সোনার দাম কত?", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://rates.bd/gold-price-calculator"},
-  {"lang": "bn", "form": "সোনার হিসাব ক্যালকুলেটর", "intent": "converter-calculator", "anchor": "gold-calc", "strength": "strong", "citation": "https://rates.bd/gold-price-calculator"},
-  {"lang": "da", "form": "Historisk prisudvikling", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://gold-platform.com/da/gold-price/dk/"},
-  {"lang": "de", "form": "Was kostet 1 Gramm Gold?", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://vermoegeninsider.de/goldpreis/"},
-  {"lang": "de", "form": "Wie hoch ist der Goldpreis heute?", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://vermoegeninsider.de/goldpreis/"},
-  {"lang": "en", "form": "Gold price by karat", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.goldprice.com/gold-price-per-kilo"},
-  {"lang": "en", "form": "Gold price by weight unit", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.goldprice.com/gold-price-per-kilo"},
-  {"lang": "en", "form": "Gold price per kilogram: questions", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.goldprice.com/gold-price-per-kilo"},
-  {"lang": "es", "form": "Calculadora: cuánto vale tu oro", "intent": "converter-calculator", "anchor": "gold-calc", "strength": "strong", "citation": "https://meltvalue.com/ar/precio-del-oro"},
-  {"lang": "es", "form": "Cuánto vale cada quilataje hoy", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://meltvalue.com/ar/precio-del-oro"},
-  {"lang": "es", "form": "Precio del oro mes a mes", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://meltvalue.com/ar/precio-del-oro"},
-  {"lang": "fa", "form": "حباب طلای ۱۸ عیار", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://ezrate.me/fa/gold/18k"},
-  {"lang": "fa", "form": "قیمت طلای ۱۸ عیار امروز", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://ezrate.me/fa/gold/18k"},
-  {"lang": "fa", "form": "ماشین حساب قیمت طلا و زیورآلات", "intent": "converter-calculator", "anchor": "gold-calc", "strength": "strong", "citation": "https://ezrate.me/fa/gold/18k"},
-  {"lang": "fr", "form": "Cours de l'or en direct", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://or.bullionvault.fr/Cours-De-L-Or.do"},
-  {"lang": "fr", "form": "Prix de l'or par kilo", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://or.bullionvault.fr/Cours-De-L-Or.do"},
-  {"lang": "hi", "form": "18 कैरेट सोना", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://ipotrack.in/hi/gold-rate-today"},
-  {"lang": "hi", "form": "ज्वेलरी की कीमत कैसे निकालें", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.fincover.com/hi/gold-rate-today/"},
-  {"lang": "id", "form": "18k berapa per gram?", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://pandaiemas.id/harga-emas-hari-ini/18k"},
-  {"lang": "id", "form": "Berapa harga emas Antam hari ini?", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.bareksa.com/berita/emas/2026-12-17/harga-emas-hari-ini-17-desember-dunia-digital-bareksa-dan-antam"},
-  {"lang": "it", "form": "Calcola quanto vale il tuo oro", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://oroatlas.it/quotazione-oro-oggi/"},
-  {"lang": "it", "form": "Quanto vale un lingotto d'oro oggi", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://oroatlas.it/quotazione-oro-oggi/"},
-  {"lang": "ko", "form": "오늘의 귀금속 시세", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://m.soongumnara.co.kr/bbs/price/1990"},
-  {"lang": "ms", "form": "Graf Harga Emas", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://ecentral.my/harga-emas/graf/"},
-  {"lang": "ms", "form": "Graf harga emas 916 segram", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://ecentral.my/harga-emas/graf/"},
-  {"lang": "ms", "form": "Harga emas 30 hari dagangan terakhir", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://ecentral.my/harga-emas/graf/"},
-  {"lang": "nl", "form": "Goud per kilogram", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://goldpricez.com/lang-nl/nl/gold-rates/24k"},
-  {"lang": "nl", "form": "Goud per ounce", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://goldpricez.com/lang-nl/nl/gold-rates/24k"},
-  {"lang": "nl", "form": "Goudprijzen per karaat vergelijken", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://goldpricez.com/lang-nl/nl/gold-rates/24k"},
-  {"lang": "pt", "form": "Preço do grama de ouro por quilate em Portugal", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://forexuro.com/pt/preco-do-ouro-hoje-portugal"},
-  {"lang": "pt", "form": "Preço do ouro hoje em Portugal: 19,2k, 18k e 24k", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://forexuro.com/pt/preco-do-ouro-hoje-portugal"},
-  {"lang": "pt", "form": "Preço à vista e preço na ourivesaria", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://forexuro.com/pt/preco-do-ouro-hoje-portugal"},
-  {"lang": "tr", "form": "1 Ons Altın Kaç Gramdır?", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://finans.cnnturk.com/altin/altin-ons-fiyati"},
-  {"lang": "tr", "form": "14 AYAR ALTIN", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://finans.cnnturk.com/altin/altin-ons-fiyati"},
-  {"lang": "tr", "form": "Ons Altın Nedir?", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://finans.cnnturk.com/altin/altin-ons-fiyati"},
-  {"lang": "ur", "form": "ایک تولہ سونا کتنے گرام کا ہوتا ہے؟", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://khabr.pk/gold-price"},
-  {"lang": "ur", "form": "بڑے شہروں میں سونے کا ریٹ", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://khabr.pk/gold-price"},
-  {"lang": "vi", "form": "Giá vàng 18K", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://vietnambiz.vn/bang-gia-vang-hom-nay-1712-vang-mieng-sjc-dung-gia-vang-nu-trang-giam-them-1-trieu-dongluong-2026121714102841.htm"},
-  {"lang": "vi", "form": "Giá vàng nhẫn", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://vietnambiz.vn/bang-gia-vang-hom-nay-1712-vang-mieng-sjc-dung-gia-vang-nu-trang-giam-them-1-trieu-dongluong-2026121714102841.htm"},
-  {"lang": "vi", "form": "Giá vàng thế giới", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://vietnambiz.vn/bang-gia-vang-hom-nay-1712-vang-mieng-sjc-dung-gia-vang-nu-trang-giam-them-1-trieu-dongluong-2026121714102841.htm"},
-  {"lang": "zh", "form": "今日金价多少钱一克", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.jinjia68.com/gold-price"},
-  {"lang": "zh", "form": "全球黄金实盘行情报表", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://jinjia.hljcgc.com/"},
-  {"lang": "zh", "form": "国际现货", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://www.jinjia68.com/gold-price"}
+  {
+   "lang": "ar",
+   "form": "حاسبة سعر الذهب",
+   "intent": "converter-calculator",
+   "anchor": "gold-calc",
+   "strength": "strong",
+   "citation": "https://goldpricesa.com/karat-24.html"
+  },
+  {
+   "lang": "bn",
+   "form": "আজ সোনার দাম কত?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://rates.bd/gold-price-calculator"
+  },
+  {
+   "lang": "bn",
+   "form": "সোনার হিসাব ক্যালকুলেটর",
+   "intent": "converter-calculator",
+   "anchor": "gold-calc",
+   "strength": "strong",
+   "citation": "https://rates.bd/gold-price-calculator"
+  },
+  {
+   "lang": "de",
+   "form": "Was kostet 1 Gramm Gold?",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://vermoegeninsider.de/goldpreis/"
+  },
+  {
+   "lang": "de",
+   "form": "Wie hoch ist der Goldpreis heute?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://vermoegeninsider.de/goldpreis/"
+  },
+  {
+   "lang": "en",
+   "form": "Gold price by karat",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://www.goldprice.com/gold-price-per-kilo"
+  },
+  {
+   "lang": "en",
+   "form": "Gold price by weight unit",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://www.goldprice.com/gold-price-per-kilo"
+  },
+  {
+   "lang": "es",
+   "form": "Calculadora: cuánto vale tu oro",
+   "intent": "converter-calculator",
+   "anchor": "gold-calc",
+   "strength": "strong",
+   "citation": "https://meltvalue.com/ar/precio-del-oro"
+  },
+  {
+   "lang": "es",
+   "form": "Cuánto vale cada quilataje hoy",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://meltvalue.com/ar/precio-del-oro"
+  },
+  {
+   "lang": "es",
+   "form": "Precio del oro mes a mes",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://meltvalue.com/ar/precio-del-oro"
+  },
+  {
+   "lang": "fa",
+   "form": "حباب طلای ۱۸ عیار",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://ezrate.me/fa/gold/18k"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت طلای ۱۸ عیار امروز",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://ezrate.me/fa/gold/18k"
+  },
+  {
+   "lang": "fa",
+   "form": "ماشین حساب قیمت طلا و زیورآلات",
+   "intent": "converter-calculator",
+   "anchor": "gold-calc",
+   "strength": "strong",
+   "citation": "https://ezrate.me/fa/gold/18k"
+  },
+  {
+   "lang": "fr",
+   "form": "Cours de l'or en direct",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://or.bullionvault.fr/Cours-De-L-Or.do"
+  },
+  {
+   "lang": "fr",
+   "form": "Prix de l'or par kilo",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://or.bullionvault.fr/Cours-De-L-Or.do"
+  },
+  {
+   "lang": "hi",
+   "form": "18 कैरेट सोना",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://ipotrack.in/hi/gold-rate-today"
+  },
+  {
+   "lang": "hi",
+   "form": "ज्वेलरी की कीमत कैसे निकालें",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.fincover.com/hi/gold-rate-today/"
+  },
+  {
+   "lang": "id",
+   "form": "18k berapa per gram?",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://pandaiemas.id/harga-emas-hari-ini/18k"
+  },
+  {
+   "lang": "id",
+   "form": "Berapa harga emas Antam hari ini?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.bareksa.com/berita/emas/2026-12-17/harga-emas-hari-ini-17-desember-dunia-digital-bareksa-dan-antam"
+  },
+  {
+   "lang": "it",
+   "form": "Calcola quanto vale il tuo oro",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://oroatlas.it/quotazione-oro-oggi/"
+  },
+  {
+   "lang": "it",
+   "form": "Quanto vale un lingotto d'oro oggi",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://oroatlas.it/quotazione-oro-oggi/"
+  },
+  {
+   "lang": "ms",
+   "form": "Graf Harga Emas",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://ecentral.my/harga-emas/graf/"
+  },
+  {
+   "lang": "ms",
+   "form": "Graf harga emas 916 segram",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://ecentral.my/harga-emas/graf/"
+  },
+  {
+   "lang": "ms",
+   "form": "Harga emas 30 hari dagangan terakhir",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://ecentral.my/harga-emas/graf/"
+  },
+  {
+   "lang": "nl",
+   "form": "Goud per kilogram",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://goldpricez.com/lang-nl/nl/gold-rates/24k"
+  },
+  {
+   "lang": "nl",
+   "form": "Goud per ounce",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://goldpricez.com/lang-nl/nl/gold-rates/24k"
+  },
+  {
+   "lang": "nl",
+   "form": "Goudprijzen per karaat vergelijken",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://goldpricez.com/lang-nl/nl/gold-rates/24k"
+  },
+  {
+   "lang": "pt",
+   "form": "Preço do grama de ouro por quilate em Portugal",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://forexuro.com/pt/preco-do-ouro-hoje-portugal"
+  },
+  {
+   "lang": "pt",
+   "form": "Preço do ouro hoje em Portugal: 19,2k, 18k e 24k",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://forexuro.com/pt/preco-do-ouro-hoje-portugal"
+  },
+  {
+   "lang": "pt",
+   "form": "Preço à vista e preço na ourivesaria",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://forexuro.com/pt/preco-do-ouro-hoje-portugal"
+  },
+  {
+   "lang": "tr",
+   "form": "1 Ons Altın Kaç Gramdır?",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://finans.cnnturk.com/altin/altin-ons-fiyati"
+  },
+  {
+   "lang": "tr",
+   "form": "14 AYAR ALTIN",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://finans.cnnturk.com/altin/altin-ons-fiyati"
+  },
+  {
+   "lang": "ur",
+   "form": "ایک تولہ سونا کتنے گرام کا ہوتا ہے؟",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://khabr.pk/gold-price"
+  },
+  {
+   "lang": "ur",
+   "form": "بڑے شہروں میں سونے کا ریٹ",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://khabr.pk/gold-price"
+  },
+  {
+   "lang": "vi",
+   "form": "Giá vàng 18K",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://vietnambiz.vn/bang-gia-vang-hom-nay-1712-vang-mieng-sjc-dung-gia-vang-nu-trang-giam-them-1-trieu-dongluong-2026121714102841.htm"
+  },
+  {
+   "lang": "vi",
+   "form": "Giá vàng nhẫn",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://vietnambiz.vn/bang-gia-vang-hom-nay-1712-vang-mieng-sjc-dung-gia-vang-nu-trang-giam-them-1-trieu-dongluong-2026121714102841.htm"
+  },
+  {
+   "lang": "vi",
+   "form": "Giá vàng thế giới",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://vietnambiz.vn/bang-gia-vang-hom-nay-1712-vang-mieng-sjc-dung-gia-vang-nu-trang-giam-them-1-trieu-dongluong-2026121714102841.htm"
+  },
+  {
+   "lang": "zh",
+   "form": "今日金价多少钱一克",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://www.jinjia68.com/gold-price"
+  },
+  {
+   "lang": "zh",
+   "form": "全球黄金实盘行情报表",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://jinjia.hljcgc.com/"
+  }
  ],
  "cond43": [
- {
-  "lang": "ar",
-  "form": "كم زكاة الذهب عيار 21؟",
-  "intent": "zakat",
-  "anchor": "zakat",
-  "strength": "strong",
-  "citation": "https://saudigoldindex.com/zakat-calculator/"
- },
- {
-  "lang": "id",
-  "form": "Harga Jual Emas 18 Karat (18K) Hari Ini per Gram",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "strong",
-  "citation": "https://pandaiemas.id/harga-emas-hari-ini/18k"
- },
- {
-  "lang": "it",
-  "form": "Quanto vale l'oro 18 carati al grammo?",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "strong",
-  "citation": "https://oroatlas.it/quotazione-oro-oggi/"
- },
- {
-  "lang": "ja",
-  "form": "金 買取価格",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "weak",
-  "citation": "https://www.kaiundo-kaitori.com/blog/20261217"
- },
- {
-  "lang": "th",
-  "form": "ราคาทองคำแท่ง 1 บาท ขายออกบาทละ",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "weak",
-  "citation": "https://www.sanook.com/money/963143/"
- },
- {
-  "lang": "th",
-  "form": "ราคาทองคำแท่ง 1 บาท รับซื้อบาทละ",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "weak",
-  "citation": "https://www.sanook.com/money/963143/"
- },
- {
-  "lang": "th",
-  "form": "ราคาทองรูปพรรณ 1 บาท รับซื้อบาทละ",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "weak",
-  "citation": "https://www.sanook.com/money/963143/"
- }
-],
+  {
+   "lang": "ar",
+   "form": "كم زكاة الذهب عيار 21؟",
+   "intent": "zakat",
+   "anchor": "zakat",
+   "strength": "strong",
+   "citation": "https://saudigoldindex.com/zakat-calculator/"
+  },
+  {
+   "lang": "id",
+   "form": "Harga Jual Emas 18 Karat (18K) Hari Ini per Gram",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "strong",
+   "citation": "https://pandaiemas.id/harga-emas-hari-ini/18k"
+  },
+  {
+   "lang": "it",
+   "form": "Quanto vale l'oro 18 carati al grammo?",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "strong",
+   "citation": "https://oroatlas.it/quotazione-oro-oggi/"
+  },
+  {
+   "lang": "ja",
+   "form": "金 買取価格",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "weak",
+   "citation": "https://www.kaiundo-kaitori.com/blog/20261217"
+  },
+  {
+   "lang": "th",
+   "form": "ราคาทองคำแท่ง 1 บาท ขายออกบาทละ",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "weak",
+   "citation": "https://www.sanook.com/money/963143/"
+  },
+  {
+   "lang": "th",
+   "form": "ราคาทองคำแท่ง 1 บาท รับซื้อบาทละ",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "weak",
+   "citation": "https://www.sanook.com/money/963143/"
+  },
+  {
+   "lang": "th",
+   "form": "ราคาทองรูปพรรณ 1 บาท รับซื้อบาทละ",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "weak",
+   "citation": "https://www.sanook.com/money/963143/"
+  }
+ ],
  "phase3b": [
-  {"lang": "hi", "form": "भारत में पिछले 10 दिनों का सोने का भाव", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://meltvalue.com/in/sone-ka-bhav"}
+  {
+   "lang": "hi",
+   "form": "भारत में पिछले 10 दिनों का सोने का भाव",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://meltvalue.com/in/sone-ka-bhav"
+  }
  ]
 }

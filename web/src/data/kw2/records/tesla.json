@@ -20014,13 +20014,7 @@
    "satisfiable_by": "country asset page chart/history section (/ru/tm/tesla/)"
   }
  ],
- "local_forms": [
-  {
-   "combo": "en-us",
-   "form": "NVDA vs TSLA stock comparison",
-   "citation": "S2 — Search-result titles verbatim: 'NVDA vs TSLA Stock Comparison' (ryanoconnellfinance) + MarketBeat 'Compare Stocks: NVDA, TSLA' (browser.search 2026-12-06)"
-  }
- ],
+ "local_forms": [],
  "question_stems": [],
  "collisions": [
   {
@@ -20088,7 +20082,25 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "سعر سهم Tesla Inc (TSLA) اليوم", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://capital.com/ar-ae/markets/shares/tesla-share-price"},
-  {"lang": "en", "form": "TSLA Share Price History", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://valuesense.io/ticker/tsla?ticker_source=search"}
+  {
+   "lang": "ar",
+   "form": "سعر سهم Tesla Inc (TSLA) اليوم",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://capital.com/ar-ae/markets/shares/tesla-share-price"
+  },
+  {
+   "lang": "en",
+   "form": "TSLA Share Price History",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://valuesense.io/ticker/tsla?ticker_source=search"
+  }
  ]
 }

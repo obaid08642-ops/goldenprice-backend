@@ -18004,12 +18004,6 @@
   },
   {
    "combo": "en-de",
-   "form": "heating oil prices uk today",
-   "status": "proposed",
-   "citation": "S1 Layer A en-de rank 6 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
-  },
-  {
-   "combo": "en-de",
    "form": "heating oil prices today",
    "status": "proposed",
    "citation": "S1 Layer A en-de rank 7 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
@@ -18019,18 +18013,6 @@
    "form": "heating oil prices today",
    "status": "proposed",
    "citation": "S1 Layer A en-gb rank 5 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
-  },
-  {
-   "combo": "en-gb",
-   "form": "heating oil prices uk today",
-   "status": "proposed",
-   "citation": "S1 Layer A en-gb rank 7 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
-  },
-  {
-   "combo": "en-gb",
-   "form": "heating oil today price",
-   "status": "proposed",
-   "citation": "S1 Layer A en-gb rank 11 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
   },
   {
    "combo": "en-us",
@@ -18118,9 +18100,35 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "السعر الحالي لـ زيت التدفئة", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.plus500.com/ar-hk/instruments/ho"},
-  {"lang": "en", "form": "Heating Oil (ULSD) Price Today & Live Chart", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://voxtradepro.com/commodities/heating-oil/"},
-  {"lang": "en", "form": "Heating Oil (ULSD) price by year", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://liqmap.net/commodities/heating-oil"},
-  {"lang": "en", "form": "Heating oil price per unit", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://goldexpay.com/commodities/heating-oil-price"}
+  {
+   "lang": "en",
+   "form": "Heating Oil (ULSD) Price Today & Live Chart",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://voxtradepro.com/commodities/heating-oil/"
+  },
+  {
+   "lang": "en",
+   "form": "Heating Oil (ULSD) price by year",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://liqmap.net/commodities/heating-oil"
+  },
+  {
+   "lang": "en",
+   "form": "Heating oil price per unit",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://goldexpay.com/commodities/heating-oil-price"
+  }
  ]
 }

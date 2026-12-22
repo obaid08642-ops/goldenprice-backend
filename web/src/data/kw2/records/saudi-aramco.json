@@ -9884,21 +9884,6 @@
    "combo": "ar-sa",
    "form": "سعر سهم أرامكو",
    "citation": "S7 — ar market-coverage phrasing pattern «سعر سهم…» applied to the verbatim S7 name form «أرامكو السعودية»; head demand evidenced by Finnhub 2222.SR quote page ranking for the ar query (browser.search 2026-12-06); provenance: composed from cited local forms"
-  },
-  {
-   "combo": "ar-sa",
-   "form": "saudi aramco today",
-   "citation": "S1 Layer A ar-sa rank 1 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "ar-sa",
-   "form": "saudi aramco today news",
-   "citation": "S1 Layer A ar-sa rank 2 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "en-sa",
-   "form": "saudi aramco price share",
-   "citation": "S1 Layer A en-sa rank 4 (home-market combo harvest, 2026-12-06)"
   }
  ],
  "question_stems": [],
@@ -9953,7 +9938,15 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "سهم ارامكو اليوم: سعر السهم الآن (2222)", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://alashum-alsueudia.com/aramco/"},
-  {"lang": "en", "form": "What is the Aramco share price today?", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://nabdmal.com/en/aramco-earnings"}
+  {
+   "lang": "en",
+   "form": "What is the Aramco share price today?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://nabdmal.com/en/aramco-earnings"
+  }
  ]
 }

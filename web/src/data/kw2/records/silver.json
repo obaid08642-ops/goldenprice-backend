@@ -37387,103 +37387,359 @@
   "denied_restored": 0
  },
  "phase3": [
-  {"lang": "ar", "form": "سعر الفضة اليوم: السعر الفوري مباشر للأونصة والغرام", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://goldrateshub.com/ar/silver-price"},
-  {"lang": "ar", "form": "كم سعر غرام الفضة اليوم؟", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://goldrateshub.com/ar/silver-price"},
-  {"lang": "bn", "form": "আজ রুপার ভরি কত", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.czn24.com/economy/market-price/cjiogi8uhd8y"},
-  {"lang": "bn", "form": "আজকের রুপার দাম", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://meltvalue.com/bd/rupar-dam"},
-  {"lang": "bn", "form": "ওজন অনুযায়ী রুপার দাম", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://meltvalue.com/bd/rupar-dam"},
-  {"lang": "da", "form": "Sterling Sølv – 925", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://nordiskguld.dk/soelvpriser"},
-  {"lang": "da", "form": "Sølvpriser i dag", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://nordiskguld.dk/soelvpriser"},
-  {"lang": "de", "form": "Silberpreis Historie", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://goldpricez.com/lang-de/de/silver-rates/gram"},
-  {"lang": "en", "form": "Silver Price Today — Per Ounce, Gram and Kilo", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://www.kitco.com/charts/silver"},
-  {"lang": "en", "form": "Silver bar and coin prices", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://goldbroker.com/charts/silver-price"},
-  {"lang": "en", "form": "What is the price of silver today?", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.kitco.com/charts/silver"},
-  {"lang": "es", "form": "Calculadora del precio de la plata", "intent": "converter-calculator", "anchor": "weights", "strength": "weak", "citation": "https://goldpricez.com/lang-es/calculator/silver-rates"},
-  {"lang": "fa", "form": "قیمت نقره امروز", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://ezrate.me/fa/silver"},
-  {"lang": "fa", "form": "قیمت هر گرم نقرهٔ خالص", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://ezrate.me/fa/silver"},
-  {"lang": "fr", "form": "Cours de l'argent en direct", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://fr.onegold.com/cours-argent"},
-  {"lang": "fr", "form": "Prix de l'argent au gramme", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://spar.gold/fr/prix-argent"},
-  {"lang": "fr", "form": "Prix de l'argent au kilo", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://spar.gold/fr/prix-argent"},
-  {"lang": "hi", "form": "आज का चांदी भाव", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.silvermitra.in/hi"},
-  {"lang": "hi", "form": "आज का चांदी भाव प्रति ग्राम और किलो", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.silvermitra.in/hi"},
-  {"lang": "hi", "form": "चांदी भाव का रुझान", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.silvermitra.in/hi"},
-  {"lang": "id", "form": "Grafik Harga Perak", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://hargaemas.app/harga-perak"},
-  {"lang": "id", "form": "Tabel Harga Perak", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://hargaemas.app/harga-perak"},
-  {"lang": "it", "form": "Quanto vale un grammo d'argento oggi?", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://oroatlas.it/quotazione-argento-oggi/"},
-  {"lang": "it", "form": "Quanto vale un lingotto d'argento oggi", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://oroatlas.it/quotazione-argento-oggi/"},
-  {"lang": "ko", "form": "XAGUSD 차트 - 오늘 은 현물 가격", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://kr.tradingview.com/symbols/XAGUSD/?exchange=OANDA&utm_source=partnerkorea.com&utm_medium=widget_new&utm_campaign=single-quote"},
-  {"lang": "ko", "form": "국제 은 시세", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.treasurer.co.kr/item/1002"},
-  {"lang": "ms", "form": "Harga Perak Segram", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://ezakat.org/kalkulator-zakat-perak/"},
-  {"lang": "ms", "form": "Perak 999 hari ini", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://calculatormalaysia.com/ramalan-harga-perak/"},
-  {"lang": "nl", "form": "Zilverprijs vandaag: koers en grafiek", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://www.thesilvermountain.nl/zilverprijs"},
-  {"lang": "pt", "form": "Calculadora ao vivo do preço da prata", "intent": "converter-calculator", "anchor": "weights", "strength": "weak", "citation": "https://goldpricez.com/lang-pt/us/silver-rates/gram"},
-  {"lang": "pt", "form": "Gráfico ao vivo do preço da prata", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://goldpricez.com/lang-pt/us/silver-rates/gram"},
-  {"lang": "pt", "form": "Sobre o preço de prata por grama", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://goldpricez.com/lang-pt/us/silver-rates/gram"},
-  {"lang": "th", "form": "ราคาเนื้อเงินตามขนาดแท่ง", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.iqoptions.co.th/silver-price/"},
-  {"lang": "tr", "form": "Gram Gümüş Hesaplama: Gram ↔ TL", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://piyasanomi.com/gram-gumus-fiyati"},
-  {"lang": "tr", "form": "Gümüşün KDV'si var mı?", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://piyasanomi.com/gram-gumus-fiyati"},
-  {"lang": "ur", "form": "تولہ، گرام، کلوگرام اور اونس", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.investify.pk/ur/silver-rate-in-pakistan"},
-  {"lang": "ur", "form": "عالمی اسپاٹ چاندی", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://www.investify.pk/ur/silver-rate-in-pakistan"},
-  {"lang": "vi", "form": "Giá bạc thỏi trong nước", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://laodong.vn/tien-te-dau-tu/bien-dong-gia-bac-1712-bat-tang-giua-nhieu-suc-ep-1817843.ldo"},
-  {"lang": "zh", "form": "白银(T+D)今日价格 - 金价速查", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://jinjia.hljcgc.com/guonei/ag-td.html"},
-  {"lang": "zh", "form": "白银单位换算：一两、一盎司、一公斤", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://jinjia.baijiu123.com/silver/"}
+  {
+   "lang": "ar",
+   "form": "سعر الفضة اليوم: السعر الفوري مباشر للأونصة والجرام",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://goldrateshub.com/ar/silver-price"
+  },
+  {
+   "lang": "ar",
+   "form": "كم سعر جرام الفضة اليوم؟",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://goldrateshub.com/ar/silver-price"
+  },
+  {
+   "lang": "bn",
+   "form": "আজ রুপার ভরি কত",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://www.czn24.com/economy/market-price/cjiogi8uhd8y"
+  },
+  {
+   "lang": "bn",
+   "form": "আজকের রুপার দাম",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://meltvalue.com/bd/rupar-dam"
+  },
+  {
+   "lang": "bn",
+   "form": "ওজন অনুযায়ী রুপার দাম",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://meltvalue.com/bd/rupar-dam"
+  },
+  {
+   "lang": "da",
+   "form": "Sterling Sølv – 925",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://nordiskguld.dk/soelvpriser"
+  },
+  {
+   "lang": "da",
+   "form": "Sølvpriser i dag",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://nordiskguld.dk/soelvpriser"
+  },
+  {
+   "lang": "de",
+   "form": "Silberpreis Historie",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://goldpricez.com/lang-de/de/silver-rates/gram"
+  },
+  {
+   "lang": "en",
+   "form": "Silver Price Today — Per Ounce, Gram and Kilo",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://www.kitco.com/charts/silver"
+  },
+  {
+   "lang": "en",
+   "form": "Silver bar and coin prices",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://goldbroker.com/charts/silver-price"
+  },
+  {
+   "lang": "en",
+   "form": "What is the price of silver today?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.kitco.com/charts/silver"
+  },
+  {
+   "lang": "es",
+   "form": "Calculadora del precio de la plata",
+   "intent": "converter-calculator",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://goldpricez.com/lang-es/calculator/silver-rates"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت نقره امروز",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://ezrate.me/fa/silver"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت هر گرم نقرهٔ خالص",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://ezrate.me/fa/silver"
+  },
+  {
+   "lang": "fr",
+   "form": "Cours de l'argent en direct",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://fr.onegold.com/cours-argent"
+  },
+  {
+   "lang": "fr",
+   "form": "Prix de l'argent au gramme",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://spar.gold/fr/prix-argent"
+  },
+  {
+   "lang": "fr",
+   "form": "Prix de l'argent au kilo",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://spar.gold/fr/prix-argent"
+  },
+  {
+   "lang": "hi",
+   "form": "आज का चांदी भाव",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.silvermitra.in/hi"
+  },
+  {
+   "lang": "hi",
+   "form": "आज का चांदी भाव प्रति ग्राम और किलो",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://www.silvermitra.in/hi"
+  },
+  {
+   "lang": "hi",
+   "form": "चांदी भाव का रुझान",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.silvermitra.in/hi"
+  },
+  {
+   "lang": "id",
+   "form": "Grafik Harga Perak",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://hargaemas.app/harga-perak"
+  },
+  {
+   "lang": "id",
+   "form": "Tabel Harga Perak",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://hargaemas.app/harga-perak"
+  },
+  {
+   "lang": "it",
+   "form": "Quanto vale un grammo d'argento oggi?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://oroatlas.it/quotazione-argento-oggi/"
+  },
+  {
+   "lang": "it",
+   "form": "Quanto vale un lingotto d'argento oggi",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://oroatlas.it/quotazione-argento-oggi/"
+  },
+  {
+   "lang": "ko",
+   "form": "XAGUSD 차트 - 오늘 은 현물 가격",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://kr.tradingview.com/symbols/XAGUSD/?exchange=OANDA&utm_source=partnerkorea.com&utm_medium=widget_new&utm_campaign=single-quote"
+  },
+  {
+   "lang": "ko",
+   "form": "국제 은 시세",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.treasurer.co.kr/item/1002"
+  },
+  {
+   "lang": "ms",
+   "form": "Harga Perak Segram",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://ezakat.org/kalkulator-zakat-perak/"
+  },
+  {
+   "lang": "ms",
+   "form": "Perak 999 hari ini",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://calculatormalaysia.com/ramalan-harga-perak/"
+  },
+  {
+   "lang": "nl",
+   "form": "Zilverprijs vandaag: koers en grafiek",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://www.thesilvermountain.nl/zilverprijs"
+  },
+  {
+   "lang": "pt",
+   "form": "Calculadora ao vivo do preço da prata",
+   "intent": "converter-calculator",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://goldpricez.com/lang-pt/us/silver-rates/gram"
+  },
+  {
+   "lang": "pt",
+   "form": "Gráfico ao vivo do preço da prata",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://goldpricez.com/lang-pt/us/silver-rates/gram"
+  },
+  {
+   "lang": "pt",
+   "form": "Sobre o preço de prata por grama",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://goldpricez.com/lang-pt/us/silver-rates/gram"
+  },
+  {
+   "lang": "th",
+   "form": "ราคาเนื้อเงินตามขนาดแท่ง",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://www.iqoptions.co.th/silver-price/"
+  },
+  {
+   "lang": "tr",
+   "form": "Gram Gümüş Hesaplama: Gram ↔ TL",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://piyasanomi.com/gram-gumus-fiyati"
+  },
+  {
+   "lang": "tr",
+   "form": "Gümüşün KDV'si var mı?",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://piyasanomi.com/gram-gumus-fiyati"
+  },
+  {
+   "lang": "ur",
+   "form": "عالمی اسپاٹ چاندی",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.investify.pk/ur/silver-rate-in-pakistan"
+  },
+  {
+   "lang": "vi",
+   "form": "Giá bạc thỏi trong nước",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://laodong.vn/tien-te-dau-tu/bien-dong-gia-bac-1712-bat-tang-giua-nhieu-suc-ep-1817843.ldo"
+  },
+  {
+   "lang": "zh",
+   "form": "白银单位换算：一两、一盎司、一公斤",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "citation": "https://jinjia.baijiu123.com/silver/"
+  }
  ],
  "cond43": [
- {
-  "lang": "da",
-  "form": "Hvilken type sølv kan jeg sælge?",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "strong",
-  "citation": "https://nordiskguld.dk/soelvpriser"
- },
- {
-  "lang": "fa",
-  "form": "چرا زیورآلات نقره هنگام فروش ارزان خریده می‌شود؟",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "strong",
-  "citation": "https://ezrate.me/fa/silver"
- },
- {
-  "lang": "it",
-  "form": "Quotazione argento oggi: prezzo al grammo, al kg e grafico",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "strong",
-  "citation": "https://oroatlas.it/quotazione-argento-oggi/"
- },
- {
-  "lang": "ms",
-  "form": "Di mana beli perak di Malaysia?",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "strong",
-  "citation": "https://calculatormalaysia.com/calculator/harga-perak-malaysia/"
- },
- {
-  "lang": "th",
-  "form": "ขายเงินคืนได้ราคาเท่าไหร่",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "strong",
-  "citation": "https://www.iqoptions.co.th/silver-price/"
- },
- {
-  "lang": "tr",
-  "form": "1 kilo gümüş nereden alınır?",
-  "intent": "buy-sell",
-  "anchor": "bars",
-  "strength": "strong",
-  "citation": "https://piyasanomi.com/gram-gumus-fiyati"
- },
- {
-  "lang": "ur",
-  "form": "چاندی کا نصاب اور زکوٰۃ",
-  "intent": "zakat",
-  "anchor": "calculators-zakat",
-  "strength": "strong",
-  "citation": "https://www.investify.pk/ur/silver-rate-in-pakistan"
- }
-]
+  {
+   "lang": "da",
+   "form": "Hvilken type sølv kan jeg sælge?",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "strong",
+   "citation": "https://nordiskguld.dk/soelvpriser"
+  },
+  {
+   "lang": "fa",
+   "form": "چرا زیورآلات نقره هنگام فروش ارزان خریده می‌شود؟",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "strong",
+   "citation": "https://ezrate.me/fa/silver"
+  },
+  {
+   "lang": "it",
+   "form": "Quotazione argento oggi: prezzo al grammo, al kg e grafico",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "strong",
+   "citation": "https://oroatlas.it/quotazione-argento-oggi/"
+  },
+  {
+   "lang": "ms",
+   "form": "Di mana beli perak di Malaysia?",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "strong",
+   "citation": "https://calculatormalaysia.com/calculator/harga-perak-malaysia/"
+  },
+  {
+   "lang": "th",
+   "form": "ขายเงินคืนได้ราคาเท่าไหร่",
+   "intent": "buy-sell",
+   "anchor": "bars",
+   "strength": "strong",
+   "citation": "https://www.iqoptions.co.th/silver-price/"
+  },
+  {
+   "lang": "ur",
+   "form": "چاندی کا نصاب اور زکوٰۃ",
+   "intent": "zakat",
+   "anchor": "calculators-zakat",
+   "strength": "strong",
+   "citation": "https://www.investify.pk/ur/silver-rate-in-pakistan"
+  }
+ ]
 }

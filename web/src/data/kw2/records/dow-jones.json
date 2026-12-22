@@ -14677,13 +14677,7 @@
    "satisfiable_by": "chart/history surfaces (asset page)"
   }
  ],
- "local_forms": [
-  {
-   "combo": "en-us",
-   "form": "dow jones price per share",
-   "citation": "S1 Layer A en-us rank 7 (home-market combo harvest, 2026-12-06)"
-  }
- ],
+ "local_forms": [],
  "question_stems": [],
  "collisions": [],
  "competitors": [
@@ -14735,8 +14729,35 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "مؤشر متوسط داو جونز الصناعي", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://ar.tradingview.com/symbols/DJ-DJI/"},
-  {"lang": "en", "form": "Dow Jones Key Statistics", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://liveworldmarket.com/symbol/dow-jones-live"},
-  {"lang": "en", "form": "Dow Jones — Live Value & Chart", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://trendiview.com/indices/dow-jones"}
+  {
+   "lang": "ar",
+   "form": "مؤشر متوسط داو جونز الصناعي",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://ar.tradingview.com/symbols/DJ-DJI/"
+  },
+  {
+   "lang": "en",
+   "form": "Dow Jones Key Statistics",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://liveworldmarket.com/symbol/dow-jones-live"
+  },
+  {
+   "lang": "en",
+   "form": "Dow Jones — Live Value & Chart",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://trendiview.com/indices/dow-jones"
+  }
  ]
 }

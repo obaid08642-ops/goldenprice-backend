@@ -17820,18 +17820,6 @@
    "citation": "S1 Layer A ar-sa rank 1 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
   },
   {
-   "combo": "ar-sa",
-   "form": "سعر خام برنت السعودي اليوم",
-   "status": "proposed",
-   "citation": "S1 Layer A ar-sa rank 6 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
-  },
-  {
-   "combo": "ar-sa",
-   "form": "سعر خام برنت الجزائر اليوم",
-   "status": "proposed",
-   "citation": "S1 Layer A ar-sa rank 8 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
-  },
-  {
    "combo": "en-gb",
    "form": "brent crude oil price today",
    "status": "proposed",
@@ -17844,22 +17832,10 @@
    "citation": "S1 Layer A en-gb rank 3 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
   },
   {
-   "combo": "en-gb",
-   "form": "brent crude oil price in dollar",
-   "status": "proposed",
-   "citation": "S1 Layer A en-gb rank 5 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
-  },
-  {
    "combo": "en-in",
    "form": "brent crude oil price today",
    "status": "proposed",
    "citation": "S1 Layer A en-in rank 1 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
-  },
-  {
-   "combo": "en-in",
-   "form": "brent crude oil price in dollar",
-   "status": "proposed",
-   "citation": "S1 Layer A en-in rank 5 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
   },
   {
    "combo": "en-in",
@@ -17973,78 +17949,287 @@
   "denied_restored": 0
  },
  "phase3": [
-  {"lang": "ar", "form": "كم يبلغ سعر برميل النفط", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "citation": "https://brentwatch.com/ar/"},
-  {"lang": "bn", "form": "বিশ্ববাজারে বাড়ল জ্বালানি তেলের দাম", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.jamuna.tv/international/669898"},
-  {"lang": "bn", "form": "মধ্যপ্রাচ্যে উত্তেজনা, টানা দ্বিতীয় দিনে বাড়ল তেলের দাম", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.bd-pratidin.com/international-news/2026/12/17/1340028"},
-  {"lang": "de", "form": "Brent-Öl - Preis - Grafik - Historische Daten - Nachrichten", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://de.tradingeconomics.com/commodity/brent-crude-oil"},
-  {"lang": "de", "form": "Historische Kurse zu Öl (Brent)", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.wallstreet-online.de/rohstoffe/oelpreis-brent/historische-kurse"},
-  {"lang": "en", "form": "Brent Crude Oil Price — Live Chart & Data", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://www.armbeat.com/market/brent-crude-oil-price"},
-  {"lang": "en", "form": "Brent crude oil price per unit", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://goldexpay.com/commodities/brent-oil-price"},
-  {"lang": "es", "form": "Precio del petróleo Brent hoy: cotización en vivo", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://vozpunto.es/blog/precio-petroleo-brent-hoy/"},
-  {"lang": "es", "form": "¿Cómo está el barril Brent hoy?", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "citation": "https://vozpunto.es/blog/precio-petroleo-brent-hoy/"},
-  {"lang": "fa", "form": "قیمت نفت برنت امروز – نمودار لحظه‌ای", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://alanchand.com/energy/brent-oil"},
-  {"lang": "fa", "form": "نفت برنت امروز چقدر تغییر کرده است؟", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://alanchand.com/energy/brent-oil"},
-  {"lang": "fr", "form": "Pétrole Brent - Prix - Graphique - Données Historiques - Nouvelles", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://fr.tradingeconomics.com/commodity/brent-crude-oil"},
-  {"lang": "fr", "form": "Évolution à long terme du prix du Brent (dernière année)", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://brentwatch.com/fr/"},
-  {"lang": "hi", "form": "एक बैरल तेल की कीमत कितनी है", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "citation": "https://brentwatch.com/hi/"},
-  {"lang": "hi", "form": "तेल की कीमत में लगातार उतार-चढ़ाव क्यों होता है?", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://brentwatch.com/hi/"},
-  {"lang": "hi", "form": "ब्रेंट क्रूड ऑयल मूल्य इतिहास", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://www.ifcmarkets.co.in/hi/historical-data/commodities-history/brent"},
-  {"lang": "id", "form": "Grafik Dan Harga Historis Komoditas Brent Crude (ice)", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://www.seputarforex.org/data/komoditas/grafik.php?komoditas=brent_crude_1ice2&kode=brent_oil"},
-  {"lang": "id", "form": "Harga Minyak Dunia Lanjut Naik Imbas Serangan Tanker di Selat Hormuz", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://beritana.com/ekonomi-bisnis/harga-minyak-dunia-lanjut-naik-imbas-serangan-tanker-di-selat-hormuz"},
-  {"lang": "id", "form": "Sejarah Minyak Brent", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://cv.cm/id/market-history/oil/"},
-  {"lang": "it", "form": "Prezzo del petrolio Brent (XBRUSD): grafico in tempo reale", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://tradingmoon.com/row/it/markets/commodities/oil-brent/"},
-  {"lang": "it", "form": "Prezzo petrolio Brent e WTI", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://il.report/prezzo-petrolio-brent"},
-  {"lang": "ja", "form": "概要 — 世界のブレント原油価格", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.thitruonghanghoa.com/ja/商品価格/ブレント原油?period=5&notation=2"},
-  {"lang": "ms", "form": "Ancaman Houthi pacu kenaikan semula harga minyak", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.utusan.com.my/luar-negara/2026/12/ancaman-houthi-pacu-kenaikan-semula-harga-minyak/"},
-  {"lang": "nl", "form": "Grafiek — Wereldwijde Brent ruwe olieprijs", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://www.thitruonghanghoa.com/nl/grondstofprijzen/brent-ruwe-olie?period=4&notation=2"},
-  {"lang": "nl", "form": "Olie prijs tabellen", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://oilprice.com/nl/olieprijs-grafieken"},
-  {"lang": "pt", "form": "Como o petróleo é cotado: por barril", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "citation": "https://priceofoil.com/pt/preco-do-petroleo-hoje"},
-  {"lang": "pt", "form": "Preço do petróleo Brent (XBRUSD): gráfico ao vivo", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://tradingmoon.com/row/pt/markets/commodities/oil-brent/"},
-  {"lang": "th", "form": "ราคาน้ำมันดิบพุ่ง", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.businesstoday.co/money-to-know/17/12/2026/133777/"},
-  {"lang": "th", "form": "ราคาน้ำมันดิบเบรนท์ (XBRUSD): กราฟราคาสด", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://tradingmoon.com/row/th/markets/commodities/oil-brent/"},
-  {"lang": "tr", "form": "Brent Petrol Fiyatları Neden Değişir?", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.hangikredi.com/yatirim-araclari/emtia/brent-petrol-fiyatlari"},
-  {"lang": "tr", "form": "Brent Petrol Fiyatı Ne Kadar?", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.hangikredi.com/yatirim-araclari/emtia/brent-petrol-fiyatlari"},
-  {"lang": "tr", "form": "Brent Petrol Varil Fiyatı Nedir?", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://www.hangikredi.com/yatirim-araclari/emtia/brent-petrol-fiyatlari"},
-  {"lang": "ur", "form": "آج برینٹ خام تیل کی قیمت کتنی ہے؟", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.investify.pk/ur/crude-oil-price"},
-  {"lang": "ur", "form": "آج خام تیل کی قیمت", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://startuppakistan.com.pk/urdu/crude-oil-price-today/"},
-  {"lang": "ur", "form": "برینٹ اور ڈبلیو ٹی آئی کا چارٹ", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://www.investify.pk/ur/crude-oil-price"},
-  {"lang": "vi", "form": "Biểu đồ Giá dầu thô Brent thế giới", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-tho-brent-the-gioi?period=3&notation=1"},
-  {"lang": "vi", "form": "Tổng quan Giá dầu thô Brent thế giới", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-tho-brent-the-gioi?period=3&notation=1"},
-  {"lang": "zh", "form": "今日原油", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.163.com/dy/article/LEC8NOIU05568W0A.html"},
-  {"lang": "zh", "form": "布伦特原油价格 (XBRUSD)：实时价格图表", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://tradingmoon.com/row/cn/markets/commodities/oil-brent/"}
+  {
+   "lang": "ar",
+   "form": "كم يبلغ سعر برميل النفط",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "citation": "https://brentwatch.com/ar/"
+  },
+  {
+   "lang": "de",
+   "form": "Brent-Öl - Preis - Grafik - Historische Daten - Nachrichten",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://de.tradingeconomics.com/commodity/brent-crude-oil"
+  },
+  {
+   "lang": "de",
+   "form": "Historische Kurse zu Öl (Brent)",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.wallstreet-online.de/rohstoffe/oelpreis-brent/historische-kurse"
+  },
+  {
+   "lang": "en",
+   "form": "Brent Crude Oil Price — Live Chart & Data",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://www.armbeat.com/market/brent-crude-oil-price"
+  },
+  {
+   "lang": "en",
+   "form": "Brent crude oil price per unit",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://goldexpay.com/commodities/brent-oil-price"
+  },
+  {
+   "lang": "es",
+   "form": "Precio del petróleo Brent hoy: cotización en vivo",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://vozpunto.es/blog/precio-petroleo-brent-hoy/"
+  },
+  {
+   "lang": "es",
+   "form": "¿Cómo está el barril Brent hoy?",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "citation": "https://vozpunto.es/blog/precio-petroleo-brent-hoy/"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت نفت برنت امروز – نمودار لحظه‌ای",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://alanchand.com/energy/brent-oil"
+  },
+  {
+   "lang": "fa",
+   "form": "نفت برنت امروز چقدر تغییر کرده است؟",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://alanchand.com/energy/brent-oil"
+  },
+  {
+   "lang": "fr",
+   "form": "Pétrole Brent - Prix - Graphique - Données Historiques - Nouvelles",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://fr.tradingeconomics.com/commodity/brent-crude-oil"
+  },
+  {
+   "lang": "fr",
+   "form": "Évolution à long terme du prix du Brent (dernière année)",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://brentwatch.com/fr/"
+  },
+  {
+   "lang": "hi",
+   "form": "एक बैरल तेल की कीमत कितनी है",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "citation": "https://brentwatch.com/hi/"
+  },
+  {
+   "lang": "hi",
+   "form": "तेल की कीमत में लगातार उतार-चढ़ाव क्यों होता है?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://brentwatch.com/hi/"
+  },
+  {
+   "lang": "hi",
+   "form": "ब्रेंट क्रूड ऑयल मूल्य इतिहास",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://www.ifcmarkets.co.in/hi/historical-data/commodities-history/brent"
+  },
+  {
+   "lang": "id",
+   "form": "Grafik Dan Harga Historis Komoditas Brent Crude (ice)",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://www.seputarforex.org/data/komoditas/grafik.php?komoditas=brent_crude_1ice2&kode=brent_oil"
+  },
+  {
+   "lang": "id",
+   "form": "Sejarah Minyak Brent",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://cv.cm/id/market-history/oil/"
+  },
+  {
+   "lang": "it",
+   "form": "Prezzo del petrolio Brent (XBRUSD): grafico in tempo reale",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://tradingmoon.com/row/it/markets/commodities/oil-brent/"
+  },
+  {
+   "lang": "ja",
+   "form": "概要 — 世界のブレント原油価格",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.thitruonghanghoa.com/ja/商品価格/ブレント原油?period=5&notation=2"
+  },
+  {
+   "lang": "nl",
+   "form": "Grafiek — Wereldwijde Brent ruwe olieprijs",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://www.thitruonghanghoa.com/nl/grondstofprijzen/brent-ruwe-olie?period=4&notation=2"
+  },
+  {
+   "lang": "pt",
+   "form": "Como o petróleo é cotado: por barril",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "citation": "https://priceofoil.com/pt/preco-do-petroleo-hoje"
+  },
+  {
+   "lang": "pt",
+   "form": "Preço do petróleo Brent (XBRUSD): gráfico ao vivo",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://tradingmoon.com/row/pt/markets/commodities/oil-brent/"
+  },
+  {
+   "lang": "th",
+   "form": "ราคาน้ำมันดิบเบรนท์ (XBRUSD): กราฟราคาสด",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://tradingmoon.com/row/th/markets/commodities/oil-brent/"
+  },
+  {
+   "lang": "tr",
+   "form": "Brent Petrol Fiyatları Neden Değişir?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.hangikredi.com/yatirim-araclari/emtia/brent-petrol-fiyatlari"
+  },
+  {
+   "lang": "tr",
+   "form": "Brent Petrol Fiyatı Ne Kadar?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.hangikredi.com/yatirim-araclari/emtia/brent-petrol-fiyatlari"
+  },
+  {
+   "lang": "tr",
+   "form": "Brent Petrol Varil Fiyatı Nedir?",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "citation": "https://www.hangikredi.com/yatirim-araclari/emtia/brent-petrol-fiyatlari"
+  },
+  {
+   "lang": "ur",
+   "form": "آج برینٹ خام تیل کی قیمت کتنی ہے؟",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.investify.pk/ur/crude-oil-price"
+  },
+  {
+   "lang": "ur",
+   "form": "آج خام تیل کی قیمت",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://startuppakistan.com.pk/urdu/crude-oil-price-today/"
+  },
+  {
+   "lang": "vi",
+   "form": "Biểu đồ Giá dầu thô Brent thế giới",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-tho-brent-the-gioi?period=3&notation=1"
+  },
+  {
+   "lang": "vi",
+   "form": "Tổng quan Giá dầu thô Brent thế giới",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-tho-brent-the-gioi?period=3&notation=1"
+  },
+  {
+   "lang": "zh",
+   "form": "今日原油",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.163.com/dy/article/LEC8NOIU05568W0A.html"
+  },
+  {
+   "lang": "zh",
+   "form": "布伦特原油价格 (XBRUSD)：实时价格图表",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://tradingmoon.com/row/cn/markets/commodities/oil-brent/"
+  }
  ],
  "cond43": [
- {
-  "lang": "ar",
-  "form": "ما هي أوقات تداول خام برنت؟",
-  "intent": "futures-derivatives",
-  "anchor": "specs",
-  "strength": "strong",
-  "citation": "https://arincen.com/instruments/brent-crude-barrels"
- },
- {
-  "lang": "it",
-  "form": "Future sul Brent",
-  "intent": "futures-derivatives",
-  "anchor": "specs",
-  "strength": "weak",
-  "citation": "https://tradingmoon.com/row/it/markets/commodities/oil-brent/"
- },
- {
-  "lang": "pt",
-  "form": "Futuros de Brent",
-  "intent": "futures-derivatives",
-  "anchor": "specs",
-  "strength": "weak",
-  "citation": "https://tradingmoon.com/row/pt/markets/commodities/oil-brent/"
- },
- {
-  "lang": "zh",
-  "form": "布伦特期货",
-  "intent": "futures-derivatives",
-  "anchor": "specs",
-  "strength": "weak",
-  "citation": "https://tradingmoon.com/row/cn/markets/commodities/oil-brent/"
- }
-]
+  {
+   "lang": "ar",
+   "form": "ما هي أوقات تداول خام برنت؟",
+   "intent": "futures-derivatives",
+   "anchor": "specs",
+   "strength": "strong",
+   "citation": "https://arincen.com/instruments/brent-crude-barrels"
+  },
+  {
+   "lang": "it",
+   "form": "Future sul Brent",
+   "intent": "futures-derivatives",
+   "anchor": "specs",
+   "strength": "weak",
+   "citation": "https://tradingmoon.com/row/it/markets/commodities/oil-brent/"
+  },
+  {
+   "lang": "pt",
+   "form": "Futuros de Brent",
+   "intent": "futures-derivatives",
+   "anchor": "specs",
+   "strength": "weak",
+   "citation": "https://tradingmoon.com/row/pt/markets/commodities/oil-brent/"
+  },
+  {
+   "lang": "zh",
+   "form": "布伦特期货",
+   "intent": "futures-derivatives",
+   "anchor": "specs",
+   "strength": "weak",
+   "citation": "https://tradingmoon.com/row/cn/markets/commodities/oil-brent/"
+  }
+ ]
 }

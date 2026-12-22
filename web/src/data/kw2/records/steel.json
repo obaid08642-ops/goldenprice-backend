@@ -23142,16 +23142,6 @@
    "citation": "S1 Layer A en-pk rank 6 (harvest extracted 2026-12-06); intent F3, satisfiable by per-unit table (asset page)"
   },
   {
-   "combo": "en-au",
-   "form": "steel today price per kg",
-   "citation": "S1 Layer A en-au rank 3 (harvest extracted 2026-12-06); intent F3, satisfiable by per-unit table (asset page)"
-  },
-  {
-   "combo": "en-au",
-   "form": "steel today scrap rate",
-   "citation": "S1 Layer A en-au rank 6 (harvest extracted 2026-12-06); intent F6, satisfiable by scrap calculator (AssetPage #scrap)"
-  },
-  {
    "combo": "en-us",
    "form": "steel price per pound",
    "citation": "S1 Layer A en-us rank 2 (harvest extracted 2026-12-06); intent F3, satisfiable by per-unit table (asset page)"
@@ -23183,18 +23173,8 @@
   },
   {
    "combo": "ar-eg",
-   "form": "سعر الفولاذ خردة",
-   "citation": "S1 Layer A ar-eg rank 2 (harvest extracted 2026-12-06); intent F6, satisfiable by scrap calculator (AssetPage #scrap)"
-  },
-  {
-   "combo": "ar-eg",
    "form": "سعر كيلو الفولاذ اليوم",
    "citation": "S1 Layer A ar-eg rank 9 (harvest extracted 2026-12-06); intent F3, satisfiable by per-unit table (asset page)"
-  },
-  {
-   "combo": "ar-sa",
-   "form": "سعر الفولاذ خردة",
-   "citation": "S1 Layer A ar-sa rank 4 (harvest extracted 2026-12-06); intent F6, satisfiable by scrap calculator (AssetPage #scrap)"
   },
   {
    "combo": "ar-sa",
@@ -23359,10 +23339,55 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "en", "form": "What is the steel rate today?", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://meltvalue.com/in/steel-rate"},
-  {"lang": "hi", "form": "1 किलो सरिया का रेट कितना है?", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.haryanaekhabar.com/news/sariya-ka-rate/"},
-  {"lang": "ar", "form": "سعر طن حديد التسليح اليوم حسب المقاس", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://alnafie-indust.com/ar/%d8%b3%d8%b9%d8%b1-%d8%b7%d9%86-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%af-%d8%a7%d9%84%d9%8a%d9%88%d9%85/"},
-  {"lang": "hi", "form": "सरिया का ताजा भाव (Sariya/TMT Bar Rates)", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://xplorehimachal.com/cement-sariya-tmt-bar-rates-today/"},
-  {"lang": "zh", "form": "近年螺纹钢价格走势图", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://list1.mysteel.com/zhishi/jnlwgjgzst.html"}
+  {
+   "lang": "en",
+   "form": "What is the steel rate today?",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://meltvalue.com/in/steel-rate"
+  },
+  {
+   "lang": "hi",
+   "form": "1 किलो सरिया का रेट कितना है?",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.haryanaekhabar.com/news/sariya-ka-rate/"
+  },
+  {
+   "lang": "ar",
+   "form": "سعر طن حديد التسليح اليوم حسب المقاس",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://alnafie-indust.com/ar/%d8%b3%d8%b9%d8%b1-%d8%b7%d9%86-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%af-%d8%a7%d9%84%d9%8a%d9%88%d9%85/"
+  },
+  {
+   "lang": "hi",
+   "form": "सरिया का ताजा भाव (Sariya/TMT Bar Rates)",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://xplorehimachal.com/cement-sariya-tmt-bar-rates-today/"
+  },
+  {
+   "lang": "zh",
+   "form": "近年螺纹钢价格走势图",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://list1.mysteel.com/zhishi/jnlwgjgzst.html"
+  }
  ]
 }

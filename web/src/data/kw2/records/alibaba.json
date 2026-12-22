@@ -14122,11 +14122,6 @@
   },
   {
    "combo": "en-us",
-   "form": "alibaba price karaoke",
-   "citation": "S1 Layer A en-us rank 9 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "en-us",
    "form": "alibaba today news",
    "citation": "S1 Layer A en-us rank 10 (home-market combo harvest, 2026-12-06)"
   }
@@ -14187,8 +14182,35 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "hi", "form": "Alibaba Group Holding Ltd (BABA) आज स्टॉक की कीमत", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://coinmarketcap.com/hi/real-world-assets/alibaba/"},
-  {"lang": "zh", "form": "BABA (阿里巴巴)：股票价格、报价和在线实时图表", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.mql5.com/zh/quotes/stocks/baba"},
-  {"lang": "zh", "form": "BABA股票今天的价格是多少？", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.mql5.com/zh/quotes/stocks/baba"}
+  {
+   "lang": "hi",
+   "form": "Alibaba Group Holding Ltd (BABA) आज स्टॉक की कीमत",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://coinmarketcap.com/hi/real-world-assets/alibaba/"
+  },
+  {
+   "lang": "zh",
+   "form": "BABA (阿里巴巴)：股票价格、报价和在线实时图表",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.mql5.com/zh/quotes/stocks/baba"
+  },
+  {
+   "lang": "zh",
+   "form": "BABA股票今天的价格是多少？",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.mql5.com/zh/quotes/stocks/baba"
+  }
  ]
 }

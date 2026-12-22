@@ -12926,11 +12926,6 @@
   },
   {
    "combo": "da-dk",
-   "form": "novo nordisk prisen 2026",
-   "citation": "S1 Layer A da-dk rank 2 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "da-dk",
    "form": "novo nordisk prissætning",
    "citation": "S1 Layer A da-dk rank 3 (home-market combo harvest, 2026-12-06)"
   },
@@ -12991,10 +12986,55 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "hi", "form": "Novo Nordisk का मार्केट कैप कितना है?", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://toolz.trade/hi/novo-nordisk-share-ka-bhav/"},
-  {"lang": "hi", "form": "आज Novo Nordisk शेयर का भाव — NVO लाइव: चार्ट और एनालिसिस", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://toolz.trade/hi/novo-nordisk-share-ka-bhav/"},
-  {"lang": "en", "form": "NVO (Novo Nordisk A/S): Stock Prices, Quotes & Online Live Charts", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.mql5.com/en/quotes/stocks/nvo"},
-  {"lang": "en", "form": "NVO Share Price History", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://valuesense.io/ticker/nvo"},
-  {"lang": "zh", "form": "Novo Nordisk A/S 今日价格", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.okx.com/zh-hans-eu/price/novo-nordisk-a%2Fs-nvo"}
+  {
+   "lang": "hi",
+   "form": "Novo Nordisk का मार्केट कैप कितना है?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://toolz.trade/hi/novo-nordisk-share-ka-bhav/"
+  },
+  {
+   "lang": "hi",
+   "form": "आज Novo Nordisk शेयर का भाव — NVO लाइव: चार्ट और एनालिसिस",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://toolz.trade/hi/novo-nordisk-share-ka-bhav/"
+  },
+  {
+   "lang": "en",
+   "form": "NVO (Novo Nordisk A/S): Stock Prices, Quotes & Online Live Charts",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.mql5.com/en/quotes/stocks/nvo"
+  },
+  {
+   "lang": "en",
+   "form": "NVO Share Price History",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://valuesense.io/ticker/nvo"
+  },
+  {
+   "lang": "zh",
+   "form": "Novo Nordisk A/S 今日价格",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.okx.com/zh-hans-eu/price/novo-nordisk-a%2Fs-nvo"
+  }
  ]
 }

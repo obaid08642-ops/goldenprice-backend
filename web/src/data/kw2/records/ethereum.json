@@ -18629,12 +18629,6 @@
    "citation": "S1 Layer A ar-sa rank 2 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
   },
   {
-   "combo": "ar-sa",
-   "form": "سعر ايثيريوم دولار",
-   "status": "proposed",
-   "citation": "S1 Layer A ar-sa rank 3 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
-  },
-  {
    "combo": "en-id",
    "form": "ethereum price usd",
    "status": "proposed",
@@ -18645,12 +18639,6 @@
    "form": "ethereum price idr",
    "status": "proposed",
    "citation": "S1 Layer A en-id rank 2 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
-  },
-  {
-   "combo": "en-id",
-   "form": "ethereum price aud",
-   "status": "proposed",
-   "citation": "S1 Layer A en-id rank 3 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
   },
   {
    "combo": "en-in",
@@ -18675,12 +18663,6 @@
    "form": "ethereum price usd",
    "status": "proposed",
    "citation": "S1 Layer A en-sa rank 1 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
-  },
-  {
-   "combo": "en-sa",
-   "form": "ethereum price inr",
-   "status": "proposed",
-   "citation": "S1 Layer A en-sa rank 3 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
   },
   {
    "combo": "en-sa",
@@ -18741,24 +18723,6 @@
    "form": "precio ethereum usd",
    "status": "proposed",
    "citation": "S1 Layer A es-us rank 4 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
-  },
-  {
-   "combo": "fil-us",
-   "form": "ethereum chart in usd",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-us rank 1 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-us",
-   "form": "ethereum chart price",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-us rank 2 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-us",
-   "form": "ethereum chart live",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-us rank 3 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
   },
   {
    "combo": "id-id",
@@ -18898,38 +18862,237 @@
   "denied_restored": 0
  },
  "phase3": [
-  {"lang": "ar", "form": "إحصاءات سعر ETH", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://coinmc.org/ar/currencies/ethereum/"},
-  {"lang": "ar", "form": "سعر عملة Ethereum: سعر عملة ETH المباشر لليوم", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://www.bybit.com/ar-SA/price/ethereum/"},
-  {"lang": "ar", "form": "مؤشر أسعار ETH، والرسم البياني المباشر والقيمة السوقية بالدولار الأمريكي", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.okx.cab/ar/price/ethereum-eth"},
-  {"lang": "bn", "form": "দামের চার্ট", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://www.bdbitcoin.com/price/ethereum"},
-  {"lang": "de", "form": "Ethereum Kurs", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.okx.ac/de/price/ethereum-eth"},
-  {"lang": "es", "form": "Cotización de ETH en tiempo real", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://cripto247.com/mercados-trading/precio-ethereum-hoy"},
-  {"lang": "fa", "form": "قیمت اتریوم الان چند است؟", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://alanchand.com/crypto-price/eth"},
-  {"lang": "fr", "form": "Ethereum (ETH) Cours du Jour", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://stnews.live/fr/prices/ethereum/"},
-  {"lang": "fr", "form": "Historique du cours de Ethereum", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://finst.com/fr/crypto/ethereum/price"},
-  {"lang": "hi", "form": "Ethereum कीमत (ETH)", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://trendiview.com/hi/crypto/ethereum"},
-  {"lang": "hi", "form": "सभी रेट, लाइव", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://ratezest.com/hi/price/eth"},
-  {"lang": "id", "form": "Harga Ethereum (ETH) Hari Ini: Grafik & Harga Real-Time", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://www.bybit.com/id-ID/price/ethereum/"},
-  {"lang": "it", "form": "Storico del valore di Ethereum", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://finst.com/it/crypto/ethereum/price"},
-  {"lang": "ja", "form": "イーサリアム (ETH) 本日の価格", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://metamask.com/ja/price/ethereum"},
-  {"lang": "ja", "form": "イーサリアム（ETH）価格・相場", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://jp.coinotag.com/cryptocurrencies/spot/ETH"},
-  {"lang": "ko", "form": "ETH 기간별 수익률", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://oreum.media/charts/eth?tf=4h&currency=KRW&ret=month&signal=c218086f-033e-4891-835e-dc02fdeb30a2"},
-  {"lang": "ko", "form": "이더리움(ETH) 시세", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://wisebody.co.kr/coin/ETH"},
-  {"lang": "nl", "form": "Ethereum marktdata", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://finst.com/nl/crypto/ethereum/price"},
-  {"lang": "pt", "form": "ETH Preço hoje", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.coinbase.com/pt-br/price/ethereum"},
-  {"lang": "pt", "form": "Preço do Ethereum hoje", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://www.oyigwcn.org/pt-br/price/ethereum-eth"},
-  {"lang": "tr", "form": "Ethereum Fiyatı", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.kriptofoni.com/ethereum-fiyati/"},
-  {"lang": "tr", "form": "Ethereum Kaç TL?", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://www.kriptofoni.com/ethereum-kac-tl/"},
-  {"lang": "ur", "form": "آج ایتھیریم کی قیمت کیا ہے؟", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://ur.cryptoviewport.com/tag/eth/"},
-  {"lang": "vi", "form": "Biểu đồ trực tiếp và Dữ liệu thị trường", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://www.blockchain.com/vi/explorer/assets/eth"},
-  {"lang": "vi", "form": "Giá Ethereum (ETH)", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.blockchain.com/vi/explorer/assets/eth"},
-  {"lang": "zh", "form": "ETH实时K线与走势图", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://tech.fxxz.com/coin/eth.html"},
-  {"lang": "zh", "form": "以太坊价格今日行情", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://tech.fxxz.com/coin/eth.html"},
-  {"lang": "zh", "form": "以太坊兑人民币换算表", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://www.coinglass.com/zh/convert/eth-to-cny"}
+  {
+   "lang": "ar",
+   "form": "إحصاءات سعر ETH",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://coinmc.org/ar/currencies/ethereum/"
+  },
+  {
+   "lang": "ar",
+   "form": "سعر عملة Ethereum: سعر عملة ETH المباشر لليوم",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "citation": "https://www.bybit.com/ar-SA/price/ethereum/"
+  },
+  {
+   "lang": "de",
+   "form": "Ethereum Kurs",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.okx.ac/de/price/ethereum-eth"
+  },
+  {
+   "lang": "es",
+   "form": "Cotización de ETH en tiempo real",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://cripto247.com/mercados-trading/precio-ethereum-hoy"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت اتریوم الان چند است؟",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://alanchand.com/crypto-price/eth"
+  },
+  {
+   "lang": "fr",
+   "form": "Ethereum (ETH) Cours du Jour",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://stnews.live/fr/prices/ethereum/"
+  },
+  {
+   "lang": "fr",
+   "form": "Historique du cours de Ethereum",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://finst.com/fr/crypto/ethereum/price"
+  },
+  {
+   "lang": "hi",
+   "form": "Ethereum कीमत (ETH)",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://trendiview.com/hi/crypto/ethereum"
+  },
+  {
+   "lang": "id",
+   "form": "Harga Ethereum (ETH) Hari Ini: Grafik & Harga Real-Time",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.bybit.com/id-ID/price/ethereum/"
+  },
+  {
+   "lang": "it",
+   "form": "Storico del valore di Ethereum",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://finst.com/it/crypto/ethereum/price"
+  },
+  {
+   "lang": "ja",
+   "form": "イーサリアム (ETH) 本日の価格",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://metamask.com/ja/price/ethereum"
+  },
+  {
+   "lang": "ja",
+   "form": "イーサリアム（ETH）価格・相場",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://jp.coinotag.com/cryptocurrencies/spot/ETH"
+  },
+  {
+   "lang": "ko",
+   "form": "ETH 기간별 수익률",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://oreum.media/charts/eth?tf=4h&currency=KRW&ret=month&signal=c218086f-033e-4891-835e-dc02fdeb30a2"
+  },
+  {
+   "lang": "ko",
+   "form": "이더리움(ETH) 시세",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://wisebody.co.kr/coin/ETH"
+  },
+  {
+   "lang": "nl",
+   "form": "Ethereum marktdata",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://finst.com/nl/crypto/ethereum/price"
+  },
+  {
+   "lang": "pt",
+   "form": "ETH Preço hoje",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.coinbase.com/pt-br/price/ethereum"
+  },
+  {
+   "lang": "pt",
+   "form": "Preço do Ethereum hoje",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.oyigwcn.org/pt-br/price/ethereum-eth"
+  },
+  {
+   "lang": "tr",
+   "form": "Ethereum Fiyatı",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.kriptofoni.com/ethereum-fiyati/"
+  },
+  {
+   "lang": "tr",
+   "form": "Ethereum Kaç TL?",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.kriptofoni.com/ethereum-kac-tl/"
+  },
+  {
+   "lang": "ur",
+   "form": "آج ایتھیریم کی قیمت کیا ہے؟",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://ur.cryptoviewport.com/tag/eth/"
+  },
+  {
+   "lang": "vi",
+   "form": "Biểu đồ trực tiếp và Dữ liệu thị trường",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://www.blockchain.com/vi/explorer/assets/eth"
+  },
+  {
+   "lang": "vi",
+   "form": "Giá Ethereum (ETH)",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.blockchain.com/vi/explorer/assets/eth"
+  },
+  {
+   "lang": "zh",
+   "form": "ETH实时K线与走势图",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://tech.fxxz.com/coin/eth.html"
+  },
+  {
+   "lang": "zh",
+   "form": "以太坊价格今日行情",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://tech.fxxz.com/coin/eth.html"
+  },
+  {
+   "lang": "zh",
+   "form": "以太坊兑人民币换算表",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.coinglass.com/zh/convert/eth-to-cny"
+  }
  ],
  "phase3b": [
-  {"lang": "en", "form": "Ethereum Price Performance", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.datawallet.com/price/ethereum"},
-  {"lang": "en", "form": "Ethereum Price History", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.htfentgo.com/en_US/price/ethereum-eth/"},
-  {"lang": "hi", "form": "ETH से फिएट में कन्वर्ज़न रेट", "intent": "converter-calculator", "anchor": "side", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://coinmarketcap.com/hi/converter/ethereum/inr/"}
+  {
+   "lang": "en",
+   "form": "Ethereum Price Performance",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.datawallet.com/price/ethereum"
+  },
+  {
+   "lang": "en",
+   "form": "Ethereum Price History",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.htfentgo.com/en_US/price/ethereum-eth/"
+  },
+  {
+   "lang": "hi",
+   "form": "ETH से फिएट में कन्वर्ज़न रेट",
+   "intent": "converter-calculator",
+   "anchor": "side",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://coinmarketcap.com/hi/converter/ethereum/inr/"
+  }
  ]
 }
