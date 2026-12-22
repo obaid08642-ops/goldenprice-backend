@@ -11,11 +11,20 @@ import { defineConfig } from "astro/config";
 const buildSet = process.env.BUILD_SET;
 if (buildSet !== undefined && buildSet !== "" && buildSet !== "main" && buildSet !== "world")
   throw new Error(`BUILD_SET must be "main" or "world", got ${JSON.stringify(buildSet)}`);
-const siteEnv = process.env.SITE || "https://radarprice.org";
+// 0163: Astro.site is the build-host origin stamped into og:image and
+// altHref (Base.astro/AssetPage/index.astro), so it must agree with
+// BUILD_SET: the default follows the build set (world used to default
+// to the apex and silently ship apex og URLs), and an explicit SITE
+// naming the other host — or carrying credentials, which origin
+// stripping would silently drop — fails loud like the checks above.
+const expectedSite = buildSet === "world" ? "https://world.radarprice.org" : "https://radarprice.org";
+const siteEnv = process.env.SITE || expectedSite;
 let siteUrl;
 try { siteUrl = new URL(siteEnv); } catch { throw new Error(`SITE is not a valid URL: ${JSON.stringify(siteEnv)}`); }
-if (siteUrl.protocol !== "https:" || siteUrl.pathname !== "/" || siteUrl.search || siteUrl.hash)
-  throw new Error(`SITE must be an https origin with no path/query/hash, got ${JSON.stringify(siteEnv)}`);
+if (siteUrl.protocol !== "https:" || siteUrl.pathname !== "/" || siteUrl.search || siteUrl.hash || siteUrl.username || siteUrl.password)
+  throw new Error(`SITE must be an https origin with no path/query/hash/credentials, got ${JSON.stringify(siteEnv)}`);
+if (siteUrl.origin !== expectedSite)
+  throw new Error(`SITE ${JSON.stringify(siteEnv)} disagrees with BUILD_SET ${JSON.stringify(buildSet ?? "main")} (expected ${expectedSite})`);
 // PageSpeed 2026-12-19 legacy-JS audit (10 KiB): Vite's default target
 // transpiled widely-available syntax and injected the modulepreload
 // polyfill on every page. es2022 + polyfill:false emits neither; every

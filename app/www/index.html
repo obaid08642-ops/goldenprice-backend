@@ -1,3 +1,45 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><title>Radar Price</title></head>
-<body><p>Radar Price loads from the live site. If you see this page, the device is offline.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#12131c" />
+<title>Radar Price — offline · رادار الأسعار — غير متصل</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100svh; display: grid; place-items: center;
+    padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+    background: #12131c; color: #f2f3f7;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+    text-align: center; line-height: 1.6;
+  }
+  main { max-width: 26rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .5rem; }
+  p { margin: 0 0 1rem; color: #c6c9d4; }
+  .ar { direction: rtl; }
+  a.retry {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 48px; min-height: 48px; padding: 12px 28px; margin-top: .5rem;
+    border-radius: 999px; background: #1db954; color: #08130c;
+    font-weight: 700; text-decoration: none;
+  }
+  a.retry:focus-visible { outline: 3px solid #f2f3f7; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="ar" lang="ar">
+    <h1>رادار الأسعار</h1>
+    <p>أنت غير متصل بالإنترنت الآن. الأسعار الحية تحتاج اتصالًا — تحقق من الشبكة ثم حاول مرة أخرى.</p>
+  </div>
+  <h1 lang="en">Radar Price</h1>
+  <p lang="en">You are offline. Live prices need a connection — check your network, then try again.</p>
+  <!-- Plain anchor, no script: the retry must work even if JS never runs.
+       It targets the live site the shell loads (capacitor.config.ts
+       server.url), never a bundled snapshot of stale prices. -->
+  <a class="retry" href="https://radarprice.org/">حاول مرة أخرى · Try again</a>
+</main>
+</body>
+</html>

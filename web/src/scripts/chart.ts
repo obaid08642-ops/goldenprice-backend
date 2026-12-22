@@ -388,7 +388,18 @@ function applyWindow(next: { time: UTCTimestamp }[], visibleDays?: number, windo
 }
 
 let sizeRetries = 0;
+// 0162: generation token for the size-wait deferral below. The deferred
+// rAF closure captured its view unconditionally, so a call made while
+// the box was unsized fired AFTER a newer showChart (range/unit switch)
+// had already drawn — repainting the stale series over the fresh one —
+// and likewise after hideChart (failed/empty fetch), resurrecting a
+// chart the caller had just withdrawn. Every show/hide bumps the
+// generation; a deferred retry draws only while it is still the latest.
+let showGen = 0;
 export function showChart(box: HTMLElement, view: ChartView) {
+  drawChart(box, view, ++showGen);
+}
+function drawChart(box: HTMLElement, view: ChartView, gen: number) {
   box.style.display = "";
   // Mobile first paint can reach here before the container has a layout
   // size (slow CSS/fonts on a phone): creating or fitting a chart at zero
@@ -396,7 +407,7 @@ export function showChart(box: HTMLElement, view: ChartView) {
   // genuinely hidden box still draws (autoSize resizes it when shown).
   if (box.clientWidth < 10 && sizeRetries < 60) {
     sizeRetries++;
-    requestAnimationFrame(() => showChart(box, view));
+    requestAnimationFrame(() => { if (gen === showGen) drawChart(box, view, gen); });
     return;
   }
   sizeRetries = 0;
@@ -475,6 +486,7 @@ export function showChart(box: HTMLElement, view: ChartView) {
 }
 
 export function hideChart(box: HTMLElement) {
+  showGen++; // 0162: withdraw any pending size-wait draw (see showGen)
   // The box deliberately keeps its reserved geometry: #chart's height is
   // fixed at first paint, and collapsing the box when a series cannot be
   // drawn (failed/empty chart fetch) pulled everything below it up by the

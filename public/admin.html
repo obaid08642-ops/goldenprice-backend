@@ -120,7 +120,7 @@ async function signOut() {
 // with the device biometric instead of pasting the token. The server
 // verifies the ES256 assertion and mints the same device-session cookie.
 const b64ToBuf = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
-const bufToB64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const bufToB64 = (b) => { const u = new Uint8Array(b); let bin = ""; for (let i = 0; i < u.length; i += 32768) bin += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 if (window.PublicKeyCredential) $("#pkbar").hidden = false;
 
 async function registerPasskey() {
@@ -155,11 +155,11 @@ async function signInPasskey() {
 
 async function api(path, opts = {}) {
   const tok = $("#tok").value.trim();
-  try { localStorage.setItem("adm", tok); } catch {}
   const headers = { ...(opts.headers || {}), "X-Admin-Token": tok };
   const r = await fetch(path, { ...opts, headers, credentials: "same-origin" });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(j.error || "HTTP " + r.status); e.status = r.status; e.body = j; throw e; }
+  try { if (tok) localStorage.setItem("adm", tok); } catch {}
   // First successful call with a typed token: mint the device cookie once
   // per page load, so the next visit on this device needs no typing.
   if (tok && !sessionMinted) {
@@ -169,7 +169,7 @@ async function api(path, opts = {}) {
   return j;
 }
 
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 async function loadAll() {
   let j;
@@ -177,14 +177,14 @@ async function loadAll() {
   $("#info").textContent = `database: ${j.db ? "on" : "OFF"} · email alerts: ${j.emailAlerts ? "on" : "off"}`;
   const bad = j.items.filter((i) => i.state !== "ok");
   $("#attn").innerHTML = bad.length
-    ? `<div class="attn"><b>${bad.length} need attention:</b> ${bad.map((i) => esc(i.symbol) + " (" + i.state + ")").join(", ")}</div>`
+    ? `<div class="attn"><b>${bad.length} need attention:</b> ${bad.map((i) => esc(i.symbol) + " (" + esc(i.state) + ")").join(", ")}</div>`
     : `<div class="muted">Everything is fresh.</div>`;
   const c = $("#cards"); c.innerHTML = "";
   for (const i of j.items) {
     const d = document.createElement("div");
-    d.className = "card " + i.state;
+    d.className = "card " + esc(i.state);
     d.innerHTML = `
-      <div class="row"><b>${esc(i.symbol)}</b><span class="badge ${i.state}">${i.state}</span></div>
+      <div class="row"><b>${esc(i.symbol)}</b><span class="badge ${esc(i.state)}">${esc(i.state)}</span></div>
       <div class="row">${i.price != null ? `<span class="mono">${esc(i.price)}</span> <span class="muted">${esc(i.unit)}</span>` : '<span class="muted">no price yet</span>'}</div>
       <div class="muted">${i.src ? "source: " + esc(i.src) + " · " + esc(i.ageHours) + "h ago" : ""}</div>
       <div class="row edit"><input placeholder="new price" inputmode="decimal" data-s="${esc(i.symbol)}"><button data-set="${esc(i.symbol)}">Set</button></div>`;
@@ -228,7 +228,7 @@ async function loadReports() {
 
 async function setManual(symbol, raw, force = false) {
   const price = Number(String(raw).trim());
-  if (!price || price <= 0) { alert("Enter a positive number"); return; }
+  if (!Number.isFinite(price) || price <= 0) { alert("Enter a positive number"); return; }
   try {
     await api("/api/admin/set", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ symbol, price, force }) });
     log(`set ${symbol} = ${price}`);
@@ -246,11 +246,11 @@ async function loadClients() {
   for (const k of j.clients) {
     const d = document.createElement("div"); d.className = "card";
     const scopes = (k.scopes && k.scopes.length ? k.scopes : k.requested_scopes || []).join(", ");
-    d.innerHTML = `<div class="row"><b>#${k.id} ${esc(k.email)}</b><span class="badge">${esc(k.status)}</span></div>
+    d.innerHTML = `<div class="row"><b>#${esc(k.id)} ${esc(k.email)}</b><span class="badge">${esc(k.status)}</span></div>
       <div class="muted">${esc(k.purpose || "")}</div>
       <div class="muted">requested: ${esc(k.requested_plan)} · scopes: ${esc(scopes)}</div>
       <div class="muted">${k.provider ? "paid via " + esc(k.provider) + " · " : ""}${k.expires_at ? "expires " + esc(new Date(k.expires_at).toLocaleDateString()) : ""}</div>
-      <div class="row edit"><select data-plan>${Object.keys(j.plans).map((p) => `<option ${p === k.requested_plan ? "selected" : ""}>${p}</option>`).join("")}</select><input data-days placeholder="days (optional)">
+      <div class="row edit"><select data-plan>${Object.keys(j.plans).map((p) => `<option ${p === k.requested_plan ? "selected" : ""}>${esc(p)}</option>`).join("")}</select><input data-days placeholder="days (optional)">
       <button data-a="approve">Approve</button><button data-a="reject">Reject</button><button data-a="disable">Disable</button></div>`;
     d.querySelectorAll("button[data-a]").forEach((b) => b.onclick = async () => {
       const body = { plan: d.querySelector("[data-plan]").value, days: d.querySelector("[data-days]").value, scopes: (k.scopes && k.scopes.length ? k.scopes : k.requested_scopes) || [] };

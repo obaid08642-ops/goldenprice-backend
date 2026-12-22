@@ -6,7 +6,7 @@
     "sync": "npx cap sync",
     "android": "npx cap open android",
     "ios": "npx cap open ios",
-    "prep": "cd ../web && npm run build && rm -rf ../app/www && cp -r dist ../app/www && cd ../app && npx cap sync"
+    "prep": "test -f www/index.html && npx cap sync"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",
