@@ -5,7 +5,7 @@ import { getData } from "../lib/api";
 import { url, pageExists } from "../lib/paths";
 import { COMPARISONS } from "../data/comparisons";
 import { CITY_COUNTRIES, cityList, cityLangs, cityDate } from "../data/cities";
-import { SITEMAP_CHUNKS, sitemapChunkIds } from "../lib/sitemap-chunks";
+import { SITEMAP_CHUNKS, sitemapChunkIds, sitemapLastmodDay } from "../lib/sitemap-chunks";
 // Chunked sitemap children (see lib/sitemap-chunks.ts): the route param
 // keeps its historical name but now carries the chunk id ("1".."4"), so
 // this file emits /sitemap-1.xml … /sitemap-4.xml instead of one file per
@@ -33,19 +33,16 @@ export async function GET({ params }: { params: { lang: string } }) {
   // freshness signal. Per-language URL counts for monitoring live in
   // /sitemap-langs.json (sitemap-langs.json.ts), since the chunked children
   // no longer split by language.
-  // 0143: ms is unvalidated backend JSON (data.updated / item t) — a
-  // non-finite or out-of-range value makes toISOString() throw RangeError
-  // and kills the sitemap build; an unusable date is omitted (§7.2).
-  const dayOf = (ms?: number | null) => {
-    if (!ms || !Number.isFinite(ms)) return "";
-    const d = new Date(ms);
-    return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 10) : "";
-  };
-  const dataDay = dayOf(data.updated);
+  // 0143/160: ms is unvalidated backend JSON (data.updated / item t).
+  // sitemapLastmodDay (lib/sitemap-chunks, shared with the index) emits
+  // a day only for a finite numeric stamp inside a plausible window;
+  // a poisoned future/pre-2020/true/string value is omitted (§7.2),
+  // never emitted as a future or 1970 <lastmod>, and never throws.
+  const dataDay = sitemapLastmodDay(data.updated);
   const assetSlugs = new Set(ASSETS.map((a) => a.slug));
   const assetDay = (slug: string) => {
     const a = ASSETS.find((x) => x.slug === slug);
-    return (a && dayOf(data.items[a.sym]?.t)) || dataDay;
+    return (a && sitemapLastmodDay(data.items[a.sym]?.t)) || dataDay;
   };
   const lm = (d: string) => (d ? `<lastmod>${d}</lastmod>` : "");
   const entriesFor = (lang: any): string[] => {

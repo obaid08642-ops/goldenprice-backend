@@ -47,7 +47,7 @@ function mockDb({ tables, columns, constraints = {}, sequences = [], indexes = [
       if (text.startsWith("INSERT INTO")) {
         const t = text.match(/public\."([^"]+)"/)[1];
         const cols = text.match(/\(([^)]+)\) VALUES/)[1].split(", ").map((c) => c.replaceAll('"', ""));
-        state.data[t] = state.data[t] || [];
+        if (!Object.hasOwn(state.data, t)) state.data[t] = [];
         for (let i = 0; i < params.length; i += cols.length) {
           const row = {};
           cols.forEach((c, j) => { row[c] = params[i + j]; });
@@ -119,5 +119,26 @@ const data = {
   assert.equal(r.ok, true);
   assert.equal(target.state.data.price_daily.length, 2);
   console.log("replace OK");
+}
+// 4) 0161: prototype-named tables copy; stored generated column stays generated
+{
+  const cols = {
+    constructor: [{ name: "id", type: "integer", not_null: true, def: null, identity: "", generated: "" }],
+    gen: [
+      { name: "a", type: "integer", not_null: false, def: null, identity: "", generated: "" },
+      { name: "b", type: "integer", not_null: false, def: "(a * 2)", identity: "", generated: "s" },
+    ],
+  };
+  const cons = { constructor: [], gen: [] };
+  const source = mockDb({ columns: cols, constraints: cons, data: { constructor: [{ id: 1 }], gen: [{ a: 2, b: 4 }] } });
+  const target = mockDb({ columns: cols, constraints: cons, data: {} });
+  const r = await migrateDatabases({ source, target });
+  assert.equal(r.ok, true);
+  assert.equal(target.state.data.constructor.length, 1);
+  const genSql = target.state.log.find((t) => t.startsWith("CREATE TABLE") && t.includes('"gen"'));
+  assert.match(genSql, /"b" integer GENERATED ALWAYS AS \(a \* 2\) STORED/);
+  assert.doesNotMatch(genSql, /DEFAULT \(a \* 2\)/);
+  assert.deepEqual(r.excludedData, { video_posts: ["mp4", "poster"] });
+  console.log("prototype-table + generated-column OK");
 }
 console.log("ALL TESTS PASSED");
