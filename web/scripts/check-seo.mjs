@@ -73,8 +73,17 @@ for (const [needle, label] of [
 ]) if (!enDev.includes(needle)) fail(`en/developers.astro lost parity: ${label}`);
 for (const stale of ["1 category or 5 assets", "1 category or 25 assets", "Requests / day", 'id="dev"'])
   if (enDev.includes(stale)) fail(`en/developers.astro regressed to stale shadow copy: ${stale}`);
-for (const f of ["public/ai.txt", "public/.well-known/ai.txt"])
-  if (/radarprice\.org/.test(read(f))) fail(`${f} names one host but ships on both`);
+// Audit 2026-12-22: methodology/developers exist only on the main host,
+// so ai.txt links those two absolute (relative 404s/redirects on
+// world); every other host mention still fails — the file ships on
+// both hosts and the rest must stay host-neutral.
+for (const f of ["public/ai.txt", "public/.well-known/ai.txt"]) {
+  const ai = read(f);
+  for (const abs of ["https://radarprice.org/en/methodology/", "https://radarprice.org/en/developers/"])
+    if (!ai.includes(abs)) fail(`${f} must link ${abs} absolute (main-host-only page)`);
+  const neutral = ai.replaceAll("https://radarprice.org/en/methodology/", "").replaceAll("https://radarprice.org/en/developers/", "");
+  if (/radarprice\.org|world\./.test(neutral)) fail(`${f} names one host outside the two absolute main-host links but ships on both`);
+}
 // 2026-12-19 audit: llms country links used langsFor(c)[0], which on the
 // world build is the appended WORLD_FULL_LANGS entry (ka) for every
 // English-main country — 49 countries pointed at /ka/<cc>/gold/. The
@@ -315,5 +324,41 @@ if (!asset.includes('a.kind === "precious" ? (administered || benchmark ? a1For(
 const devSrc = readCode("src/pages/[lang]/developers.astro");
 if (!devSrc.includes('...(pageExists(lang, country, "costs", []) ? ['))
   fail("developers.astro costs Dataset must be conditional on pageExists(lang, country, \"costs\", []) — unconditional link 404s where the home country has no costs page");
+// Audit 2026-12-22: world /en/<cc>/<page>/ served 200 duplicates of the
+// apex canonical (only the country home redirected). Pin the generated
+// rule family and its order: the cities 200 self-rewrite must precede
+// the generic en page 301 or the world-only city index is swallowed,
+// and every rule needs its GENERATED strip pattern or regeneration
+// duplicates it. sitemap-langs semantics and the llms local-layer claim
+// are pinned here too (same audit).
+{
+  const wr = readCode("scripts/world-redirects.mjs");
+  const enRules = [
+    "/en/:cc/cities/ /en/:cc/cities/ 200",
+    "/en/:cc/markets/ https://radarprice.org/en/:cc/ 301",
+    "/en/:cc/currencies/ https://radarprice.org/en/:cc/rates/ 301",
+    "/en/:cc/ https://radarprice.org/en/:cc/ 301",
+    "/en/:cc/:page/ https://radarprice.org/en/:cc/:page/ 301",
+  ];
+  let last = -1;
+  for (const r of enRules) {
+    const i = wr.indexOf(`"${r}"`);
+    if (i < 0) fail(`world-redirects.mjs missing en rule: ${r}`);
+    else if (i < last) fail(`world-redirects.mjs en rule out of order (cities exception must stay first): ${r}`);
+    last = Math.max(last, i);
+  }
+  for (const pat of ["cities\\/ \\/en\\/:cc\\/cities\\/ 200", ":page\\/ https:", "markets\\/ https:", "currencies\\/ https:"])
+    if (!wr.includes(pat)) fail(`world-redirects.mjs GENERATED strip pattern missing: ${pat}`);
+  const sl = readCode("src/pages/sitemap-langs.json.ts");
+  for (const f of ["publishedLanguageCount", "hostLanguageCount", "cityOnlyLanguageCount", "cityOnlyLanguages"])
+    if (!sl.includes(f)) fail(`sitemap-langs.json.ts missing ${f} (languageCount semantics split)`);
+  for (const f of ["src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"]) {
+    const src = readCode(f);
+    if (src.includes("verified local fuel and gold prices"))
+      fail(`${f} still claims verified local fuel/gold prices (local layers are dated, some weeks old)`);
+    if (!src.includes("dated local fuel and gold price layers where documented"))
+      fail(`${f} lost the dated local-layer wording`);
+  }
+}
 console.log(bad ? `check-seo: ${bad} problem(s)` : "check-seo: OK");
 process.exit(bad ? 1 : 0);

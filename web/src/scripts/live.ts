@@ -111,7 +111,7 @@ if (page) {
       // their writes, so the suggestion can still show and navigate.
       let stored = false;
       try { stored = !!(localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")); } catch { /* blocked: treat as no preference */ }
-      if (stored) return;
+      if (stored) { $("geo")?.classList.add("off"); return; }
       // Same 1.5 s budget as the root router's trace fetch: a stalled trace
       // endpoint must not leave this hanging forever. The prefetched promise
       // cannot be aborted, so it is raced against the budget instead; the
@@ -126,7 +126,7 @@ if (page) {
           })();
       const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
       const found = COUNTRIES.find((x) => x.code === loc);
-      if (!found || found.code === boot.cc) return;
+      if (!found || found.code === boot.cc) { $("geo")?.classList.add("off"); return; }
       const target = { code: found.code, name: countryName(boot.lang, found.code), cur: found.cur, lang: langsFor(found).includes(boot.lang) ? boot.lang : langsFor(found)[0] };
       // 0134: unhide before setting the role=status text (the 0126/0130
       // status-order class — this banner was the last path setting text
@@ -151,8 +151,8 @@ if (page) {
         else if (cur && (cur.slug === "gold" || !tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
       }
       $("geo-yes")!.onclick = () => { try { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); } catch { /* storage blocked: cookie + navigation must still happen (0134) */ } try { document.cookie = "pref=" + encodeURIComponent(targetHref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} location.href = targetHref; }; // 0126: pref-cookie mirror restored (staged copy had dropped the main-line mirror; root-function gate depends on it)
-      $("geo-no")!.onclick = () => { try { localStorage.setItem("geo-dismissed", "1"); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show"); };
-    } catch { /* not on Cloudflare (local dev): no suggestion */ }
+      $("geo-no")!.onclick = () => { try { localStorage.setItem("geo-dismissed", "1"); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show"); $("geo")!.classList.add("off"); };
+    } catch { /* not on Cloudflare (local dev): no suggestion — collapse the reserved height */ $("geo")?.classList.add("off"); }
   })();
 
   async function loadDicts() {

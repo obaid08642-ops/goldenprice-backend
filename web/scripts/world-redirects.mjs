@@ -136,6 +136,10 @@ const GENERATED = [
   /^\/[a-z-]+\/compare\/radar-price-vs-([a-z0-9-]+)\/ \/en\/compare\/radar-price-vs-\1\/ 301$/,
   /^\/[a-z-]+\/? \/[a-z-]+\/[a-z]{2}\/ 301$/,
   /^\/en\/:cc\/ https:\/\/radarprice\.org\/en\/:cc\/ 301$/,
+  /^\/en\/:cc\/cities\/ \/en\/:cc\/cities\/ 200$/,
+  /^\/en\/:cc\/markets\/ https:\/\/radarprice\.org\/en\/:cc\/ 301$/,
+  /^\/en\/:cc\/currencies\/ https:\/\/radarprice\.org\/en\/:cc\/rates\/ 301$/,
+  /^\/en\/:cc\/:page\/ https:\/\/radarprice\.org\/en\/:cc\/:page\/ 301$/,
 ];
 const kept = readFileSync(file, "utf8").split(/\r?\n/).filter((line) => line.trim() && !GENERATED.some((re) => re.test(line.trim())));
 
@@ -161,7 +165,26 @@ const dynamic = [
   // added: _redirects cannot match // reliably and an invalid rule
   // risks the whole file at deploy — that belongs to the zone's
   // Normalize URL setting.
-  ...(isWorld ? ["/en/:cc/ https://radarprice.org/en/:cc/ 301"] : []),
+  // Audit 2026-12-22: the Phase-1 rule covered only the country home;
+  // /en/eg/gold/ (and every en country/asset page) still served a 200
+  // duplicate of the apex canonical on world and both copies indexed.
+  // English canonical host is main (languages.ts), so the whole
+  // /en/<cc>/<page>/ family 301s to apex — except the world-only city
+  // index, which the generic rule would otherwise swallow: the 200
+  // self-rewrite above it (top-most rule wins in _redirects) serves
+  // the city asset in place, and /en/<cc>/cities/<city>/ has an extra
+  // segment the :page placeholder cannot match. markets/currencies
+  // land directly on their final apex URL instead of chaining through
+  // the hand-authored rules below. Two-segment en hubs the rule also
+  // catches (/en/compare/<cmp>/, /en/forecast/gold/, /en/p/<slug>/)
+  // are apex-canonical too, so redirecting them is the same fix.
+  ...(isWorld ? [
+    "/en/:cc/cities/ /en/:cc/cities/ 200",
+    "/en/:cc/markets/ https://radarprice.org/en/:cc/ 301",
+    "/en/:cc/currencies/ https://radarprice.org/en/:cc/rates/ 301",
+    "/en/:cc/ https://radarprice.org/en/:cc/ 301",
+    "/en/:cc/:page/ https://radarprice.org/en/:cc/:page/ 301",
+  ] : []),
   ...foreign.map((l) => `/${l}/* ${HOSTS[otherHost]}/${l}/:splat 301`),
   ...kept, // hand-authored rules (markets, app) are dynamic; they keep their relative order
 ];

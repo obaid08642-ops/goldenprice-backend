@@ -757,7 +757,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 ---
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
   <main class="m" id="main" tabindex="-1" data-boot={boot}>
-    <div class="geo" id="geo"><span id="geo-text" role="status"></span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button></div>
+    <div class="geo" id="geo" data-cc={country.code}><span id="geo-text" role="status"></span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button></div>
     <script is:inline>
       // Start the geo-suggestion country lookup during parse. live.ts is a
       // deferred module: when it started this fetch itself — and then waited
@@ -768,11 +768,28 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
       // by the same localStorage checks live.ts makes (returning visitors
       // with a stored preference fire nothing); live.ts consumes the promise.
       try {
-        if (!localStorage.getItem("geo-dismissed") && !localStorage.getItem("pref")) {
+        var geoEl = document.getElementById("geo");
+        if (localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")) {
+          // No suggestion will show: collapse the reserved geo height
+          // synchronously during parse, before ticker/search/hero
+          // below have painted — no empty band, no layout shift.
+          if (geoEl) geoEl.classList.add("off");
+        } else {
           window.__rpGeoTrace = fetch("/cdn-cgi/trace").then(function (r) { return r.text(); });
           window.__rpGeoTrace.catch(function () {});
+          // Decide the reserve as soon as the trace lands (same-origin,
+          // started at parse — normally before the hero paints): same
+          // country / unknown loc collapses it; a different country
+          // keeps the reserve for live.ts to fill with .show, so the
+          // bar appears inside space already held for it (CLS fix
+          // 2026-12-22; live.ts still owns text, target and handlers,
+          // and collapses the reserve itself on its error paths).
+          window.__rpGeoTrace.then(function (txt) {
+            var m = /loc=([A-Z]{2})/.exec(txt);
+            if (geoEl && (!m || m[1] === geoEl.getAttribute("data-cc"))) geoEl.classList.add("off");
+          }, function () {});
         }
-      } catch (e) { /* storage/fetch unavailable: live.ts falls back to its own fetch */ }
+      } catch (e) { /* storage/fetch unavailable: live.ts falls back to its own fetch and collapses the reserve on failure */ }
     </script>
     <div class="tk" id="ticker" set:html={renderTicker(c)} />
     <form class="sr" id="search" role="search">
