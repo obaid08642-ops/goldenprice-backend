@@ -31434,11 +31434,35 @@
   "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "phase3b": [
-  {"lang": "ar", "form": "أين يمكنني عرض المخطط البياني لسعر Pepe؟", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/ar-SA/price/pepe/"},
-  {"lang": "ar", "form": "ما هو سعر Pepe (PEPE) اليوم؟", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/ar-SA/price/pepe/"},
-  {"lang": "zh", "form": "Pepe (PEPE) 今日价格：实时图表与市值", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/zh-MY/price/pepe/"},
-  {"lang": "zh", "form": "过去 24 小时内 Pepe 的价格有何变化？", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/zh-MY/price/pepe/"},
-  {"lang": "en", "form": "PEPE candlestick chart", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://blockdeck.app/coin/pepe"},
-  {"lang": "en", "form": "What is the market cap of PEPE?", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.cexscan.com/coin-summary?symbol=PEPE&exchange=bybit"}
+  {
+   "lang": "ar",
+   "form": "ما هو سعر Pepe (PEPE) اليوم؟",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.bybit.com/ar-SA/price/pepe/"
+  },
+  {
+   "lang": "zh",
+   "form": "过去 24 小时内 Pepe 的价格有何变化？",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.bybit.com/zh-MY/price/pepe/"
+  },
+  {
+   "lang": "en",
+   "form": "PEPE candlestick chart",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://blockdeck.app/coin/pepe"
+  }
  ]
 }
