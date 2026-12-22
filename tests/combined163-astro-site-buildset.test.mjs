@@ -5,7 +5,11 @@
 // SITE naming the other host (or carrying credentials) shipped the same
 // wrong origin with no error, against the config's own fail-loud rule
 // for malformed deploy env. The default now follows BUILD_SET and an
-// explicit mismatch throws before anything is built.
+// explicit mismatch between the two production hosts throws before
+// anything is built. A non-production SITE host (CI validate builds
+// with SITE=https://example.com and BUILD_SET unset; previews use
+// their own host) is allowed — it ships no production og URLs —
+// while credentials are still rejected on any host.
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -41,8 +45,12 @@ r = run({ BUILD_SET: "world", SITE: "https://radarprice.org" });
 check("world+apex SITE throws", r.status !== 0 && /SITE/.test(r.err), r.out + r.err);
 r = run({ BUILD_SET: "main", SITE: "https://world.radarprice.org" });
 check("main+world SITE throws", r.status !== 0 && /SITE/.test(r.err), r.out + r.err);
+r = run({ SITE: "https://example.com" });
+check("CI example.com SITE (BUILD_SET unset) passes", r.status === 0 && JSON.parse(r.out).site === "https://example.com" && JSON.parse(r.out).define === '"main"', r.out + r.err);
 r = run({ SITE: "https://user:pass@radarprice.org" });
 check("SITE with credentials throws", r.status !== 0 && /SITE/.test(r.err), r.out + r.err);
+r = run({ SITE: "https://user:pass@example.com" });
+check("non-production SITE with credentials still throws", r.status !== 0 && /SITE/.test(r.err), r.out + r.err);
 r = run({ BUILD_SET: "World" });
 check("BUILD_SET typo still throws", r.status !== 0 && /BUILD_SET/.test(r.err), r.out + r.err);
 r = run({ SITE: "http://radarprice.org" });
