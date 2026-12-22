@@ -57,7 +57,7 @@ const LANG_HOME = {
   "uk": "UA", "bn": "BD", "ur": "PK", "fa": "IR", "ms": "MY", "sw": "KE", "he": "IL", "sr": "RS",
   "bg": "BG", "hr": "HR", "sk": "SK", "da": "DK", "no": "NO", "fi": "FI", "az": "AZ", "uz": "UZ",
   "ne": "NP", "si": "LK", "fil": "PH", "ps": "AF", "am": "ET", "my": "MM", "ml": "IN", "km": "KH",
-  "ta": "IN", "ka": "GE", "hy": "AM", "as": "IN", "gn": "GN", "gu": "IN", "ha": "NG", "ht": "HT",
+  "ta": "IN", "ka": "GE", "hy": "AM", "as": "IN", "gn": "PY", "gu": "IN", "ha": "NG", "ht": "HT",
   "ig": "NG", "jv": "ID", "su": "ID", "ceb": "PH", "mad": "ID", "min": "ID", "ilo": "PH", "hil": "PH",
   "tt": "RU", "bal": "PK", "kk": "KZ", "kn": "IN", "ky": "KG", "lo": "LA", "mg": "MG", "mn": "MN",
   "mr": "IN", "or": "IN", "pa": "IN", "qu": "PE", "rw": "RW", "sd": "PK", "so": "SO", "sq": "AL",
@@ -65,6 +65,9 @@ const LANG_HOME = {
   "lt": "LT", "lv": "LV", "et": "EE", "ku": "IQ", "ckb": "IQ", "zu": "ZA", "ny": "MW", "sn": "ZW",
   "xh": "ZA",
 };
+// Guarani home is Paraguay (PY lists gn in countries.ts; GN does not
+// publish gn) — a GN home made /gn/ chain two 301s via a nonexistent page.
+if (LANG_HOME.gn !== "PY") throw new Error("world-redirects: gn home must be PY");
 
 // Parse MAIN_LANGS / WORLD_LANGS ({ code, host } entries) from the source
 // of truth. Fails loudly if the shape changes — a silent empty set would
