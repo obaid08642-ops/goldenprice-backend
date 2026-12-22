@@ -15,6 +15,9 @@
 //    update check, so a long-lived tab/PWA could keep the old worker.
 // 2) .geo was position:fixed;top:8px;z-index:80 over the sticky header
 //    (z-index:20) — by design it covered the header whenever shown.
+//    #753 anchored it below the header, but a later owner device check
+//    (2026-12-22) found the fixed card then covered search/chart, so
+//    .geo is now in-flow static and covers nothing.
 import { readFileSync } from "node:fs";
 import assert from "node:assert";
 
@@ -64,16 +67,24 @@ for (const line of htmlRules) {
 }
 console.log("ok HTML has no stale-while-revalidate, s-maxage retained");
 
-// 2) .geo anchors below the header at both breakpoints, never top:8px.
-assert.ok(css.includes("top:calc(76px + env(safe-area-inset-top))"),
-  ".geo must anchor below the 64px+3px desktop header");
-assert.ok(css.includes("@media(max-width:900px){.geo{top:calc(136px + env(safe-area-inset-top))}}"),
-  ".geo must anchor below the two-row mobile header");
-assert.ok(!/\.geo\{[^}]*top:calc\(8px/.test(css),
-  ".geo back at top:8px covering the header");
+// 2) .geo is in-flow static: pushes content down, covers nothing.
 const geoRule = /\.geo\{([^}]*)\}/.exec(css)[1];
-assert.ok(geoRule.includes("position:fixed"),
-  ".geo stays a fixed overlay (zero CLS), just below the header");
-console.log("ok .geo below header desktop+mobile, still zero-CLS overlay");
+assert.ok(geoRule.includes("position:static"),
+  ".geo must be position:static in-flow");
+assert.ok(!/position:(fixed|absolute)|top:|z-index:/.test(geoRule),
+  ".geo regained overlay geometry covering page content");
+console.log("ok .geo in-flow static, covers nothing");
+
+// 3) Hero prices carry explicit colour (dark-on-dark on device
+//    2026-12-22 when inherited); /<lang>/<cc>/currencies/ 301s to
+//    /<lang>/<cc>/rates/ instead of 404ing.
+for (const sel of [".p{color:var(--fg);", ".p2{color:var(--fg);", ".big{color:var(--fg);"])
+  assert.ok(css.includes(sel), `${sel} lost explicit color:var(--fg)`);
+assert.ok(/\.fs-price\{[^}]*color:var\(--fg\)/.test(css),
+  ".fs-price lost explicit color:var(--fg)");
+const redir = read("web/public/_redirects");
+assert.ok(redir.split(/\r?\n/).includes("/:lang/:cc/currencies/ /:lang/:cc/rates/ 301"),
+  "_redirects lost the currencies -> rates 301");
+console.log("ok price colours explicit, currencies 301 present");
 
 console.log("sw-geo-header: all ok");
