@@ -124,8 +124,11 @@ if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR 
 }
 // Owner device check 2026-12-22, three defects pinned:
 // (1) .geo fixed overlay covered search/chart -> in-flow static only,
-//     never fixed/absolute/top/z-index (one show shift accepted over a
-//     permanent reserved empty band; see global.css comment).
+//     never fixed/absolute/top/z-index. CLS 2026-12-22: the in-flow
+//     display:none -> flex show pushed ticker/search/hero down
+//     (ka CLS 0.112/0.081), so .geo now reserves its exact height
+//     (visibility:hidden + min-height) from first paint and the
+//     parse-time script collapses it (.off) when no suggestion shows.
 // (2) hero prices inherited colour (dark-on-dark in silver/bitcoin)
 //     -> explicit color:var(--fg) on every main price class.
 // (3) /<lang>/<cc>/currencies/ 404ed (real pages: /<lang>/currencies/
@@ -136,6 +139,18 @@ if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR 
   const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
   if (!geoRule.includes("position:static") || /position:(fixed|absolute)|top:|z-index:/.test(geoRule))
     { console.error("GEO OVERLAY .geo must be position:static in-flow, never covering content"); fail++; }
+  if (!geoRule.includes("display:flex") || !geoRule.includes("visibility:hidden") || !geoRule.includes("min-height:68px") || geoRule.includes("display:none"))
+    { console.error("GEO RESERVE .geo must reserve height from first paint (display:flex + visibility:hidden + min-height:68px, never display:none)"); fail++; }
+  if (!css.includes("@media(max-width:900px){.geo{min-height:118px}}") || !css.includes(".geo.show{visibility:visible}") || !css.includes(".geo.off{display:none}"))
+    { console.error("GEO RESERVE mobile reserve / .show / .off rules missing"); fail++; }
+  {
+    const assetPage = readFileSync(new URL("../src/components/AssetPage.astro", import.meta.url), "utf8");
+    for (const marker of ['id="geo" data-cc={country.code}', 'geoEl.classList.add("off")', 'm[1] === geoEl.getAttribute("data-cc")'])
+      if (!assetPage.includes(marker)) { console.error(`GEO EARLY-DECISION marker missing in AssetPage.astro: ${marker}`); fail++; }
+    const live = readFileSync(new URL("../src/scripts/live.ts", import.meta.url), "utf8");
+    if ((live.match(/classList\.add\("off"\)/g) || []).length < 4)
+      { console.error("GEO RESERVE live.ts must collapse the reserve on stored/no-match/dismiss/error paths"); fail++; }
+  }
   for (const sel of [".p{color:var(--fg);", ".p2{color:var(--fg);", ".big{color:var(--fg);"])
     if (!css.includes(sel)) { console.error(`PRICE COLOUR ${sel} lost explicit color:var(--fg)`); fail++; }
   if (!/\.fs-price\{[^}]*color:var\(--fg\)/.test(css))

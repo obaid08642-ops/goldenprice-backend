@@ -19,7 +19,7 @@ import { SITEMAP_CHUNKS } from "../lib/sitemap-chunks";
 export function GET() {
   // Same slug list as sitemap-[lang].xml.ts.
   const slugs = ["", "gold", "rates", "calculators", "compare", "costs", "coins", ...CORE.filter((a) => a.slug !== "gold").map((a) => a.slug)];
-  const languages: Record<string, { host: string; country: number; cities: number; global: number; editorial: number; total: number }> = {};
+  const languages: Record<string, { host: string; country: number; cities: number; global: number; editorial: number; total: number; published: boolean; cityOnly: boolean }> = {};
   let totalUrls = 0;
   for (const lang of LANG_CODES) {
     // Host rule identical to the sitemap: a language owned by the other
@@ -43,15 +43,35 @@ export function GET() {
         + (lang === "en" || lang === "ar" ? 1 + COMPARISONS.length + 1 + 2 + 1 : 0)
       : 0;
     const total = country + cities + global + editorial;
-    languages[lang] = { host: hostOf(lang), country, cities, global, editorial, total };
+    // cityOnly: the language's canonical host is the other host and the
+    // only pages this host publishes for it are world city pages
+    // (English on world: host "main", 46 city URLs, no country/global/
+    // editorial pages). Naming it per entry stops the bare count below
+    // reading as "49 languages published here" on world.
+    const cityOnly = !ownHost && cities > 0 && total === cities;
+    languages[lang] = { host: hostOf(lang), country, cities, global, editorial, total, published: total > 0, cityOnly };
     totalUrls += total;
   }
+  const entries = Object.entries(languages);
+  const cityOnlyLanguages = entries.filter(([, v]) => v.cityOnly).map(([k]) => k);
   const body = {
     host: HOST_BASE[CURRENT_HOST],
     build: IS_WORLD ? "world" : "main",
     sitemapIndex: `${HOST_BASE[CURRENT_HOST]}/sitemap.xml`,
     sitemapChunks: SITEMAP_CHUNKS,
-    languageCount: LANG_CODES.length,
+    // Semantics (audit 2026-12-22): languageCount alone read as the
+    // number of languages this host publishes — 49 on world, whose
+    // canonical set is 48 plus English city pages only. It stays as a
+    // compatibility alias of publishedLanguageCount (entries with at
+    // least one URL on this host, city-only included); the split below
+    // is the honest reading. No in-repo consumer parses the field
+    // (checked: only ai.txt/llms.txt announce the file), so the alias
+    // keeps external monitors working while the split disambiguates.
+    languageCount: entries.filter(([, v]) => v.published).length,
+    publishedLanguageCount: entries.filter(([, v]) => v.published).length,
+    hostLanguageCount: entries.filter(([, v]) => v.host === CURRENT_HOST).length,
+    cityOnlyLanguageCount: cityOnlyLanguages.length,
+    cityOnlyLanguages,
     totalUrls,
     languages,
   };

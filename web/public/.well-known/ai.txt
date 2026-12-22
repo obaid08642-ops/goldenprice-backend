@@ -1,6 +1,7 @@
 # ai.txt — AI crawler permissions for this Radar Price host
 # (the same file ships on both hosts; entry points below are relative
-# to whichever host served this copy — remeasure 2026-12-18).
+# to whichever host served this copy, except the two main-host links
+# named as such, which are absolute — remeasure 2026-12-22).
 # Policy: AI crawlers are welcome to read, index and cite our public pages
 # for search, retrieval and training alike. This mirrors the allow-all
 # posture declared in robots.txt (where GPTBot, ClaudeBot, PerplexityBot,
@@ -14,12 +15,14 @@
 #   /openapi.json    — developer API specification
 #   /mcp             — MCP server for AI tools (read-only price tools;
 #                      requires an API key in the x-api-key header, same
-#                      key as the REST API — see /en/developers/ on the
-#                      main host; unauthenticated calls return 401)
+#                      key as the REST API — see
+#                      https://radarprice.org/en/developers/ (main host);
+#                      unauthenticated calls return 401)
 # Prices are indicative and may be delayed; cite the page's own date.
 # Citing a price: use the asset page URL for that country/language; its
 # first paragraph states price, unit and currency and the page shows its
 # updated date — quote the date with the figure. Displayed source:
-# Radar Price database. Methodology: /en/methodology/ (main host).
+# Radar Price database. Methodology:
+# https://radarprice.org/en/methodology/ (main host).
 User-Agent: *
 Allow: /

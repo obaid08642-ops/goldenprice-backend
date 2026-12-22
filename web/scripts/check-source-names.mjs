@@ -242,8 +242,16 @@ else failures.push("README.md: missing — gate not exercised");
       failures.push("ai.txt: root and .well-known copies differ — sync them byte-for-byte");
     for (const entry of ["/llms.txt", "/llms-full.txt", "/sitemap.xml", "/sitemap-langs.json", "/openapi.json", "/mcp"])
       if (!a.includes(entry)) failures.push(`ai.txt: entry point ${entry} no longer announced`);
-    if (/radarprice\.org|world\./i.test(a))
-      failures.push("ai.txt: names a fixed host — both hosts ship these bytes, keep it host-neutral");
+    // Audit 2026-12-22: methodology/developers exist only on the main
+    // host, so those two links are absolute main-host URLs (a relative
+    // /en/methodology/ 404s/redirects on world). Exactly those two are
+    // allowed; any other fixed host (world. or a bare radarprice.org
+    // elsewhere) still fails — the rest stays host-neutral.
+    for (const abs of ["https://radarprice.org/en/methodology/", "https://radarprice.org/en/developers/"])
+      if (!a.includes(abs)) failures.push(`ai.txt: main-host link ${abs} no longer announced absolute`);
+    const neutral = a.replaceAll("https://radarprice.org/en/methodology/", "").replaceAll("https://radarprice.org/en/developers/", "");
+    if (/radarprice\.org|world\./i.test(neutral))
+      failures.push("ai.txt: names a fixed host outside the two absolute main-host links — both hosts ship these bytes, keep the rest host-neutral");
     check("ai.txt", a);
   }
 }
