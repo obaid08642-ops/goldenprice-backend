@@ -744,46 +744,6 @@
  },
  "phrases": [
   {
-   "text": "cny to usd today",
-   "lang": "ar",
-   "markets": [
-    "AE",
-    "AU",
-    "BE",
-    "BH",
-    "DJ",
-    "DZ",
-    "EG",
-    "ES",
-    "FR",
-    "IQ",
-    "JO",
-    "KM",
-    "KW",
-    "LB",
-    "LY",
-    "MA",
-    "MR",
-    "NL",
-    "OM",
-    "PS",
-    "QA",
-    "SA",
-    "SD",
-    "SO",
-    "SS",
-    "SY",
-    "TD",
-    "TN",
-    "YE"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ar-ae rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F8",
-   "satisfiable_by": "converter + related/popular (asset page, pair conversion)"
-  },
-  {
    "text": "usd cny grafik",
    "lang": "az",
    "markets": [
@@ -791,19 +751,6 @@
    ],
    "source": "S1",
    "evidence": "Layer A az-az rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "usd cny chart",
-   "lang": "bn",
-   "markets": [
-    "BD",
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A bn-bd rank 1",
    "mined_at": "2026-12-06",
    "intent": "F7",
    "satisfiable_by": "chart/history surfaces (asset page)"
@@ -820,45 +767,6 @@
    "mined_at": "2026-12-06",
    "intent": "DENIED",
    "satisfiable_by": "DENIED: denylist class (forecast/prediction promise, competitor brand, 'near me', or stale-year pattern) — isDenied verified against current-main denylist.json"
-  },
-  {
-   "text": "usd cny chart 20 years",
-   "lang": "bn",
-   "markets": [
-    "BD",
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A bn-bd rank 3",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "usd cny chart 1 year",
-   "lang": "bn",
-   "markets": [
-    "BD",
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A bn-bd rank 4",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "usd cny chart today",
-   "lang": "bn",
-   "markets": [
-    "BD",
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A bn-bd rank 5",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
    "text": "usd cny grafik",
@@ -4214,26 +4122,6 @@
    "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
-   "text": "usd cny chart",
-   "lang": "hi",
-   "markets": [
-    "AE",
-    "BH",
-    "CA",
-    "GB",
-    "IN",
-    "KW",
-    "OM",
-    "QA",
-    "SA"
-   ],
-   "source": "S1",
-   "evidence": "Layer A hi-ae rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
    "text": "usd cny chart tradingview",
    "lang": "hi",
    "markets": [
@@ -4254,66 +4142,6 @@
    "satisfiable_by": "DENIED: denylist class (forecast/prediction promise, competitor brand, 'near me', or stale-year pattern) — isDenied verified against current-main denylist.json"
   },
   {
-   "text": "usd cny chart 20 years",
-   "lang": "hi",
-   "markets": [
-    "AE",
-    "BH",
-    "CA",
-    "GB",
-    "IN",
-    "KW",
-    "OM",
-    "QA",
-    "SA"
-   ],
-   "source": "S1",
-   "evidence": "Layer A hi-ae rank 3",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "usd cny chart 1 year",
-   "lang": "hi",
-   "markets": [
-    "AE",
-    "BH",
-    "CA",
-    "GB",
-    "IN",
-    "KW",
-    "OM",
-    "QA",
-    "SA"
-   ],
-   "source": "S1",
-   "evidence": "Layer A hi-ae rank 4",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "usd cny chart today",
-   "lang": "hi",
-   "markets": [
-    "AE",
-    "BH",
-    "CA",
-    "GB",
-    "IN",
-    "KW",
-    "OM",
-    "QA",
-    "SA"
-   ],
-   "source": "S1",
-   "evidence": "Layer A hi-ae rank 5",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
    "text": "usd cny árfolyam",
    "lang": "hu",
    "markets": [
@@ -4326,18 +4154,6 @@
    "satisfiable_by": "related/popular (asset page)"
   },
   {
-   "text": "usd cny marketwatch",
-   "lang": "hu",
-   "markets": [
-    "HU"
-   ],
-   "source": "S1",
-   "evidence": "Layer A hu-hu rank 2",
-   "mined_at": "2026-12-06",
-   "intent": "F10",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
    "text": "usd to cny may 2026",
    "lang": "hu",
    "markets": [
@@ -4345,30 +4161,6 @@
    ],
    "source": "S1",
    "evidence": "Layer A hu-hu rank 3",
-   "mined_at": "2026-12-06",
-   "intent": "F8",
-   "satisfiable_by": "converter + related/popular (asset page, pair conversion)"
-  },
-  {
-   "text": "usd to cny may 2025",
-   "lang": "hu",
-   "markets": [
-    "HU"
-   ],
-   "source": "S1",
-   "evidence": "Layer A hu-hu rank 4",
-   "mined_at": "2026-12-06",
-   "intent": "F8",
-   "satisfiable_by": "converter + related/popular (asset page, pair conversion)"
-  },
-  {
-   "text": "cny to usd march 2025",
-   "lang": "hu",
-   "markets": [
-    "HU"
-   ],
-   "source": "S1",
-   "evidence": "Layer A hu-hu rank 5",
    "mined_at": "2026-12-06",
    "intent": "F8",
    "satisfiable_by": "converter + related/popular (asset page, pair conversion)"
@@ -4500,18 +4292,6 @@
    "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
-   "text": "usd cny chart",
-   "lang": "ml",
-   "markets": [
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ml-in rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
    "text": "usd cny chart tradingview",
    "lang": "ml",
    "markets": [
@@ -4522,42 +4302,6 @@
    "mined_at": "2026-12-06",
    "intent": "DENIED",
    "satisfiable_by": "DENIED: denylist class (forecast/prediction promise, competitor brand, 'near me', or stale-year pattern) — isDenied verified against current-main denylist.json"
-  },
-  {
-   "text": "usd cny chart 20 years",
-   "lang": "ml",
-   "markets": [
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ml-in rank 3",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "usd cny chart 1 year",
-   "lang": "ml",
-   "markets": [
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ml-in rank 4",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "usd cny chart today",
-   "lang": "ml",
-   "markets": [
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ml-in rank 5",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
    "text": "usd cny hari ini",
@@ -4668,30 +4412,6 @@
    "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
-   "text": "cny price to usd",
-   "lang": "ru",
-   "markets": [
-    "AM",
-    "AZ",
-    "BY",
-    "GE",
-    "IL",
-    "KG",
-    "KZ",
-    "MD",
-    "RU",
-    "TJ",
-    "TM",
-    "UA",
-    "UZ"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ru-am rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F8",
-   "satisfiable_by": "converter + related/popular (asset page, pair conversion)"
-  },
-  {
    "text": "usd cny график",
    "lang": "ru",
    "markets": [
@@ -4713,29 +4433,6 @@
    "mined_at": "2026-12-06",
    "intent": "F10",
    "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "usd cny grafik",
-   "lang": "ru",
-   "markets": [
-    "AM",
-    "BY",
-    "GE",
-    "IL",
-    "KG",
-    "KZ",
-    "MD",
-    "RU",
-    "TJ",
-    "TM",
-    "UA",
-    "UZ"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ru-am rank 3",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
    "text": "usd cny grafik",
@@ -4772,18 +4469,6 @@
    "mined_at": "2026-12-06",
    "intent": "F10",
    "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "cny usd price chart",
-   "lang": "sv",
-   "markets": [
-    "SE"
-   ],
-   "source": "S1",
-   "evidence": "Layer A sv-se rank 2",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
    "text": "usd cny chart",
@@ -4853,18 +4538,6 @@
    ],
    "source": "S1",
    "evidence": "Layer A sv-se rank 8",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "usd cny graph",
-   "lang": "th",
-   "markets": [
-    "TH"
-   ],
-   "source": "S1",
-   "evidence": "Layer A th-th rank 1",
    "mined_at": "2026-12-06",
    "intent": "F7",
    "satisfiable_by": "chart/history surfaces (asset page)"
@@ -7574,46 +7247,6 @@
    "evidence": "Layer C composePhrases output (forex intents include F7F in intents.ts); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "DENIED: no forecast surface for forex assets (gold-only F7f exception); isDenied verified"
-  },
-  {
-   "text": "USD/CNY ریٹ ریٹ آج",
-   "lang": "ur",
-   "markets": [
-    "SA",
-    "AE",
-    "KW",
-    "QA",
-    "BH",
-    "OM",
-    "PK",
-    "GB",
-    "CA"
-   ],
-   "intent": "F1",
-   "source": "S1-composer",
-   "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts forex intent set); provenance: composed-not-mined",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "USD/CNY ریٹ ریٹ چارٹ",
-   "lang": "ur",
-   "markets": [
-    "SA",
-    "AE",
-    "KW",
-    "QA",
-    "BH",
-    "OM",
-    "PK",
-    "GB",
-    "CA"
-   ],
-   "intent": "F7",
-   "source": "S1-composer",
-   "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts forex intent set); provenance: composed-not-mined",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
    "text": "USD/CNY ریٹ کنورٹر",
