@@ -5,15 +5,23 @@
 // JS arrays (TEXT[] columns, unnest(${days}::text[])), Date, null.
 // Returns rows array, same as the Neon driver.
 import pg from "pg";
-import { poolOptions, attachPoolErrorHandler } from "./pool-config.js";
 
 const FRAGMENT = Symbol("sql-fragment");
 
-function build(strings, values, params) {
+function build(strings, values, params, seen = new Set()) {
+  // A plain-string call (sql("SELECT 1")) is not a tagged template: without
+  // this guard strings[0] is "S" and garbled SQL reaches the database.
+  if (!Array.isArray(strings) || strings.length !== values.length + 1 ||
+      strings.some((s) => typeof s !== "string")) {
+    throw new TypeError("sql must be used as a tagged template: sql`... ${value} ...`");
+  }
   let text = strings[0];
   values.forEach((v, i) => {
     if (v && typeof v === "object" && v[FRAGMENT]) {
-      text += build(v.strings, v.values, params);
+      if (seen.has(v)) throw new TypeError("cyclic sql fragment");
+      seen.add(v);
+      text += build(v.strings, v.values, params, seen);
+      seen.delete(v);
     } else {
       params.push(v === undefined ? null : v);
       text += `$${params.length}`;
@@ -32,23 +40,35 @@ export function makeSql(pool) {
     let promise = null;
     const run = () => {
       if (!promise) {
-        const params = [];
-        const text = build(strings, values, params);
-        promise = pool.query(text, params).then((r) => r.rows);
+        // Deferred so a sync throw (bad template, cyclic fragment, pool
+        // throwing synchronously) rejects like a real promise instead of
+        // escaping .catch()/await callers as a synchronous exception.
+        promise = Promise.resolve().then(() => {
+          const params = [];
+          const text = build(strings, values, params);
+          return pool.query(text, params);
+        }).then((r) => r.rows);
+        // A transient failure must not poison the fragment forever:
+        // concurrent awaits share this run, a later re-await retries.
+        promise.catch(() => { promise = null; });
       }
       return promise;
     };
     fragment.then = (resolve, reject) => run().then(resolve, reject);
     fragment.catch = (onRejected) => run().catch(onRejected);
+    fragment.finally = (onFinally) => run().finally(onFinally);
     return fragment;
   };
   return sql;
 }
 
 export function createPool(connectionString) {
-  // Bounded options + idle-error handler live in pool-config.js: a stuck
-  // query times out instead of pinning a connection forever, and an
-  // idle-client error recycles that connection instead of crashing the
-  // process as an unhandled 'error' event.
-  return attachPoolErrorHandler(new pg.Pool(poolOptions(connectionString)));
+  return new pg.Pool({
+    connectionString,
+    // Prisma pooled endpoint (pooled.db.prisma.io) for the app.
+    ssl: { rejectUnauthorized: false },
+    max: 5, // app is batched every 15 min; small pool protects op budget
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 10_000,
+  });
 }

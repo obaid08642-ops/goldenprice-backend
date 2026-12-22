@@ -23,6 +23,12 @@
 //   CF_R2_BUCKET, VIDEO_PUBLIC_BASE_URL    (R2 mode, e.g. https://video.radarprice.org)
 
 export const KV_MAX_VALUE_BYTES = 25 * 1024 * 1024; // Workers KV value cap
+// Poster ceiling, matching the 2 MiB policy the publish callers already
+// apply. Enforced here too because the legacy-DB migration path passes
+// its poster uncapped: an oversized poster must never reach KV (over the
+// 25 MiB value cap it would fail AFTER the mp4 PUT, leaving partial
+// state) nor land as an unbounded R2 object.
+export const POSTER_MAX_BYTES = 2 * 1024 * 1024;
 
 const CF_API = "https://api.cloudflare.com/client/v4";
 
@@ -146,7 +152,9 @@ export async function uploadVideoAssets(cfg, { buf, posterBuf, sha }, { fetchImp
   const keys = videoKeys(sha);
   await putObject(cfg, keys.mp4, buf, "video/mp4", fetchImpl);
   let posterUrl = null;
-  if (posterBuf && posterBuf.length) {
+  // Oversized poster is dropped, not fatal — same policy as the publish
+  // callers (poster over 2 MiB becomes no poster, video still publishes).
+  if (posterBuf && posterBuf.length && posterBuf.length <= POSTER_MAX_BYTES) {
     await putObject(cfg, keys.poster, posterBuf, "image/jpeg", fetchImpl);
     posterUrl = cfg.mode === "r2" ? `${cfg.publicBase}/${keys.poster}` : `/api/video/latest.jpg?v=${sha}`;
   }

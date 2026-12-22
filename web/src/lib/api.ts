@@ -46,13 +46,25 @@ async function j(path: string) {
 // would bake script into every page at build. Only ISO-shaped codes
 // with a finite positive value survive; junk keys also no longer
 // inflate the >=20 plausibility floor below.
+// 109: the rates key COUNT was the remaining unbounded dimension
+// (0355 bounded the shape): /^[A-Z]{3}$/ admits 17,576 codes, and a
+// malformed/compromised payload shipping all of them kept every one —
+// iterated by renderRates/currencyName and the currencies page on
+// every built page and every live poll, for currencies no page
+// displays. The real table is ~166 codes; 512 is 3x headroom for new
+// ISO codes and never binds a legitimate table. USD is always kept
+// (every conversion divides through it and getData gates on it);
+// beyond that, payload order decides, deterministically.
+export const RATES_KEYS_MAX = 512;
 export function sanitizeRates(raw: unknown): Record<string, number> {
   if (!raw || typeof raw !== "object") return {};
-  return Object.fromEntries(
-    Object.entries(raw as Record<string, unknown>).filter(
-      ([code, v]) => /^[A-Z]{3}$/.test(code) && typeof v === "number" && Number.isFinite(v) && v > 0,
-    ),
-  ) as Record<string, number>;
+  const valid = Object.entries(raw as Record<string, unknown>).filter(
+    ([code, v]) => /^[A-Z]{3}$/.test(code) && typeof v === "number" && Number.isFinite(v) && v > 0,
+  ) as [string, number][];
+  if (valid.length <= RATES_KEYS_MAX) return Object.fromEntries(valid);
+  const usd = valid.find(([code]) => code === "USD");
+  const rest = valid.filter(([code]) => code !== "USD").slice(0, RATES_KEYS_MAX - (usd ? 1 : 0));
+  return Object.fromEntries(usd ? [usd, ...rest] : rest);
 }
 // 106: the item KEY COUNT was the remaining unbounded dimension.
 // Values were sanitized field by field (0400/0505/0515/0525/0720,
@@ -81,6 +93,45 @@ export function sanitizeItemKeys<T extends Record<string, unknown>>(items: T): T
   if (!items || typeof items !== "object") return items;
   const rec = items as Record<string, unknown>;
   for (const k of Object.keys(rec)) if (!ITEM_SYMS.has(k)) delete rec[k];
+  sanitizeItemStrings(items); // 109: string fields bounded at the same gate
+  return items;
+}
+// 109: the item STRING fields were the remaining unbounded dimension
+// (106 bounded the key count, 0400 the date strings). src/status/
+// delayStatus/exchangeStatus/provider flowed raw from the payload and
+// were retained for the whole session by the live poll's delta merge:
+// a malformed/compromised overview shipping megabyte strings (or
+// objects) per item kept them all, re-scanned by isDelayedItem's
+// String()/startsWith()/regex tests on every paint. The backend
+// contract is closed sets (data-quality.js publicSrc/classifyStatus/
+// delayStatus/exchangeStatus, openapi-spec PriceItem): src is one of
+// six neutral classes, status/delayStatus/exchangeStatus are the
+// taxonomy enums, provider is exactly "Radar Price" or null. Anything
+// else is contamination. Fail-closed where honesty is at stake: a
+// present-but-unknown status becomes "unavailable" (delayed chip),
+// never null — null would let isDelayedItem derive "fresh" from src
+// and flip the chip to LIVE, the verdict 0620 forbids earning by
+// accident. Absent fields stay absent (older backend snapshots).
+// stale/updateIntervalSec ride along: stale is boolean-or-absent,
+// updateIntervalSec is 60..30d seconds or null (data-quality.js).
+const ITEM_SRC = new Set(["radarprice", "manual", "history", "monthly", "rates-cross", "estimate"]);
+const ITEM_STATUS = new Set(["real-time", "near-real-time", "delayed", "periodic", "indicative", "derived", "estimated", "unavailable"]);
+const ITEM_DELAY = new Set(["none", "delayed", "periodic", "not-applicable"]);
+const ITEM_EXCHANGE = new Set(["always-open", "closed-weekend", "not-applicable", "unknown"]);
+export function sanitizeItemStrings<T extends Record<string, unknown>>(items: T): T {
+  if (!items || typeof items !== "object") return items;
+  for (const it of Object.values(items)) {
+    if (!it || typeof it !== "object") continue;
+    const rec = it as Record<string, unknown>;
+    if (rec.src != null && !ITEM_SRC.has(rec.src as string)) rec.src = null;
+    if (rec.status != null && rec.status !== "" && !ITEM_STATUS.has(rec.status as string)) rec.status = "unavailable";
+    if (rec.delayStatus != null && !ITEM_DELAY.has(rec.delayStatus as string)) rec.delayStatus = "not-applicable";
+    if (rec.exchangeStatus != null && !ITEM_EXCHANGE.has(rec.exchangeStatus as string)) rec.exchangeStatus = "unknown";
+    if (rec.provider != null && rec.provider !== "Radar Price") rec.provider = null;
+    if (rec.stale != null && typeof rec.stale !== "boolean") rec.stale = true; // fail closed: junk stale reads delayed, never fresh
+    const u = rec.updateIntervalSec;
+    if (u != null && (typeof u !== "number" || !Number.isFinite(u) || u <= 0 || u > 30 * 86400)) rec.updateIntervalSec = null;
+  }
   return items;
 }
 // 0400: the overview item DATE strings were the next unvalidated

@@ -71,6 +71,16 @@ export const MARKETS = {
   egx: { tz: "Africa/Cairo", windows: [W(SUN_THU, "10:00", "14:30")] },
 };
 
+// 107: market/exchange lookups by caller-supplied name must be
+// own-property only. MARKETS["constructor"] (likewise "toString",
+// "__proto__", "hasOwnProperty") inherits Object.prototype members —
+// truthy, so the unknown-market fail-open never fired, and isOpen then
+// read .windows off a function and threw TypeError; classFor likewise
+// returned market=[Function: Object] for a stock slugged "constructor",
+// which scheduleCadence would feed straight into isOpen. A prototype
+// name is simply an unknown market: fail open, exactly like a typo.
+const own = (obj, key) => (Object.hasOwn(obj, key) ? obj[key] : undefined);
+
 const fmtCache = new Map();
 function localParts(tz, date) {
   let fmt = fmtCache.get(tz);
@@ -89,7 +99,7 @@ const toMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h *
 /** Is `market` in session at `date` (default now)? Unknown market = open
  *  (fail towards freshness; a typo must not freeze a feed). */
 export function isOpen(market, date = new Date()) {
-  const m = MARKETS[market];
+  const m = own(MARKETS, market);
   if (!m) return true;
   const { day, minutes } = localParts(m.tz, date);
   return m.windows.some((w) => w.days.includes(day) && minutes >= toMin(w.start) && minutes < toMin(w.end));
@@ -113,7 +123,7 @@ export function isOpen(market, date = new Date()) {
  *  tests/cadence-ms-until-open-scale.test.mjs) — then only the final
  *  30-min step is minute-scanned for the exact opening minute. */
 export function msUntilOpen(market, from = new Date()) {
-  if (!MARKETS[market] || isOpen(market, from)) return 0;
+  if (!own(MARKETS, market) || isOpen(market, from)) return 0;
   const t0 = from.getTime();
   const first = Math.floor(t0 / MIN) * MIN + MIN;
   const limit = t0 + 8 * 24 * HOUR;
@@ -168,8 +178,8 @@ export function classFor(c) {
   if (INDUSTRIAL_YAHOO.has(slug)) return { cls: "industrial-yahoo", market: "cme" };
   if (c?.kind === "industrial") return { cls: "industrial-scrape", market: "cme" };
   if (c?.kind === "agri") return { cls: "agri", market: "agri" };
-  if (c?.kind === "stock") return { cls: "stock", market: STOCK_EXCHANGE[slug] || "nyse" };
-  if (c?.kind === "index") return { cls: "index", market: INDEX_EXCHANGE[slug] || "nyse" };
+  if (c?.kind === "stock") return { cls: "stock", market: own(STOCK_EXCHANGE, slug) || "nyse" };
+  if (c?.kind === "index") return { cls: "index", market: own(INDEX_EXCHANGE, slug) || "nyse" };
   if (c?.kind === "forex") return { cls: "fx-pair", market: "fx" };
   return { cls: "other", market: "cme" };
 }

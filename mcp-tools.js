@@ -26,6 +26,13 @@ const finiteAmount = (amount) => {
   if (typeof amount !== "number" || !Number.isFinite(amount)) throw new Error("amount must be a finite number");
   return amount;
 };
+// A finite amount can still overflow to Infinity in conversion
+// (1e308 tonne -> gram); Infinity serialises as null over MCP/JSON,
+// silently posing as "no value". Fail loudly instead.
+const finiteResult = (v) => {
+  if (!Number.isFinite(v)) throw new Error("result out of range");
+  return v;
+};
 
 /** Convert a quantity between two generic units of one dimension. Throws Error with a stable message on unknown units or a dimension mismatch. */
 export function convertQuantity(amount, fromUnit, toUnit) {
@@ -34,7 +41,7 @@ export function convertQuantity(amount, fromUnit, toUnit) {
   if (!df) throw new Error(`unknown unit ${fromUnit}`);
   if (!dt) throw new Error(`unknown unit ${toUnit}`);
   if (df !== dt) throw new Error(`cannot convert ${fromUnit} (${df}) to ${toUnit} (${dt})`);
-  return (amount * GLOBAL_UNITS[df][fromUnit]) / GLOBAL_UNITS[df][toUnit];
+  return finiteResult((amount * GLOBAL_UNITS[df][fromUnit]) / GLOBAL_UNITS[df][toUnit]);
 }
 
 // ---- catalog unit factors (prices) ----
@@ -44,18 +51,24 @@ export function convertQuantity(amount, fromUnit, toUnit) {
 // Price per unit u = canonical price * f(u).
 export function catalogUnitFactor(entry, unitKey) {
   const u = (entry?.units || []).find((x) => x.key === unitKey);
-  return u ? u.f : null;
+  // A zero/negative/non-finite catalog factor is corrupt data, not a
+  // unit: f=0 made quantity conversion divide by zero (Infinity) and
+  // price conversion quote 0. Treat it as unknown.
+  return u && typeof u.f === "number" && Number.isFinite(u.f) && u.f > 0 ? u.f : null;
 }
 export function priceInUnit(canonicalPrice, entry, unitKey) {
   const f = catalogUnitFactor(entry, unitKey);
-  return f == null ? null : canonicalPrice * f;
+  if (f == null || typeof canonicalPrice !== "number" || !Number.isFinite(canonicalPrice)) return null;
+  const v = canonicalPrice * f;
+  return Number.isFinite(v) ? v : null;
 }
 /** Quantity conversion using an asset's own catalog units (e.g. GOLD gram <-> tola). Returns null when either unit is not one of the asset's units. */
 export function convertCatalogQuantity(entry, amount, fromUnit, toUnit) {
   finiteAmount(amount);
   const ff = catalogUnitFactor(entry, fromUnit), ft = catalogUnitFactor(entry, toUnit);
   if (ff == null || ft == null) return null;
-  return (amount * ff) / ft;
+  const v = (amount * ff) / ft;
+  return Number.isFinite(v) ? v : null;
 }
 
 // ---- currency conversion ----
@@ -70,12 +83,14 @@ export function convertCurrencyAmount(amount, from, to, rates) {
   const rf = rateOf(from), rt = rateOf(to);
   if (!rf) throw new Error(`unknown currency ${from}`);
   if (!rt) throw new Error(`unknown currency ${to}`);
-  return { converted: (amount / rf) * rt, rate: rt / rf };
+  return { converted: finiteResult((amount / rf) * rt), rate: finiteResult(rt / rf) };
 }
 
 // ---- catalogue search ----
 /** Ranked substring/exact search over symbol, name, slug, code and kind. Returns at most `limit` entries. */
 export function searchCatalog(catalog, query, limit = 25) {
+  // NaN/negative/huge limits made slice() drop or dump unpredictably.
+  limit = Number.isFinite(limit) ? Math.min(100, Math.max(0, Math.floor(limit))) : 25;
   const q = String(query || "").trim().toLowerCase();
   if (!q) return [];
   const scored = [];
@@ -95,12 +110,16 @@ export function searchCatalog(catalog, query, limit = 25) {
 // ---- compare ----
 /** Rows for compare_assets: each symbol's price/change plus its price ratio to the first symbol that has a price. */
 export function compareRows(symbols, items) {
+  const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
   const rows = symbols.map((sym) => {
-    const v = items?.[sym];
-    return { symbol: sym, price: v?.price ?? null, changePct: v?.changePct ?? null, unit: v?.unit ?? null, stale: v?.stale ?? null };
+    const v = hasOwn(items, sym) ? items[sym] : null;
+    return { symbol: sym, price: num(v?.price), changePct: num(v?.changePct), unit: v?.unit ?? null, stale: v?.stale ?? null };
   });
-  const base = rows.find((r) => r.price != null)?.price ?? null;
-  for (const r of rows) r.ratioToFirst = base && r.price != null ? r.price / base : null;
+  const base = rows.find((r) => r.price != null && r.price > 0)?.price ?? null;
+  for (const r of rows) {
+    const ratio = base && r.price != null ? r.price / base : null;
+    r.ratioToFirst = ratio != null && Number.isFinite(ratio) ? ratio : null;
+  }
   return rows;
 }
 
@@ -121,7 +140,10 @@ export function sourceDescriptor(entry, item) {
  * and the expected update interval the overview item carries ride along, so a
  * client can tell a monthly series from a broken feed. */
 export function freshnessDescriptor(item, overviewUpdated, now = Date.now()) {
-  const t = item ? item.t ?? null : overviewUpdated ?? null;
+  const rawT = item ? item.t ?? null : overviewUpdated ?? null;
+  // A non-numeric timestamp (ISO string, NaN) made ageSeconds NaN,
+  // which serialises as null while priceTimestamp still looked real.
+  const t = typeof rawT === "number" && Number.isFinite(rawT) && rawT > 0 ? rawT : null;
   return {
     updated: overviewUpdated ?? null,
     priceTimestamp: t,
