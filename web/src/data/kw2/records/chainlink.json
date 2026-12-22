@@ -16051,24 +16051,6 @@
  ],
  "local_forms": [
   {
-   "combo": "bn-in",
-   "form": "chainlink chart",
-   "status": "proposed",
-   "citation": "S1 Layer A bn-in rank 1 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "bn-in",
-   "form": "chainlink chart price",
-   "status": "proposed",
-   "citation": "S1 Layer A bn-in rank 2 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "bn-in",
-   "form": "chainlink chart euro",
-   "status": "proposed",
-   "citation": "S1 Layer A bn-in rank 3 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
    "combo": "en-id",
    "form": "chainlink price usd today",
    "status": "proposed",
@@ -16109,12 +16091,6 @@
    "form": "chainlink price usd",
    "status": "proposed",
    "citation": "S1 Layer A en-sa rank 2 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
-  },
-  {
-   "combo": "en-sa",
-   "form": "chainlink price to php",
-   "status": "proposed",
-   "citation": "S1 Layer A en-sa rank 3 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
   },
   {
    "combo": "en-sa",
@@ -16177,60 +16153,6 @@
    "citation": "S1 Layer A es-us rank 5 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
   },
   {
-   "combo": "fil-sa",
-   "form": "chainlink chart live",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-sa rank 1 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-sa",
-   "form": "chainlink chart price",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-sa rank 2 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-sa",
-   "form": "chainlink chart usd",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-sa rank 3 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-us",
-   "form": "chainlink chart history",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-us rank 1 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-us",
-   "form": "chainlink chart live",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-us rank 2 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-us",
-   "form": "chainlink chart price",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-us rank 3 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "hi-in",
-   "form": "chainlink chart history",
-   "status": "proposed",
-   "citation": "S1 Layer A hi-in rank 1 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "hi-in",
-   "form": "chainlink chart price",
-   "status": "proposed",
-   "citation": "S1 Layer A hi-in rank 2 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "hi-in",
-   "form": "chainlink chart",
-   "status": "proposed",
-   "citation": "S1 Layer A hi-in rank 3 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
    "combo": "id-id",
    "form": "harga chainlink hari ini",
    "status": "proposed",
@@ -16241,12 +16163,6 @@
    "form": "harga chainlink usd",
    "status": "proposed",
    "citation": "S1 Layer A id-id rank 6 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
-  },
-  {
-   "combo": "id-id",
-   "form": "berita chainlink hari ini",
-   "status": "proposed",
-   "citation": "S1 Layer A id-id rank 11 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
   },
   {
    "combo": "tr-tr",
@@ -16321,9 +16237,45 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "en", "form": "LINK to Fiat Conversion Rates", "intent": "converter-calculator", "anchor": "side", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://coinmarketcap.com/converter/chainlink/egp/"},
-  {"lang": "hi", "form": "LINK से फिएट में कन्वर्ज़न रेट", "intent": "converter-calculator", "anchor": "side", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://coinmarketcap.com/hi/converter/chainlink/inr/"},
-  {"lang": "zh", "form": "今天Chainlink（LINK）的实时价格是多少？", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bitget.tips/zh-CN/price/chainlink"},
-  {"lang": "zh", "form": "在哪里可以查看Chainlink的历史最高价和行情走势图？", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bitget.tips/zh-CN/price/chainlink"}
+  {
+   "lang": "en",
+   "form": "LINK to Fiat Conversion Rates",
+   "intent": "converter-calculator",
+   "anchor": "side",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://coinmarketcap.com/converter/chainlink/egp/"
+  },
+  {
+   "lang": "hi",
+   "form": "LINK से फिएट में कन्वर्ज़न रेट",
+   "intent": "converter-calculator",
+   "anchor": "side",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://coinmarketcap.com/hi/converter/chainlink/inr/"
+  },
+  {
+   "lang": "zh",
+   "form": "今天Chainlink（LINK）的实时价格是多少？",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.bitget.tips/zh-CN/price/chainlink"
+  },
+  {
+   "lang": "zh",
+   "form": "在哪里可以查看Chainlink的历史最高价和行情走势图？",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.bitget.tips/zh-CN/price/chainlink"
+  }
  ]
 }
