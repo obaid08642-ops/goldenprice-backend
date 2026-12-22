@@ -6,7 +6,10 @@
 // in the quote with their date, labelled as history in the body.
 import fs from "node:fs";
 const BLOCK = /globalpetrolprices|numbeo|zahabprice|goodreturns|statista|tradingeconomics|wikipedia|quora|reddit/i;
-const d = JSON.parse(fs.readFileSync("src/data/disclosures.json", "utf8"));
+let d; try { d = JSON.parse(fs.readFileSync("src/data/disclosures.json", "utf8")); }
+catch { console.log("FAIL\ndisclosures.json is not readable valid JSON"); process.exit(1); }
+const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const isStr = (v, min = 1) => typeof v === "string" && v.trim().length >= min;
 const errs = []; const now = Date.now();
 const days = (x) => (now - new Date(x).getTime()) / 864e5;
 // A regex-shaped but calendar-invalid date ("2026-99-99", "2026-02-30")
@@ -25,25 +28,28 @@ const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const standalone = (q, x, decimal) => new RegExp(`(?<![0-9])(?<![0-9][.,])(?<![\\s(]\\.)${escRe(x)}(?:${decimal ? "0+(?![0-9]|[.,][0-9])|" : "[.,](?:0{1,2}|0{4,})(?![0-9])|"}(?![0-9]|[.,][0-9]))`).test(" " + q);
 const validDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); if (!m) return false; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]; };
 let n = 0;
-for (const [cc, kinds] of Object.entries(d && typeof d === "object" ? d : {})) {
+for (const [cc, kinds] of Object.entries(isObj(d) ? d : {})) {
   if (!/^[A-Z]{2}$/.test(cc)) { errs.push(`${cc}: bad country code`); continue; }
-  for (const [kind, x0] of Object.entries(kinds && typeof kinds === "object" ? kinds : {})) { const x = x0 && typeof x0 === "object" ? x0 : {};
+  for (const [kind, x0] of Object.entries(isObj(kinds) ? kinds : {})) { const x = isObj(x0) ? x0 : {};
     n++; const id = `${cc}.${kind}`;
     if (!["fx", "crypto"].includes(kind)) errs.push(`${id}: kind must be fx|crypto`);
-    if (!x.body || x.body.length < 60) errs.push(`${id}: body must be a real disclosure (60+ chars)`);
-    if (x.body && /\b\d[\d.,]*\s?(USD|EUR|EGP|LYD|DZD|IQD|IRR|NGN|ARS)\b/.test(x.body)) errs.push(`${id}: body must not carry a live parallel figure`);
-    if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${id}: url must be an https source page (not an aggregator)`);
-    if (!x.src || BLOCK.test(x.src)) errs.push(`${id}: src must name the source body`);
-    if (typeof x.quote !== "string" || x.quote.length < 20) errs.push(`${id}: quote (20+ chars) is required`);
-    if (!validDay(x.date) || (!x.historical && days(x.date) > 550) || days(x.date) < -2) errs.push(`${id}: date must be within the last 18 months (historical facts declare historical:true)`);
-    for (const fig of x.figures || []) {
+    if (!isStr(x.body, 60)) errs.push(`${id}: body must be a real disclosure (60+ chars)`);
+    if (isStr(x.body) && /\b\d[\d.,]*\s?(USD|EUR|EGP|LYD|DZD|IQD|IRR|NGN|ARS)\b/i.test(x.body)) errs.push(`${id}: body must not carry a live parallel figure`);
+    let urlOk = false; try { if (typeof x.url !== "string") throw 0; const u = new URL(x.url); urlOk = u.protocol === "https:" && !!u.hostname && !/\s/.test(x.url); } catch {}
+    if (!urlOk || BLOCK.test(x.url)) errs.push(`${id}: url must be an https source page (not an aggregator)`);
+    if (!isStr(x.src) || BLOCK.test(x.src)) errs.push(`${id}: src must name the source body`);
+    if (!isStr(x.quote, 20)) errs.push(`${id}: quote (20+ chars) is required`);
+    if (!validDay(x.date) || (x.historical !== true && days(x.date) > 550) || days(x.date) < -2) errs.push(`${id}: date must be within the last 18 months (historical facts declare historical:true)`);
+    if (x.figures !== undefined && !Array.isArray(x.figures)) errs.push(`${id}: figures must be an array`);
+    for (const fig0 of Array.isArray(x.figures) ? x.figures : []) { const fig = isObj(fig0) ? fig0 : {};
       // Dated attributed figures (Argentina MEP/CCL): legal securities-derived
       // rates only, quote must contain the figure, freshness 45 days so a
       // stale close never renders as current.
       if (days(x.date) > 45) errs.push(`${id}: figures are stale (>45 days) — refresh or remove them`);
+      if (typeof fig.value !== "number" || !Number.isFinite(fig.value)) { errs.push(`${id}: figure value must be a finite number`); continue; }
       const forms = [[String(fig.value), String(fig.value).includes(".")], [fig.value.toLocaleString("de-DE", { minimumFractionDigits: 2 }), true]];
-      if (!forms.some(([f, d]) => standalone(x.quote || "", f, d))) errs.push(`${id}: quote does not contain figure ${fig.value} as a standalone number`);
-      if (!fig.label || !fig.cur) errs.push(`${id}: figure needs label + cur`);
+      if (!forms.some(([f, d]) => standalone(typeof x.quote === "string" ? x.quote : "", f, d))) errs.push(`${id}: quote does not contain figure ${fig.value} as a standalone number`);
+      if (!isStr(fig.label) || !isStr(fig.cur)) errs.push(`${id}: figure needs label + cur`);
     }
   }
 }

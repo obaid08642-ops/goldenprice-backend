@@ -45,7 +45,11 @@ export interface Summary {
   ratio: number | null; // goldValue / silverValue when both are priced and silver > 0
 }
 
-export const karatToPurity = (k: number): number => k / 24;
+/** 131: an impossible karat (<=0, >24, non-finite, non-number) is not a
+ *  purity — NaN, which sanitizeHolding then rejects, instead of a
+ *  negative or >1 fraction valuing a holding at a fabricated figure. */
+export const karatToPurity = (k: number): number =>
+  typeof k === "number" && Number.isFinite(k) && k > 0 && k <= 24 ? k / 24 : NaN;
 export const STANDARD_KARATS = [24, 21, 18, 14];
 /** Nearest standard karat for a purity, or null when it is not a standard karat (e.g. a .999 coin). */
 export function purityToKarat(p: number): number | null {
@@ -54,11 +58,18 @@ export function purityToKarat(p: number): number | null {
 }
 
 export function pureGrams(h: Holding): number {
-  const grams = h.unit === "oz" ? h.qty * TROY_OZ_G : h.qty;
-  return grams * h.purity;
+  // 131: a poisoned holding (negative/NaN quantity, purity outside
+  // 0..1, overflow) has no pure-metal figure: 0, and priceHolding
+  // reports value null — never negative grams or Infinity downstream.
+  if (!h || typeof h !== "object") return 0;
+  if (typeof h.qty !== "number" || !Number.isFinite(h.qty) || h.qty <= 0) return 0;
+  if (typeof h.purity !== "number" || !Number.isFinite(h.purity) || h.purity <= 0 || h.purity > 1) return 0;
+  const grams = (h.unit === "oz" ? h.qty * TROY_OZ_G : h.qty) * h.purity;
+  return Number.isFinite(grams) && grams > 0 ? grams : 0;
 }
 
 const rateOf = (rates: Record<string, number>, cur: string): number | null => {
+  if (!rates || typeof rates !== "object") return null;
   const r = rates[cur];
   return typeof r === "number" && Number.isFinite(r) && r > 0 ? r : null;
 };
@@ -70,17 +81,17 @@ export function priceHolding(
   displayCur: string,
 ): Priced {
   const pg = pureGrams(h);
-  const spot = pricesUsdOz[h.sym];
+  const spot = pricesUsdOz && typeof pricesUsdOz === "object" ? pricesUsdOz[h?.sym] : null;
   const fx = rateOf(rates, displayCur);
   let value: number | null = null;
-  if (typeof spot === "number" && Number.isFinite(spot) && spot > 0 && fx != null) {
+  if (pg > 0 && typeof spot === "number" && Number.isFinite(spot) && spot > 0 && fx != null) {
     const v = (pg / TROY_OZ_G) * spot * fx;
     // A finite-but-absurd quantity overflows to Infinity; that is not a
     // price — report unavailable instead of rendering ∞ downstream.
     value = Number.isFinite(v) ? v : null;
   }
   let cost: number | null = null;
-  if (h.buyPrice != null && Number.isFinite(h.buyPrice) && h.buyPrice >= 0 && h.buyCur) {
+  if (h && typeof h.buyPrice === "number" && Number.isFinite(h.buyPrice) && h.buyPrice >= 0 && h.buyCur) {
     if (h.buyCur === displayCur) {
       cost = h.buyPrice;
     } else {
@@ -91,8 +102,12 @@ export function priceHolding(
       }
     }
   }
-  const gain = value != null && cost != null ? value - cost : null;
-  const gainPct = gain != null && cost != null && cost > 0 ? (gain / cost) * 100 : null;
+  const gainRaw = value != null && cost != null ? value - cost : null;
+  const gain = gainRaw != null && Number.isFinite(gainRaw) ? gainRaw : null;
+  // 131: a finite gain over a subnormal cost overflows gainPct to
+  // Infinity; that is unavailable, never a displayed percentage.
+  const gainPctRaw = gain != null && cost != null && cost > 0 ? (gain / cost) * 100 : null;
+  const gainPct = gainPctRaw != null && Number.isFinite(gainPctRaw) ? gainPctRaw : null;
   return { pureGrams: pg, value, cost, gain, gainPct };
 }
 
@@ -102,7 +117,8 @@ export function summarize(
   rates: Record<string, number>,
   displayCur: string,
 ): Summary {
-  const rows = holdings.map((h) => priceHolding(h, pricesUsdOz, rates, displayCur));
+  const list = Array.isArray(holdings) ? holdings : [];
+  const rows = list.map((h) => priceHolding(h, pricesUsdOz, rates, displayCur));
   let totalValue: number | null = null;
   let pricedCount = 0;
   let totalCost: number | null = null;
@@ -113,8 +129,8 @@ export function summarize(
     if (r.value != null) {
       totalValue = (totalValue ?? 0) + r.value;
       pricedCount++;
-      if (holdings[i].sym === "GOLD") goldValue = (goldValue ?? 0) + r.value;
-      if (holdings[i].sym === "SILVER") silverValue = (silverValue ?? 0) + r.value;
+      if (list[i]?.sym === "GOLD") goldValue = (goldValue ?? 0) + r.value;
+      if (list[i]?.sym === "SILVER") silverValue = (silverValue ?? 0) + r.value;
       if (r.cost != null) {
         totalCost = (totalCost ?? 0) + r.cost;
         costedValue = (costedValue ?? 0) + r.value;
@@ -137,7 +153,7 @@ export function summarize(
     costedValue,
     gain,
     gainPct,
-    partial: holdings.length > 0 && pricedCount < holdings.length,
+    partial: list.length > 0 && pricedCount < list.length,
     goldValue,
     silverValue,
     ratio,
@@ -166,16 +182,22 @@ const validId = (s: unknown): s is string =>
   typeof s === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(s);
 const newId = (): string => Math.random().toString(36).slice(2, 10);
 
+/** 131: Number(true) === 1 and Number([5]) === 5 let a poisoned import
+ *  invent a 1-unit 24K holding; only a real number or a numeric string
+ *  (the import format) counts, everything else is NaN and rejected. */
+const numOf = (v: unknown): number =>
+  typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+
 /** Validate + normalise one untrusted record (import file / stored JSON). Returns null when unusable. */
 export function sanitizeHolding(x: unknown): Holding | null {
   if (!x || typeof x !== "object") return null;
   const o = x as Record<string, unknown>;
   if (!METALS.includes(o.sym as MetalSym)) return null;
-  const qty = Number(o.qty);
+  const qty = numOf(o.qty);
   if (!Number.isFinite(qty) || qty <= 0) return null;
-  const purity = Number(o.purity);
+  const purity = numOf(o.purity);
   if (!Number.isFinite(purity) || purity <= 0 || purity > 1) return null;
-  const bp = o.buyPrice == null ? null : Number(o.buyPrice);
+  const bp = o.buyPrice == null ? null : numOf(o.buyPrice);
   return {
     id: validId(o.id) ? o.id : newId(),
     sym: o.sym as MetalSym,
