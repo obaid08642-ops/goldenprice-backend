@@ -11,9 +11,29 @@ import { fileURLToPath } from "node:url";
 
 const webRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pub = path.join(webRoot, "public", "icons-vec");
-const { CATALOG } = await import(path.join(webRoot, "..", "catalog.js"));
-const KIND_OF = Object.fromEntries(CATALOG.map((a) => [a.slug, a.kind]));
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const fail = (msg) => { console.error(`gen-icons: FAIL ${msg}`); process.exit(1); };
+let CATALOG;
+try {
+  ({ CATALOG } = await import(path.join(webRoot, "..", "catalog.js")));
+} catch {
+  fail("catalog.js could not be loaded");
+}
+// The catalog drives output filenames (sprite-<kind>.svg) and coverage, so
+// its shape is validated before anything is read or written: a traversal or
+// case-variant kind must never reach a path, and a duplicate slug must not
+// silently shadow another asset's icon.
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+if (!Array.isArray(CATALOG) || CATALOG.length === 0 || CATALOG.length > 10000)
+  fail("CATALOG must be a non-empty array");
+const KIND_OF = new Map();
+for (const a of CATALOG) {
+  if (!a || typeof a !== "object" || !SLUG_RE.test(a.slug ?? "") || !SLUG_RE.test(a.kind ?? ""))
+    fail(`catalog entry with bad slug/kind: ${JSON.stringify(a?.slug)}/${JSON.stringify(a?.kind)}`);
+  if (KIND_OF.has(a.slug)) fail(`duplicate catalog slug: ${a.slug}`);
+  KIND_OF.set(a.slug, a.kind);
+}
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
 function cell(gid, c1, c2, inner) {
   return `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#${gid})"/>${inner}`;
@@ -223,17 +243,44 @@ const SPEC = {
 };
 
 // Validate: every SPEC slug exists in the catalog, and every catalog asset
-// is covered by icons3d artwork or a SPEC cell.
-const fs2 = fs;
-const d3 = new Set(fs2.readdirSync(path.join(pub, "..", "icons3d")).map((f) => f.replace(/\.(webp|png)$/, "")));
-for (const slug of Object.keys(SPEC)) if (!KIND_OF[slug]) throw new Error(`SPEC slug not in catalog: ${slug}`);
-const uncovered = CATALOG.filter((a) => !d3.has(a.slug) && !SPEC[a.slug]).map((a) => a.slug);
-if (uncovered.length) throw new Error(`assets with no icon: ${uncovered.join(", ")}`);
+// is covered by icons3d artwork or a SPEC cell. SPEC colours land inside SVG
+// attributes, so they must be plain hex; inner markup must stay inert.
+const COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+for (const [slug, spec] of Object.entries(SPEC)) {
+  if (!KIND_OF.has(slug)) fail(`SPEC slug not in catalog: ${slug}`);
+  if (!Array.isArray(spec) || spec.length !== 3 || !COLOR_RE.test(spec[0] ?? "") ||
+      !COLOR_RE.test(spec[1] ?? "") || typeof spec[2] !== "string" ||
+      spec[2].length === 0 || spec[2].length > 20000 ||
+      /<script|<foreignObject|\son\w+\s*=|javascript:/i.test(spec[2]))
+    fail(`SPEC entry malformed: ${slug}`);
+}
+// Artwork counts only as a regular lowercase <slug>.webp|png file: a
+// directory or symlink with an artwork name, a foreign file, or the same
+// slug in both extensions must not mark an asset covered or ship silently.
+const icons3dDir = path.join(pub, "..", "icons3d");
+let icons3dStat;
+try { icons3dStat = fs.lstatSync(icons3dDir); } catch { fail("icons3d directory is missing"); }
+if (!icons3dStat.isDirectory()) fail("icons3d is not a directory");
+const d3 = new Set();
+for (const name of fs.readdirSync(icons3dDir)) {
+  if (name === ".gitkeep") continue;
+  const m = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.(?:webp|png)$/.exec(name);
+  if (!m) fail(`foreign file in icons3d: ${name}`);
+  if (!fs.lstatSync(path.join(icons3dDir, name)).isFile())
+    fail(`icons3d entry is not a regular file: ${name}`);
+  if (d3.has(m[1])) fail(`duplicate icons3d artwork slug: ${m[1]}`);
+  d3.add(m[1]);
+}
+const uncovered = CATALOG.filter((a) => !d3.has(a.slug) && !Object.hasOwn(SPEC, a.slug)).map((a) => a.slug);
+if (uncovered.length) fail(`assets with no icon: ${uncovered.join(", ")}`);
 
-const byKind = {};
-for (const [slug, spec] of Object.entries(SPEC)) (byKind[KIND_OF[slug]] ??= []).push([slug, spec]);
+// Build every output in memory and pre-validate every target before writing
+// anything, so a failure cannot leave sprites and the map inconsistent, a
+// stale sprite for a vanished kind shipping, or a symlinked output followed.
+const byKind = Object.create(null);
+for (const [slug, spec] of Object.entries(SPEC)) (byKind[KIND_OF.get(slug)] ??= []).push([slug, spec]);
 const map = {};
-let files = 0;
+const outputs = [];
 for (const [kind, entries] of Object.entries(byKind)) {
   entries.sort(([a], [b]) => a.localeCompare(b));
   const cells = entries.map(([slug, [c1, c2, inner]], i) => {
@@ -241,9 +288,38 @@ for (const [kind, entries] of Object.entries(byKind)) {
     return `<g transform="translate(0 ${i * 64})">${cell(`g${i}`, c1, c2, inner)}</g>`;
   });
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 ${entries.length * 64}" width="64" height="${entries.length * 64}">${cells.join("")}</svg>\n`;
-  fs.writeFileSync(path.join(pub, `sprite-${kind}.svg`), svg);
-  files++;
+  outputs.push([path.join(pub, `sprite-${kind}.svg`), svg]);
 }
 const mapTs = `// Generated by scripts/gen-icons.mjs — slug -> [kind, cell index, cell count] in /icons-vec/sprite-<kind>.svg.\nexport const ICON_SPRITE: Record<string, [string, number, number]> = ${JSON.stringify(map, null, 0)};\n`;
-fs.writeFileSync(path.join(webRoot, "src", "lib", "icon-map.ts"), mapTs);
-console.log(`sprites: ${files} files, cells: ${Object.keys(map).length}, uncovered assets: 0`);
+outputs.push([path.join(webRoot, "src", "lib", "icon-map.ts"), mapTs]);
+
+let pubStat = null;
+try { pubStat = fs.lstatSync(pub); } catch { /* created below */ }
+if (pubStat && !pubStat.isDirectory()) fail("icons-vec is not a directory");
+const wanted = new Set(outputs.map(([p]) => path.basename(p)));
+const stale = [];
+if (pubStat) {
+  for (const name of fs.readdirSync(pub)) {
+    if (!/^sprite-[a-z0-9-]+\.svg$/.test(name) || wanted.has(name)) continue;
+    if (!fs.lstatSync(path.join(pub, name)).isFile()) fail(`stale sprite is not a regular file: ${name}`);
+    stale.push(path.join(pub, name));
+  }
+}
+for (const [target] of outputs) {
+  let st = null;
+  try { st = fs.lstatSync(target); } catch { /* new file */ }
+  if (st && !st.isFile()) fail(`output is not a regular file: ${path.basename(target)}`);
+}
+if (!pubStat) fs.mkdirSync(pub, { recursive: true });
+for (const [target, content] of outputs) {
+  const tmp = `${target}.tmp`;
+  try {
+    fs.writeFileSync(tmp, content);
+    fs.renameSync(tmp, target);
+  } catch {
+    try { fs.unlinkSync(tmp); } catch { /* already gone */ }
+    fail(`could not write ${path.basename(target)}`);
+  }
+}
+for (const p of stale) fs.unlinkSync(p);
+console.log(`sprites: ${outputs.length - 1} files, cells: ${Object.keys(map).length}, uncovered assets: 0`);

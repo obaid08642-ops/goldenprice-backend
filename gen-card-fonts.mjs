@@ -18,9 +18,25 @@ import fs from "fs";
 import path from "path";
 import { execFileSync } from "child_process";
 
-const [webRoot, outDir] = process.argv.slice(2);
-if (!webRoot || !outDir) { console.error("usage: node gen-card-fonts.mjs <webRoot> <outDir>"); process.exit(1); }
-fs.mkdirSync(outDir, { recursive: true });
+const args = process.argv.slice(2);
+let stageDir = null;
+function fail(msg) {
+  if (stageDir) { try { fs.rmSync(stageDir, { recursive: true, force: true }); } catch { /* best effort */ } }
+  console.error(`gen-card-fonts: FAIL ${msg}`);
+  process.exit(1);
+}
+if (args.length !== 2) fail("usage: node gen-card-fonts.mjs <webRoot> <outDir>");
+const [webRoot, outDir] = args;
+// Validate both roots before creating or writing anything: a mistyped
+// webRoot used to subset fonts from COMMON alone and overwrite good .b64
+// files with glyph-poor ones, exit 0.
+for (const [label, dir] of [["webRoot", webRoot], ["outDir", outDir]]) {
+  let st = null;
+  try { st = fs.lstatSync(dir); } catch { /* outDir may not exist yet */ }
+  if (label === "webRoot" && !st) fail(`webRoot ${dir} does not exist`);
+  if (st && (st.isSymbolicLink() || !st.isDirectory())) fail(`${label} ${dir} is not a real directory`);
+}
+try { fs.mkdirSync(outDir, { recursive: true }); } catch (e) { fail(`cannot create outDir ${outDir}: ${e.code || e.message}`); }
 
 const NOTO = "/usr/share/fonts/truetype/noto";
 const CJK = "/usr/share/fonts/opentype/noto";
@@ -84,16 +100,33 @@ const CC = ["EG","SA","AE","KW","QA","BH","OM","JO","LB","IQ","LY","TN","DZ","MA
 // families most of all.
 const CARD_UI_KEYS = /^(per|col_24h|col_gram|col_ounce|nw_brief_h|brief_movers|today|share_btn|u_.+|card_.+)$/;
 function dictStrings(dict, acc) {
-  for (const v of Object.values(dict.assets || {})) if (typeof v === "string") for (const ch of v) acc.add(ch);
-  for (const [k, v] of Object.entries(dict.ui || {})) if (CARD_UI_KEYS.test(k) && typeof v === "string") for (const ch of v) acc.add(ch);
+  for (const v of Object.values(dict.assets || {})) for (const ch of v) acc.add(ch);
+  for (const [k, v] of Object.entries(dict.ui || {})) if (CARD_UI_KEYS.test(k)) for (const ch of v) acc.add(ch);
   return acc;
 }
+// A missing or unparsable dictionary used to be skipped silently, so the
+// family's subset shipped without that language's glyphs (tofu on cards)
+// and the run still exited 0. Every LANG_FONT language must load, with the
+// assets/ui shape the charset builder reads, or nothing is written.
 function loadDict(code) {
   for (const dir of ["lang", "lang-world"]) {
     const p = path.join(webRoot, "src/i18n", dir, `${code}.json`);
-    if (fs.existsSync(p)) { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; } }
+    let st = null;
+    try { st = fs.lstatSync(p); } catch { continue; }
+    if (st.isSymbolicLink() || !st.isFile()) fail(`dictionary ${p} is not a regular file`);
+    if (st.size > 8 * 1024 * 1024) fail(`dictionary ${p} is ${st.size} bytes (cap 8MiB)`);
+    let dict;
+    try { dict = JSON.parse(fs.readFileSync(p, "utf8")); } catch { fail(`dictionary ${p} is not valid JSON`); }
+    if (!dict || typeof dict !== "object" || Array.isArray(dict)) fail(`dictionary ${p} is not an object`);
+    for (const sec of ["assets", "ui"]) {
+      const v = dict[sec];
+      if (v === undefined) continue;
+      if (!v || typeof v !== "object" || Array.isArray(v)) fail(`dictionary ${p}: ${sec} is not an object`);
+      for (const [k, val] of Object.entries(v)) if (typeof val !== "string") fail(`dictionary ${p}: ${sec}.${k} is not a string`);
+    }
+    return dict;
   }
-  return null;
+  fail(`no dictionary for language ${code} under ${webRoot}/src/i18n/{lang,lang-world}`);
 }
 
 const COMMON = new Set();
@@ -108,13 +141,29 @@ for (let cp = 0x6f0; cp <= 0x6f9; cp++) COMMON.add(String.fromCodePoint(cp)); //
 const famLangs = {};
 for (const [code, [bcp, fam]] of Object.entries(LANG_FONT)) (famLangs[fam] ||= []).push([code, bcp]);
 
+// Preflight every source font before generating anything: a missing Noto
+// file used to abort mid-loop after earlier families were already
+// overwritten, leaving a mixed-generation .b64 set.
+for (const [fam, srcs] of Object.entries(FAMILY_SRC)) {
+  for (const src of srcs) {
+    const srcPath = Array.isArray(src) ? src[0] : src;
+    let st = null;
+    try { st = fs.lstatSync(srcPath); } catch { /* reported below */ }
+    if (!st || st.isSymbolicLink() || !st.isFile()) fail(`source font for ${fam} missing or not a regular file: ${srcPath}`);
+  }
+}
+
+// Generate the whole set into a staging dir inside outDir and publish by
+// rename only when every family succeeded: any failure leaves the previous
+// .ttf/.b64 set byte-identical and no .charset-*.txt behind.
+stageDir = fs.mkdtempSync(path.join(outDir, ".gen-card-fonts-"));
 const out = {};
 const report = [];
+try {
 for (const [fam, langs] of Object.entries(famLangs)) {
   const chars = new Set(COMMON);
   for (const [code, bcp] of langs) {
-    const d = loadDict(code);
-    if (d) dictStrings(d, chars);
+    dictStrings(loadDict(code), chars);
     try {
       const dn = new Intl.DisplayNames([bcp], { type: "region" });
       for (const cc of CC) { const n = dn.of(cc); if (n) for (const ch of n) chars.add(ch); }
@@ -128,25 +177,55 @@ for (const [fam, langs] of Object.entries(famLangs)) {
     if (fam.startsWith("cjk")) for (let cp = 0x3000; cp <= 0x303f; cp++) chars.add(String.fromCodePoint(cp));
     if (fam.startsWith("cjk")) for (let cp = 0xff01; cp <= 0xff5e; cp++) chars.add(String.fromCodePoint(cp));
   }
-  const textFile = path.join(outDir, `.charset-${fam}.txt`);
+  if (chars.size > 200000) fail(`charset for ${fam} is ${chars.size} chars (cap 200000)`);
+  const textFile = path.join(stageDir, `.charset-${fam}.txt`);
   fs.writeFileSync(textFile, [...chars].join(""));
   out[fam] = {};
   for (const [wi, w] of [400, 700].entries()) {
     const src = FAMILY_SRC[fam][wi];
     const [srcPath, face] = Array.isArray(src) ? src : [src, null];
-    const outFile = path.join(outDir, `${fam}-${w}.ttf`);
-    const args = ["-m", "fontTools.subset", srcPath, `--text-file=${textFile}`, `--output-file=${outFile}`, "--layout-features=*", "--no-hinting", "--desubroutinize"];
-    if (face != null) args.push(`--font-number=${face}`);
-    execFileSync("python3", args, { stdio: "pipe" });
-    out[fam][w] = fs.readFileSync(outFile).toString("base64");
+    const outFile = path.join(stageDir, `${fam}-${w}.ttf`);
+    const subArgs = ["-m", "fontTools.subset", srcPath, `--text-file=${textFile}`, `--output-file=${outFile}`, "--layout-features=*", "--no-hinting", "--desubroutinize"];
+    if (face != null) subArgs.push(`--font-number=${face}`);
+    try {
+      execFileSync("python3", subArgs, { stdio: "pipe", timeout: 10 * 60 * 1000, maxBuffer: 4 * 1024 * 1024 });
+    } catch (e) {
+      const detail = String(e.stderr || e.message || "").trim().split("\n").slice(-3).join(" | ");
+      fail(`fontTools subset failed for ${fam}-${w}: ${detail}`);
+    }
+    const buf = fs.readFileSync(outFile);
+    // A subset that is empty, oversized or not a TrueType/OpenType font must
+    // never replace the shipped .b64 (cards would fail to load the face).
+    const magic = buf.subarray(0, 4).toString("latin1");
+    if (buf.length < 1024 || buf.length > 16 * 1024 * 1024 || !["\x00\x01\x00\x00", "OTTO", "true", "ttcf"].includes(magic)) {
+      fail(`subset output for ${fam}-${w} is not a plausible font (${buf.length} bytes)`);
+    }
+    out[fam][w] = buf.toString("base64");
     // One .b64 file per family+weight (kept next to card.js in the repo's
     // card-fonts/ dir and read lazily at runtime): each file stays small
     // enough for batched text uploads, unlike a single multi-MB module.
-    fs.writeFileSync(path.join(outDir, `${fam}-${w}.b64`), out[fam][w]);
-    report.push(`${fam}-${w}: ${fs.statSync(outFile).size} bytes, charset ${chars.size}`);
+    fs.writeFileSync(path.join(stageDir, `${fam}-${w}.b64`), out[fam][w]);
+    report.push(`${fam}-${w}: ${buf.length} bytes, charset ${chars.size}`);
   }
   fs.unlinkSync(textFile);
 }
+} catch (e) {
+  fs.rmSync(stageDir, { recursive: true, force: true });
+  throw e;
+}
+// Publish: refuse symlinked targets (rename would replace the link itself,
+// but a planted link signals a tampered outDir), then rename each file.
+for (const name of fs.readdirSync(stageDir)) {
+  const target = path.join(outDir, name);
+  let st = null;
+  try { st = fs.lstatSync(target); } catch { /* new file */ }
+  if (st && (st.isSymbolicLink() || !st.isFile())) {
+    fs.rmSync(stageDir, { recursive: true, force: true });
+    fail(`output target ${target} is not a regular file`);
+  }
+}
+for (const name of fs.readdirSync(stageDir)) fs.renameSync(path.join(stageDir, name), path.join(outDir, name));
+fs.rmdirSync(stageDir);
 
 console.log(report.join("\n"));
 const total = Object.values(out).flatMap((o) => Object.values(o)).reduce((n, s) => n + s.length, 0);
