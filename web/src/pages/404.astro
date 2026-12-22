@@ -46,7 +46,14 @@ const rescue = JSON.stringify({
 });
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="description" content="Page not found. Go to the live gold, silver, metal, crypto and currency prices on Radar Price." /><meta name="robots" content="noindex" /><meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light dark" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="manifest" href="/manifest.webmanifest" />
-<style>
+<style is:global>
+  /* is:global is load-bearing (2026-12-22 world publish failure): a plain
+     <style> here is Astro-scoped, so the built selectors ship as
+     .skip[data-astro-cid-…]{…} and check-a11y's 48px touch-floor pin on
+     the built 404 (.skip/.lg/.nav a/.cta/.links a) cannot match them —
+     all five failed at publish although min-height:48px was present.
+     Global is safe here: this stylesheet is inlined only into 404.html
+     and every class in it exists only on this page. Do not remove. */
   :root{--bg:#faf8f2;--card:#fff;--fg:#1c1a14;--mut:#565040;--line:#e9e2d2;--hd:#141d33;--onhd:#f3e9cf;--acc:#7d621b;--gold:#c9a227}
   @media (prefers-color-scheme:dark){:root{--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--line:#26304a;--hd:#080d1a;--acc:#e9c766}}
   *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
