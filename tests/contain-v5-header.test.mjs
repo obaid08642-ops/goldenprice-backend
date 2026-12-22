@@ -88,4 +88,12 @@ function runContain() {
   assert.equal(ad.style._v.position, "fixed", "flipped overlay not re-pinned");
   console.log("ok seen overlay flip re-pinned");
 }
+// 5) first-party PartnerCard (external CTA link) inserted late: not pinned
+{
+  const { body, fire } = runContain();
+  const card = el("DIV", "partner-card partner-small"); card.parentElement = body;
+  fire([{ type: "childList", addedNodes: [card] }]);
+  assert.notEqual(card.style._v.position, "fixed", "partner-card pinned");
+  console.log("ok partner-card not pinned");
+}
 console.log("contain-v5-header: all pass");

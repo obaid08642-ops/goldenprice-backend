@@ -592,7 +592,7 @@ for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+
     "#wl-tiles,.catsec,.tiles", "__rpClose", '"max-height","40vh"',
     // Overlay v5 2026-12-22: landmarks are ours and refix() must
     // require pinned/seen/creative at top level too (header pin).
-    "/^(HEADER|NAV|FOOTER|MAIN)$/", "geo|appstrip",
+    "/^(HEADER|NAV|FOOTER|MAIN)$/", "geo|appstrip|partner-card",
     "if(!n.__rpPinned&&!n.__rpSeen&&!creative(n))return"])
   if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);
 if (/top>window\.innerHeight\)/.test(ads))
