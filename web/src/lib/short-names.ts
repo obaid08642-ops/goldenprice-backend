@@ -371,32 +371,55 @@ const PAREN_STRIP_OFF_CURRENCIES: Record<string, readonly string[]> = {
 };
 
 const stripTrailingParen = (name: string): string => {
-  // ASCII and fullwidth （） glosses alike (CLDR uses fullwidth in zh/zh-tw);
-  // the load-bearing fullwidth cases are excluded above, never stripped.
-  const s = name.replace(/\s*(?:\([^()]*\)|（[^（）]*）)\s*$/, "").trim();
+  // ASCII and fullwidth （） glosses alike (CLDR uses fullwidth in zh/zh-tw),
+  // including one nested pair; the load-bearing cases are excluded above,
+  // never stripped.
+  const s = name.replace(/\s*(?:\((?:[^()]|\([^()]*\))*\)|（(?:[^（）]|（[^（）]*）)*）)\s*$/, "").trim();
   return s.length > 0 ? s : name;
 };
+
+// Own-property reads only: the maps above are plain objects, so a raw
+// prototype key ("__proto__" code with a "constructor"/"toString" lang)
+// would inherit Object.prototype members and return a function as the
+// displayed name. A non-string code degrades to its string form (or ""
+// for null/undefined) so the declared string return always holds.
+const ownOf = (map: Record<string, unknown>, key: string): unknown =>
+  Object.hasOwn(map, key) ? map[key] : undefined;
+const shortOf = (map: Record<string, Partial<Record<Lang, string>>>, code: string, lang: Lang): string | undefined => {
+  const entry = ownOf(map, code);
+  if (!entry || typeof entry !== "object") return undefined;
+  const v = ownOf(entry as Record<string, unknown>, lang);
+  return typeof v === "string" && v ? v : undefined;
+};
+const parenStripOff = (map: Record<string, readonly string[]>, code: string, lang: Lang): boolean => {
+  const list = ownOf(map, code);
+  return Array.isArray(list) && list.includes(lang);
+};
+const codeOf = (code: string): string =>
+  typeof code === "string" ? code : code == null ? "" : String(code);
 
 /** Currency name for the header country switcher ONLY: short-name override
  * when one is registered, else the Intl name with a trailing parenthetical
  * gloss stripped (unless excluded above), else the full Intl name. */
 export const switcherCurrencyName = (lang: Lang, cur: string): string => {
-  const short = SHORT_CURRENCY_NAMES[cur]?.[lang];
+  const code = codeOf(cur);
+  const short = shortOf(SHORT_CURRENCY_NAMES, code, lang);
   if (short) return short;
   try {
-    const n = currencyName(lang, cur);
-    return PAREN_STRIP_OFF_CURRENCIES[cur]?.includes(lang) ? n : stripTrailingParen(n);
-  } catch { return cur; }
+    const n = currencyName(lang, code);
+    return parenStripOff(PAREN_STRIP_OFF_CURRENCIES, code, lang) ? n : stripTrailingParen(n);
+  } catch { return code; }
 };
 
 /** Country name for the header country switcher ONLY: short-name override
  * when one is registered, else the Intl name with a trailing parenthetical
  * gloss stripped (unless excluded above), else the full Intl name. */
 export const switcherCountryName = (lang: Lang, code: string): string => {
-  const short = SHORT_COUNTRY_NAMES[code]?.[lang];
+  const cc = codeOf(code);
+  const short = shortOf(SHORT_COUNTRY_NAMES, cc, lang);
   if (short) return short;
   try {
-    const n = countryName(lang, code);
-    return PAREN_STRIP_OFF_COUNTRIES[code]?.includes(lang) ? n : stripTrailingParen(n);
-  } catch { return code; }
+    const n = countryName(lang, cc);
+    return parenStripOff(PAREN_STRIP_OFF_COUNTRIES, cc, lang) ? n : stripTrailingParen(n);
+  } catch { return cc; }
 };

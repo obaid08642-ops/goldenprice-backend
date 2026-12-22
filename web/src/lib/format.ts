@@ -17,14 +17,28 @@ const nf = (lang: Lang, d: number) => {
   if (!f) { f = new Intl.NumberFormat(loc(lang), { minimumFractionDigits: d, maximumFractionDigits: d }); nfCache.set(k, f); }
   return f;
 };
+// A corrupt digits argument (NaN/Infinity/negative/>100) made
+// Intl.NumberFormat throw RangeError — one bad call would fail the whole
+// static build. Non-finite falls back to adaptive precision; finite is
+// floored and clamped to Intl's 0..20 range. Normal callers (0/1/6) are
+// untouched.
+const digitsOf = (v: number, digits?: number) =>
+  digits == null || !Number.isFinite(digits) ? digitsFor(Math.abs(v)) : Math.min(20, Math.max(0, Math.floor(digits)));
 export function fmt(lang: Lang, v: number | null | undefined, digits?: number): string {
   if (v == null || !Number.isFinite(v)) return "—";
-  const d = digits ?? digitsFor(Math.abs(v));
-  return nf(lang, d).format(v);
+  const d = digitsOf(v, digits);
+  // A real value below half of the last shown decimal would render as
+  // (signed) zero — the same reads-as-zero defect digitsFor exists to
+  // avoid, past its 10-decimal cap. Bound it honestly instead.
+  if (v !== 0 && Math.abs(v) < 0.5 * 10 ** -d) return `${v > 0 ? "<" : ">-"}${nf(lang, d).format(10 ** -d)}`;
+  return nf(lang, d).format(v === 0 ? 0 : v); // -0 must not render "-0.0000"
 }
 export function pct(lang: Lang, v: number | null | undefined): string {
   if (v == null || !Number.isFinite(v)) return "—"; // 0139: NaN/Infinity rendered "NaN%"/"∞%" — fmt() already guarded, pct() did not
-  return `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf(lang, 2).format(Math.abs(v))}%`;
+  // A change that rounds to 0.00% carries no sign: "+0.00%"/"−0.00%"
+  // claims a direction the displayed figure does not have.
+  const sign = Math.abs(v) < 0.005 ? "" : v > 0 ? "+" : "−";
+  return `${sign}${nf(lang, 2).format(Math.abs(v))}%`;
 }
 // 0139: DisplayNames.of() THROWS RangeError on a structurally invalid code
 // (it only returns undefined for well-formed-but-unknown ones), so the
@@ -68,10 +82,14 @@ const CUR_NAME_LOCAL: Record<string, Record<string, string>> = {
   },
 };
 export const currencyName = (lang: Lang, cur: string) => {
-  const local = CUR_NAME_LOCAL[lang]?.[cur];
+  // Own-property only: a feed code like "constructor"/"toString" must
+  // fall back to the raw code, not return the inherited Object member
+  // (a function) as the currency's name.
+  const local = Object.hasOwn(CUR_NAME_LOCAL, lang) && Object.hasOwn(CUR_NAME_LOCAL[lang], cur)
+    ? CUR_NAME_LOCAL[lang][cur] : undefined;
   if (local) return local;
   const name = displayName(lang, "currency", cur);
-  return name === cur ? (CUR_NAME_EN[cur] ?? name) : name;
+  return name === cur ? (Object.hasOwn(CUR_NAME_EN, cur) ? CUR_NAME_EN[cur] : name) : name;
 };
 // Defunct currencies the feed still carries (audit 2026-12-17): HRK was
 // replaced by the euro in Croatia (2023), SLL by SLE in Sierra Leone
