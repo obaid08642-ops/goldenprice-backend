@@ -122,6 +122,28 @@ if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR 
   if (n !== 2 || !base.includes("M318.7 268.7"))
     { console.error(`APPLE MARK regressed: ${n} canonical glyphs, want 2`); fail++; }
 }
+// Owner device check 2026-12-22, three defects pinned:
+// (1) .geo fixed overlay covered search/chart -> in-flow static only,
+//     never fixed/absolute/top/z-index (one show shift accepted over a
+//     permanent reserved empty band; see global.css comment).
+// (2) hero prices inherited colour (dark-on-dark in silver/bitcoin)
+//     -> explicit color:var(--fg) on every main price class.
+// (3) /<lang>/<cc>/currencies/ 404ed (real pages: /<lang>/currencies/
+//     and /<lang>/<cc>/rates/) -> hand-authored 301 in _redirects,
+//     kept verbatim by world-redirects like the markets rule.
+{
+  const css = read("styles/global.css");
+  const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
+  if (!geoRule.includes("position:static") || /position:(fixed|absolute)|top:|z-index:/.test(geoRule))
+    { console.error("GEO OVERLAY .geo must be position:static in-flow, never covering content"); fail++; }
+  for (const sel of [".p{color:var(--fg);", ".p2{color:var(--fg);", ".big{color:var(--fg);"])
+    if (!css.includes(sel)) { console.error(`PRICE COLOUR ${sel} lost explicit color:var(--fg)`); fail++; }
+  if (!/\.fs-price\{[^}]*color:var\(--fg\)/.test(css))
+    { console.error("PRICE COLOUR .fs-price lost explicit color:var(--fg)"); fail++; }
+  const redir = readFileSync(new URL("../public/_redirects", import.meta.url), "utf8");
+  if (!redir.split(/\r?\n/).includes("/:lang/:cc/currencies/ /:lang/:cc/rates/ 301"))
+    { console.error("CURRENCIES 301 /:lang/:cc/currencies/ -> /:lang/:cc/rates/ missing in _redirects"); fail++; }
+}
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
 console.log("check-space-layout OK");
 

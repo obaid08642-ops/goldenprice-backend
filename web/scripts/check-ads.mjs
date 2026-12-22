@@ -747,8 +747,9 @@ if (css.includes("@media(max-width:380px)"))
 // controllerchange one-time reload, so a long-lived tab cannot keep an
 // old worker; (c) HTML must not carry stale-while-revalidate (browser
 // served stale page + old loader instantly, refreshed in background);
-// (d) .geo anchors below the header (76px desktop / 136px mobile),
-// never top:8px over it.
+// (d) .geo is in-flow static (owner device check 2026-12-22): the
+// fixed overlay covered search/chart even anchored below the header
+// (#753), so it must never be fixed/absolute or carry top/z-index.
 {
   const swV = /const V = "pr-v(\d+)"/.exec(swText);
   if (!swV || Number(swV[1]) < 7) bad("sw.js cache version below pr-v7 (old NAV HTML/loader not purged)");
@@ -759,12 +760,11 @@ if (css.includes("@media(max-width:380px)"))
   for (const line of headers.split("\n"))
     if (line.includes("Cache-Control") && line.includes("s-maxage=900") && line.includes("stale-while-revalidate"))
       bad("HTML Cache-Control regained stale-while-revalidate (browser serves stale loader)");
-  if (!css.includes(".geo{") || !css.includes("top:calc(76px + env(safe-area-inset-top))"))
-    bad(".geo no longer anchors below the desktop header (76px)");
-  if (!css.includes("@media(max-width:900px){.geo{top:calc(136px + env(safe-area-inset-top))}}"))
-    bad(".geo no longer anchors below the mobile two-row header (136px)");
-  if (/\.geo\{[^}]*top:calc\(8px/.test(css))
-    bad(".geo back at top:8px covering the header");
+  const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
+  if (!geoRule.includes("position:static"))
+    bad(".geo is not position:static in-flow (fixed overlay covered search/chart on device)");
+  if (/position:(fixed|absolute)|top:|z-index:/.test(geoRule))
+    bad(".geo regained overlay geometry (fixed/absolute/top/z-index) covering page content");
 }
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
