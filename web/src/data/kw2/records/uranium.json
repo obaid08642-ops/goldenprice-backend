@@ -20323,5 +20323,10 @@
   "gap_wired": {},
   "gap_kept": 92,
   "denied_restored": 0
- }
+ },
+ "phase3b": [
+  {"lang": "en", "form": "Spot Uranium Price by Weight", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://metalscost.com/uranium-spot-price"},
+  {"lang": "en", "form": "Uranium spot price history", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.yellowcakeanalytics.com/spot-price"},
+  {"lang": "zh", "form": "铀现货价格", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.xueqiu.com/6667285555/421354285"}
+ ]
 }
