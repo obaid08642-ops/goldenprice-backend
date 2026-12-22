@@ -44,6 +44,7 @@ export const staleWindowMs = (entry) => (/pinksheet|monthly/i.test(entry?.src ||
 // scrape 5 min, industrial scrape 3 h, metals.dev 8 h, FX basket 1–2 h,
 // Pink Sheet monthly). `null` where no cadence is promised (manual entry).
 export function updateIntervalSec(c, src = "") {
+  src = String(src || ""); // a non-string src from a poisoned entry crashed priceModel
   if (!c) return null;
   if (c.monthly || /pinksheet/i.test(src)) return 30 * 24 * 3600;
   if (src.startsWith("binancews")) return 60;
@@ -59,15 +60,30 @@ export function updateIntervalSec(c, src = "") {
 // NEVER classified real-time/near-real-time when it is stale, monthly,
 // manual or carried over from recorded history — the previous UI labelled
 // every price "live", which is the defect this taxonomy exists to fix.
+// A price is a positive finite number (a numeric string from a JSON
+// round-trip is tolerated). Number() coercion alone classified true,
+// "" and [] as a live price of 1/0, and negative/zero prices as
+// near-real-time — a poisoned cache/DB row must read "unavailable",
+// never live. (validatePrice's write gate is a separate lane.)
+const validPrice = (p) =>
+  (typeof p === "number" || (typeof p === "string" && p.trim() !== "")) &&
+  Number.isFinite(Number(p)) && Number(p) > 0;
+// A receipt stamp in the future (beyond the 5-minute clock-skew
+// allowance validTimestamp grants) is poisoned, not fresh: it read
+// "real-time" and stale:false forever, since now - t stayed negative.
+const validStamp = (t, now) =>
+  (typeof t === "number" || (typeof t === "string" && t.trim() !== "")) &&
+  Number.isFinite(Number(t)) && Number(t) > 0 && Number(t) <= now + 5 * 60 * 1000;
+
 export function classifyStatus(entry, c, now = Date.now()) {
-  if (!entry || entry.price == null || !Number.isFinite(Number(entry.price))) return "unavailable";
+  if (!entry || !validPrice(entry.price)) return "unavailable";
   const src = String(entry.src || "");
   if (c?.monthly || /pinksheet|monthly/i.test(src)) return "periodic";
   if (src === "manual") return "indicative";
   if (src.startsWith("history")) return "delayed";
   if (src.startsWith("rates-cross")) return "derived";
   if (src.startsWith("estimate")) return "estimated";
-  if (!entry.t || now - entry.t > staleWindowMs(entry)) return "delayed";
+  if (!validStamp(entry.t, now) || now - Number(entry.t) > staleWindowMs(entry)) return "delayed";
   if (src.startsWith("binancews")) return "real-time";
   return "near-real-time";
 }
@@ -126,7 +142,7 @@ export function priceModel(sym, entry, now = Date.now()) {
     dataStatus: status,
     delayStatus: delayStatus(status),
     exchangeStatus: exchangeStatus(entry, c, now),
-    stale: entry?.t ? now - entry.t > staleWindowMs(entry) : true,
+    stale: !validStamp(entry?.t, now) || now - Number(entry.t) > staleWindowMs(entry),
   };
 }
 

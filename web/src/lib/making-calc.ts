@@ -20,6 +20,12 @@
 export interface MakingRange { min: number; max: number; unit: "per_gram" | "per_tola" | "pct" }
 
 const pos = (v: number): number => (Number.isFinite(v) && v > 0 ? v : 0);
+// 121: finite-but-absurd inputs (a huge typed weight, a corrupt
+// factor/fx/board figure) overflowed products to Infinity, which
+// rendered as a price/total. A non-finite result is unavailable:
+// null where the API has null, else this module's pos()->0.
+const fin = (v: number): number => (Number.isFinite(v) ? v : 0);
+const finOrNull = (v: number): number | null => (Number.isFinite(v) ? v : null);
 // 0435: a bar premium / factor % is SIGNED data, not a price: check-retail
 // deliberately allows barPremiumPct down to -2 (a large bar can trade below
 // melt; only a sub-gram bar below 0 is implausible), and renderBars prints
@@ -46,9 +52,9 @@ export function estimateGram(o: {
 }): number {
   const spot = pos(o.spotGram), f = signedPct(o.factorPct) / 100;
   const withFactor = spot * (1 + f);
-  if (!o.applyVat || o.vatPct == null || !(o.vatPct > 0) || !Number.isFinite(o.vatPct)) return withFactor;
+  if (!o.applyVat || o.vatPct == null || !(o.vatPct > 0) || !Number.isFinite(o.vatPct)) return fin(withFactor);
   const v = o.vatPct / 100;
-  return o.vatOnMakingOnly ? withFactor + spot * f * v : withFactor * (1 + v);
+  return fin(o.vatOnMakingOnly ? withFactor + spot * f * v : withFactor * (1 + v));
 }
 
 /** Bar buy/sell pair from the melt value (pure metal content at the global
@@ -64,8 +70,8 @@ export function barBuySell(o: {
   const melt = pos(o.melt);
   const bb = o.buybackDiscountPct;
   return {
-    buy: melt * (1 + signedPct(o.premiumPct) / 100),
-    sell: bb != null ? melt * (1 - Math.min(100, pos(bb)) / 100) : melt,
+    buy: fin(melt * (1 + signedPct(o.premiumPct) / 100)),
+    sell: bb != null ? fin(melt * (1 - Math.min(100, pos(bb)) / 100)) : melt,
     sellIsMelt: bb == null,
   };
 }
@@ -88,7 +94,8 @@ export function boardKaratEstimate(
     .sort((a, b) => b.ak - a.ak);
   const anchor = anchors.find(({ ak }) => ak === 24) ?? anchors[0];
   if (!anchor || anchor.ak === k) return null;
-  return { value: anchor.v * (k / anchor.ak), anchorK: anchor.ak };
+  const value = finOrNull(anchor.v * (k / anchor.ak));
+  return value == null ? null : { value, anchorK: anchor.ak };
 }
 
 export interface LocalGramRow {
@@ -135,9 +142,9 @@ export function localGramRows(o: {
       boardEstAnchor: derived?.anchorK ?? null,
       spot,
       estimate: o.factorPct != null
-        ? estimateGram({ spotGram: spot, factorPct: o.factorPct, vatPct: o.vatPct, vatOnMakingOnly: o.vatOnMakingOnly, applyVat: o.factorApplyVat })
+        ? finOrNull(estimateGram({ spotGram: spot, factorPct: o.factorPct, vatPct: o.vatPct, vatOnMakingOnly: o.vatOnMakingOnly, applyVat: o.factorApplyVat }) || (spot > 0 && signedPct(o.factorPct) > -100 ? NaN : 0))
         : null,
-      used: o.usedDiscPct != null ? spot * (1 - Math.min(100, pos(o.usedDiscPct)) / 100) : null,
+      used: o.usedDiscPct != null ? finOrNull(spot * (1 - Math.min(100, pos(o.usedDiscPct)) / 100)) : null,
     };
   });
 }
@@ -157,11 +164,14 @@ export function makingBoundsPerGram(
   if (!range || !Number.isFinite(range.min) || !Number.isFinite(range.max) || !(range.max >= range.min) || !(range.min >= 0)) return null;
   if (range.unit === "pct") {
     const g = pos(gramPrice);
-    return g > 0 ? { min: (g * range.min) / 100, max: (g * range.max) / 100 } : null;
+    if (!(g > 0)) return null;
+    const mn = finOrNull((g * range.min) / 100), mx = finOrNull((g * range.max) / 100);
+    return mn == null || mx == null ? null : { min: mn, max: mx };
   }
   if (typeof fx !== "number" || !Number.isFinite(fx) || !(fx > 0)) return null;
   const per = range.unit === "per_tola" ? 11.6638 : 1;
-  return { min: (range.min / per) * fx, max: (range.max / per) * fx };
+  const mn = finOrNull((range.min / per) * fx), mx = finOrNull((range.max / per) * fx);
+  return mn == null || mx == null ? null : { min: mn, max: mx };
 }
 
 /** Calculator default making charge per gram: midpoint of the evidenced
@@ -171,8 +181,8 @@ export function defaultMakingPerGram(o: {
   range?: MakingRange | null; gramPrice: number; fx?: number; factorPct?: number | null;
 }): number {
   const b = makingBoundsPerGram(o.range, o.gramPrice, o.fx); // 0900: no ?? 1 parity
-  if (b) return (b.min + b.max) / 2;
-  if (o.factorPct != null && o.factorPct > 0) return (pos(o.gramPrice) * pos(o.factorPct)) / 100;
+  if (b) return fin(b.min + (b.max - b.min) / 2); // midpoint without overflow
+  if (o.factorPct != null && o.factorPct > 0) return fin((pos(o.gramPrice) * pos(o.factorPct)) / 100);
   return 0;
 }
 
@@ -188,10 +198,10 @@ export function calcMaking(o: {
   vatPct?: number | null; vatOnMakingOnly?: boolean; vatOn?: boolean;
 }): MakingBreakdown {
   const w = pos(o.weightG);
-  const metal = w * pos(o.gramPrice);
-  const making = w * pos(o.makingPerGram);
+  const metal = fin(w * pos(o.gramPrice));
+  const making = fin(w * pos(o.makingPerGram));
   const vat = o.vatOn && o.vatPct != null && o.vatPct > 0 && Number.isFinite(o.vatPct)
-    ? (o.vatOnMakingOnly ? making : metal + making) * (o.vatPct / 100)
+    ? fin((o.vatOnMakingOnly ? making : metal + making) * (o.vatPct / 100))
     : 0;
-  return { metal, making, vat, total: metal + making + vat };
+  return { metal, making, vat, total: fin(metal + making + vat) };
 }

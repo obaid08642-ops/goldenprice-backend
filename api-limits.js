@@ -5,14 +5,32 @@
 // clients.js owns the per-key/per-IP state and persistence (db.js api_hits).
 import zlib from "node:zlib";
 
+// Numeric fail-closed rule (package 118): every count/cost/cap below is
+// only meaningful as a finite non-negative number. A NaN cost or counter
+// used to make every ">" comparison in checkCaps false, so a poisoned
+// value silently opened the quota; a negative cost subtracted from the
+// counters. Invalid input now rejects / is dropped, never passes.
+const isCount = (v) => Number.isFinite(v) && v >= 0;
+const windowOf = (windowMs) => (Number.isFinite(windowMs) && windowMs > 0 ? windowMs : 60000);
+const nowOf = (now) => (Number.isFinite(now) ? now : Date.now());
+// A timestamp far in the future is poisoned state, not a fresh entry: it
+// used to satisfy now - t < windowMs forever, so pruneWindow retained it
+// (and windowSum charged it) indefinitely. Small clock skew is allowed.
+const MAX_FUTURE_SKEW_MS = 5 * 60 * 1000;
+const entryLive = (e, now, windowMs) =>
+  Array.isArray(e) && Number.isFinite(e[0]) && isCount(e[1]) &&
+  now - e[0] < windowMs && e[0] - now <= MAX_FUTURE_SKEW_MS;
+
 /** Sum of credit costs in a sliding window; entries are [timestampMs, cost]. */
 export function windowSum(entries, now, windowMs = 60000) {
+  const t = nowOf(now), w = windowOf(windowMs);
   let s = 0;
-  for (const [t, c] of entries || []) if (now - t < windowMs) s += c;
+  for (const e of entries || []) if (entryLive(e, t, w)) s += e[1];
   return s;
 }
 export function pruneWindow(entries, now, windowMs = 60000) {
-  return (entries || []).filter(([t]) => now - t < windowMs);
+  const t = nowOf(now), w = windowOf(windowMs);
+  return (entries || []).filter((e) => entryLive(e, t, w));
 }
 
 /**
@@ -26,7 +44,8 @@ export function pruneWindow(entries, now, windowMs = 60000) {
  * Returns the evicted keys (usually []).
  */
 export function boundedSet(map, key, value, maxEntries, onEvict) {
-  const cap = Math.max(1, Math.floor(maxEntries) || 1);
+  // A non-finite cap (Infinity included) must never mean "unbounded".
+  const cap = Number.isFinite(maxEntries) ? Math.max(1, Math.floor(maxEntries)) : 1;
   if (map.has(key)) map.delete(key); // refresh LRU position
   map.set(key, value);
   const evicted = [];
@@ -57,7 +76,19 @@ export function touchEntry(map, key) {
  * a second, aggregate ceiling so one IP cannot multiply a key's burst by
  * rotating keys (cap = max(300, 3x the plan's per-minute credits)).
  */
-export function checkCaps({ limits, cost, minuteUsed, ipMinuteUsed, used }) {
+export function checkCaps({ limits, cost, minuteUsed, ipMinuteUsed, used } = {}) {
+  // Fail closed on any malformed number: NaN comparisons are all false,
+  // so without this gate a poisoned cost/counter/limit passed every cap.
+  // monthly/bandwidthMB keep their documented "0/null = no cap" meaning;
+  // any other malformed value there is a zero cap, not an open one.
+  const optCap = (v) => v == null || v === 0 || (Number.isFinite(v) && v > 0);
+  if (!limits || typeof limits !== "object" ||
+      !isCount(limits.perMin) || !isCount(limits.daily) ||
+      !optCap(limits.monthly) || !optCap(limits.bandwidthMB) ||
+      !isCount(cost) || !isCount(minuteUsed) || !isCount(ipMinuteUsed) ||
+      !used || typeof used !== "object" ||
+      !isCount(used.day) || !isCount(used.month) || !isCount(used.monthBytes))
+    return { ok: false, scope: "invalid", error: "rate limit accounting unavailable" };
   if (minuteUsed + cost > limits.perMin)
     return { ok: false, scope: "minute", error: `rate limit: ${limits.perMin} credits per minute on the ${limits.name} plan (this call costs ${cost})` };
   const ipCap = Math.max(300, limits.perMin * 3);
@@ -177,7 +208,8 @@ export function discardResponseBody(response) {
  * exactly maxBytes still passes, preserving the caller's cap semantics.
  */
 export async function readResponseBodyCapped(response, maxBytes) {
-  const cap = Math.max(0, Math.floor(maxBytes) || 0);
+  // Infinity/NaN cap = retain nothing, never an unbounded read.
+  const cap = Number.isFinite(maxBytes) ? Math.max(0, Math.floor(maxBytes)) : 0;
   const body = response?.body;
   if (!body) return Buffer.alloc(0);
   const chunks = [];

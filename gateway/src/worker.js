@@ -18,7 +18,7 @@
 // record, plan, expiry and scope before any snapshot/cache lookup.
 import { KEY_RE, keyIdFor, signInternal, inScope, recordUsable } from "./auth.js";
 import { emptyState, seed, check, beginFlush, completeFlush, validInflight } from "./ratelimit.js";
-import { overviewFor, priceFor, symbolsFor, etagFor, etagMatches } from "./snapshot.js";
+import { overviewFor, priceFor, symbolsFor, etagFor, etagMatches, catalogEntry } from "./snapshot.js";
 import { diffKeys } from "./sync.js";
 
 const json = (obj, status = 200, extra = {}) =>
@@ -327,7 +327,7 @@ export default {
       if (path === "/v1/overview") bodyObj = overviewFor(snap.data, rec);
       else if (path === "/v1/symbols") bodyObj = symbolsFor(snap.data, rec);
       else if (plainPrice) {
-        const cat = snap.data.catalogBySym?.[sym];
+        const cat = catalogEntry(snap.data, sym);
         if (cat && !inScope(rec.scopes, cat))
           return json({ error: "symbol not included in your key scope" }, 403, rateHeaders);
         const p = priceFor(snap.data, sym);
@@ -359,7 +359,7 @@ export default {
       let snap;
       try { snap = await getSnapshot(env, Number(env.SNAPSHOT_TTL_SEC || 60) * 1000); }
       catch { return json({ error: "snapshot unavailable" }, 503, rateHeaders); }
-      const cat = snap.data.catalogBySym?.[sym];
+      const cat = catalogEntry(snap.data, sym);
       if (!cat) return json({ error: "unknown symbol" }, 404, rateHeaders);
       if (!inScope(rec.scopes, cat))
         return json({ error: "symbol not included in your key scope" }, 403, rateHeaders);
