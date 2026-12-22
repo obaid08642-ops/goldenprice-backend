@@ -12086,34 +12086,157 @@
   "denied_restored": 0
  },
  "phase3": [
-  {"lang": "bn", "form": "USD/EGP হার বাড়ছে না কমছে?", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://bn.exchangerates.me/usd/egp"},
-  {"lang": "bn", "form": "আজ USD/EGP হারের মান কত?", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://bn.exchangerates.me/usd/egp"},
-  {"lang": "bn", "form": "মার্কিন ডলার থেকে মিশরীয় পাউন্ড বিনিময় হারের চার্ট", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://bn.exchangerates.me/usd/egp"},
-  {"lang": "fa", "form": "نمای کلی نرخ ارز USD/EGP", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://fa.exchangerates.me/usd/egp"},
-  {"lang": "fr", "form": "Taux de change USD vers EGP aujourd'hui", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://grey.co/convert/fr/usd-to-egp"},
-  {"lang": "hi", "form": "आज यूएस डॉलर से मिस्र पाउंड की विनिमय दर क्या है?", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://hi.fx-rate.org/usd/egp/12500"},
-  {"lang": "it", "form": "Tasso di cambio USD / EGP - Dollaro statunitense/Sterlina egiziana", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://currencylive.com/it/exchange-rate/49-usd-to-egp-exchange-rate-today/"},
-  {"lang": "ms", "form": "Adakah kadar USD/EGP naik atau turun?", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://ms.exchangerates.me/usd/egp"},
-  {"lang": "ms", "form": "Apakah kadar USD/EGP hari ini?", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://ms.exchangerates.me/usd/egp"},
-  {"lang": "nl", "form": "Wisselkoersen voor USD naar EGP vandaag", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://wise.com/nl/currency-converter/usd-to-egp-rate?amount=195"},
-  {"lang": "pt", "form": "Tabela de valores de taxas de câmbio de USD para EGP hoje", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://wise.com/br/currency-converter/usd-to-egp-rate"},
-  {"lang": "th", "form": "1 USD เท่ากับกี่ EGP วันนี้?", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://ballpure.com/forex/th/pair/usd-to-egp"},
-  {"lang": "ur", "form": "USD/EGP شرح مبادلہ کا جائزہ", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://ur.exchangerates.me/usd/egp"},
-  {"lang": "ur", "form": "آج USD/EGP کی شرح کیا ہے؟", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://ur.exchangerates.me/usd/egp"},
-  {"lang": "vi", "form": "Đổi tiền USD/EGP", "intent": "converter-calculator", "anchor": "rates-converter", "strength": "weak", "citation": "https://wise.com/vn/currency-converter/usd-to-egp-rate?amount=190"}
+  {
+   "lang": "bn",
+   "form": "USD/EGP হার বাড়ছে না কমছে?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://bn.exchangerates.me/usd/egp"
+  },
+  {
+   "lang": "bn",
+   "form": "আজ USD/EGP হারের মান কত?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://bn.exchangerates.me/usd/egp"
+  },
+  {
+   "lang": "bn",
+   "form": "মার্কিন ডলার থেকে মিশরীয় পাউন্ড বিনিময় হারের চার্ট",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "citation": "https://bn.exchangerates.me/usd/egp"
+  },
+  {
+   "lang": "fa",
+   "form": "نمای کلی نرخ ارز USD/EGP",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://fa.exchangerates.me/usd/egp"
+  },
+  {
+   "lang": "fr",
+   "form": "Taux de change USD vers EGP aujourd'hui",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://grey.co/convert/fr/usd-to-egp"
+  },
+  {
+   "lang": "hi",
+   "form": "आज यूएस डॉलर से मिस्र पाउंड की विनिमय दर क्या है?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://hi.fx-rate.org/usd/egp/12500"
+  },
+  {
+   "lang": "it",
+   "form": "Tasso di cambio USD / EGP - Dollaro statunitense/Sterlina egiziana",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://currencylive.com/it/exchange-rate/49-usd-to-egp-exchange-rate-today/"
+  },
+  {
+   "lang": "ms",
+   "form": "Adakah kadar USD/EGP naik atau turun?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://ms.exchangerates.me/usd/egp"
+  },
+  {
+   "lang": "ms",
+   "form": "Apakah kadar USD/EGP hari ini?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://ms.exchangerates.me/usd/egp"
+  },
+  {
+   "lang": "nl",
+   "form": "Wisselkoersen voor USD naar EGP vandaag",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://wise.com/nl/currency-converter/usd-to-egp-rate?amount=195"
+  },
+  {
+   "lang": "pt",
+   "form": "Tabela de valores de taxas de câmbio de USD para EGP hoje",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://wise.com/br/currency-converter/usd-to-egp-rate"
+  },
+  {
+   "lang": "th",
+   "form": "1 USD เท่ากับกี่ EGP วันนี้?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://ballpure.com/forex/th/pair/usd-to-egp"
+  },
+  {
+   "lang": "ur",
+   "form": "USD/EGP شرح مبادلہ کا جائزہ",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://ur.exchangerates.me/usd/egp"
+  },
+  {
+   "lang": "ur",
+   "form": "آج USD/EGP کی شرح کیا ہے؟",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://ur.exchangerates.me/usd/egp"
+  },
+  {
+   "lang": "vi",
+   "form": "Đổi tiền USD/EGP",
+   "intent": "converter-calculator",
+   "anchor": "rates-converter",
+   "strength": "weak",
+   "citation": "https://wise.com/vn/currency-converter/usd-to-egp-rate?amount=190"
+  }
  ],
  "cond43": [
- {
-  "lang": "ar",
-  "form": "ما الفرق بين سعر الشراء وسعر البيع؟",
-  "intent": "buy-sell",
-  "anchor": "rates-converter",
-  "strength": "strong",
-  "citation": "https://eyarak.org/dollar-price-egypt"
- }
-],
+  {
+   "lang": "ar",
+   "form": "ما الفرق بين سعر الشراء وسعر البيع؟",
+   "intent": "buy-sell",
+   "anchor": "rates-converter",
+   "strength": "strong",
+   "citation": "https://eyarak.org/dollar-price-egypt"
+  }
+ ],
  "phase3b": [
-  {"lang": "en", "form": "Previous USD to EGP Exchange Rates", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.ofx.com/en-gb/exchange-rates/usd-to-egp/"},
-  {"lang": "zh", "form": "美元/埃及镑走势图", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://m.zjdani.com/huilv/usd_egp/1.html"}
+  {
+   "lang": "en",
+   "form": "Previous USD to EGP Exchange Rates",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.ofx.com/en-gb/exchange-rates/usd-to-egp/"
+  },
+  {
+   "lang": "zh",
+   "form": "美元/埃及镑走势图",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://m.zjdani.com/huilv/usd_egp/1.html"
+  }
  ]
 }
