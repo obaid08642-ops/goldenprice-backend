@@ -589,7 +589,11 @@ for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+
     // the whole page), paint containers stay exempt, pinned creatives
     // keep their close button + height cap.
     "function xmedia(n)", "xmedia(m[i])", "#markets,#markets-all",
-    "#wl-tiles,.catsec,.tiles", "__rpClose", '"max-height","40vh"'])
+    "#wl-tiles,.catsec,.tiles", "__rpClose", '"max-height","40vh"',
+    // Overlay v5 2026-12-22: landmarks are ours and refix() must
+    // require pinned/seen/creative at top level too (header pin).
+    "/^(HEADER|NAV|FOOTER|MAIN)$/", "geo|appstrip|partner-card",
+    "if(!n.__rpPinned&&!n.__rpSeen&&!creative(n))return"])
   if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);
 if (/top>window\.innerHeight\)/.test(ads))
   bad("loader collapses at the viewport edge again (CLS grid pull-up)");
