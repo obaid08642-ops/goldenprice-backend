@@ -26392,49 +26392,309 @@
   "denied_restored": 0
  },
  "phase3": [
-  {"lang": "ar", "form": "البلاديوم اليوم في لمحة", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.orbex.com/ar/markets/palladium"},
-  {"lang": "ar", "form": "سعر البلاديوم", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://www.fxnewstoday.ae/commodities/palladium"},
-  {"lang": "bn", "form": "আজ প্যালাডিয়ামের দাম কত?", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://gold-pricex.com/bn/palladium-price.html"},
-  {"lang": "bn", "form": "আজ প্যালাডিয়ামের দাম – প্রতি আউন্স লাইভ স্পট দাম", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://gold-pricex.com/bn/palladium-price.html"},
-  {"lang": "de", "form": "Live-Palladiumpreis", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://gold.bullionvault.de/Palladiumpreis-Chart.do"},
-  {"lang": "de", "form": "Palladiumpreis pro Unze", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://gold.bullionvault.de/Palladiumpreis-Chart.do"},
-  {"lang": "en", "form": "Palladium by weight", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://meltvalue.com/palladium-spot-price"},
-  {"lang": "en", "form": "Palladium price FAQ", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://standardbullion.com/spot-palladium-price"},
-  {"lang": "es", "form": "Precio del paladio por kilo", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://oro.bullionvault.es/Precio-del-paladio.do"},
-  {"lang": "es", "form": "Precio del paladio por mes", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://meltvalue.com/mx/precio-del-paladio"},
-  {"lang": "es", "form": "¿Cuánto cuesta 1g de paladio?", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://oro.bullionvault.es/Precio-del-paladio.do"},
-  {"lang": "fa", "form": "تغییرات قیمت انس پالادیوم امروز", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://alanchand.com/gold-price/xpd"},
-  {"lang": "fa", "form": "قیمت انس پالادیوم الان چند است؟", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://alanchand.com/gold-price/xpd"},
-  {"lang": "fa", "form": "قیمت انس پالادیوم دیروز چند بود؟", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://alanchand.com/gold-price/xpd"},
-  {"lang": "fr", "form": "Courbe de prix du Palladium", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.prixmetaux.fr/cours/palladium/"},
-  {"lang": "fr", "form": "Fixings de Londres du palladium", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://www.goldmarket.fr/cours-palladium/"},
-  {"lang": "fr", "form": "Le cours du palladium par titre", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.goldmarket.fr/cours-palladium/"},
-  {"lang": "id", "form": "FAQ Harga Paladium Hari Ini", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.nanovest.io/harga-paladium-hari-ini/"},
-  {"lang": "it", "form": "Grafico del palladio", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://www.forexsrovnavac.cz/it/materie-prime/palladio"},
-  {"lang": "it", "form": "Prezzo del palladio", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.forexsrovnavac.cz/it/materie-prime/palladio"},
-  {"lang": "it", "form": "Quotazione giornaliera del palladio negli ultimi 30 giorni", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.forexsrovnavac.cz/it/materie-prime/palladio"},
-  {"lang": "ko", "form": "팔라듐 가격 차트", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://thegoldprice.net/ko/kr/prices/palladium-spot"},
-  {"lang": "ko", "form": "팔라듐 현물 가격", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://thegoldprice.net/ko/kr/prices/palladium-spot"},
-  {"lang": "ms", "form": "Harga Palladium", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://jewel-cafe.my/ms/gold-kaitori/rare-metals/"},
-  {"lang": "ms", "form": "Harga Palladium Sebulan Lepas", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://www.ultimamarkets.com/ms/academy/harga-palladium-hari-ini/"},
-  {"lang": "ms", "form": "Soalan Lazim (FAQ) Tentang Harga Palladium", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://www.ultimamarkets.com/ms/academy/harga-palladium-hari-ini/"},
-  {"lang": "nl", "form": "Wat betalen wij voor een palladiumbaar 1 gram?", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://www.xgoud.nl/verkopen/palladium/baren/1-gram"},
-  {"lang": "pt", "form": "Paládio - Preço - Gráfico - Série Histórica - Notícias", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://pt.tradingeconomics.com/commodity/palladium"},
-  {"lang": "th", "form": "ราคาของ แพลเลเดียม วันนี้อยู่ที่เท่าใด", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.tradingkey.com/th/markets/commodities/palladium"},
-  {"lang": "th", "form": "ราคาแพลเลเดียมสปอต", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://thegoldprice.net/th/nz/prices/palladium-spot"},
-  {"lang": "tr", "form": "Gram Paladyum Kaç TL?", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://tikopara.com.tr/altin-fiyatlari/gram-paladyum"},
-  {"lang": "tr", "form": "Gram Paladyum soruları", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://tikopara.com.tr/altin-fiyatlari/gram-paladyum"},
-  {"lang": "tr", "form": "Gram Paladyum özeti", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://tikopara.com.tr/altin-fiyatlari/gram-paladyum"},
-  {"lang": "ur", "form": "پیلیڈیم (اونس) سے ہنگرین فورنٹ شرح مبادلہ چارٹ", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "citation": "https://ur.exchangerates.me/xpd/huf"},
-  {"lang": "vi", "form": "Biểu đồ giá Paladi", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://thegoldprice.net/vi/nz/prices/palladium-spot"},
-  {"lang": "vi", "form": "Giá Paladi giao ngay", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "citation": "https://thegoldprice.net/vi/nz/prices/palladium-spot"},
-  {"lang": "zh", "form": "国际钯金价格速查", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://jinjia.bhvc888.com/guojijinjia/xpdusd.html"},
-  {"lang": "zh", "form": "国际钯金走势图", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://jinjia.bhvc888.com/guojijinjia/xpdusd.html"},
-  {"lang": "zh", "form": "钯金参考行情", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.jinjia68.com/gold-price/cpd"}
+  {
+   "lang": "ar",
+   "form": "سعر البلاديوم",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.fxnewstoday.ae/commodities/palladium"
+  },
+  {
+   "lang": "bn",
+   "form": "আজ প্যালাডিয়ামের দাম কত?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://gold-pricex.com/bn/palladium-price.html"
+  },
+  {
+   "lang": "bn",
+   "form": "আজ প্যালাডিয়ামের দাম – প্রতি আউন্স লাইভ স্পট দাম",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://gold-pricex.com/bn/palladium-price.html"
+  },
+  {
+   "lang": "de",
+   "form": "Live-Palladiumpreis",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://gold.bullionvault.de/Palladiumpreis-Chart.do"
+  },
+  {
+   "lang": "de",
+   "form": "Palladiumpreis pro Unze",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://gold.bullionvault.de/Palladiumpreis-Chart.do"
+  },
+  {
+   "lang": "en",
+   "form": "Palladium by weight",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://meltvalue.com/palladium-spot-price"
+  },
+  {
+   "lang": "en",
+   "form": "Palladium price FAQ",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://standardbullion.com/spot-palladium-price"
+  },
+  {
+   "lang": "es",
+   "form": "Precio del paladio por kilo",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://oro.bullionvault.es/Precio-del-paladio.do"
+  },
+  {
+   "lang": "es",
+   "form": "Precio del paladio por mes",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://meltvalue.com/mx/precio-del-paladio"
+  },
+  {
+   "lang": "es",
+   "form": "¿Cuánto cuesta 1g de paladio?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://oro.bullionvault.es/Precio-del-paladio.do"
+  },
+  {
+   "lang": "fa",
+   "form": "تغییرات قیمت انس پالادیوم امروز",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://alanchand.com/gold-price/xpd"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت انس پالادیوم الان چند است؟",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://alanchand.com/gold-price/xpd"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت انس پالادیوم دیروز چند بود؟",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://alanchand.com/gold-price/xpd"
+  },
+  {
+   "lang": "fr",
+   "form": "Courbe de prix du Palladium",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.prixmetaux.fr/cours/palladium/"
+  },
+  {
+   "lang": "fr",
+   "form": "Fixings de Londres du palladium",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.goldmarket.fr/cours-palladium/"
+  },
+  {
+   "lang": "fr",
+   "form": "Le cours du palladium par titre",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://www.goldmarket.fr/cours-palladium/"
+  },
+  {
+   "lang": "it",
+   "form": "Grafico del palladio",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://www.forexsrovnavac.cz/it/materie-prime/palladio"
+  },
+  {
+   "lang": "it",
+   "form": "Prezzo del palladio",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.forexsrovnavac.cz/it/materie-prime/palladio"
+  },
+  {
+   "lang": "it",
+   "form": "Quotazione giornaliera del palladio negli ultimi 30 giorni",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.forexsrovnavac.cz/it/materie-prime/palladio"
+  },
+  {
+   "lang": "ko",
+   "form": "팔라듐 가격 차트",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://thegoldprice.net/ko/kr/prices/palladium-spot"
+  },
+  {
+   "lang": "ko",
+   "form": "팔라듐 현물 가격",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://thegoldprice.net/ko/kr/prices/palladium-spot"
+  },
+  {
+   "lang": "ms",
+   "form": "Harga Palladium",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://jewel-cafe.my/ms/gold-kaitori/rare-metals/"
+  },
+  {
+   "lang": "ms",
+   "form": "Harga Palladium Sebulan Lepas",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.ultimamarkets.com/ms/academy/harga-palladium-hari-ini/"
+  },
+  {
+   "lang": "pt",
+   "form": "Paládio - Preço - Gráfico - Série Histórica - Notícias",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://pt.tradingeconomics.com/commodity/palladium"
+  },
+  {
+   "lang": "th",
+   "form": "ราคาของ แพลเลเดียม วันนี้อยู่ที่เท่าใด",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://www.tradingkey.com/th/markets/commodities/palladium"
+  },
+  {
+   "lang": "th",
+   "form": "ราคาแพลเลเดียมสปอต",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://thegoldprice.net/th/nz/prices/palladium-spot"
+  },
+  {
+   "lang": "tr",
+   "form": "Gram Paladyum Kaç TL?",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://tikopara.com.tr/altin-fiyatlari/gram-paladyum"
+  },
+  {
+   "lang": "tr",
+   "form": "Gram Paladyum soruları",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://tikopara.com.tr/altin-fiyatlari/gram-paladyum"
+  },
+  {
+   "lang": "tr",
+   "form": "Gram Paladyum özeti",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "strong",
+   "citation": "https://tikopara.com.tr/altin-fiyatlari/gram-paladyum"
+  },
+  {
+   "lang": "vi",
+   "form": "Biểu đồ giá Paladi",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://thegoldprice.net/vi/nz/prices/palladium-spot"
+  },
+  {
+   "lang": "vi",
+   "form": "Giá Paladi giao ngay",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://thegoldprice.net/vi/nz/prices/palladium-spot"
+  },
+  {
+   "lang": "zh",
+   "form": "国际钯金价格速查",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://jinjia.bhvc888.com/guojijinjia/xpdusd.html"
+  },
+  {
+   "lang": "zh",
+   "form": "国际钯金走势图",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://jinjia.bhvc888.com/guojijinjia/xpdusd.html"
+  },
+  {
+   "lang": "zh",
+   "form": "钯金参考行情",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.jinjia68.com/gold-price/cpd"
+  }
  ],
  "phase3b": [
-  {"lang": "hi", "form": "आज पैलेडियम का भाव — प्रति औंस, ग्राम और किलो", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.kitco.com/hi/charts/palladium"},
-  {"lang": "hi", "form": "पैलेडियम के भाव का इतिहास", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.kitco.com/hi/charts/palladium"},
-  {"lang": "ar", "form": "سعر البلاديوم حسب الوحدة", "intent": "unit-karat-weight", "anchor": "weights", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://goldpricetoday.dev/ar/symbols/XPD"}
+  {
+   "lang": "hi",
+   "form": "आज पैलेडियम का भाव — प्रति औंस, ग्राम और किलो",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.kitco.com/hi/charts/palladium"
+  },
+  {
+   "lang": "hi",
+   "form": "पैलेडियम के भाव का इतिहास",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.kitco.com/hi/charts/palladium"
+  },
+  {
+   "lang": "ar",
+   "form": "سعر البلاديوم حسب الوحدة",
+   "intent": "unit-karat-weight",
+   "anchor": "weights",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://goldpricetoday.dev/ar/symbols/XPD"
+  }
  ]
 }
