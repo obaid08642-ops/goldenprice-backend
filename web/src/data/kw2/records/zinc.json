@@ -21971,11 +21971,6 @@
   },
   {
    "combo": "en-in",
-   "form": "zinc price mcx",
-   "citation": "S1 Layer A en-in rank 4 (harvest extracted 2026-12-06); intent F7, satisfiable by chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "en-in",
    "form": "zinc price today mcx",
    "citation": "S1 Layer A en-in rank 9 (harvest extracted 2026-12-06); intent F7, satisfiable by chart/history surfaces (asset page)"
   },
@@ -22033,11 +22028,6 @@
    "combo": "en-gb",
    "form": "zinc price per pound",
    "citation": "S1 Layer A en-gb rank 4 (harvest extracted 2026-12-06); intent F3, satisfiable by per-unit table (asset page)"
-  },
-  {
-   "combo": "en-gb",
-   "form": "zinc price mcx",
-   "citation": "S1 Layer A en-gb rank 6 (harvest extracted 2026-12-06); intent F7, satisfiable by chart/history surfaces (asset page)"
   },
   {
    "combo": "tr-tr",
@@ -22235,9 +22225,45 @@
   "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "phase3b": [
-  {"lang": "zh", "form": "锌价格", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.100ppi.com/vane/detail-431.html"},
-  {"lang": "zh", "form": "锌周K柱图", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.100ppi.com/vane/detail-431.html"},
-  {"lang": "ar", "form": "أسعار الزنك في البورصات العالمية", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.egyin.com/article/167814/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%86-%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%D8%A9-%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D9%8B%D8%A7-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-%D8%A7%D9%84%D9%86%D9%8A%D9%83%D9%84"},
-  {"lang": "en", "form": "Zinc price per kg, per lb and per tonne", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://metalsplace.com/price-guide/zinc"}
+  {
+   "lang": "zh",
+   "form": "锌价格",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.100ppi.com/vane/detail-431.html"
+  },
+  {
+   "lang": "zh",
+   "form": "锌周K柱图",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.100ppi.com/vane/detail-431.html"
+  },
+  {
+   "lang": "ar",
+   "form": "أسعار الزنك في البورصات العالمية",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.egyin.com/article/167814/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%86-%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%D8%A9-%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D9%8B%D8%A7-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-%D8%A7%D9%84%D9%86%D9%8A%D9%83%D9%84"
+  },
+  {
+   "lang": "en",
+   "form": "Zinc price per kg, per lb and per tonne",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://metalsplace.com/price-guide/zinc"
+  }
  ]
 }
