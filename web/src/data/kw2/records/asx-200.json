@@ -12221,11 +12221,6 @@
    "combo": "en-au",
    "form": "asx 200 price graph",
    "citation": "S1 Layer A en-au rank 6 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "en-au",
-   "form": "asx 200 price per share",
-   "citation": "S1 Layer A en-au rank 9 (home-market combo harvest, 2026-12-06)"
   }
  ],
  "question_stems": [],
@@ -12279,7 +12274,25 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "en", "form": "S&P/ASX 200 returns by year", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://web-investors.com/sp-asx-200/"},
-  {"lang": "en", "form": "S&P/ASX 200 today", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://rawfin.tv/stocks/axjo"}
+  {
+   "lang": "en",
+   "form": "S&P/ASX 200 returns by year",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://web-investors.com/sp-asx-200/"
+  },
+  {
+   "lang": "en",
+   "form": "S&P/ASX 200 today",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://rawfin.tv/stocks/axjo"
+  }
  ]
 }

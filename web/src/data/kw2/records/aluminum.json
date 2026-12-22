@@ -23397,11 +23397,6 @@
   },
   {
    "combo": "id-id",
-   "form": "harga aluminium per kg rongsok 2026",
-   "citation": "S1 Layer A id-id rank 6 (harvest extracted 2026-12-06); intent F3, satisfiable by per-unit table (asset page)"
-  },
-  {
-   "combo": "id-id",
    "form": "lme aluminium hari ini",
    "citation": "S1 Layer A id-id rank 11 (harvest extracted 2026-12-06); intent F14, satisfiable by asset page (venue-priced feed + venue naming)"
   },
@@ -23444,11 +23439,6 @@
    "combo": "en-ca",
    "form": "aluminum price per kg",
    "citation": "S1 Layer A en-ca rank 7 (harvest extracted 2026-12-06); intent F3, satisfiable by per-unit table (asset page)"
-  },
-  {
-   "combo": "ms-my",
-   "form": "harga aluminium per kg 2026",
-   "citation": "S1 Layer A ms-my rank 3 (harvest extracted 2026-12-06); intent F3, satisfiable by per-unit table (asset page)"
   },
   {
    "combo": "ms-my",
@@ -23595,12 +23585,53 @@
   "names_completed": 0
  },
  "phase3": [
-  {"lang": "bn", "form": "অ্যালুমিনিয়ম হার", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://bengali.economictimes.com/commoditysummary/symbol-ALUMINI.cms?expiry=2026-09-30"},
-  {"lang": "da", "form": "Metalpriser: Aluminium", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "http://alumeco.dk/metalpriser/aluminiumpriser/?gad_source=5&gclid=EAIaIQobChMI_czGhIebjQMVeGuRBR24QhEKEAEYASAAEgLgb_D_BwE&s=0"},
-  {"lang": "en", "form": "Aluminium price today", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://goldexpay.com/commodities/aluminium-price"},
-  {"lang": "en", "form": "Aluminium price today per kg and tonne", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "citation": "https://meltvalue.com/uk/aluminium-price"},
-  {"lang": "es", "form": "Precio del Aluminio por Kilo hoy", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://numismaticamexicana.com.mx/precio-aluminio-hoy"},
-  {"lang": "fa", "form": "قیمت آلومینیوم امروز – نمودار لحظه‌ای", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://alanchand.com/base-metals/aluminium"},
-  {"lang": "fr", "form": "Prix de l’aluminium au kilo et à la tonne", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://meltvalue.com/fr/prix-aluminium"}
+  {
+   "lang": "da",
+   "form": "Metalpriser: Aluminium",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "http://alumeco.dk/metalpriser/aluminiumpriser/?gad_source=5&gclid=EAIaIQobChMI_czGhIebjQMVeGuRBR24QhEKEAEYASAAEgLgb_D_BwE&s=0"
+  },
+  {
+   "lang": "en",
+   "form": "Aluminium price today",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://goldexpay.com/commodities/aluminium-price"
+  },
+  {
+   "lang": "en",
+   "form": "Aluminium price today per kg and tonne",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "citation": "https://meltvalue.com/uk/aluminium-price"
+  },
+  {
+   "lang": "es",
+   "form": "Precio del Aluminio por Kilo hoy",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "citation": "https://numismaticamexicana.com.mx/precio-aluminio-hoy"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت آلومینیوم امروز – نمودار لحظه‌ای",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://alanchand.com/base-metals/aluminium"
+  },
+  {
+   "lang": "fr",
+   "form": "Prix de l’aluminium au kilo et à la tonne",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "citation": "https://meltvalue.com/fr/prix-aluminium"
+  }
  ]
 }
