@@ -13862,11 +13862,6 @@
   },
   {
    "combo": "en-us",
-   "form": "asml price stock",
-   "citation": "S1 Layer A en-us rank 4 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "en-us",
    "form": "asml price chart",
    "citation": "S1 Layer A en-us rank 6 (home-market combo harvest, 2026-12-06)"
   },
@@ -13937,6 +13932,15 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "zh", "form": "阿斯麦 今天股价是多少？", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://longbridge.com/zh-CN/quote/ASML.US?channel=n280885354"}
+  {
+   "lang": "zh",
+   "form": "阿斯麦 今天股价是多少？",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://longbridge.com/zh-CN/quote/ASML.US?channel=n280885354"
+  }
  ]
 }
