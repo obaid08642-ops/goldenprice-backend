@@ -29,7 +29,7 @@
 //     word in Danish) cannot return; manifest layer pinned, negative tests.
 // 17. Big4 review 2026-12-21: ledger delta 18 (-247 confirmed/not-found/
 //     wrong-entity, +65 zh/hi extra, inside 64745, pending=0), _phase3b
-//     install (214 clean + 29 snippet-round-2 + 35 snippet-round-3 verified phrases, combined cap 3,
+//     install (214 clean + 29 snippet-round-2 + 35 snippet-round-3 + 244 snippet-final verified phrases, combined cap 3,
 //     citations, anchors), denylist brands added + literal-context
 //     exceptions for overbroad patterns, negative tests.
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
@@ -296,7 +296,7 @@ const deniedHitScoped = (lang, s, slug) => {
     const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
     const inside = ledger.catalogue_inside ?? {};
     const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0) + (inside.weak_classified ?? 0);
-    if (inside.unique_phrases !== 64520 || insideParts !== 64520) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 64520 (got ${inside.unique_phrases}/${insideParts})`);
+    if (inside.unique_phrases !== 64384 || insideParts !== 64384) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 64384 (got ${inside.unique_phrases}/${insideParts})`);
     // Owner decision 2026-12-18: weak is fully classified, never pending.
     if ((inside.pending_classification_excluded ?? 0) !== 0) fail("surfaces manifest: weak must be fully classified (pending inside must stay 0)");
     if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
@@ -966,8 +966,15 @@ const deniedHitScoped = (lang, s, slug) => {
     fail("big4-review manifest: ledger equation 64927 - 247 + 65 = 64745 must reconcile");
   if (b17.pending !== 0 || b17.publishable !== false || b17.displayable_today !== 0)
     fail("big4-review manifest: pending/publishable/displayable_today must stay 0/false/0");
-  if (b17.snippet_unopened_documented_weak !== 2552)
-    fail("big4-review manifest: unopened snippet phrases must stay documented at 2552 weak/uninstalled (2759 - 197 verified - 10 deleted, round 3 sequential 2026-12-22)");
+  if (b17.snippet_unopened_documented_weak !== 22)
+    fail("big4-review manifest: unopened snippet phrases must stay documented at 22 weak/uninstalled (2552 - 2394 verified - 136 deleted, final round 2026-12-22)");
+  const sn4 = man17.layers?.big4_snippet4_2026_12_22 ?? {};
+  if (sn4.snippet_before !== 2552 || sn4.verified_literal + sn4.not_found_deleted + sn4.wrong_entity_deleted + sn4.cannot_open_remaining_weak_uninstalled !== 2552)
+    fail("big4-snippet4 manifest: verdicts must reconcile 2394 + 119 + 17 + 22 = 2552");
+  if (sn4.deleted_total !== 136 || sn4.ledger_inside_before - sn4.deleted_total !== sn4.ledger_inside_after || sn4.ledger_inside_after !== 64384)
+    fail("big4-snippet4 manifest: ledger equation 64520 - 136 = 64384 must reconcile");
+  if (sn4.installed_new_phase3b !== 244 || sn4.pending !== 0 || sn4.publishable !== false || sn4.displayable_today !== 0)
+    fail("big4-snippet4 manifest: installed_new/pending/publishable/displayable_today drift");
   const inst17 = b17.install ?? {};
   if (inst17.snippet_only_installed !== 0 || inst17.blocked_langs_installed !== 0)
     fail("big4-review manifest: snippet-only and blocked-language installs must stay 0");
@@ -1015,6 +1022,8 @@ const deniedHitScoped = (lang, s, slug) => {
     if (evidence !== "opened_non_snippet" && evidence !== "verified_literal")
       return `evidence ${evidence} is not opened/verified (unopened snippet must stay uninstalled): ${phrase}`;
     if (deniedHitScoped(lang, phrase, slug)) return `denylisted phrase installed: ${phrase}`;
+    if (/\b(AUS200|EURO50|US30|UK100|GER40|EUR50|NCDEX|CBOT|XNYS|USDT)\b/i.test(phrase) || phrase.includes("العقود الدائمة"))
+      return `venue/CFD/perpetual marker installed: ${phrase}`;
     if (phrase.length > 90 || phrase.split(/\s+/).length > 12 || phrase.includes("|") || phrase.includes("_"))
       return `phrase too long or title fragment: ${phrase}`;
     if (priorRows.length >= 3) return `combined cap 3 per asset/language exceeded at ${lang}/${slug}`;
@@ -1050,6 +1059,11 @@ const deniedHitScoped = (lang, s, slug) => {
     ["B22 binance coin sound", "en", "bnb", "Binance Coin price today", "price-today", "hero", "opened_non_snippet", [], false],
     ["B23 binance second occurrence denied", "en", "bnb", "Binance Coin price on Binance", "price-today", "hero", "opened_non_snippet", [], true],
     ["B24 verified snippet sound", "ar", "apple", "ما هو سعر سهم Apple اليوم؟", "price-today", "hero", "verified_literal", [], false],
+    ["B25 CFD index name", "ar", "asx-200", "سعر مؤشر أستراليا 200 اليوم (AUS200)", "price-today", "hero", "verified_literal", [], true],
+    ["B26 venue marker", "en", "sunflower-oil", "NCDEX spot price sunflower oil", "price-today", "hero", "verified_literal", [], true],
+    ["B27 perpetual contract", "ar", "reliance-industries", "العقود الدائمة على Reliance", "price-today", "hero", "verified_literal", [], true],
+    ["B28 blocked uk", "uk", "gold", "ціна золота сьогодні", "price-today", "hero", "verified_literal", [], true],
+    ["B29 cannot_open evidence", "zh", "gold", "黄金今日价格", "price-today", "hero", "cannot_open", [], true],
   ];
   for (const [label, lang, slug, phrase, intent, anchor, evidence, prior, mustFail] of NEG17) {
     const v = big4Violation(lang, slug, phrase, intent, anchor, evidence, prior);
@@ -1145,7 +1159,7 @@ const deniedHitScoped = (lang, s, slug) => {
       fail("big4-review manifest: total_installed_evidenced_in_code must equal local-forms + phase3 + phase3b + cond43 + cond48");
     if (!kw2.includes('forms["_phase3b"]') || !kw2.includes("phase3bFor")) fail("kw2.ts: phase3bFor accessor missing");
     if (!page.includes("phase3bFor")) fail("AssetPage.astro: phase3bFor wiring missing");
-    console.log(`kw2 big4-review install: phrases=${total17} by_lang=${Object.entries(byLang17).map(([k, v]) => `${k}:${v}`).join(",")} slugs=${Object.keys(bySlug17).length} verified_literal=${verified17} snippet_unopened_weak=2552 negative_tests=${NEG17.length} publishable=false displayable_today=0`);
+    console.log(`kw2 big4-review install: phrases=${total17} by_lang=${Object.entries(byLang17).map(([k, v]) => `${k}:${v}`).join(",")} slugs=${Object.keys(bySlug17).length} verified_literal=${verified17} snippet_unopened_weak=22 negative_tests=${NEG17.length} publishable=false displayable_today=0`);
   }
 }
 
