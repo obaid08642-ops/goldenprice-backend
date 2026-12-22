@@ -364,32 +364,6 @@
    "satisfiable_by": "related/popular (asset page)"
   },
   {
-   "text": "plywood dam",
-   "lang": "bn",
-   "markets": [
-    "BD",
-    "IN"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A bn-bd rank 1",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "plywood dam koto",
-   "lang": "bn",
-   "markets": [
-    "BD",
-    "IN"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A bn-bd rank 2",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
    "text": "překližka cena za m2",
    "lang": "cs",
    "markets": [
@@ -5978,18 +5952,6 @@
    "satisfiable_by": "related/popular (asset page)"
   },
   {
-   "text": "plywood bhav",
-   "lang": "hi",
-   "markets": [
-    "IN"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A hi-in rank 1",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
    "text": "šperploča cijena u bih",
    "lang": "hr",
    "markets": [
@@ -8144,21 +8106,6 @@
    "intent": "F10",
    "source": "S1",
    "evidence": "Layer A tr-at rank 5",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "kontrplak fiyatları 2025",
-   "lang": "tr",
-   "markets": [
-    "AT",
-    "DE",
-    "NL",
-    "TR"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A tr-at rank 6",
    "mined_at": "2026-12-06",
    "satisfiable_by": "related/popular (asset page)"
   },
@@ -20529,7 +20476,25 @@
   "names_completed": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "كم سعر لوح الأبلكاش اليوم؟", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://almaal.org/plywood-prices-today"},
-  {"lang": "en", "form": "What is the plywood price today?", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://commodity.org/plywood/"}
+  {
+   "lang": "ar",
+   "form": "كم سعر لوح الأبلكاش اليوم؟",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://almaal.org/plywood-prices-today"
+  },
+  {
+   "lang": "en",
+   "form": "What is the plywood price today?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://commodity.org/plywood/"
+  }
  ]
 }

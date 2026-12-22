@@ -28,9 +28,11 @@
 // keys, so that check must count only non-__structured keys if v2 is
 // ever re-run on the same tree.
 //
-// Usage (from web/): node scripts/expand-keywords-v3.mjs [--only=lang-cc,...] [--force]
-//   --only   expand only these combos (comma-separated, e.g. ar-eg,en-sa)
-//   --force  rebuild the structured layer even where it already exists
+// Usage (from web/): node scripts/expand-keywords-v3.mjs [--only=lang-cc,...] [--force] [--dry-run]
+//   --only    expand only these combos (comma-separated, e.g. ar-eg,en-sa)
+//   --force   rebuild the structured layer even where it already exists
+//   --dry-run print the composed structured layer as JSON, write nothing
+//             (sample verification without touching keyword data)
 // Resumable: combos whose file already has __structured keys are skipped.
 import fs from "node:fs";
 import { CATALOG } from "../../catalog.js";
@@ -45,12 +47,13 @@ const BCP = { zh: "zh-CN", "zh-tw": "zh-TW" };
 const args = process.argv.slice(2);
 const only = ((args.find((a) => a.startsWith("--only=")) || "").replace("--only=", "")).split(",").filter(Boolean);
 const force = args.includes("--force");
+const dryRun = args.includes("--dry-run");
 // 0330: unknown flags were ignored and a typo'd --only combo matched
 // zero jobs, both ending "done 0 combos" with exit 0 — a vacuous
 // success indistinguishable from a real run. Refuse both loudly.
-const unknownArgs = args.filter((a) => a !== "--force" && !a.startsWith("--only="));
+const unknownArgs = args.filter((a) => a !== "--force" && a !== "--dry-run" && !a.startsWith("--only="));
 if (unknownArgs.length) {
-  console.error(`expand-keywords-v3: unknown argument(s): ${unknownArgs.join(" ")} (usage: [--only=lang-cc,...] [--force])`);
+  console.error(`expand-keywords-v3: unknown argument(s): ${unknownArgs.join(" ")} (usage: [--only=lang-cc,...] [--force] [--dry-run])`);
   process.exit(2);
 }
 if (!COUNTRIES.length) {
@@ -133,6 +136,24 @@ const BAR_WEIGHTS_G = [0.25, 0.5, 1, 2.5, 5, 10, 20, 50, 100, 250, 500, 1000];
 const GOLD_KARATS = [24, 22, 21, 18, 14];
 const SILVER_FINENESS = [999, 925];
 
+// ---- Unit table (full-review 2026-12-22, Deferred 2) ----
+// The pre-fix generator applied one unit set per KIND: every agri asset
+// got bushel + hundredweight, every energy asset barrel/gallon/per-litre/
+// MMBtu (natural gas by the barrel), and stocks got index points —
+// 39,713 confirmed template-awkward rows. Units are now per ASSET:
+// catalog.js units are the base (bushel only wheat/corn/soybeans/oats,
+// cwt only rice/milk, barrel only crude, gallon/litre only retail fuels,
+// point only indexes, share only stocks), plus the market hundredweight
+// (cwt) quotation that catalog.js does not carry as a display unit:
+// wheat, live/feeder cattle, lean hogs and soybean oil trade per cwt.
+// Local/exotic catalog units (quintal, ardeb, saca, candy, bag50/64,
+// shortton, kgu, igallon, g10) emit no phrase: their dictionary words
+// are long qualifiers, not search terms. Forecast phrases are never
+// composed for any asset (policy: no prediction surface except the gold
+// forecast page, which is fed from the gold record, not from here).
+const CWT_MARKET = new Set(["wheat", "live-cattle", "feeder-cattle", "lean-hogs", "soybean-oil"]);
+const hasUnit = (a, key) => (a.units || []).some((u) => u.key === key);
+
 function buildStructured({ l, cc, cur }) {
   const d = dict(l), kw = d.kw || {}, ui = d.ui || {};
   const hl = BCP[l] || l;
@@ -148,6 +169,11 @@ function buildStructured({ l, cc, cur }) {
     return [...head, ...rest].filter(Boolean).join(" ");
   };
   const U = (k) => ui[k] || "";
+  // Search-phrase unit word: dictionary unit labels carry parenthetical
+  // qualifiers ("bushel (grain measure)", "hundredweight (100 lb...)")
+  // that no searcher types; the bare head is the phrase word. MMBtu is
+  // the universal symbol in every language's phrases.
+  const UW = (k) => (k === "u_mmbtu" ? "MMBtu" : U(k).split("(")[0].trim());
   const cities = (CITIES[cc] && (CITIES[cc][l] || CITIES[cc].en)) || [];
   const swiss = SWISS[l] || "Swiss";
   const out = {};
@@ -181,6 +207,9 @@ function buildStructured({ l, cc, cur }) {
       // asset ("سعر سبيكة ذهب 1 جرام"); asset-first languages keep the
       // asset first ("gold price bar 1 gram"). In Arabic the asset name
       // drops its definite article after سبيكة (idafa compound).
+      // Bar weights take the bare gram word (u_gram), never kw.per_gram
+      // ("per gram"): 374 Hindi rows read "bar 0.25 per-gram" (full-review
+      // template-awkward hi-bar-per-gram-mistranslation).
       const gramWord = GRAM[l] || U("u_gram");
       const kiloWord = KILO[l] || U("u_kilo");
       const bare = (a) => { const n = name(a); const p = BARE_PREFIX[l]; return p && n.startsWith(p) ? n.slice(p.length) : n; };
@@ -250,34 +279,46 @@ function buildStructured({ l, cc, cur }) {
       if (U("u_tola") && countryName) P.push(priceFirst ? [kw.price, name(a), U("u_tola"), countryName].join(" ") : [name(a), kw.price, U("u_tola"), countryName].join(" "));
       P.push(baseTC);
     } else if (a.kind === "industrial") {
-      if (U("u_ton")) { P.push(ord(a, kw.today, U("u_ton"))); P.push(ord(a, U("u_ton"))); }
-      if (U("u_kilo")) P.push(ord(a, kw.today, U("u_kilo")));
+      // Per-asset units: ton/kilo metals & fertilizers, lb uranium/rubber,
+      // mbf lumber, sheet plywood, m3 sawnwood (catalog.js units).
+      for (const key of ["ton", "mbf", "sheet", "m3"])
+        if (hasUnit(a, key) && UW("u_" + key)) { P.push(ord(a, kw.today, UW("u_" + key))); P.push(ord(a, UW("u_" + key))); }
+      if (hasUnit(a, "kilo") && UW("u_kilo")) P.push(ord(a, kw.today, UW("u_kilo")));
       if (kw.live) P.push(ord(a, kw.live));
       if (kw.chart) P.push(ord(a, kw.chart));
-      if (U("u_lb")) P.push(ord(a, kw.today, U("u_lb")));
-      if (U("u_ton") && countryName) P.push(ord(a, U("u_ton"), countryName));
-      if (U("u_kilo") && countryName) P.push(ord(a, U("u_kilo"), countryName));
+      if (hasUnit(a, "lb") && UW("u_lb")) P.push(ord(a, kw.today, UW("u_lb")));
+      if (hasUnit(a, "ton") && UW("u_ton") && countryName) P.push(ord(a, UW("u_ton"), countryName));
+      if (hasUnit(a, "kilo") && UW("u_kilo") && countryName) P.push(ord(a, UW("u_kilo"), countryName));
       P.push(baseTC);
     } else if (a.kind === "energy") {
-      if (U("u_barrel")) { P.push(ord(a, kw.today, U("u_barrel"))); P.push(ord(a, U("u_barrel"))); }
-      if (ui.per_litre) P.push(ord(a, ui.per_litre));
-      if (U("u_mmbtu")) P.push(ord(a, kw.today, U("u_mmbtu")));
+      // Per-asset units: barrel crude only, MMBtu/therm/MWh/kWh natural
+      // gas only, gallon/per-litre retail fuels only, ton/kilo coal.
+      if (hasUnit(a, "barrel") && UW("u_barrel")) { P.push(ord(a, kw.today, UW("u_barrel"))); P.push(ord(a, UW("u_barrel"))); }
+      if (hasUnit(a, "litre") && ui.per_litre) P.push(ord(a, ui.per_litre));
+      if (hasUnit(a, "mmbtu")) P.push(ord(a, kw.today, UW("u_mmbtu")));
+      if (hasUnit(a, "ton") && UW("u_ton")) { P.push(ord(a, kw.today, UW("u_ton"))); P.push(ord(a, UW("u_ton"))); }
       if (kw.live) P.push(ord(a, kw.live));
-      if (U("u_gallon")) P.push(ord(a, kw.today, U("u_gallon")));
-      if (ui.per_litre) P.push(ord(a, kw.today, ui.per_litre));
-      if (U("u_barrel") && countryName) P.push(ord(a, U("u_barrel"), countryName));
-      if (ui.per_litre && countryName) P.push(ord(a, ui.per_litre, countryName));
+      if (hasUnit(a, "gallon") && UW("u_gallon")) P.push(ord(a, kw.today, UW("u_gallon")));
+      if (hasUnit(a, "litre") && ui.per_litre) P.push(ord(a, kw.today, ui.per_litre));
+      if (hasUnit(a, "therm") && UW("u_therm")) P.push(ord(a, kw.today, UW("u_therm")));
+      if (hasUnit(a, "mwh") && UW("u_mwh")) P.push(ord(a, kw.today, UW("u_mwh")));
+      if (hasUnit(a, "kilo") && UW("u_kilo")) P.push(ord(a, kw.today, UW("u_kilo")));
+      if (hasUnit(a, "barrel") && UW("u_barrel") && countryName) P.push(ord(a, UW("u_barrel"), countryName));
+      if (hasUnit(a, "litre") && ui.per_litre && countryName) P.push(ord(a, ui.per_litre, countryName));
       if (kw.live && countryName) P.push(ord(a, kw.live, countryName));
       P.push(baseTC);
     } else if (a.kind === "agri") {
-      if (U("u_bushel")) P.push(ord(a, kw.today, U("u_bushel")));
-      if (U("u_ton")) P.push(ord(a, kw.today, U("u_ton")));
-      if (U("u_kilo")) P.push(ord(a, kw.today, U("u_kilo")));
+      // Per-asset units: bushel grains only (wheat/corn/soybeans/oats),
+      // hundredweight only where the market quotes it (CWT_MARKET +
+      // catalog cwt rice/milk), lb/ton/kilo per catalog.js.
+      if (hasUnit(a, "bushel") && UW("u_bushel")) P.push(ord(a, kw.today, UW("u_bushel")));
+      if (hasUnit(a, "ton") && UW("u_ton")) P.push(ord(a, kw.today, UW("u_ton")));
+      if (hasUnit(a, "kilo") && UW("u_kilo")) P.push(ord(a, kw.today, UW("u_kilo")));
       if (kw.live) P.push(ord(a, kw.live));
-      if (U("u_lb")) P.push(ord(a, kw.today, U("u_lb")));
-      if (U("u_cwt")) P.push(ord(a, kw.today, U("u_cwt")));
-      if (U("u_bushel") && countryName) P.push(ord(a, U("u_bushel"), countryName));
-      if (U("u_ton") && countryName) P.push(ord(a, U("u_ton"), countryName));
+      if (hasUnit(a, "lb") && UW("u_lb")) P.push(ord(a, kw.today, UW("u_lb")));
+      if ((hasUnit(a, "cwt") || CWT_MARKET.has(a.slug)) && UW("u_cwt")) P.push(ord(a, kw.today, UW("u_cwt")));
+      if (hasUnit(a, "bushel") && UW("u_bushel") && countryName) P.push(ord(a, UW("u_bushel"), countryName));
+      if (hasUnit(a, "ton") && UW("u_ton") && countryName) P.push(ord(a, UW("u_ton"), countryName));
       P.push(baseTC);
     } else if (a.kind === "crypto") {
       P.push(ord(a, kw.today, "USD"));
@@ -295,17 +336,21 @@ function buildStructured({ l, cc, cur }) {
       if (kw.convert) P.push(ord(a, kw.convert));
       if (kw.live && countryName) P.push(ord(a, kw.live, countryName));
       P.push(baseTC);
-    } else { // index, stock
+    } else { // index, stock: points are an index unit, share a stock unit
       P.push(baseT);
       if (kw.live) P.push(ord(a, kw.live));
       if (kw.chart) P.push(ord(a, kw.chart));
-      if (U("u_point")) P.push(ord(a, kw.today, U("u_point")));
+      if (a.kind === "index" && hasUnit(a, "point") && UW("u_point")) P.push(ord(a, kw.today, UW("u_point")));
+      if (a.kind === "stock" && hasUnit(a, "share") && UW("u_share")) P.push(ord(a, kw.today, UW("u_share")));
       if (kw.live && countryName) P.push(ord(a, kw.live, countryName));
       P.push(baseTC);
     }
-    // v3.3 intent words (dictionary extension: forecast/news/history/futures/
+    // v3.3 intent words (dictionary extension: news/history/futures/
     // scrap/jewelry/world — present only in dicts that carry the new keys).
-    if (kw.forecast) P.push(ord(a, kw.forecast));
+    // Forecast is deliberately NOT composed for any asset, gold included:
+    // 117,175 confirmed forecast/prediction rows were deleted 2026-12-22
+    // (full-review Deferred 1); the gold forecast page is fed from the
+    // gold record via gen-forecast-phrases.mjs, never from here.
     if (kw.news) P.push(ord(a, kw.news));
     if (kw.history) P.push(ord(a, kw.history));
     if (kw.futures && ["agri", "industrial", "energy"].includes(a.kind)) P.push(ord(a, kw.futures));
@@ -317,8 +362,13 @@ function buildStructured({ l, cc, cur }) {
     }
     // Gasoline octane grades retailed in this country.
     if (a.slug === "gasoline" && OCTANE[cc]) for (const g of OCTANE[cc]) { P.push(ord(a, String(g))); P.push(ord(a, kw.today, String(g))); }
-    // Shared tail for every kind: local-currency + USD + city variants.
-    if (curName) P.push(ord(a, kw.today, curName));
+    // Shared tail: local-currency + USD + city variants. Local currency
+    // only where the displayed price is converted into it (precious/
+    // industrial/energy/agri/crypto): an index is points, a forex pair
+    // is a rate and a stock quotes in its native currency, so
+    // "S&P 500 price today Egyptian Pound" (3,740 confirmed rows) and
+    // its stock twin are never composed again.
+    if (curName && ["precious", "industrial", "energy", "agri", "crypto"].includes(a.kind)) P.push(ord(a, kw.today, curName));
     if (["precious", "industrial", "energy", "agri", "crypto"].includes(a.kind)) P.push(ord(a, kw.today, "USD"));
     for (const c of cities) P.push(ord(a, kw.today, c));
     // Caps: precious gets depth, everything else a handful.
@@ -346,6 +396,10 @@ let done = 0, expanded = 0;
 for (const { l, cc, cur } of jobs) {
   const out = `${root}src/data/keywords/${l}-${cc.toLowerCase()}.json`;
   if (!fs.existsSync(out)) { console.log(`skip ${l}-${cc.toLowerCase()} (no file)`); continue; }
+  if (dryRun) {
+    console.log(JSON.stringify({ combo: `${l}-${cc.toLowerCase()}`, structured: buildStructured({ l, cc, cur }) }));
+    done++; continue;
+  }
   const res = JSON.parse(fs.readFileSync(out, "utf8"));
   const hasStructured = Object.keys(res).some((k) => k.endsWith("__structured"));
   if (hasStructured && !force) { done++; continue; }

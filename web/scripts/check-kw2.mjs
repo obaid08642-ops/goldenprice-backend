@@ -39,6 +39,13 @@
 // 19. Native-review fix 2026-12-22: 564 confirmed installed phrases
 //     deleted + 3 documented corrections; parallel-market/meta-leak/
 //     pure-foreign/locale-mismatch/ar-غرام guards, negative tests.
+// 21. kwdata forecast/template guard 2026-12-22: no confirmed
+//     forecast-prediction or template-awkward row in keywords/*.json,
+//     generator unit-table/forecast pins, injected-row negative tests.
+// 22. Ledger close 2026-12-22 (Deferred 3): kw2/records confirmed pattern
+//     occurrences deleted (19,722) + 41 sample rows; records equation
+//     220,963 - 19,552 = 201,411 pinned, confirmed patterns absent,
+//     suspected/quarantined rows kept, negative tests.
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
 //     exist in catalog.js, length bound, SKIP keys empty, counters.
 import fs from "node:fs";
@@ -1551,6 +1558,249 @@ const deniedHitScoped = (lang, s, slug) => {
   if (f20.suspected_untouched !== true || f20.publishable !== false || f20.displayable_today !== 0 || f20.native_review_langs !== "0/97")
     fail("full-review manifest: suspected/publishable/displayable/native-review pins drift");
   console.log(`kw2 full-review guard: examined=${rows20.length} deleted=97 kwdata_rows_deleted=${f20.kwdata_rows_deleted} negative_tests=${NEG20.length} publishable=false displayable_today=0`);
+}
+
+// --- kwdata forecast/template guard (section 21, 2026-12-22) ---
+// Full-review Deferred 1+2 closure: 156,067 confirmed kwdata rows deleted
+// (forecast-prediction 116,411 present of 117,175 findings rows, the rest
+// already deleted in #754 overlap; template-awkward 39,656 of 39,713).
+// This section scans every keywords/*.json row so neither class returns
+// via harvest or regeneration, and pins the generator fix at the source
+// (expand-keywords-v3 composes no forecast phrase for any asset and
+// applies a per-asset unit table). The predicate is the FULL class
+// definition (audit forecast lexicon + each dictionary's own kw.forecast
+// word; per-language dictionary unit words, parenthetical qualifier
+// stripped as the generator emits; gold forecast exempt — real forecast
+// surface, suspected 412 rows kept; unit rules structured-layer only).
+// The audit's confirmed rows are deleted; rows matching the full
+// definition but outside the audit's lexicon/language/currency coverage
+// were NOT deleted (no unconfirmed deletion) and are pinned below as a
+// per-rule/per-language residual baseline (25,848 rows: forecast 7,263,
+// template 18,585 — incl. native-currency index phrases the audit did
+// not flag). Any growth past baseline fails; shrinking it is welcome
+// and the baseline must then be lowered in the same change.
+{
+  const FORECAST21 = ["prediction", "forecast", "price target", "prévision",
+    "توقع", "pronóstico", "прогноз", "पूर्वानुमान", "prognose", "previsão",
+    "পূর্বাভাস", "پیش گوئی", "预测", "tahmin", "utabiri", "預測", "ramalan",
+    "dự báo", "پیش‌بینی", "prediksi", "전망", "proqnoz", "พยากรณ์",
+    "predicción", "भविष्यवाणी", "予測"];
+  const BUSHEL_OK21 = new Set(["wheat", "corn", "soybeans", "oats"]);
+  const CWT_OK21 = new Set(["wheat", "rice", "milk", "sugar", "live-cattle",
+    "feeder-cattle", "lean-hogs", "soybean-oil"]);
+  const QUINTAL_OK21 = CWT_OK21;
+  const catalogSrc21 = read("../catalog.js");
+  const kindOf21 = {};
+  for (const m of catalogSrc21.matchAll(/\ba\("[^"]+",\s*"([^"]+)",\s*"([^"]+)"/g)) kindOf21[m[1]] = m[2];
+  for (const [helper, kind] of [["crypto", "crypto"], ["index", "index"], ["stock", "stock"], ["fx", "forex"]])
+    for (const m of catalogSrc21.matchAll(new RegExp(`\\b${helper}\\("[^"]+",\\s*"([^"]+)"`, "g"))) kindOf21[m[1]] = kind;
+  if (Object.keys(kindOf21).length !== 157) fail(`kwdata guard: catalog kind parse found ${Object.keys(kindOf21).length} slugs, expected 157`);
+  const curOf21 = {};
+  for (const m of countriesSrc.matchAll(/\{\s*code:\s*"([A-Z]{2})",\s*cur:\s*"(\w+)"/g)) curOf21[m[1]] = m[2];
+  const unitWords21 = {}; // lang -> {bushel, cwt, quintal, point, liquid[]}
+  const forecastWord21 = {}; // lang -> dictionary kw.forecast word
+  for (const dir of ["src/i18n/lang-world", "src/i18n/lang"])
+    for (const f of fs.readdirSync(path.join(root, dir)).filter((x) => x.endsWith(".json"))) {
+      const lang = f.replace(/\.json$/, "");
+      let d; try { d = JSON.parse(read(`${dir}/${f}`)); } catch { continue; }
+      const strip = (v) => normS(String(v ?? "").split("(")[0]);
+      unitWords21[lang] = {
+        bushel: strip(d.ui?.u_bushel), cwt: strip(d.ui?.u_cwt),
+        quintal: strip(d.ui?.u_quintal), point: strip(d.ui?.u_point),
+        liquid: [strip(d.ui?.u_barrel), strip(d.ui?.u_gallon), normS(d.ui?.per_litre ?? "")].filter(Boolean),
+      };
+      if (d.kw?.forecast) forecastWord21[lang] = normS(d.kw.forecast);
+    }
+  const curNameCache21 = {};
+  const curName21 = (lang, cc) => {
+    const key = `${lang}|${cc}`;
+    if (!(key in curNameCache21)) {
+      try { curNameCache21[key] = normS(new Intl.DisplayNames([lang === "zh" ? "zh-CN" : lang === "zh-tw" ? "zh-TW" : lang], { type: "currency" }).of(curOf21[cc]) ?? ""); }
+      catch { curNameCache21[key] = ""; }
+    }
+    return curNameCache21[key];
+  };
+  const forecastRe21 = {};
+  const forecastHit21 = (lang, p) => {
+    if (!forecastRe21[lang]) {
+      const words = [...FORECAST21, forecastWord21[lang]].filter(Boolean)
+        .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      forecastRe21[lang] = new RegExp(words.join("|"));
+    }
+    return forecastRe21[lang].test(p);
+  };
+  // Returns the violated rule name, or null. Same predicate for the data
+  // scan and the injected-row negative tests below.
+  const kwdata21Hit = (lang, cc, slug, structured, phrase) => {
+    const p = normS(phrase);
+    if (slug !== "gold" && forecastHit21(lang, p)) return "forecast-prediction";
+    if (!structured) return null;
+    const u = unitWords21[lang] ?? {};
+    if (u.bushel && p.includes(u.bushel) && !BUSHEL_OK21.has(slug)) return "bushel-unit";
+    if (u.cwt && p.includes(u.cwt) && !CWT_OK21.has(slug)) return "hundredweight-unit";
+    if (u.quintal && u.quintal !== u.cwt && p.includes(u.quintal) && !QUINTAL_OK21.has(slug)) return "hundredweight-unit";
+    if (u.point && p.includes(u.point) && kindOf21[slug] === "stock") return "stock-points";
+    if (slug === "natural-gas" && (u.liquid ?? []).some((w) => p.includes(w))) return "natgas-liquid-unit";
+    if ((kindOf21[slug] === "index" || kindOf21[slug] === "forex")) {
+      const cn = curName21(lang, cc);
+      if (cn && p.endsWith(cn)) return "index-forex-in-local-currency";
+    }
+    if (lang === "hi" && slug === "gold" && /बार\s+[\d.]+\s+प्रति ग्राम/.test(phrase)) return "hi-bar-per-gram";
+    return null;
+  };
+  const BASELINE21 = {"forecast-prediction|am":152,"natgas-liquid-unit|am":7,"hundredweight-unit|am":18,"bushel-unit|am":44,"index-forex-in-local-currency|am":33,"stock-points|am":27,"index-forex-in-local-currency|ar":370,"natgas-liquid-unit|az":7,"bushel-unit|az":44,"index-forex-in-local-currency|az":33,"stock-points|az":28,"natgas-liquid-unit|bg":7,"hundredweight-unit|bg":18,"bushel-unit|bg":44,"index-forex-in-local-currency|bg":34,"stock-points|bg":27,"natgas-liquid-unit|bn":63,"hundredweight-unit|bn":162,"bushel-unit|bn":396,"index-forex-in-local-currency|bn":297,"stock-points|bn":243,"forecast-prediction|cs":156,"natgas-liquid-unit|cs":7,"bushel-unit|cs":44,"index-forex-in-local-currency|cs":34,"stock-points|cs":28,"natgas-liquid-unit|da":18,"hundredweight-unit|da":54,"index-forex-in-local-currency|da":102,"forecast-prediction|de":190,"natgas-liquid-unit|de":15,"index-forex-in-local-currency|de":167,"stock-points|de":140,"forecast-prediction|el":302,"natgas-liquid-unit|el":14,"bushel-unit|el":88,"index-forex-in-local-currency|el":66,"stock-points|el":54,"index-forex-in-local-currency|en":4182,"natgas-liquid-unit|es":154,"index-forex-in-local-currency|es":746,"stock-points|es":616,"natgas-liquid-unit|fa":14,"hundredweight-unit|fa":36,"index-forex-in-local-currency|fa":68,"stock-points|fa":54,"forecast-prediction|fi":158,"natgas-liquid-unit|fi":6,"index-forex-in-local-currency|fi":33,"stock-points|fi":28,"forecast-prediction|fil":1248,"natgas-liquid-unit|fil":32,"index-forex-in-local-currency|fil":272,"stock-points|fil":224,"index-forex-in-local-currency|fr":1385,"forecast-prediction|he":156,"natgas-liquid-unit|he":7,"hundredweight-unit|he":18,"bushel-unit|he":44,"index-forex-in-local-currency|he":34,"stock-points|he":27,"natgas-liquid-unit|hi":33,"index-forex-in-local-currency|hi":374,"forecast-prediction|hr":156,"natgas-liquid-unit|hr":7,"hundredweight-unit|hr":18,"bushel-unit|hr":44,"index-forex-in-local-currency|hr":33,"stock-points|hr":28,"forecast-prediction|hu":168,"natgas-liquid-unit|hu":6,"hundredweight-unit|hu":18,"index-forex-in-local-currency|hu":34,"stock-points|hu":28,"forecast-prediction|hy":152,"natgas-liquid-unit|hy":7,"hundredweight-unit|hy":18,"bushel-unit|hy":44,"index-forex-in-local-currency|hy":34,"stock-points|hy":27,"natgas-liquid-unit|id":7,"index-forex-in-local-currency|id":34,"stock-points|id":28,"forecast-prediction|it":728,"natgas-liquid-unit|it":12,"index-forex-in-local-currency|it":133,"stock-points|it":112,"forecast-prediction|ja":170,"natgas-liquid-unit|ja":7,"bushel-unit|ja":44,"index-forex-in-local-currency|ja":31,"stock-points|ja":27,"forecast-prediction|ka":151,"natgas-liquid-unit|ka":7,"hundredweight-unit|ka":18,"bushel-unit|ka":44,"index-forex-in-local-currency|ka":33,"stock-points|ka":27,"forecast-prediction|km":153,"natgas-liquid-unit|km":7,"hundredweight-unit|km":18,"bushel-unit|km":44,"index-forex-in-local-currency|km":34,"stock-points|km":27,"natgas-liquid-unit|ko":7,"hundredweight-unit|ko":18,"bushel-unit|ko":44,"index-forex-in-local-currency|ko":33,"stock-points|ko":27,"forecast-prediction|ml":153,"natgas-liquid-unit|ml":7,"hundredweight-unit|ml":18,"bushel-unit|ml":44,"index-forex-in-local-currency|ml":34,"stock-points|ml":27,"natgas-liquid-unit|ms":21,"bushel-unit|ms":132,"index-forex-in-local-currency|ms":102,"stock-points|ms":84,"forecast-prediction|my":155,"natgas-liquid-unit|my":7,"hundredweight-unit|my":18,"bushel-unit|my":44,"index-forex-in-local-currency|my":34,"stock-points|my":27,"natgas-liquid-unit|ne":7,"hundredweight-unit|ne":18,"bushel-unit|ne":44,"index-forex-in-local-currency|ne":34,"forecast-prediction|nl":889,"natgas-liquid-unit|nl":30,"index-forex-in-local-currency|nl":167,"stock-points|nl":140,"natgas-liquid-unit|no":6,"hundredweight-unit|no":18,"index-forex-in-local-currency|no":34,"stock-points|no":28,"forecast-prediction|pl":318,"natgas-liquid-unit|pl":14,"bushel-unit|pl":88,"index-forex-in-local-currency|pl":68,"stock-points|pl":56,"forecast-prediction|ps":153,"natgas-liquid-unit|ps":7,"hundredweight-unit|ps":18,"index-forex-in-local-currency|ps":33,"stock-points|ps":27,"natgas-liquid-unit|pt":63,"index-forex-in-local-currency|pt":305,"stock-points|pt":252,"forecast-prediction|ro":468,"natgas-liquid-unit|ro":12,"hundredweight-unit|ro":54,"index-forex-in-local-currency|ro":101,"stock-points|ro":84,"natgas-liquid-unit|ru":91,"bushel-unit|ru":572,"index-forex-in-local-currency|ru":442,"stock-points|ru":351,"forecast-prediction|si":152,"natgas-liquid-unit|si":7,"hundredweight-unit|si":18,"bushel-unit|si":44,"index-forex-in-local-currency|si":33,"stock-points|si":27,"forecast-prediction|sk":156,"natgas-liquid-unit|sk":7,"hundredweight-unit|sk":18,"bushel-unit|sk":44,"index-forex-in-local-currency|sk":33,"stock-points|sk":28,"forecast-prediction|sr":312,"natgas-liquid-unit|sr":14,"hundredweight-unit|sr":36,"bushel-unit|sr":88,"index-forex-in-local-currency|sr":68,"stock-points|sr":56,"forecast-prediction|sv":157,"natgas-liquid-unit|sv":6,"index-forex-in-local-currency|sv":34,"stock-points|sv":28,"natgas-liquid-unit|sw":28,"index-forex-in-local-currency|sw":136,"stock-points|sw":112,"forecast-prediction|ta":154,"natgas-liquid-unit|ta":7,"hundredweight-unit|ta":18,"bushel-unit|ta":44,"index-forex-in-local-currency|ta":34,"stock-points|ta":27,"natgas-liquid-unit|th":7,"hundredweight-unit|th":18,"bushel-unit|th":44,"index-forex-in-local-currency|th":32,"stock-points|th":27,"natgas-liquid-unit|tr":28,"index-forex-in-local-currency|tr":133,"stock-points|tr":112,"natgas-liquid-unit|uk":7,"hundredweight-unit|uk":18,"bushel-unit|uk":44,"index-forex-in-local-currency|uk":34,"stock-points|uk":27,"natgas-liquid-unit|ur":27,"index-forex-in-local-currency|ur":302,"forecast-prediction|uz":156,"natgas-liquid-unit|uz":3,"hundredweight-unit|uz":18,"index-forex-in-local-currency|uz":34,"stock-points|uz":28,"natgas-liquid-unit|vi":12,"hundredweight-unit|vi":36,"index-forex-in-local-currency|vi":68,"stock-points|vi":56,"index-forex-in-local-currency|zh":231,"natgas-liquid-unit|zh-tw":12,"index-forex-in-local-currency|zh-tw":99,"stock-points|zh-tw":81};
+  let rows21 = 0; const hits21 = {};
+  const hitCache21 = new Map();
+  const kwFiles21 = fs.readdirSync(kwDir).filter((x) => x.endsWith(".json"));
+  for (const f of kwFiles21) {
+    const combo = f.replace(/(?:\.x\d+)?\.json$/, "");
+    const cc = combo.split("-").pop().toUpperCase();
+    const lang = combo.slice(0, combo.length - 3);
+    let d; try { d = JSON.parse(read(`src/data/keywords/${f}`)); } catch { fail(`kwdata guard: ${f} unparseable`); continue; }
+    for (const [k, arr] of Object.entries(d)) {
+      if (!Array.isArray(arr)) continue;
+      const structured = k.endsWith("__structured");
+      const slug = structured ? k.slice(0, -"__structured".length) : k;
+      for (const phrase of arr) {
+        rows21++;
+        const cacheKey = `${lang}|${cc}|${slug}|${structured ? 1 : 0}|${phrase}`;
+        let hit = hitCache21.get(cacheKey);
+        if (hit === undefined) { hit = kwdata21Hit(lang, cc, slug, structured, phrase); hitCache21.set(cacheKey, hit); }
+        if (hit) hits21[`${hit}|${lang}`] = (hits21[`${hit}|${lang}`] ?? 0) + 1;
+      }
+    }
+  }
+  if (kwFiles21.length !== 936 || rows21 < 1000000) fail(`kwdata guard census not exercised: ${kwFiles21.length} files, ${rows21} rows`);
+  let residual21 = 0;
+  for (const [key, n] of Object.entries(hits21)) {
+    residual21 += n;
+    if (n > (BASELINE21[key] ?? 0)) fail(`kwdata guard ${key}: ${n} rows exceed residual baseline ${BASELINE21[key] ?? 0} — confirmed class returning`);
+  }
+  const NEG21 = [
+    ["forecast en harvested", "en", "EG", "ethereum", false, "ethereum price prediction", "forecast-prediction"],
+    ["forecast ar structured", "ar", "EG", "cocoa", true, "توقعات الكاكاو اليوم", "forecast-prediction"],
+    ["forecast ms harvested", "ms", "MY", "polkadot", false, "prediksi harga polkadot", "forecast-prediction"],
+    ["forecast gold exempt", "en", "EG", "gold", true, "Gold price forecast", null],
+    ["bushel rapeseed en", "en", "EG", "rapeseed-oil", true, "Rapeseed oil price today bushel", "bushel-unit"],
+    ["bushel cattle ar", "ar", "EG", "live-cattle", true, "سعر الماشية الحية اليوم بوشل", "bushel-unit"],
+    ["bushel wheat ok", "en", "EG", "wheat", true, "Wheat price today bushel", null],
+    ["hundredweight corn en", "en", "EG", "corn", true, "Corn price today hundredweight", "hundredweight-unit"],
+    ["hundredweight cattle ok", "en", "EG", "live-cattle", true, "Live cattle price today hundredweight", null],
+    ["quintal sugar ar ok", "ar", "EG", "sugar", true, "سعر السكر اليوم قنطار", null],
+    ["quintal coffee ar", "ar", "EG", "coffee", true, "سعر القهوة اليوم قنطار", "hundredweight-unit"],
+    ["points apple en", "en", "EG", "apple", true, "Apple price today points", "stock-points"],
+    ["points apple ar", "ar", "EG", "apple", true, "سعر Apple اليوم نقطة", "stock-points"],
+    ["points index ok", "en", "EG", "sp500", true, "S&P 500 price today points", null],
+    ["natgas barrel en", "en", "EG", "natural-gas", true, "Natural gas price today barrel", "natgas-liquid-unit"],
+    ["natgas baril fr", "fr", "FR", "natural-gas", true, "prix Gaz naturel aujourd'hui baril", "natgas-liquid-unit"],
+    ["barrel crude ok", "en", "EG", "brent-oil", true, "Brent oil price today barrel", null],
+    ["index local currency", "en", "EG", "sp500", true, "S&P 500 price today Egyptian Pound", "index-forex-in-local-currency"],
+    ["gold local currency ok", "en", "EG", "gold", true, "Gold price today Egyptian Pound", null],
+    ["euro stoxx points ok", "fr", "FR", "euro-stoxx-50", true, "prix Euro Stoxx 50 aujourd'hui points", null],
+    ["hi bar per-gram", "hi", "IN", "gold", true, "सोना भाव बार 0.25 प्रति ग्राम", "hi-bar-per-gram"],
+    ["hi per-gram ok", "hi", "IN", "gold", true, "सोना भाव प्रति ग्राम", null],
+  ];
+  for (const [label, lang, cc, slug, structured, phrase, want] of NEG21) {
+    const got = kwdata21Hit(lang, cc, slug, structured, phrase);
+    if (got !== want) fail(`kwdata guard negative test (${label}): want ${want}, got ${got}: ${phrase}`);
+  }
+  const man21 = JSON.parse(fs.readFileSync(path.join(root, "../docs/seo/phase-8/surfaces-coverage-manifest.json"), "utf8"));
+  const f21 = man21.layers?.kwdata_close_2026_12_22 ?? {};
+  if (f21.deleted_union !== 156067 || f21.forecast_deleted_present + f21.template_deleted_present !== f21.deleted_union
+      || f21.rows_before - f21.deleted_union !== f21.rows_after || f21.rows_after !== rows21
+      || f21.residual_full_definition_baseline !== residual21
+      || f21.suspected_untouched !== true || f21.publishable !== false || f21.displayable_today !== 0)
+    fail("kwdata guard manifest: kwdata_close_2026_12_22 equations/pins drift");
+  const gen21 = read("scripts/expand-keywords-v3.mjs");
+  if (gen21.includes("ord(a, kw.forecast)")) fail("kwdata guard: expand-keywords-v3 composes forecast phrases again");
+  for (const pin of ["CWT_MARKET", 'hasUnit(a, "bushel")', 'hasUnit(a, "barrel")', 'a.kind === "index"', 'a.kind === "stock"'])
+    if (!gen21.includes(pin)) fail(`kwdata guard: expand-keywords-v3 unit-table pin missing: ${pin}`);
+  console.log(`kw2 kwdata guard: files=${kwFiles21.length} rows=${rows21} residual=${residual21} baseline=${Object.values(BASELINE21).reduce((a, b) => a + b, 0)} negative_tests=${NEG21.length}`);
+}
+
+// --- Ledger-close guard (section 22, 2026-12-22) ---
+// Deferred 3 of the full review: confirmed ledger defects deleted from
+// kw2/records phrases[] (language mismatch incl. the English "1 CUR to CUR"
+// template labelled non-en — deleted, not relabelled, because an identical
+// en row already exists for every one; competitor, dated, wrong entity,
+// reversed direction, parallel market, template duplicates/self-pairs) plus
+// the 41 sample-verified rows. Suspected rows (CUR CUR code-pair, year-2026,
+// live=alive/fresh templates) and quarantined DENIED rows stay. This section
+// pins the records equation against the manifest and the absence of the
+// confirmed patterns, with negative tests on the same predicate.
+{
+  const COMPETITOR21 = ["investing", "marketwatch", "lidl", "carrefour",
+    "eurospin", "edeka", "แม็คโคร", "نوبیتکس", "업비트", "빗썸",
+    "boursorama", "pingo doce"];
+  const ledgerViolation21 = (slug, lang, intent, text) => {
+    const t = text.trim();
+    if (lang !== "en" && slug !== "usd" && /^1 [A-Z]{3} to [A-Z]{3}$/.test(t))
+      return "english-1cur-template-non-en";
+    if (slug === "usd" && (text.includes("USD USD") || text.includes("1 USD to USD")))
+      return "usd-self-pair";
+    if (lang === "ar" && /^[A-Z]{3} سعر$/.test(t)) return "ar-cur-rate-order";
+    if (intent !== "DENIED" && COMPETITOR21.some((b) => normS(text).includes(b)))
+      return "competitor-brand";
+    if (slug === "sap" && normS(text).includes("nestle")) return "nestle-in-sap";
+    if (slug === "usd-egp" && (text.includes("سعر الريال السعودي") || text.includes("سعر اليورو")))
+      return "wrong-currency-ar-head";
+    return null;
+  };
+  const NEG21 = [
+    ["1cur ar", "usd-aed", "ar", "F8", "1 USD to AED", true],
+    ["1cur en sound", "usd-aed", "en", "F8", "1 USD to AED", false],
+    ["curcur suspected kept", "usd-aed", "ar", "F8", "USD AED", false],
+    ["usd self pair", "usd", "am", "F8", "USD USD", true],
+    ["ar cur rate", "usd-aed", "ar", "F8", "AED سعر", true],
+    ["competitor investing", "aluminum", "en", "F10", "aluminum price investing", true],
+    ["competitor denied quarantined", "aluminum", "tr", "DENIED", "alüminyum fiyatları - investing.com", false],
+    ["nestle in sap", "sap", "ru", "F10", "цена nestle сегодня Казахстан", true],
+    ["sound gold ar", "gold", "ar", "F1", "سعر الذهب اليوم في مصر", false],
+  ];
+  for (const [label, slug, lang, intent, phrase, mustFail] of NEG21) {
+    const v = ledgerViolation21(slug, lang, intent, phrase);
+    if (mustFail && !v) fail(`ledger-close guard negative test not rejected (${label}): ${phrase}`);
+    if (!mustFail && v) fail(`ledger-close guard negative test wrongly rejected (${label}, ${v}): ${phrase}`);
+  }
+  const SAMPLE21 = [
+    ["banana", "ar", "سعر الموزاريلا"], ["tron", "fr", "prix tronçonneuse husqvarna"],
+    ["dax", "th", "ราคา honda dax 125 ตาราง ผ่อน"], ["polkadot", "ms", "prediksi polkadot hari ini"],
+    ["eur-usd", "ms", "perkiraan harga eur usd"],
+  ];
+  let phrases21 = 0, denied21 = 0, viol21 = 0, dupExtra21 = 0;
+  const sampleHits21 = new Set();
+  for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json"))) {
+    let rec; try { rec = JSON.parse(read(`src/data/kw2/records/${f}`)); } catch { continue; }
+    const slug = f.replace(/\.json$/, "");
+    const seen21 = new Set();
+    for (const p of rec.phrases ?? []) {
+      phrases21++;
+      if (p.intent === "DENIED") denied21++;
+      const v = ledgerViolation21(slug, p.lang, p.intent, p.text);
+      if (v) { viol21++; if (viol21 <= 5) fail(`ledger-close guard ${v} records/${f} (${p.lang}): ${p.text}`); }
+      if (p.intent !== "DENIED") {
+        const k = `${p.lang}\u0000${normS(p.text)}`;
+        if (seen21.has(k)) dupExtra21++; else seen21.add(k);
+      }
+      for (const [ss, sl, st] of SAMPLE21)
+        if (slug === ss && p.lang === sl && p.text === st) sampleHits21.add(`${ss}/${sl}`);
+    }
+  }
+  if (viol21 > 5) fail(`ledger-close guard: ${viol21} confirmed-pattern violations remain in records`);
+  if (dupExtra21) fail(`ledger-close guard: ${dupExtra21} exact duplicate extra copies remain in records`);
+  if (sampleHits21.size) fail(`ledger-close guard: sample-verified rows returned: ${[...sampleHits21].join(", ")}`);
+  const man21 = JSON.parse(fs.readFileSync(path.join(root, "../docs/seo/phase-8/surfaces-coverage-manifest.json"), "utf8"));
+  const l21 = man21.layers?.ledger_close_2026_12_22 ?? {};
+  if (l21.phrases_before - l21.rows_deleted_union !== l21.phrases_after || l21.phrases_after !== phrases21)
+    fail(`ledger-close manifest: records equation 220963 - 19552 = ${phrases21} must reconcile (got ${l21.phrases_before} - ${l21.rows_deleted_union} = ${l21.phrases_after})`);
+  const occ21 = Object.values(l21.occurrences_by_category ?? {}).reduce((n, v) => n + v, 0);
+  if (occ21 !== l21.pattern_occurrences_deleted)
+    fail("ledger-close manifest: occurrences_by_category must sum to pattern_occurrences_deleted");
+  if (l21.quarantined_denied_untouched !== denied21)
+    fail(`ledger-close manifest: quarantined DENIED rows must stay ${l21.quarantined_denied_untouched} (got ${denied21})`);
+  if (l21.suspected_untouched !== true || l21.publishable !== false || l21.displayable_today !== 0 || l21.native_review_langs !== "0/97")
+    fail("ledger-close manifest: suspected/publishable/displayable/native-review pins drift");
+  console.log(`kw2 ledger-close guard: phrases=${phrases21} deleted_union=${l21.rows_deleted_union} occurrences=${occ21} violations=${viol21} dup_extra=${dupExtra21} denied_kept=${denied21} negative_tests=${NEG21.length} publishable=false displayable_today=0`);
 }
 
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA || "(none)"}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);

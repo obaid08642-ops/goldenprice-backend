@@ -367,8 +367,8 @@
     "gp_title": "Helyi piaci arany grammár {country} területén",
     "gp_board": "Helyi piaci ár",
     "gp_diff": "Különbség a globális árhoz képest",
-    "gp_note_excl": "A táblaárak nem tartalmazzák a {term} díját — az üzletek darabonként felszámított készítési díjat — és az adót. Az eltérés a táblaárat a mai Globális ár árból származtatott grammárral hasonlítja össze.",
-    "gp_note_incl": "A táblaárak tartalmazzák a {term} díját (a készítési díjat). Az eltérés a táblaárat a mai Globális ár árból származtatott grammárral hasonlítja össze.",
+    "gp_note_excl": "A táblaárak nem tartalmazzák a {term} díját — az üzletek darabonként felszámított készítési díjat — és az adót. Az eltérés a táblaárat a mai globális árból származtatott grammárral hasonlítja össze.",
+    "gp_note_incl": "A táblaárak tartalmazzák a {term} díját (a készítési díjat). Az eltérés a táblaárat a mai globális árból származtatott grammárral hasonlítja össze.",
     "gp_range": "Szokásos {term}: {range}.",
     "gp_faq_q": "Mennyi a helyi piaci arany grammár {country} területén?",
     "gp_faq_a": "A {k}K gramm táblaára {country} területén {date} napján {p} {cur} ({src}), {term} és adó előtt.",
@@ -405,7 +405,7 @@
     "coins_note": "Csak az aranytartalom, az élő áron. A kereskedői árakban felárak, készítési díjak és adók szerepelnek, ezért magasabbak.",
     "costs_asof": "Adatok dátuma: {date}",
     "bars_title": "{a} rudak és érmék: vételi és eladási ár {cur} pénznemben",
-    "u_ounce": "uncia",
+    "u_ounce": "uncia (troy)",
     "dv_plans": "Csomagok",
     "price": "Ár",
     "nav_dev": "Fejlesztőknek",
@@ -1417,7 +1417,7 @@
       "{site} — 323 árrekord — 157 eszköz plusz 166 valuta az amerikai dollárral szemben — 215 országban és 97 nyelven (49 a radarprice.org oldalon és további 48 a world.radarprice.org oldalon), ellenőrzött helyi árakkal és ingyenes API-val.",
       "Az árak nyilvános piaci adatokból származnak. A nyitott oldalak 30 másodpercenként ellenőrzik a legfrissebb árat a gyorsan mozgó piacokon (arany, ezüst, energia, kriptovaluták); más árak néha késhetnek. Egyes árak nyilvános oldalakról vagy kézzel frissülnek, és mutatják dátumukat.",
       "A helyi kiskereskedelmi becslések a globális árhoz hozzáadják a szokásos adókat, készítési díjakat és kereskedői felárakat, a források és a dátum feltüntetésével. Ezek becslések, nem ajánlatok.",
-      "Aranyérték-, zakat-, nyereség- és egységkalkulátorokat, valutaváltót és árriasztásokat is kínálunk. A Radar Price független árinformációs szolgáltatás: célja a globális árak megjelenítése az Ön nyelvén és pénznemében, eredeti helyi kutatással együtt — mit számítanak fel ténylegesen a kereskedők, szövetségek és hivatalos források 198 országban, forrással és dátummal közzétéve. Adatokat teszünk közzé, nem előrejelzéseket tényként; a support@radarprice.org címre jelentett megerősített hibákat javítjuk, és a módszertani oldal elmagyarázza, hogyan készül minden szám."
+      "Aranyérték-, zakat-, nyereség- és egységkalkulátorokat, valutaváltót és árriasztásokat is kínálunk. A Radar Price független árinformációs szolgáltatás: célja a globális árak megjelenítése az Ön nyelvén és pénznemében, eredeti helyi kutatással együtt — mit számítanak fel ténylegesen a kereskedők, szövetségek és hivatalos források 201 országban, forrással és dátummal közzétéve. Adatokat teszünk közzé, nem előrejelzéseket tényként; a support@radarprice.org címre jelentett megerősített hibákat javítjuk, és a módszertani oldal elmagyarázza, hogyan készül minden szám."
     ],
     "terms": [
       "A {site} használatával elfogadja ezeket a feltételeket. A webhely általános tájékoztatásra szolgál. Utolsó frissítés: 2026. december 11. Az oldalak jelölt hirdetést és közzétett partneri (affiliate) hivatkozásokat tartalmazhatnak; egy affiliate hivatkozáson keresztüli vásárlás jutalékot hozhat nekünk, Önnek többletköltség nélkül, és a hirdetés soha nem változtatja meg a megjelenített árakat vagy becsléseket.",
@@ -1434,7 +1434,7 @@
       "Kérjük, tüntesse fel az oldalunkat forrásként, amikor áraink megjelennek."
     ],
     "cookies": [
-      "Csak azt a böngészőbeli tárolót használjuk, amely a nyelv, az ország és a téma megjegyzéséhez szükséges.",
+      "A nyelv, az ország és a téma választása az Ön böngészőjében tárolódik.",
       "A hirdetéseket, ha engedélyezettek, a Google AdSense, Adsterra, Adcash, HilltopAds, Monetag szolgálja ki, amely cookie-kat helyezhet el releváns hirdetések megjelenítésére. Ezt a Google hirdetési beállításaiban kezelheti. Harmadik fél szállítók, köztük a Google, cookie-kat használnak személyre szabott hirdetések kiszolgálására korábbi látogatásai alapján; a Google Ads Settings (adssettings.google.com) felületen vagy az aboutads.info oldalon iratkozhat le.",
       "Az engedélyt igénylő régiókból érkező látogatóktól a reklámsütik használata előtt hozzájárulást kérünk.",
       "Elemzési sütik: a Google Analytics sütiket (például _ga) állít be a látogatások számlálására és az oldal használatának összesített mérésére. Az Európai Gazdasági Térségben, az Egyesült Királyságban és Svájcban ezek a sütik alapértelmezés szerint kikapcsolva maradnak."
@@ -1449,7 +1449,7 @@
       "A globális referenciaárak nyilvános piaci adatcsatornákból származnak (tőzsdei határidős és azonnali referenciaárak). Az ipari fémek árait megjelenítés előtt több nyilvános forrással is összevetjük, a kriptovaluták árai pedig nyilvános tőzsdei adatokból származnak. Ha egy adatcsatorna egy eszköz esetében a valószínű tartományon kívül eső értéket jelent, az értéket a rendszer automatikusan elutasítja, és az utolsó ellenőrzött ár marad érvényben.",
       "Az ártörténetet tartósan a saját adatbázisunkban tároljuk.",
       "A helyi ár a globális referenciaár aktuális árfolyamon átváltva, az adott piacon használt mértékegységben kifejezve (gramm, uncia, tola, kiló, hordó, liter és mások). Az aranyat a pontos, 31.1034768 grammos troy uncia alapján váltjuk át, a karátárak pedig a tiszta fém árának finomsággal arányos értékei (24, 21, 18 és 14 karát). Az árfolyamok referenciaárfolyamok és néha késhetnek.",
-      "198 ország esetében megvizsgáljuk, hogy a helyi kereskedők és hivatalos források ténylegesen mennyit számítanak fel — az adókat, a készítési díjakat és a szokásos felárakat is beleértve —, és ezeket a számokat a forrásukkal együtt tüntetjük fel. A többi ország esetében, valamint a rudak és érmék árainál, ahol nem áll rendelkezésre vizsgált adat, a vizsgált országok mediánján alapuló becslést mutatunk, és becslésként jelöljük meg. A becslést soha nem tüntetjük fel vizsgált helyi árként.",
+      "201 ország esetében megvizsgáljuk, hogy a helyi kereskedők és hivatalos források ténylegesen mennyit számítanak fel — az adókat, a készítési díjakat és a szokásos felárakat is beleértve —, és ezeket a számokat a forrásukkal együtt tüntetjük fel. A többi ország esetében, valamint a rudak és érmék árainál, ahol nem áll rendelkezésre vizsgált adat, a vizsgált országok mediánján alapuló becslést mutatunk, és becslésként jelöljük meg. A becslést soha nem tüntetjük fel vizsgált helyi árként.",
       "Amíg a piacok nyitva vannak, a nyitott oldalak 30 másodpercenként ellenőrzik a legfrissebb árat a gyorsan mozgó piacokon (arany, ezüst, energia, kriptovaluták), és a Bitcoin és az Ethereum 15 másodpercenként frissül. Más sorok ritkábban frissülnek és néha késhetnek, az oldalak pedig rögzített ütemterv szerint épülnek újra. A piacok hétvégén és ünnepnapokon zárva tartanak, egyes idősorok pedig természetüknél fogva haviak — ilyen esetekben a legfrissebb elérhető értéket a dátumával együtt mutatjuk. Ha egy árat nem tudunk forrásból beszerezni, elérhetetlenként jelenítjük meg: soha nem találunk ki árat, nem töltjük ki, és régi árat sem viszünk tovább úgy, mintha aktuális lenne.",
       "Az előrejelzéseket nem tesszük közzé tényekként. Az oldal egyetlen előrejelzési oldala megnevezett bankok és intézmények által közzétett árcélokat sorol fel, mindegyiket a forrásával és az ellenőrzés dátumával. Ha hibát észlelsz, írj a support@radarprice.org címre — a megerősített hibákat kijavítjuk az adatokban, és mivel az oldal minden száma ezekből az adatokból származik, a javítás mindenhol megjelenik, ahol az adott szám szerepel."
     ]

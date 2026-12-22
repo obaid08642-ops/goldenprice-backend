@@ -192,8 +192,8 @@
     "gp_title": "Prețul local de piață al gramului de aur în {country}",
     "gp_board": "Preț local de piață",
     "gp_diff": "Diferența față de prețul global",
-    "gp_note_excl": "Prețurile afișate exclud {term} — taxa de manoperă pe care magazinele o adaugă per piesă — și taxele. Diferența compară prețul afișat cu prețul pe gram de azi derivat din prețul Preț global.",
-    "gp_note_incl": "Prețurile afișate includ {term} (taxa de manoperă). Diferența compară prețul afișat cu prețul pe gram de azi derivat din prețul Preț global.",
+    "gp_note_excl": "Prețurile afișate exclud {term} — taxa de manoperă pe care magazinele o adaugă per piesă — și taxele. Diferența compară prețul afișat cu prețul pe gram de azi derivat din prețul global.",
+    "gp_note_incl": "Prețurile afișate includ {term} (taxa de manoperă). Diferența compară prețul afișat cu prețul pe gram de azi derivat din prețul global.",
     "gp_range": "{term} obișnuit: {range}.",
     "gp_faq_q": "Care este prețul local de piață al gramului de aur în {country}?",
     "gp_faq_a": "Prețul afișat al gramului de {k}K în {country} este {p} {cur} la {date} ({src}), înainte de {term} și taxe.",
@@ -549,7 +549,7 @@
     "fuel_tier_super_premium": "Super Premium 97",
     "fuel_tiers_note": "Toate nivelurile de preț pe litru: {tiers}.",
     "mb_title": "Prețul local de piață al {metal} în {country}",
-    "mb_note": "Preț de afișaj pe {unit}, fără GST și costuri de fabricație. Diferența compară prețul de afișaj cu prețul de azi derivat din Preț global.",
+    "mb_note": "Preț de afișaj pe {unit}, fără GST și costuri de fabricație. Diferența compară prețul de afișaj cu prețul de azi derivat din prețul global.",
     "gp_wedge": "De ce prețul de afișaj diferă de Preț global: {why} ({date}; sursa: {src}).",
     "lg_title": "Prețul gramului de aur în {country}",
     "lg_making": "manoperă",
@@ -594,7 +594,7 @@
       "{site} — 323 de înregistrări de preț — 157 de active plus 166 de monede față de dolarul american — în 215 țări și 97 de limbi (49 pe radarprice.org și încă 48 pe world.radarprice.org), cu prețuri locale verificate și un API gratuit.",
       "Prețurile provin din date publice de piață. Paginile deschise verifică cel mai recent preț la fiecare 30 de secunde pe piețele rapide (aur, argint, energie, criptomonede); alte prețuri uneori pot fi întârziate. Unele prețuri sunt actualizate din pagini publice sau manual și își arată data.",
       "Estimările locale de vânzare adaugă la prețul global taxele, manoperă și primele obișnuite ale dealerilor, cu sursele și data indicate. Sunt estimări, nu oferte.",
-      "Oferim, de asemenea, calculatoare pentru valoarea aurului, zakat, profit și unități, un convertor valutar și alerte de preț. Radar Price este un serviciu independent de informații despre prețuri: scopul său este să arate prețurile mondiale în limba și moneda dumneavoastră, împreună cu cercetare locală originală — cât percep de fapt comercianții, asociațiile și sursele oficiale din 198 de țări, publicat cu sursă și dată. Publicăm date, nu predicții ca fapte; erorile confirmate raportate la support@radarprice.org sunt corectate, iar pagina de metodologie explică cum este produs fiecare număr."
+      "Oferim, de asemenea, calculatoare pentru valoarea aurului, zakat, profit și unități, un convertor valutar și alerte de preț. Radar Price este un serviciu independent de informații despre prețuri: scopul său este să arate prețurile mondiale în limba și moneda dumneavoastră, împreună cu cercetare locală originală — cât percep de fapt comercianții, asociațiile și sursele oficiale din 201 de țări, publicat cu sursă și dată. Publicăm date, nu predicții ca fapte; erorile confirmate raportate la support@radarprice.org sunt corectate, iar pagina de metodologie explică cum este produs fiecare număr."
     ],
     "contact": [
       "Întrebări, corecturi sau solicitări de parteneriat: support@radarprice.org.",
@@ -606,7 +606,7 @@
       "Performanța trecută nu prevede rezultatele viitoare. Investițiile în metale, acțiuni și criptomonede comportă riscuri, inclusiv pierderea banilor investiți."
     ],
     "cookies": [
-      "Folosim doar stocarea din browser necesară pentru a reține limba, țara și tema ta.",
+      "Alegerile tale de limbă, țară și temă sunt stocate în browserul tău.",
       "Reclamele, atunci când sunt activate, sunt servite de Google AdSense, Adsterra, Adcash, HilltopAds, Monetag, care poate seta cookie-uri pentru a afișa reclame relevante. Puteți gestiona acest lucru în setările de reclame Google. Furnizorii terți, inclusiv Google, folosesc cookie-uri pentru a servi reclame personalizate pe baza vizitelor anterioare; puteți renunța în Google Ads Settings (adssettings.google.com) sau la aboutads.info.",
       "Vizitatorilor din regiuni care cer consimțământ li se va cere permisiunea înainte de utilizarea cookie-urilor publicitare.",
       "Cookie-uri de analiză: Google Analytics setează cookie-uri (cum ar fi _ga) pentru a număra vizitele și a măsura, în mod agregat, cum este folosit site-ul. În Spațiul Economic European, în Regatul Unit și în Elveția, aceste cookie-uri rămân dezactivate în mod implicit."
@@ -637,7 +637,7 @@
       "Prețurile globale de referință provin din fluxuri publice de date de piață (contracte futures bursiere și referințe spot). Prețurile metalelor industriale sunt verificate cu mai mult de o sursă publică înainte de a fi afișate, iar prețurile criptomonedelor provin din date publice ale burselor. Dacă un flux raportează o valoare în afara intervalului plauzibil pentru un activ, valoarea este respinsă automat și ultimul preț verificat rămâne pe loc.",
       "Istoricul prețurilor este stocat permanent în propria noastră bază de date.",
       "Un preț local este referința globală convertită la cursul de schimb curent și exprimată în unitatea folosită pe acea piață (gram, uncie, tola, kilogram, baril, litru și altele). Aurul este convertit la uncia troy exactă de 31.1034768 grame, iar prețurile în carate sunt prețul metalului pur scalat în funcție de finețe (carate 24, 21, 18 și 14). Cursurile de schimb sunt cursuri de referință și uneori pot fi întârziate.",
-      "Pentru 198 de țări cercetăm ce percep efectiv comercianții locali și sursele oficiale — inclusiv taxe, costuri de fabricație și prime obișnuite — și afișăm aceste cifre împreună cu sursa lor. Pentru celelalte țări, precum și pentru prețurile lingourilor și monedelor pentru care nu există o cifră cercetată, afișăm o estimare bazată pe mediana țărilor cercetate și o etichetăm ca estimare. O estimare nu este niciodată prezentată drept preț local cercetat.",
+      "Pentru 201 de țări cercetăm ce percep efectiv comercianții locali și sursele oficiale — inclusiv taxe, costuri de fabricație și prime obișnuite — și afișăm aceste cifre împreună cu sursa lor. Pentru celelalte țări, precum și pentru prețurile lingourilor și monedelor pentru care nu există o cifră cercetată, afișăm o estimare bazată pe mediana țărilor cercetate și o etichetăm ca estimare. O estimare nu este niciodată prezentată drept preț local cercetat.",
       "Cât timp piețele sunt deschise, paginile deschise verifică cel mai recent preț la fiecare 30 de secunde pe piețele rapide (aur, argint, energie, criptomonede), iar Bitcoin și Ethereum se actualizează la fiecare 15 secunde. Alte serii se actualizează mai rar și uneori pot fi întârziate, iar paginile sunt reconstruite după un program fix. Piețele se închid în weekenduri și de sărbători, iar unele serii sunt lunare prin natura lor — în aceste cazuri, cea mai recentă valoare disponibilă este afișată cu data ei. Dacă nu putem găsi o sursă pentru un preț, îl afișăm ca indisponibil: nu inventăm niciodată un preț, nu completăm unul și nu păstrăm un preț vechi prezentându-l drept actual.",
       "Nu publicăm previziuni ca fapte. Singura pagină de previziuni de pe site listează ținte de preț publicate de bănci și instituții numite, fiecare cu sursa ei și data la care a fost verificată. Dacă observați o eroare, scrieți la support@radarprice.org — erorile confirmate sunt corectate în date și, deoarece fiecare cifră de pe site este generată din aceste date, corecția apare oriunde este afișată cifra."
     ]

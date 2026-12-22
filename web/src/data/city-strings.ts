@@ -1,4 +1,5 @@
 import type { Lang } from "./languages";
+import { assetLabel, t } from "../i18n/ui";
 // City-page strings live OUTSIDE the main dictionaries on purpose: the city
 // pages ship only in the world build, and scripts/check-i18n.mjs enforces
 // exact key parity between en.json and every shipped dictionary — a
@@ -1252,7 +1253,42 @@ const STRINGS: Record<string, S> = {
  }
 };
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, n) => String(v[n] ?? ""));
-export const cstr = (lang: Lang, k: string, v: Record<string, string | number> = {}) => fill(STRINGS[lang]?.[k] ?? STRINGS.en[k] ?? k, v);
+// Pages close-out 2026-12-22: 64 languages have no entry here and 5
+// rendered ones (su/mad/min/bal/ka) have title/desc keys only, so the
+// rest fell back to English. Where the main dictionary already carries
+// the documented equivalent, use it (asset names, fc_source, tax_type,
+// per+unit, petrol95/diesel/lpg/elec_h with parentheticals deleted).
+// Keys with no documented equivalent (wheat_flour, bread, mutton, eggs,
+// mustard_oil, lentils, potato, onion, tomato, garlic, unit_each,
+// unit_dozen, unit_cylinder) keep the English dataset label — deleting
+// the row would hide the price, and inventing a translation is barred;
+// native review remains the closure path. City pages only render for
+// ID/IN/PK/TR combos, so the theoretical 64-language fallback is not a
+// rendered surface today; this mapping also covers them if it becomes one.
+const stripParen = (s: string) => s.replace(/\s*\([^)]*\)\s*$/, "");
+const dictFallback = (lang: Lang, k: string, v: Record<string, string | number>): string | undefined => {
+  switch (k) {
+    case "rice": case "beef": case "chicken": case "banana": case "sugar":
+      return assetLabel(lang, k);
+    case "milk": return stripParen(assetLabel(lang, "milk"));
+    case "petrol": return stripParen(t(lang, "petrol95"));
+    case "diesel": return t(lang, "diesel");
+    case "lpg": return stripParen(t(lang, "lpg"));
+    case "electricity": return t(lang, "elec_h");
+    case "sources_h": return t(lang, "fc_source");
+    case "col_item": return t(lang, "tax_type");
+    case "items_count": return `${v.n ?? ""} ${t(lang, "price")}`.trim();
+    case "all_cities": case "nav_cities":
+      return STRINGS[lang]?.index_title ? fill(STRINGS[lang].index_title, v) : undefined;
+    case "unit_kg": return t(lang, "per", { u: t(lang, "u_kilo") });
+    case "unit_litre": return t(lang, "per", { u: t(lang, "u_litre") });
+    case "unit_kwh": return t(lang, "per", { u: t(lang, "u_kwh") });
+    case "unit_bag20kg": return "20 kg";
+    default: return undefined;
+  }
+};
+export const cstr = (lang: Lang, k: string, v: Record<string, string | number> = {}) =>
+  fill(STRINGS[lang]?.[k] ?? (lang !== "en" ? dictFallback(lang, k, v) : undefined) ?? STRINGS.en[k] ?? k, v);
 export const itemLabel = (lang: Lang, item: string) => cstr(lang, item);
 const UNIT_KEY: Record<string, string> = { "bag20kg": "unit_bag20kg", kg: "unit_kg", each: "unit_each", dozen: "unit_dozen", litre: "unit_litre", kwh: "unit_kwh", "cylinder11.67kg": "unit_cylinder" };
 export const unitLabel = (lang: Lang, unit: string) => cstr(lang, UNIT_KEY[unit] ?? unit);

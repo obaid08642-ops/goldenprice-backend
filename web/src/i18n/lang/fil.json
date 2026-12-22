@@ -29,7 +29,7 @@
     "delayed": "May pagkaantala",
     "per": "bawat {u}",
     "u_gram": "gramo",
-    "u_ounce": "onsa",
+    "u_ounce": "troy na onsa",
     "u_kilo": "kilo",
     "u_tola": "tola",
     "u_g10": "10 gramo",
@@ -151,8 +151,8 @@
     "gp_title": "Presyo ng gramo ng ginto sa lokal na merkado sa {country}",
     "gp_board": "Presyo sa lokal na merkado",
     "gp_diff": "Pagkakaiba sa pandaigdigang presyo",
-    "gp_note_excl": "Hindi kasama sa mga Presyo sa lokal na merkado ang {term} — ang bayad sa paggawa na idinaragdag ng mga tindahan kada piraso — at buwis. Inihahambing ng pagkakaiba ang Presyo sa lokal na merkado sa presyo ng gramo ngayon na hango sa Presyo sa mundo price.",
-    "gp_note_incl": "Kasama sa mga Presyo sa lokal na merkado ang {term} (bayad sa paggawa). Inihahambing ng pagkakaiba ang Presyo sa lokal na merkado sa presyo ng gramo ngayon na hango sa Presyo sa mundo price.",
+    "gp_note_excl": "Hindi kasama sa mga presyo sa lokal na merkado ang {term} — ang bayad sa paggawa na idinaragdag ng mga tindahan kada piraso — at buwis. Inihahambing ng pagkakaiba ang presyo sa lokal na merkado sa presyo ng gramo ngayon na hango sa presyo sa mundo.",
+    "gp_note_incl": "Kasama sa mga presyo sa lokal na merkado ang {term} (bayad sa paggawa). Inihahambing ng pagkakaiba ang presyo sa lokal na merkado sa presyo ng gramo ngayon na hango sa presyo sa mundo.",
     "gp_range": "Karaniwang {term}: {range}.",
     "gp_faq_q": "Magkano ang presyo ng gramo ng ginto sa lokal na merkado sa {country}?",
     "gp_faq_a": "Ang presyo sa Presyo sa lokal na merkado ng gramong {k}K sa {country} ay {p} {cur} noong {date} ({src}), bago ang {term} at buwis.",
@@ -549,7 +549,7 @@
     "fuel_tier_super_premium": "Super Premium 97",
     "fuel_tiers_note": "Lahat ng antas ng presyo bawat litro: {tiers}.",
     "mb_title": "Presyo ng {metal} sa lokal na merkado sa {country}",
-    "mb_note": "Presyo sa lokal na merkado kada {unit}, hindi kasama ang GST at making charges. Inihahambing ng pagkakaiba ang Presyo sa lokal na merkado sa presyong hango sa Presyo sa mundo ngayon.",
+    "mb_note": "Presyo sa lokal na merkado kada {unit}, hindi kasama ang GST at making charges. Inihahambing ng pagkakaiba ang presyo sa lokal na merkado sa presyong hango sa presyo sa mundo ngayon.",
     "gp_wedge": "Bakit iba ang Presyo sa lokal na merkado sa Presyo sa mundo: {why} ({date}; pinagmulan: {src}).",
     "lg_title": "Presyo ng ginto kada gramo sa {country}",
     "lg_making": "bayad sa paggawa",
@@ -705,7 +705,7 @@
       "{site} — 323 tala ng presyo — 157 asset at 166 pera laban sa dolyar ng US — sa 215 bansa at 97 wika (49 sa radarprice.org at 48 pa sa world.radarprice.org), na may na-verify na lokal na presyo at libreng API.",
       "Nagmumula ang mga presyo sa pampublikong datos ng merkado. Sinusuri ng mga bukas na pahina ang pinakabagong presyo bawat 30 segundo sa mabilis na mga merkado (ginto, pilak, enerhiya, cryptocurrency); ang ibang presyo ay minsan maaaring maantala. Ang ilang presyo ay ina-update mula sa pampublikong pahina o mano-mano at nagpapakita ng petsa.",
       "Idinaragdag ng mga lokal na tantiya sa tingian ang karaniwang buwis, making charge at premium ng dealer sa global na presyo, kasama ang pinagmulan at petsa. Tantiya ang mga ito, hindi quotation.",
-      "Nag-aalok din kami ng mga calculator para sa halaga ng ginto, zakat, tubo at mga yunit, currency converter at mga alerto sa presyo. Ang Radar Price ay isang independiyenteng serbisyo ng impormasyon sa presyo: layunin nitong ipakita ang mga pandaigdigang presyo sa iyong wika at pera, kasama ang orihinal na lokal na pananaliksik — kung magkano talaga ang sinisingil ng mga dealer, asosasyon at opisyal na pinagmulan sa 198 bansa, inilathala nang may pinagmulan at petsa. Naglalathala kami ng datos, hindi mga hula bilang katotohanan; ang mga kumpirmadong pagkakamaling iniulat sa support@radarprice.org ay itinatama, at ipinaliliwanag ng pahina ng metodolohiya kung paano ginagawa ang bawat numero."
+      "Nag-aalok din kami ng mga calculator para sa halaga ng ginto, zakat, tubo at mga yunit, currency converter at mga alerto sa presyo. Ang Radar Price ay isang independiyenteng serbisyo ng impormasyon sa presyo: layunin nitong ipakita ang mga pandaigdigang presyo sa iyong wika at pera, kasama ang orihinal na lokal na pananaliksik — kung magkano talaga ang sinisingil ng mga dealer, asosasyon at opisyal na pinagmulan sa 201 bansa, inilathala nang may pinagmulan at petsa. Naglalathala kami ng datos, hindi mga hula bilang katotohanan; ang mga kumpirmadong pagkakamaling iniulat sa support@radarprice.org ay itinatama, at ipinaliliwanag ng pahina ng metodolohiya kung paano ginagawa ang bawat numero."
     ],
     "privacy": [
       "Ang Radar Price ay ibinibigay ng Radar Price. Walang account o login ang site. Kung gagamitin mo ang contact form, magtatakda ng price alert o hihingi ng API key, iimbakin lamang namin ang mga detalyeng ibinigay mo (gaya ng email address mo) upang patakbuhin ang feature na iyon. Ang mga pinili mong wika, bansa at tema ay iniimbak sa browser mo.",
@@ -732,7 +732,7 @@
       "Hindi tumpak na paghula sa hinaharap ang nakaraang performance. May panganib ang pamumuhunan sa metal, stock at cryptocurrency, kabilang ang posibilidad na mawala ang perang na-invest."
     ],
     "cookies": [
-      "Gumagamit lamang kami ng browser storage na kailangan para maalala ang iyong wika, bansa at tema.",
+      "Ang mga pinili mong wika, bansa at tema ay iniimbak sa browser mo.",
       "Ang mga ad, kapag naka-enable, ay inihahatid ng Google AdSense, Adsterra, Adcash, HilltopAds, Monetag, na maaaring maglagay ng cookies upang magpakita ng mga kaugnay na ad. Maaari mo itong pamahalaan sa iyong Google ad settings. Gumagamit ang mga third-party vendor, kabilang ang Google, ng cookies upang maghatid ng personalized na mga ad batay sa iyong mga nakaraang pagbisita; maaari kang mag-opt out sa Google Ads Settings (adssettings.google.com) o sa aboutads.info.",
       "Hihingin ang pahintulot ng mga bisita sa mga rehiyong nangangailangan nito bago gamitin ang advertising cookies.",
       "Analytics cookies: nagtatakda ang Google Analytics ng cookies (gaya ng _ga) upang bilangin ang mga pagbisita at sukatin kung paano ginagamit ang site nang pinagsama-sama. Sa European Economic Area, United Kingdom at Switzerland, nananatiling naka-disable bilang default ang mga cookie na ito."
@@ -748,7 +748,7 @@
       "Ang mga pandaigdigang presyong sanggunian ay nagmumula sa mga pampublikong feed ng datos ng merkado (mga futures ng palitan at mga sangguniang spot). Ang mga presyo ng mga industriyal na metal ay ikinukumpara sa higit sa isang pampublikong pinagmulan bago ipakita, at ang mga presyo ng cryptocurrency ay nagmumula sa pampublikong datos ng mga palitan. Kung ang isang feed ay mag-ulat ng halagang nasa labas ng kapani-paniwalang saklaw para sa isang asset, awtomatikong tinatanggihan ang halaga at nananatili ang huling beripikadong presyo.",
       "Permanenteng iniimbak ang kasaysayan ng presyo sa sarili naming database.",
       "Ang lokal na presyo ay ang pandaigdigang presyong sanggunian na ikinonberte sa kasalukuyang halaga ng palitan at ipinahayag sa yunit na ginagamit sa merkadong iyon (gramo, onsa, tola, kilo, bariles, litro at iba pa). Ang ginto ay ikinokonberte gamit ang eksaktong troy ounce na 31.1034768 gramo, at ang mga presyo ng karat ay ang presyo ng purong metal na iniskala ayon sa pinong antas (24, 21, 18 at 14 karat). Sanggunian ang mga palitan ng pera at minsan ay maaaring maantala.",
-      "Para sa 198 bansa, sinasaliksik namin kung ano talaga ang sinisingil ng mga lokal na dealer at opisyal na pinagmulan — kabilang ang mga buwis, mga bayad sa paggawa at karaniwang mga premium — at ipinapakita namin ang mga numerong iyon kasama ng kanilang pinagmulan. Para sa natitirang mga bansa, at para sa mga presyo ng bar at barya kung saan walang sinaliksik na numero, nagpapakita kami ng pagtatantyang batay sa median ng mga sinaliksik na bansa at nilalagyan namin ito ng tatak bilang pagtatantya. Ang pagtatantya ay hindi kailanman inihaharap bilang sinaliksik na lokal na presyo.",
+      "Para sa 201 bansa, sinasaliksik namin kung ano talaga ang sinisingil ng mga lokal na dealer at opisyal na pinagmulan — kabilang ang mga buwis, mga bayad sa paggawa at karaniwang mga premium — at ipinapakita namin ang mga numerong iyon kasama ng kanilang pinagmulan. Para sa natitirang mga bansa, at para sa mga presyo ng bar at barya kung saan walang sinaliksik na numero, nagpapakita kami ng pagtatantyang batay sa median ng mga sinaliksik na bansa at nilalagyan namin ito ng tatak bilang pagtatantya. Ang pagtatantya ay hindi kailanman inihaharap bilang sinaliksik na lokal na presyo.",
       "Habang bukas ang mga merkado, sinusuri ng mga bukas na pahina ang pinakabagong presyo bawat 30 segundo sa mabilis na mga merkado (ginto, pilak, enerhiya, cryptocurrency), at nag-a-update ang Bitcoin at Ethereum bawat 15 segundo. Mas madalang mag-update ang ibang serye at minsan ay maaaring maantala, at muling ginagawa ang mga pahina sa nakatakdang iskedyul. Nagsasara ang mga merkado tuwing katapusan ng linggo at mga pista opisyal, at ang ilang serye ay buwanan sa likas na katangian — sa mga kasong iyon ipinapakita ang pinakabagong makukuhang halaga kasama ng petsa nito. Kung hindi kami makakuha ng presyo mula sa isang pinagmulan, ipinapakita namin ito bilang hindi makukuha: hindi kami kailanman gumagawa ng presyo, pumupuno nito, o nagdadala ng lumang presyo pasulong at inihaharap ito bilang kasalukuyan.",
       "Hindi namin inilalathala ang mga hula bilang mga katotohanan. Ang tanging pahina ng pagtataya sa site ay naglilista ng mga target na presyo na inilathala ng mga pinangalanang bangko at institusyon, bawat isa kasama ng pinagmulan nito at ang petsa kung kailan ito sinuri. Kung may makita kang pagkakamali, sumulat sa support@radarprice.org — ang mga kumpirmadong pagkakamali ay itinatama sa datos, at dahil ang bawat numero sa site ay nabubuo mula sa datos na iyon, lumilitaw ang pagtatama sa lahat ng lugar kung saan ipinapakita ang numero."
     ]

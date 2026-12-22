@@ -29,7 +29,7 @@
     "delayed": "Gecikmeli",
     "per": "{u} başına",
     "u_gram": "gram",
-    "u_ounce": "ons",
+    "u_ounce": "troy ons",
     "u_kilo": "kilogram",
     "u_tola": "tola",
     "u_g10": "10 gram",
@@ -151,8 +151,8 @@
     "gp_title": "{country} yerel piyasa altın gram fiyatı",
     "gp_board": "Yerel piyasa fiyatı",
     "gp_diff": "Küresel fiyata göre fark",
-    "gp_note_excl": "Tabela fiyatlarına {term} — mağazaların parça başına eklediği işçilik ücreti — ve vergi dahil değildir. Fark, tabela fiyatını bugünün Küresel fiyat fiyattan türetilen gram fiyatıyla karşılaştırır.",
-    "gp_note_incl": "Tabela fiyatlarına {term} (işçilik ücreti) dahildir. Fark, tabela fiyatını bugünün Küresel fiyat fiyattan türetilen gram fiyatıyla karşılaştırır.",
+    "gp_note_excl": "Tabela fiyatlarına {term} — mağazaların parça başına eklediği işçilik ücreti — ve vergi dahil değildir. Fark, tabela fiyatını bugünün küresel fiyattan türetilen gram fiyatıyla karşılaştırır.",
+    "gp_note_incl": "Tabela fiyatlarına {term} (işçilik ücreti) dahildir. Fark, tabela fiyatını bugünün küresel fiyattan türetilen gram fiyatıyla karşılaştırır.",
     "gp_range": "Tipik {term}: {range}.",
     "gp_faq_q": "{country} yerel piyasa altın gram fiyatı nedir?",
     "gp_faq_a": "{country} {k}K gram tabela fiyatı {date} itibarıyla {p} {cur} ({src}), {term} ve vergi hariçtir.",
@@ -549,7 +549,7 @@
     "fuel_tier_super_premium": "Super Premium 97",
     "fuel_tiers_note": "Litre başına tüm fiyat kademeleri: {tiers}.",
     "mb_title": "{country} yerel piyasa {metal} fiyatı",
-    "mb_note": "{unit} başına pano fiyatı, GST ve işçilik ücretleri hariç. Fark, pano fiyatını bugünün Küresel fiyat türevi fiyatıyla karşılaştırır.",
+    "mb_note": "{unit} başına pano fiyatı, GST ve işçilik ücretleri hariç.",
     "gp_wedge": "Pano fiyatı spottan neden farklı: {why} ({date}; kaynak: {src}).",
     "lg_title": "{country} altın gram fiyatı",
     "lg_making": "işçilik",
@@ -705,7 +705,7 @@
       "{site} — 323 fiyat kaydı — 157 varlık artı ABD doları karşısında 166 para birimi — 215 ülke ve 97 dilde (49'u radarprice.org'da, 48'i daha world.radarprice.org'da), doğrulanmış yerel fiyatlar ve ücretsiz bir API ile.",
       "Fiyatlar kamuya açık piyasa verilerinden gelir. Açık sayfalar, hızlı hareket eden piyasalarda (altın, gümüş, enerji, kripto paralar) en son fiyatı her 30 saniyede bir kontrol eder; diğer fiyatlar bazen gecikebilir. Bazı fiyatlar kamuya açık sayfalardan veya elle güncellenir ve tarihini gösterir.",
       "Yerel perakende tahminleri küresel fiyata tipik vergileri, işçilik ücretlerini ve bayi primlerini, kaynakları ve tarihi göstererek ekler. Bunlar tahmindir, teklif değildir.",
-      "Altın değeri, zekât, kâr ve birim hesaplayıcıları, bir döviz çevirici ve fiyat uyarıları da sunuyoruz. Radar Price bağımsız bir fiyat bilgisi hizmetidir: amacı, dünya fiyatlarını dilinizde ve para biriminizde, özgün yerel araştırmayla birlikte göstermektir — 198 ülkede satıcıların, derneklerin ve resmi kaynakların gerçekte ne kadar ücret aldığı, kaynak ve tarihle yayımlanır. Verileri yayımlarız, tahminleri gerçek gibi değil; support@radarprice.org adresine bildirilen doğrulanmış hatalar düzeltilir ve metodoloji sayfası her sayının nasıl üretildiğini açıklar."
+      "Altın değeri, zekât, kâr ve birim hesaplayıcıları, bir döviz çevirici ve fiyat uyarıları da sunuyoruz. Radar Price bağımsız bir fiyat bilgisi hizmetidir: amacı, dünya fiyatlarını dilinizde ve para biriminizde, özgün yerel araştırmayla birlikte göstermektir — 201 ülkede satıcıların, derneklerin ve resmi kaynakların gerçekte ne kadar ücret aldığı, kaynak ve tarihle yayımlanır. Verileri yayımlarız, tahminleri gerçek gibi değil; support@radarprice.org adresine bildirilen doğrulanmış hatalar düzeltilir ve metodoloji sayfası her sayının nasıl üretildiğini açıklar."
     ],
     "privacy": [
       "Radar Price, Radar Price tarafından sunulmaktadır. Sitede hesap veya oturum açma yoktur. İletişim formunu kullanır, bir fiyat uyarısı ayarlar veya bir API anahtarı talep ederseniz, bize verdiğiniz bilgileri (e-posta adresiniz gibi) yalnızca o özelliği çalıştırmak için saklarız. Dil, ülke ve tema seçimleriniz tarayıcınızda saklanır.",
@@ -732,7 +732,7 @@
       "Geçmiş performans gelecekteki sonuçların göstergesi değildir. Metal, hisse ve kripto para yatırımları, yatırılan paranın kaybı dahil risk taşır."
     ],
     "cookies": [
-      "Yalnızca dilinizi, ülkenizi ve temanızı hatırlamak için gereken tarayıcı depolamasını kullanıyoruz.",
+      "Dil, ülke ve tema seçimleriniz tarayıcınızda saklanır.",
       "Reklamlar, etkinleştirildiğinde, ilgili reklamları göstermek için çerezler ayarlayabilen Google AdSense, Adsterra, Adcash, HilltopAds, Monetag tarafından sunulur. Bunu Google reklam ayarlarınızda yönetebilirsiniz. Google dahil üçüncü taraf satıcılar, önceki ziyaretlerinize dayanarak kişiselleştirilmiş reklamlar sunmak için çerezler kullanır; Google Ads Settings (adssettings.google.com) veya aboutads.info adresinde vazgeçebilirsiniz.",
       "Onay gerektiren bölgelerdeki ziyaretçilere, reklam çerezleri kullanılmadan önce onay sorulacaktır.",
       "Analitik çerezler: Google Analytics, ziyaretleri saymak ve sitenin toplu olarak nasıl kullanıldığını ölçmek için çerezler (örneğin _ga) yerleştirir. Avrupa Ekonomik Alanı'nda, Birleşik Krallık'ta ve İsviçre'de bu çerezler varsayılan olarak devre dışı kalır."
@@ -748,7 +748,7 @@
       "Küresel gösterge fiyatlar, kamuya açık piyasa veri akışlarından gelir (borsa vadeli işlemleri ve spot referanslar). Endüstriyel metal fiyatları gösterilmeden önce birden fazla kamuya açık kaynakla çapraz kontrol edilir ve kripto para fiyatları kamuya açık borsa verilerinden gelir. Bir akış, bir varlık için makul aralığın dışında bir değer bildirirse, değer otomatik olarak reddedilir ve son doğrulanmış fiyat yerinde kalır.",
       "Fiyat geçmişi kendi veritabanımızda kalıcı olarak saklanır.",
       "Yerel fiyat, küresel göstergenin güncel döviz kuruyla çevrilmiş ve o piyasada kullanılan birimle (gram, ons, tola, kilo, varil, litre ve diğerleri) ifade edilmiş halidir. Altın, tam olarak 31.1034768 gramlık troy ons ile çevrilir ve karat fiyatları, saflığa göre ölçeklendirilmiş saf metal fiyatıdır (24, 21, 18 ve 14 karat). Döviz kurları referans kurlardır ve bazen gecikebilir.",
-      "198 ülke için yerel satıcıların ve resmi kaynakların gerçekte ne ücret aldığını — vergiler, işçilik ücretleri ve tipik primler dahil — araştırıyoruz ve bu rakamları kaynaklarıyla birlikte gösteriyoruz. Kalan ülkeler için ve araştırılmış bir rakamın bulunmadığı külçe ve madeni para fiyatları için, araştırılan ülkelerin medyanına dayalı bir tahmin gösterir ve bunu tahmin olarak etiketleriz. Bir tahmin asla araştırılmış bir yerel fiyat olarak sunulmaz.",
+      "201 ülke için yerel satıcıların ve resmi kaynakların gerçekte ne ücret aldığını — vergiler, işçilik ücretleri ve tipik primler dahil — araştırıyoruz ve bu rakamları kaynaklarıyla birlikte gösteriyoruz. Kalan ülkeler için ve araştırılmış bir rakamın bulunmadığı külçe ve madeni para fiyatları için, araştırılan ülkelerin medyanına dayalı bir tahmin gösterir ve bunu tahmin olarak etiketleriz. Bir tahmin asla araştırılmış bir yerel fiyat olarak sunulmaz.",
       "Piyasalar açıkken açık sayfalar, hızlı hareket eden piyasalarda (altın, gümüş, enerji, kripto paralar) en son fiyatı her 30 saniyede bir kontrol eder ve Bitcoin ile Ethereum her 15 saniyede bir güncellenir. Diğer seriler daha seyrek güncellenir ve bazen gecikebilir; sayfalar sabit bir programa göre yeniden oluşturulur. Piyasalar hafta sonları ve tatillerde kapalıdır ve bazı seriler doğası gereği aylıktır — bu durumlarda mevcut en son değer, tarihiyle birlikte gösterilir. Bir fiyatı kaynak gösteremezsek, onu kullanılamıyor olarak gösteririz: asla bir fiyat uydurmayız, doldurmayız veya eski bir fiyatı ileriye taşıyıp güncel olarak sunmayız.",
       "Tahminleri gerçek olarak yayımlamayız. Sitedeki tek tahmin sayfası, adı belirtilen bankalar ve kurumlar tarafından yayımlanan fiyat hedeflerini, her biri kaynağı ve kontrol edildiği tarihle birlikte listeler. Bir hata fark ederseniz support@radarprice.org adresine yazın — doğrulanan hatalar verilerde düzeltilir ve sitedeki her rakam o verilerden üretildiği için düzeltme, rakamın gösterildiği her yerde görünür."
     ]

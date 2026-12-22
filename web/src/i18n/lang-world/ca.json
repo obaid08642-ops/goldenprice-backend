@@ -151,8 +151,8 @@
     "gp_title": "Preu del gram d'or al mercat local a {country}",
     "gp_board": "Preu del mercat local",
     "gp_diff": "Diferència respecte al preu mundial",
-    "gp_note_excl": "Els preus del mercat no inclouen {term} — el cost de fabricació que les botigues afegeixen a cada peça — ni els impostos. La diferència compara el preu del mercat amb el preu per gram derivat del preu Preu global d'avui.",
-    "gp_note_incl": "Els preus del mercat inclouen {term} (el cost de fabricació). La diferència compara el preu del mercat amb el preu per gram derivat del preu Preu global d'avui.",
+    "gp_note_excl": "Els preus del mercat no inclouen {term} — el cost de fabricació que les botigues afegeixen a cada peça — ni els impostos. La diferència compara el preu del mercat amb el preu per gram derivat del preu global d'avui.",
+    "gp_note_incl": "Els preus del mercat inclouen {term} (el cost de fabricació). La diferència compara el preu del mercat amb el preu per gram derivat del preu global d'avui.",
     "gp_range": "{term} habitual: {range}.",
     "gp_faq_q": "Quant costa el gram d'or al mercat local a {country}?",
     "gp_faq_a": "El preu de mercat del gram d'or de {k}K a {country} és de {p} {cur} a data de {date} ({src}), abans de {term} i impostos.",
@@ -549,7 +549,7 @@
     "fuel_tier_super_premium": "Super Premium 97",
     "fuel_tiers_note": "Tots els nivells de preu per litre: {tiers}.",
     "mb_title": "Preu de {metal} al mercat local a {country}",
-    "mb_note": "Preu de tauler per {unit}, sense GST ni costos de fabricació. La diferència compara el preu de tauler amb el preu d'avui derivat de l'Preu global.",
+    "mb_note": "Preu de tauler per {unit}, sense GST ni costos de fabricació.",
     "gp_wedge": "Per què el preu de tauler difereix de l'Preu global: {why} ({date}; font: {src}).",
     "lg_title": "Preu del gram d'or a {country}",
     "lg_making": "cost de fabricació",
@@ -705,7 +705,7 @@
       "{site} — 323 registres de preus — 157 actius més 166 monedes davant del dòlar dels EUA — en 215 països i 97 llengües (49 a radarprice.org i 48 més a world.radarprice.org), amb preus locals verificats i una API gratuïta.",
       "Els preus provenen de dades públiques de mercat. Les pàgines obertes comproven el preu més recent cada 30 segons als mercats ràpids (or, plata, energia, criptomonedes); altres preus de vegades poden retardar-se. Alguns preus s'actualitzen des de pàgines públiques o a mà i mostren la data.",
       "Les estimacions locals de venda afegeixen impostos típics, costos de fabricació i primes dels venedors al preu global, amb les fonts i la data indicades. Són estimacions, no ofertes.",
-      "També oferim calculadores del valor de l'or, de la zakat, de beneficis i d'unitats, un convertidor de divises i alertes de preu. Radar Price és un servei independent d'informació de preus: el seu objectiu és mostrar els preus globals en la vostra llengua i moneda, juntament amb recerca local original — el que cobren realment els comerciants, les associacions i les fonts oficials de 198 països, publicat amb la font i la data. Publiquem dades, no prediccions com a fets; els errors confirmats comunicats a support@radarprice.org es corregeixen, i la pàgina de metodologia explica com es produeix cada xifra."
+      "També oferim calculadores del valor de l'or, de la zakat, de beneficis i d'unitats, un convertidor de divises i alertes de preu. Radar Price és un servei independent d'informació de preus: el seu objectiu és mostrar els preus globals en la vostra llengua i moneda, juntament amb recerca local original — el que cobren realment els comerciants, les associacions i les fonts oficials de 201 països, publicat amb la font i la data. Publiquem dades, no prediccions com a fets; els errors confirmats comunicats a support@radarprice.org es corregeixen, i la pàgina de metodologia explica com es produeix cada xifra."
     ],
     "privacy": [
       "Radar Price és proporcionat per Radar Price. El lloc no té comptes ni inicis de sessió. Si fas servir el formulari de contacte, configures una alerta de preu o demanes una clau d'API, desem les dades que ens dones (com ara la teva adreça de correu electrònic) només per fer funcionar aquella funció. Les teves eleccions d'idioma, país i tema es desen al teu navegador.",
@@ -732,7 +732,7 @@
       "El rendiment passat no prediu els resultats futurs. Invertir en metalls, accions i criptomonedes comporta risc, inclosa la pèrdua dels diners invertits."
     ],
     "cookies": [
-      "Només fem servir l'emmagatzematge del navegador necessari per recordar el teu idioma, país i tema.",
+      "Les teves eleccions d'idioma, país i tema es desen al teu navegador.",
       "Els anuncis, quan estan activats, els serveix Google AdSense, Adsterra, Adcash, HilltopAds, Monetag, que pot instal·lar cookies per mostrar anuncis rellevants. Podeu gestionar-ho a la vostra configuració d'anuncis de Google. Els proveïdors tercers, inclòs Google, utilitzen cookies per servir anuncis personalitzats segons les vostres visites anteriors; podeu desactivar-ho a Google Ads Settings (adssettings.google.com) o a aboutads.info.",
       "Els visitants de les regions que requereixen consentiment seran consultats abans que es facin servir galetes publicitàries.",
       "Galetes d'analítica: Google Analytics estableix galetes (com ara _ga) per comptar visites i mesurar com es fa servir el lloc de manera agregada. A l'Espai Econòmic Europeu, el Regne Unit i Suïssa, aquestes galetes romanen desactivades per defecte."
@@ -748,7 +748,7 @@
       "Els preus de referència globals provenen de fonts públiques de dades de mercat (futurs de borsa i referències al comptat). Els preus dels metalls industrials es contrasten amb més d'una font pública abans de mostrar-se, i els preus de les criptomonedes provenen de dades públiques de les borses. Si una font informa d'un valor fora de l'interval plausible d'un actiu, el valor es rebutja automàticament i es manté l'últim preu verificat.",
       "L'historial de preus s'emmagatzema permanentment a la nostra pròpia base de dades.",
       "Un preu local és la referència global convertida al tipus de canvi actual i expressada en la unitat utilitzada en aquell mercat (gram, unça, tola, quilo, barril, litre i altres). L'or es converteix a l'unça troy exacta de 31.1034768 grams, i els preus per quirats són el preu del metall pur escalat segons la puresa (24, 21, 18 i 14 quirats). Els tipus de canvi són tipus de referència i de vegades poden retardar-se.",
-      "Per a 198 països investiguem què cobren realment els comerciants locals i les fonts oficials —inclosos impostos, despeses de fabricació i primes habituals— i mostrem aquestes xifres juntament amb la seva font. Per a la resta de països, i per als preus de lingots i monedes quan no existeix cap xifra investigada, mostrem una estimació basada en la mediana dels països investigats i l'etiquetem com a estimació. Una estimació mai no es presenta com un preu local investigat.",
+      "Per a 201 països investiguem què cobren realment els comerciants locals i les fonts oficials —inclosos impostos, despeses de fabricació i primes habituals— i mostrem aquestes xifres juntament amb la seva font. Per a la resta de països, i per als preus de lingots i monedes quan no existeix cap xifra investigada, mostrem una estimació basada en la mediana dels països investigats i l'etiquetem com a estimació. Una estimació mai no es presenta com un preu local investigat.",
       "Mentre els mercats són oberts, les pàgines obertes comproven el preu més recent cada 30 segons als mercats ràpids (or, plata, energia, criptomonedes) i Bitcoin i Ethereum s'actualitzen cada 15 segons. Altres sèries s'actualitzen menys sovint i de vegades poden retardar-se, i les pàgines es reconstrueixen amb un calendari fix. Els mercats tanquen els caps de setmana i els festius, i algunes sèries són mensuals per naturalesa: en aquests casos es mostra l'últim valor disponible amb la seva data. Si no podem obtenir un preu, el mostrem com a no disponible: mai no inventem un preu, no l'omplim ni traslladem un preu antic presentant-lo com a actual.",
       "No publiquem prediccions com a fets. L'única pàgina de previsions del lloc enumera els objectius de preu publicats per bancs i institucions amb nom, cadascun amb la seva font i la data en què es va comprovar. Si detecteu un error, escriviu a support@radarprice.org: els errors confirmats es corregeixen a les dades i, com que cada xifra del lloc es genera a partir d'aquestes dades, la correcció apareix a tot arreu on es mostra la xifra."
     ]

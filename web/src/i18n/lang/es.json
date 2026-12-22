@@ -165,8 +165,8 @@
     "gp_title": "Precio local de mercado del gramo de oro en {country}",
     "gp_board": "Precio local de mercado",
     "gp_diff": "Diferencia frente al precio mundial",
-    "gp_note_excl": "Los Precio local de mercado no incluyen {term}, el cargo de fabricación que las tiendas añaden por pieza, ni impuestos. La diferencia compara el Precio local de mercado con el precio del gramo derivado hoy del precio Precio global.",
-    "gp_note_incl": "Los Precio local de mercado incluyen {term} (el cargo de fabricación). La diferencia compara el Precio local de mercado con el precio del gramo derivado hoy del precio Precio global.",
+    "gp_note_excl": "Los precios locales no incluyen {term}, el cargo de fabricación que las tiendas añaden por pieza, ni impuestos. La diferencia compara el precio local de mercado con el precio del gramo derivado hoy del precio global.",
+    "gp_note_incl": "Los precios locales incluyen {term} (el cargo de fabricación). La diferencia compara el precio local de mercado con el precio del gramo derivado hoy del precio global.",
     "gp_range": "{term} habitual: {range}.",
     "gp_faq_q": "¿Cuál es el precio local de mercado del gramo de oro en {country}?",
     "gp_faq_a": "El precio de pizarra del gramo de {k}K en {country} es de {p} {cur} al {date} ({src}), antes de {term} e impuestos.",
@@ -549,7 +549,7 @@
     "fuel_tier_super_premium": "Super Premium 97",
     "fuel_tiers_note": "Todos los niveles de precio por litro: {tiers}.",
     "mb_title": "Precio local de mercado de {metal} en {country}",
-    "mb_note": "Precio de tablón por {unit}, sin GST ni gastos de fabricación. La diferencia compara el Precio local de mercado con el precio de hoy derivado del Precio global.",
+    "mb_note": "Precio de tablón por {unit}, sin GST ni gastos de fabricación. La diferencia compara el precio local de mercado con el precio de hoy derivado del precio global.",
     "gp_wedge": "Por qué el Precio local de mercado difiere del Precio global: {why} ({date}; fuente: {src}).",
     "lg_title": "Precio del gramo de oro en {country}",
     "lg_making": "hechura",
@@ -1414,7 +1414,7 @@
       "{site} — 323 registros de precios — 157 activos más 166 divisas frente al dólar estadounidense — en 215 países y 97 idiomas (49 en radarprice.org y 48 más en world.radarprice.org), con precios locales verificados y una API gratuita.",
       "Los precios proceden de datos públicos del mercado. Las páginas abiertas comprueban el precio más reciente cada 30 segundos en los mercados de movimiento rápido (oro, plata, energía, criptomonedas); otros precios pueden retrasarse a veces. Algunos precios se actualizan desde páginas públicas o a mano y muestran su fecha.",
       "Las estimaciones minoristas locales añaden al precio global los impuestos, la hechura y los márgenes habituales de los distribuidores, con las fuentes y la fecha indicadas. Son estimaciones, no cotizaciones.",
-      "También ofrecemos calculadoras de valor del oro, zakat, beneficios y unidades, un conversor de divisas y alertas de precios. Radar Price es un servicio independiente de información de precios: su propósito es mostrar precios mundiales en tu idioma y moneda, junto con investigación local original: lo que realmente cobran comerciantes, asociaciones y fuentes oficiales en 198 países, publicado con fuente y fecha. Publicamos datos, no predicciones como hechos; los errores confirmados comunicados a support@radarprice.org se corrigen, y la página de metodología explica cómo se produce cada número."
+      "También ofrecemos calculadoras de valor del oro, zakat, beneficios y unidades, un conversor de divisas y alertas de precios. Radar Price es un servicio independiente de información de precios: su propósito es mostrar precios mundiales en tu idioma y moneda, junto con investigación local original: lo que realmente cobran comerciantes, asociaciones y fuentes oficiales en 201 países, publicado con fuente y fecha. Publicamos datos, no predicciones como hechos; los errores confirmados comunicados a support@radarprice.org se corrigen, y la página de metodología explica cómo se produce cada número."
     ],
     "contact": [
       "Preguntas, correcciones o solicitudes de colaboración: escríbenos a support@radarprice.org o usa el formulario de abajo.",
@@ -1428,7 +1428,7 @@
       "Los mensajes de contacto también registran la dirección de red desde la que se enviaron, para que podamos responder y evitar abusos. Puedes pedirnos que eliminemos tus datos en cualquier momento — consulta la página de eliminación de datos."
     ],
     "cookies": [
-      "Solo usamos el almacenamiento del navegador necesario para recordar tu idioma, país y tema.",
+      "Tu elección de idioma, país y tema se guarda en tu navegador.",
       "Los anuncios, cuando están activados, los sirve Google AdSense, Adsterra, Adcash, HilltopAds, Monetag, que puede colocar cookies para mostrar anuncios relevantes. Puedes gestionarlo en tu configuración de anuncios de Google. Proveedores externos, incluido Google, usan cookies para servir anuncios personalizados según tus visitas anteriores; puedes optar por no recibirlos en Google Ads Settings (adssettings.google.com) o en aboutads.info.",
       "A los visitantes de regiones que exigen consentimiento se les pedirá permiso antes de usar cookies publicitarias.",
       "Cookies analíticas: Google Analytics establece cookies (como _ga) para contar las visitas y medir cómo se utiliza el sitio de forma agregada. En el Espacio Económico Europeo, el Reino Unido y Suiza, estas cookies permanecen desactivadas por defecto."
@@ -1449,7 +1449,7 @@
       "Los precios de referencia mundiales proceden de fuentes públicas de datos de mercado (futuros de bolsa y referencias al contado). Los precios de los metales industriales se contrastan con más de una fuente pública antes de mostrarse, y los precios de las criptomonedas proceden de datos públicos de bolsas. Si una fuente informa de un valor fuera del rango plausible para un activo, el valor se rechaza automáticamente y se mantiene el último precio verificado.",
       "El historial de precios se guarda de forma permanente en nuestra propia base de datos.",
       "Un precio local es el precio de referencia mundial convertido al tipo de cambio actual y expresado en la unidad utilizada en ese mercado (gramo, onza, tola, kilo, barril, litro y otras). El oro se convierte con la onza troy exacta de 31.1034768 gramos, y los precios por quilates son el precio del metal puro ajustado según su pureza (24, 21, 18 y 14 quilates). Los tipos de cambio son tipos de referencia y pueden retrasarse a veces.",
-      "En 198 países investigamos lo que realmente cobran los comerciantes locales y las fuentes oficiales —incluidos impuestos, cargos de fabricación y primas habituales— y mostramos esas cifras junto con su fuente. Para los demás países, y para los precios de lingotes y monedas cuando no existe una cifra investigada, mostramos una estimación basada en la mediana de los países investigados y la etiquetamos como estimación. Una estimación nunca se presenta como un precio local investigado.",
+      "En 201 países investigamos lo que realmente cobran los comerciantes locales y las fuentes oficiales —incluidos impuestos, cargos de fabricación y primas habituales— y mostramos esas cifras junto con su fuente. Para los demás países, y para los precios de lingotes y monedas cuando no existe una cifra investigada, mostramos una estimación basada en la mediana de los países investigados y la etiquetamos como estimación. Una estimación nunca se presenta como un precio local investigado.",
       "Mientras los mercados están abiertos, las páginas abiertas comprueban el precio más reciente cada 30 segundos en los mercados de movimiento rápido (oro, plata, energía, criptomonedas), y Bitcoin y Ethereum se actualizan cada 15 segundos. Otras series se actualizan con menos frecuencia y pueden retrasarse a veces, y las páginas se reconstruyen según un calendario fijo. Los mercados cierran los fines de semana y los días festivos, y algunas series son mensuales por naturaleza: en esos casos se muestra el último valor disponible con su fecha. Si no podemos obtener un precio de una fuente, lo mostramos como no disponible: nunca inventamos un precio, ni lo completamos, ni arrastramos un precio antiguo presentándolo como actual.",
       "No publicamos previsiones como si fueran hechos. La única página de previsiones del sitio enumera objetivos de precio publicados por bancos e instituciones identificados, cada uno con su fuente y la fecha en que se comprobó. Si detectas un error, escribe a support@radarprice.org: los errores confirmados se corrigen en los datos y, como cada cifra del sitio se genera a partir de esos datos, la corrección aparece en todos los lugares donde se muestra la cifra."
     ]

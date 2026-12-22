@@ -2834,18 +2834,6 @@
    "satisfiable_by": "DENIED: per-asset collision (off-asset intent present in the harvest itself; proposed denylist pattern in wiring-delta — not yet in kw2 denylist.json)"
   },
   {
-   "text": "uninformed optimism chart",
-   "lang": "en",
-   "markets": [
-    "ET"
-   ],
-   "source": "S1",
-   "evidence": "Layer A en-et rank 5",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
    "text": "informed optimism chart",
    "lang": "en",
    "markets": [
@@ -2894,18 +2882,6 @@
    "satisfiable_by": "related/popular (asset page)"
   },
   {
-   "text": "Optimism price today",
-   "lang": "en",
-   "markets": [
-    "global"
-   ],
-   "intent": "F1",
-   "source": "S1-composer",
-   "evidence": "Layer C composePhrases output from the en dict kw vocabulary (kw2.ts crypto intent set); provenance: composed-not-mined",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
    "text": "Optimism price live",
    "lang": "en",
    "markets": [
@@ -2916,30 +2892,6 @@
    "evidence": "Layer C composePhrases output from the en dict kw vocabulary (kw2.ts crypto intent set); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "Optimism price USD",
-   "lang": "en",
-   "markets": [
-    "global"
-   ],
-   "intent": "F8",
-   "source": "S1-composer",
-   "evidence": "Layer C composePhrases output from the en dict kw vocabulary (kw2.ts crypto intent set); provenance: composed-not-mined",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page, local-currency rendering)"
-  },
-  {
-   "text": "Optimism price chart",
-   "lang": "en",
-   "markets": [
-    "global"
-   ],
-   "intent": "F7",
-   "source": "S1-composer",
-   "evidence": "Layer C composePhrases output from the en dict kw vocabulary (kw2.ts crypto intent set); provenance: composed-not-mined",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
    "text": "Optimism price forecast",
