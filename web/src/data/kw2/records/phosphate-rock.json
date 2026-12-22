@@ -2572,18 +2572,6 @@
    "satisfiable_by": "related/popular (asset page)"
   },
   {
-   "text": "リン鉱石 価格 2025",
-   "lang": "ja",
-   "markets": [
-    "JP"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A ja-jp rank 2",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
    "text": "リン鉱石 価格 チャート",
    "lang": "ja",
    "markets": [
@@ -5472,21 +5460,6 @@
    "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
-   "text": "Fosfat kayası fiyatı",
-   "lang": "tr",
-   "markets": [
-    "TR",
-    "DE",
-    "AT",
-    "NL"
-   ],
-   "intent": "F10",
-   "source": "S1-composer",
-   "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts industrial intent set); provenance: composed-not-mined",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
    "text": "Fosfat kayası fiyatı bugün",
    "lang": "tr",
    "markets": [
@@ -6097,18 +6070,6 @@
    "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts industrial intent set); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "scrap calculator (AssetPage #scrap)"
-  },
-  {
-   "text": "リン鉱石 価格 チャート",
-   "lang": "ja",
-   "markets": [
-    "JP"
-   ],
-   "intent": "F7",
-   "source": "S1-composer",
-   "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts industrial intent set); provenance: composed-not-mined",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
    "text": "リン鉱石 価格 先物",
@@ -14985,6 +14946,15 @@
   "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "phase3b": [
-  {"lang": "en", "form": "Monthly phosphate rock prices", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://mljar.com/data/commodities/phosphate_rock/"}
+  {
+   "lang": "en",
+   "form": "Monthly phosphate rock prices",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://mljar.com/data/commodities/phosphate_rock/"
+  }
  ]
 }
