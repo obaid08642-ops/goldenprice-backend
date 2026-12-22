@@ -9,6 +9,60 @@
 // null-body status (204/205/304) made the Response constructor throw on
 // the proxied stream. Both now answer in protocol shape. No timeout is
 // added: streamable-HTTP MCP sessions are legitimately long-lived.
+// 158: the backend surface is exactly GET (discovery) + POST (stateless
+// JSON-RPC) + OPTIONS preflight (clients.js) and it reads no query string
+// at all, yet the proxy forwarded every method and the raw query: a
+// PUT/DELETE/PATCH carried the client's x-api-key upstream and answered
+// with the backend's HTML 404 instead of a protocol error, and an
+// invented ?x= (or a key pasted into the URL) rode into backend logs.
+// The request body was streamed unbounded into a backend whose JSON
+// parser caps at 256kb (server.js), so an oversized upload was only
+// refused after crossing the edge, as HTML. And the response body was
+// streamed unbounded with no content check: a wake/error HTML page, a
+// 200 {"error":...} wake document, or a multi-megabyte/endless chunked
+// body from a misrouted or compromised upstream was served verbatim
+// under the site domain to every MCP client, with upstream
+// expires/age/vary/content-encoding and a content-length describing
+// the still-encoded body. Now: method allowlist, query dropped,
+// request buffered under the backend's own 256KiB cap (413 in protocol
+// shape, upstream never hit), response buffered under a 4MiB cap
+// (the largest legit reply, 3650 history rows, is a few hundred KiB)
+// and a 200 must be a JSON-RPC document or the GET discovery document.
+// text/event-stream still passes streaming: streamable-HTTP sessions
+// are legitimately long-lived and the backend may adopt SSE.
+const MAX_REQUEST_BYTES = 256 * 1024;
+const MAX_RESPONSE_BYTES = 4 * 1024 * 1024;
+const rpcError = (status, code, message, extra = {}) => new Response(
+  JSON.stringify({ jsonrpc: "2.0", id: null, error: { code, message } }),
+  { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } },
+);
+// Read a body under a hard cap: declared length over the cap is refused
+// without reading, a lying/absent length is caught while streaming and
+// the stream is cancelled at the cap. Returns null on cap/stream error.
+async function readCapped(body, cap) {
+  if (!body) return new Uint8Array(0);
+  const reader = body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > cap) { try { await reader.cancel(); } catch { /* already closed */ } return null; }
+      chunks.push(value);
+    }
+  } catch { return null; }
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) { out.set(c, off); off += c.byteLength; }
+  return out;
+}
+const declaredOver = (headers, cap) => {
+  const n = Number(headers.get("content-length"));
+  return Number.isFinite(n) && n > cap;
+};
+
 export async function onRequest(context) {
   const { request } = context;
   const url = new URL(request.url);
@@ -21,7 +75,10 @@ export async function onRequest(context) {
       JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32601, message: "not found" } }),
       { status: 404, headers: { "content-type": "application/json", "cache-control": "no-store" } },
     );
-  const target = "https://goldenprice-backend.onrender.com" + url.pathname + url.search;
+  if (!["GET", "POST", "HEAD", "OPTIONS"].includes(request.method))
+    return rpcError(405, -32601, "method not allowed", { allow: "GET, POST, HEAD, OPTIONS" });
+  // 158: query dropped — the backend reads none (see header note).
+  const target = "https://goldenprice-backend.onrender.com" + url.pathname;
   const headers = new Headers(request.headers);
   headers.delete("host"); // fetch sets Host from the target URL
   // 0415: header discipline the other proxies already had — auth here is
@@ -41,7 +98,17 @@ export async function onRequest(context) {
   // upstream) carried the client's x-api-key and Mcp-Session-Id to
   // that origin. Redirects are handled manually below instead.
   const init = { method: request.method, headers, redirect: "manual" };
-  if (request.method !== "GET" && request.method !== "HEAD") init.body = request.body;
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    // 158: buffer under the backend parser's own cap before forwarding.
+    if (declaredOver(request.headers, MAX_REQUEST_BYTES))
+      return rpcError(413, -32600, "request too large");
+    const reqBytes = await readCapped(request.body, MAX_REQUEST_BYTES);
+    if (reqBytes === null) return rpcError(413, -32600, "request too large");
+    if (reqBytes.byteLength) init.body = reqBytes;
+    headers.delete("content-encoding");
+    if (reqBytes.byteLength) headers.set("content-length", String(reqBytes.byteLength));
+    else headers.delete("content-length");
+  }
   let res;
   try {
     res = await fetch(target, init);
@@ -169,8 +236,49 @@ export async function onRequest(context) {
         JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32603, message: "upstream unavailable" } }),
         { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } },
       );
-    out.set("location", url.origin + loc.pathname + loc.search + loc.hash);
+    out.set("location", url.origin + loc.pathname); // 158: no query/fragment re-entry
+    out.delete("content-length");
+    out.delete("content-encoding");
+    return new Response(null, { status: res.status, headers: out });
   }
   const nullBody = res.status === 204 || res.status === 205 || res.status === 304;
-  return new Response(nullBody ? null : res.body, { status: res.status, headers: out });
+  out.delete("expires");
+  out.delete("age");
+  if (nullBody || request.method === "HEAD") {
+    out.delete("content-encoding");
+    if (request.method === "HEAD") out.delete("content-length");
+    return new Response(null, { status: res.status, headers: out });
+  }
+  const ctype = (res.headers.get("content-type") || "").toLowerCase();
+  // SSE passes streaming (see 158 header note); everything else is the
+  // backend's JSON and is buffered, capped and shape-checked.
+  if (ctype.startsWith("text/event-stream")) {
+    out.delete("content-length");
+    return new Response(res.body, { status: res.status, headers: out });
+  }
+  if (declaredOver(res.headers, MAX_RESPONSE_BYTES))
+    return rpcError(502, -32603, "upstream unavailable");
+  const resBytes = await readCapped(res.body, MAX_RESPONSE_BYTES);
+  if (resBytes === null) return rpcError(502, -32603, "upstream unavailable");
+  if (resBytes.byteLength && !(res.status >= 300 && res.status < 400)) {
+    const media = ctype.split(";")[0].trim();
+    if (media !== "application/json" && !media.endsWith("+json"))
+      return rpcError(502, -32603, "upstream unavailable");
+    let doc;
+    try { doc = JSON.parse(new TextDecoder().decode(resBytes)); }
+    catch { return rpcError(502, -32603, "upstream unavailable"); }
+    // A 200 must be protocol or discovery shape; a wake/error JSON
+    // document is not an MCP answer. Error statuses keep their own
+    // JSON (401 {error:...} from requireKey) untouched.
+    if (res.status === 200) {
+      const rpc = doc && typeof doc === "object" && !Array.isArray(doc) && doc.jsonrpc === "2.0";
+      const discovery = doc && typeof doc === "object" && !Array.isArray(doc) &&
+        typeof doc.name === "string" && Array.isArray(doc.tools);
+      if (!rpc && !discovery) return rpcError(502, -32603, "upstream unavailable");
+    }
+  }
+  out.delete("vary");
+  out.delete("content-encoding");
+  out.set("content-length", String(resBytes.byteLength));
+  return new Response(resBytes, { status: res.status, headers: out });
 }

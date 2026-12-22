@@ -79,6 +79,45 @@ function prefersHtml(accept) {
   return html.q > img.q || (html.q === img.q && html.i < img.i);
 }
 
+
+// 155: canonical query for this mount. The backend card routes read
+// exactly lang/unit/karat (card.js mountCard; the brief card lang
+// only), and `back` is this Function's own parameter — it never
+// reaches the backend. Forwarding the raw query verbatim therefore
+// fragmented everything downstream: every invented ?x= (and every
+// equivalent spelling — ?lang=AR, ?unit=GRAM, ?karat=021, reordered
+// or duplicated parameters, a `back` on a .png URL) minted a
+// distinct upstream URL, a distinct edge-cache entry and a distinct
+// 24 h stale copy for the identical card, each re-rendering on the
+// backend. Keep only the parameters the backend reads, in their
+// effective form (lang lower-cased with en the default, unit
+// lower-cased against the catalog's unit keys, karat against gold's
+// karat set) and in fixed order; the same canonical string keys the
+// edge/stale caches below. Duplicates join with "," first,
+// mirroring how the backend stringifies a repeated parameter (each
+// joined form resolves to the default there), and a nested key
+// (lang[x]=) poisons its parameter the same way an object value
+// would. Anything dropped here was already ignored — or resolved to
+// the same default — upstream, so no legitimate card changes. A
+// well-formed but unknown lang/unit stays: the backend resolves it
+// to its default, and the bounded spelling space cannot fragment
+// the cache the way an unbounded query could.
+const CARD_UNITS = new Set(["gram", "ounce", "kilo", "tola", "g10", "ton", "lb", "gallon", "litre", "igallon", "bushel", "cwt", "quintal", "ardeb", "coin", "point", "share", "rate", "barrel", "bag50", "bag64", "candy", "kgu", "kwh", "m3", "mbf", "mmbtu", "mwh", "saca", "sheet", "shortton", "therm"]);
+function canonicalCardQuery(pathname, params) {
+  const joined = (k) => { const v = params.getAll(k); return v.length ? v.join(",") : null; };
+  const poisoned = (k) => { for (const key of params.keys()) if (key.startsWith(k + "[")) return true; return false; };
+  const q = new URLSearchParams();
+  const lang = poisoned("lang") ? null : joined("lang")?.toLowerCase();
+  if (lang && lang !== "en" && /^[a-z]{2,3}(-[a-z]{2})?$/.test(lang)) q.set("lang", lang);
+  if (pathname !== "/api/card/brief/today.png") {
+    const unit = poisoned("unit") ? null : joined("unit")?.toLowerCase();
+    if (unit && CARD_UNITS.has(unit)) q.set("unit", unit);
+    const karat = poisoned("karat") ? NaN : Number(joined("karat"));
+    if ([24, 22, 21, 18, 14, 12, 10].includes(karat)) q.set("karat", String(karat));
+  }
+  return q.toString();
+}
+
 export async function onRequest(context) {
   const { request } = context;
   // 0315: read-only renderer, same discipline embed/widget got earlier —
@@ -123,8 +162,10 @@ export async function onRequest(context) {
   }
 
   const isShareCrawler = !!shareMatch && request.method === "GET";
-  const upstream = new URL(url.pathname, BACKEND);
-  for (const [k, v] of url.searchParams) if (!(isShareCrawler && k === "back")) upstream.searchParams.append(k, v);
+  // 155: canonical query only (see canonicalCardQuery) — `back` and
+  // every invented parameter stop here, for every variant.
+  const canonicalQs = canonicalCardQuery(url.pathname, url.searchParams);
+  const upstream = new URL(url.pathname + (canonicalQs ? `?${canonicalQs}` : ""), BACKEND);
   const accept = isShareCrawler ? "text/html" : request.headers.get("accept") || "image/png,*/*";
   const headers = { accept };
   if (cfIp) headers["x-forwarded-for"] = cfIp;
@@ -132,6 +173,14 @@ export async function onRequest(context) {
   // Edge cache: GET only, one entry per negotiation variant. The share
   // key drops `back` (a function-only parameter the document ignores).
   const variant = isShareCrawler ? "share" : prefersHtml(accept) ? "html" : "img";
+  // 155: body cap per variant (enforced where the body is buffered
+  // below, and against the declared length of cached/stale entries
+  // stored before the cap existed). The real PNGs are 1200x630 /
+  // 1080x1080 flat renders — tens of KiB — and the landing/share
+  // document is ~1.5 KiB, so both caps sit orders above legitimate
+  // bodies while bounding what a buggy or compromised upstream can
+  // pin in the public cache, the edge cache and the 24 h stale copy.
+  const MAX_BODY = variant === "img" ? 2 * 1024 * 1024 : 256 * 1024;
   // 0625: the img variant never checked WHAT a 200 was. A wake/error
   // HTML page (or a JSON body) answering 200 for an image request got
   // the image cache-control, the fresh edge entry AND the 24 h stale
@@ -154,12 +203,11 @@ export async function onRequest(context) {
   let cache = null, cacheKey = null, staleKey = null;
   if (request.method === "GET" && typeof caches !== "undefined" && caches.default) {
     cache = caches.default;
-    const keyParams = new URLSearchParams(url.search);
-    if (isShareCrawler) keyParams.delete("back");
-    keyParams.sort(); // 0320: ?a=1&b=2 and ?b=2&a=1 are one card — unsorted, each order minted its own edge entry and backend render
-    const keyQs = keyParams.toString();
-    cacheKey = new Request(`https://card-cache.internal/${variant}${url.pathname}${keyQs ? `?${keyQs}` : ""}`, { method: "GET" });
-    if (variant === "img") staleKey = new Request(`https://card-cache.internal/stale${url.pathname}${keyQs ? `?${keyQs}` : ""}`, { method: "GET" });
+    // 155: the key carries the canonical query (0320 sorted the raw
+    // one; canonicalisation also collapses case, defaults, duplicates
+    // and invented parameters onto the one card they all render).
+    cacheKey = new Request(`https://card-cache.internal/${variant}${url.pathname}${canonicalQs ? `?${canonicalQs}` : ""}`, { method: "GET" });
+    if (variant === "img") staleKey = new Request(`https://card-cache.internal/stale${url.pathname}${canonicalQs ? `?${canonicalQs}` : ""}`, { method: "GET" });
     const hit = await cache.match(cacheKey);
     // 0625: a non-image img entry cached before this gate is not served.
     // 0645: same for a non-HTML html/share entry cached before its gate.
@@ -173,7 +221,9 @@ export async function onRequest(context) {
     // 1250: same for an entry cached before the download/isolation
     // strip below (Content-Disposition, COOP, COEP or
     // Permissions-Policy present).
-    if (hit && !hit.headers.has("refresh") && !hit.headers.has("clear-site-data") && !hit.headers.has("strict-transport-security") && !hit.headers.has("cross-origin-resource-policy") && !hit.headers.has("x-frame-options") && !hit.headers.has("content-disposition") && !hit.headers.has("cross-origin-opener-policy") && !hit.headers.has("cross-origin-embedder-policy") && !hit.headers.has("permissions-policy") && !/(^|[,;\s])frame-ancestors(\s|;|,|$)/i.test(hit.headers.get("content-security-policy") || "") && (variant === "img" ? isImage(hit) : isHtml(hit))) return hit;
+    // 155: same for an entry cached before the body cap — a declared
+    // length over the cap is not served; the refetch re-caches capped.
+    if (hit && !(Number(hit.headers.get("content-length")) > MAX_BODY) && !hit.headers.has("refresh") && !hit.headers.has("clear-site-data") && !hit.headers.has("strict-transport-security") && !hit.headers.has("cross-origin-resource-policy") && !hit.headers.has("x-frame-options") && !hit.headers.has("content-disposition") && !hit.headers.has("cross-origin-opener-policy") && !hit.headers.has("cross-origin-embedder-policy") && !hit.headers.has("permissions-policy") && !/(^|[,;\s])frame-ancestors(\s|;|,|$)/i.test(hit.headers.get("content-security-policy") || "") && (variant === "img" ? isImage(hit) : isHtml(hit))) return hit;
   }
 
   // Serve the long-lived stale copy instead of a backend error (img
@@ -182,6 +232,7 @@ export async function onRequest(context) {
     if (!cache || !staleKey) return null;
     const stale = await cache.match(staleKey);
     if (!stale || !isImage(stale)) return null; // 0625: never serve a poisoned non-image stale copy
+    if (Number(stale.headers.get("content-length")) > MAX_BODY) return null; // 155: nor an over-cap one stored before the cap
     const h = new Headers(stale.headers);
     h.delete("refresh"); // 1205: a stale copy stored before the strip must not navigate the reader either
     h.delete("clear-site-data"); // 1215: nor wipe the reader's site data either
@@ -244,8 +295,13 @@ export async function onRequest(context) {
   if ([301, 302, 303, 307, 308].includes(res.status)) {
     let loc = null;
     try { loc = new URL(res.headers.get("location") || "", BACKEND); } catch { loc = null; }
-    if (loc && loc.origin === BACKEND && (loc.pathname === "/api/card" || loc.pathname.startsWith("/api/card/")))
-      return new Response(null, { status: res.status, headers: { location: url.origin + loc.pathname + loc.search + loc.hash, "cache-control": "no-store", vary: isShareCrawler ? "Accept, User-Agent" : "Accept" } });
+    if (loc && loc.origin === BACKEND && (loc.pathname === "/api/card" || loc.pathname.startsWith("/api/card/"))) {
+      // 155: same query discipline on the way back — a redirect
+      // target carrying invented parameters (or a fragment) would
+      // re-fragment the cache keys the canonicalisation above fixed.
+      const locQs = canonicalCardQuery(loc.pathname, loc.searchParams);
+      return new Response(null, { status: res.status, headers: { location: url.origin + loc.pathname + (locQs ? `?${locQs}` : ""), "cache-control": "no-store", vary: isShareCrawler ? "Accept, User-Agent" : "Accept" } });
+    }
     if (variant === "img") {
       const stale = await staleFallback();
       if (stale) return stale;
@@ -405,7 +461,63 @@ export async function onRequest(context) {
   // 0305: null-body statuses (204/205/304) throw in the Response
   // constructor on the proxied stream (0218 fixed mcp/v1 only).
   const nullBody = res.status === 204 || res.status === 205 || res.status === 304;
-  const response = new Response(nullBody ? null : res.body, { status: res.status, headers: out });
+  if (nullBody || request.method === "HEAD")
+    return new Response(null, { status: res.status, headers: out });
+  // 155: the upstream body was streamed through unbounded — into the
+  // public cache, the edge cache and (img) the 24 h stale copy, so a
+  // buggy or compromised upstream answering megabytes of PNG/HTML
+  // (or an endless chunked body) poisoned every cache layer at once
+  // and the stale copy then served it for a day. Buffer with the
+  // variant's hard cap instead (the widget/embed discipline): a
+  // declared length over the cap is refused unread, a streamed body
+  // is cancelled the chunk it crosses, and either — like a
+  // mid-stream failure — answers in the variant's existing upstream-
+  // error shape (img: the stale copy if one exists, else the brief-
+  // cacheable 502; html/share: no-store 502) and is never cached.
+  const upstreamError = async () => {
+    if (variant === "img") {
+      const stale = await staleFallback();
+      if (stale) return stale;
+      return new Response(JSON.stringify({ error: "card upstream unavailable" }), {
+        status: 502,
+        headers: { "content-type": "application/json", "cache-control": "public, max-age=60", "retry-after": "120" },
+      });
+    }
+    return new Response(JSON.stringify({ error: "card upstream unavailable" }), {
+      status: 502,
+      headers: { "content-type": "application/json", "cache-control": "no-store" },
+    });
+  };
+  const declared = Number(out.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_BODY) {
+    try { await res.body?.cancel(); } catch { /* already closed */ }
+    return upstreamError();
+  }
+  let body = null;
+  if (res.body) {
+    const chunks = [];
+    let total = 0;
+    try {
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > MAX_BODY) {
+          try { await reader.cancel(); } catch { /* already closed */ }
+          return upstreamError();
+        }
+        chunks.push(value);
+      }
+    } catch {
+      return upstreamError();
+    }
+    body = new Uint8Array(total);
+    let off = 0;
+    for (const c of chunks) { body.set(c, off); off += c.byteLength; }
+    out.set("content-length", String(total));
+  }
+  const response = new Response(body, { status: res.status, headers: out });
   if (cache && res.status === 200) {
     const puts = [cache.put(cacheKey, response.clone())];
     if (staleKey) {

@@ -53,6 +53,51 @@ export async function onRequest(context) {
   // +json suffix types (application/vnd.oai.openapi+json) included.
   if (!/^(?:application|text)\/(?:[\w.+-]+\+)?json\s*(?:;|$)/i
     .test((res.headers.get("content-type") || "").trim())) return context.next();
+  // 157: status + content-type alone do not make a spec. A wake/error
+  // JSON document ({"error":...}), a JSON array/string, or a Swagger 2.0
+  // document passed both gates and was served as /openapi.json under the
+  // public cache instead of the site-generated fallback; and the body
+  // streamed unbounded, so a misrouted/compromised backend could park a
+  // multi-megabyte "spec" in that cache. Buffer with a hard cap (the
+  // real spec is tens of KiB), require an actual OpenAPI 3 document
+  // (openapi 3.x + info + non-empty paths), and fall back on any
+  // oversize, stream error, or non-spec body — never serve a truncated
+  // or wrong document as the spec.
+  const SPEC_CAP = 1024 * 1024;
+  const declared = Number(res.headers.get("content-length"));
+  if (!res.body || (Number.isFinite(declared) && declared > SPEC_CAP)) {
+    try { await res.body?.cancel(); } catch { /* fallback below */ }
+    return context.next();
+  }
+  let specBytes;
+  try {
+    const reader = res.body.getReader();
+    const chunks = [];
+    let total = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > SPEC_CAP) {
+        try { await reader.cancel(); } catch { /* fallback below */ }
+        return context.next();
+      }
+      chunks.push(value);
+    }
+    specBytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { specBytes.set(chunk, offset); offset += chunk.byteLength; }
+  } catch {
+    return context.next();
+  }
+  let spec = null;
+  try { spec = JSON.parse(new TextDecoder().decode(specBytes)); } catch { /* fallback below */ }
+  if (!spec || typeof spec !== "object" || Array.isArray(spec) ||
+      typeof spec.openapi !== "string" || !/^3\./.test(spec.openapi) ||
+      !spec.info || typeof spec.info !== "object" || Array.isArray(spec.info) ||
+      !spec.paths || typeof spec.paths !== "object" || Array.isArray(spec.paths) ||
+      Object.keys(spec.paths).length === 0)
+    return context.next();
   const headers = new Headers(res.headers);
   headers.delete("set-cookie");
   // 1205: Refresh is a redirect channel 1145/1155 did not close — those
@@ -151,6 +196,18 @@ export async function onRequest(context) {
   headers.delete("cross-origin-opener-policy");
   headers.delete("cross-origin-embedder-policy");
   headers.delete("permissions-policy");
-  if (!headers.has("cache-control")) headers.set("cache-control", "public, max-age=300");
-  return new Response(res.body, { status: res.status, headers });
+  // 157: pin the documented 5-minute public cache exactly. An upstream
+  // cache-control used to pass through untouched, so a year-long
+  // immutable max-age (or private/no-store) from the backend became the
+  // site spec's cache policy; Expires/Age/Vary rode along with it. The
+  // buffered body is decoded, so upstream content-encoding no longer
+  // describes it and content-length is reset to the actual length.
+  headers.set("cache-control", "public, max-age=300");
+  headers.delete("expires");
+  headers.delete("age");
+  headers.delete("vary");
+  headers.delete("content-encoding");
+  headers.set("content-length", String(specBytes.byteLength));
+  return new Response(context.request.method === "HEAD" ? null : specBytes,
+    { status: res.status, headers });
 }

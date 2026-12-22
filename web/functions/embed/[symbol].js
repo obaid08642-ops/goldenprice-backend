@@ -6,6 +6,48 @@
 // while the renderer stays on the backend. The backend route is exactly
 // one path segment (/embed/GOLD), so a single-segment [symbol] route is
 // the right shape — no catch-all needed.
+
+// 154: canonical query for this mount. The backend reads exactly
+// variant/cc/lang/karat (embed-badge.js badge variants) and, on
+// /embed/badge.svg only, sym; with no variant — or an unknown one,
+// which badgeEnabled rejects — it renders the legacy card and
+// ignores every other parameter. Forwarding url.search verbatim
+// therefore fragmented the public cache: every invented ?x= was a
+// distinct cache key that missed shared caches and re-hit the
+// backend, and equivalent spellings (?cc=eg, ?lang=ar-EG, ?karat=021,
+// reordered or duplicated parameters) each minted their own entry
+// for the identical document. Keep only the parameters the backend
+// reads, in their effective form (cc upper-cased, lang ar/en with
+// en the default, karat gold-gram-only with 24 the default, sym
+// upper-cased on badge.svg only) and in fixed order. Duplicates
+// join with "," first, mirroring how the backend stringifies a
+// repeated parameter, and a nested key (variant[x]=) poisons its
+// parameter the same way an object value would there. Anything
+// dropped here was already ignored — or answered the same error —
+// upstream, so no legitimate embed changes.
+function canonicalEmbedQuery(pathname, params) {
+  const joined = (k) => { const v = params.getAll(k); return v.length ? v.join(",") : null; };
+  const poisoned = (k) => { for (const key of params.keys()) if (key.startsWith(k + "[")) return true; return false; };
+  const variant = poisoned("variant") ? null : joined("variant");
+  if (!["gold-gram", "fuel", "spot"].includes(variant)) return "";
+  const q = new URLSearchParams();
+  if (pathname === "/embed/badge.svg") {
+    const sym = poisoned("sym") ? null : joined("sym");
+    if (sym && /^[A-Za-z0-9._-]{1,32}$/.test(sym)) q.set("sym", sym.toUpperCase());
+  }
+  q.set("variant", variant);
+  const cc = poisoned("cc") ? null : joined("cc");
+  if (cc && /^[A-Za-z]{2}$/.test(cc)) q.set("cc", cc.toUpperCase());
+  const lang = poisoned("lang") ? null : joined("lang");
+  if (lang && lang.toLowerCase().startsWith("ar")) q.set("lang", "ar");
+  if (variant === "gold-gram") {
+    const karat = poisoned("karat") ? NaN : Number(joined("karat"));
+    if ([22, 21, 18].includes(karat)) q.set("karat", String(karat));
+  }
+  const qs = q.toString();
+  return qs ? `?${qs}` : "";
+}
+
 export async function onRequest(context) {
   // Read-only embed, same discipline as widget.js: no body-less writes
   // forwarded, no error or Set-Cookie in the public cache, and a backend
@@ -20,7 +62,7 @@ export async function onRequest(context) {
   // domain. Exactly one segment, per the route shape above.
   if (!/^\/embed\/[^/]+$/.test(url.pathname))
     return new Response("not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
-  const target = "https://goldenprice-backend.onrender.com" + url.pathname + url.search;
+  const target = "https://goldenprice-backend.onrender.com" + url.pathname + canonicalEmbedQuery(url.pathname, url.searchParams);
   let res;
   try {
     // 0305: bounded wait, same 15 s budget as the client read fetches —
@@ -58,7 +100,10 @@ export async function onRequest(context) {
     let loc = null;
     try { loc = new URL(res.headers.get("location") || "", "https://goldenprice-backend.onrender.com"); } catch { loc = null; }
     if (loc && loc.origin === "https://goldenprice-backend.onrender.com" && /^\/embed\/[^/]+$/.test(loc.pathname))
-      return new Response(null, { status: res.status, headers: { location: url.origin + loc.pathname + loc.search + loc.hash, "cache-control": "no-store" } });
+      // 154: same query discipline on the way back — a redirect
+      // target carrying invented parameters (or a fragment) would
+      // re-fragment the cache key the canonicalisation above fixed.
+      return new Response(null, { status: res.status, headers: { location: url.origin + loc.pathname + canonicalEmbedQuery(loc.pathname, loc.searchParams), "cache-control": "no-store" } });
     return new Response("embed upstream unavailable", { status: 502, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
   }
   // 0650: only an HTML body is the embed document. A JSON/text body
@@ -72,8 +117,23 @@ export async function onRequest(context) {
   // answers. 304 is untouched — it carries no body and refreshes the
   // client's stored embed. (A wake page IS HTML, so this gate cannot
   // catch that — it stops non-documents.)
+  // 156: the one non-HTML 200 this mount legitimately serves is the
+  // image badge — /embed/badge.svg answers image/svg+xml from
+  // embed-badge.js when the badge flag is on, and the HTML-only gate
+  // above turned every such badge into a 502 through this proxy
+  // (named remaining in 154/155; the flag is still off, so this was
+  // latent). The allowance is exactly that path and exactly that
+  // type: badge.svg requires image/svg+xml (an HTML 200 there is a
+  // wake/error document wearing an image URL, pinned under the
+  // public cache inside <img> tags), and every other symbol still
+  // requires HTML (an SVG 200 there is not the embed document).
+  // Non-200 is untouched — flag-off and payload errors answer HTML
+  // 404s from the backend and keep the no-store error path below.
+  const isBadgeSvg = url.pathname === "/embed/badge.svg";
   if (res.status === 200 &&
-      !/^(?:text\/html|application\/xhtml\+xml)\s*(?:;|$)/i
+      !(isBadgeSvg
+        ? /^image\/svg\+xml\s*(?:;|$)/i
+        : /^(?:text\/html|application\/xhtml\+xml)\s*(?:;|$)/i)
         .test((res.headers.get("content-type") || "").trim()))
     return new Response("embed upstream unavailable", { status: 502, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
   const headers = new Headers(res.headers);
@@ -174,6 +234,19 @@ export async function onRequest(context) {
   headers.delete("cross-origin-opener-policy");
   headers.delete("cross-origin-embedder-policy");
   headers.delete("permissions-policy");
+  // 156: an SVG is an active document when navigated to directly
+  // (scripts run in the serving origin; <img> embedding already
+  // disables them). The backend badge is escaped text only, but it
+  // is served under the site origin through this proxy, so pin the
+  // response itself: CSP sandbox puts a direct navigation in an
+  // opaque origin with scripts off, and nosniff stops a browser
+  // re-interpreting the body as HTML. Set (not delete) after the
+  // upstream-CSP cleaning above so no upstream value survives here;
+  // the <img> use the badge exists for is unaffected.
+  if (isBadgeSvg && (res.status === 200 || res.status === 304)) {
+    headers.set("content-security-policy", "sandbox");
+    headers.set("x-content-type-options", "nosniff");
+  }
   if (res.status === 200) { if (!headers.has("cache-control")) headers.set("cache-control", "public, max-age=300"); }
   // 0315: force no-store on errors — an upstream error carrying its own
   // public cache-control used to ride it (the absent-only set above
@@ -186,5 +259,46 @@ export async function onRequest(context) {
   // constructor when handed the proxied stream — 0218 fixed this in
   // mcp/v1 only; embed/widget/card still forwarded res.body raw.
   const nullBody = res.status === 204 || res.status === 205 || res.status === 304;
-  return new Response(nullBody ? null : res.body, { status: res.status, headers });
+  if (nullBody || context.request.method === "HEAD")
+    return new Response(null, { status: res.status, headers });
+  // 154: the upstream body was streamed through unbounded — the real
+  // embed document (legacy card and badge HTML alike) is under
+  // 1 KiB, so a buggy or compromised upstream answering megabytes
+  // of HTML (or an endless chunked body) was served verbatim under
+  // the public cache inside every embedding site's iframe. Buffer
+  // with a hard cap instead (the widget script's 153 discipline): a
+  // declared length over the cap is refused unread, a streamed body
+  // is cancelled the chunk it crosses, and either — like a
+  // mid-stream failure — is the same no-store 502 a thrown fetch
+  // answers. 256 KiB is two orders over the real document, so
+  // legitimate growth is untouched.
+  const MAX_BODY = 256 * 1024;
+  const declared = Number(headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_BODY) {
+    try { await res.body?.cancel(); } catch { /* already closed */ }
+    return new Response("embed upstream unavailable", { status: 502, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+  }
+  if (!res.body) return new Response(null, { status: res.status, headers });
+  const chunks = [];
+  let total = 0;
+  try {
+    const reader = res.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY) {
+        try { await reader.cancel(); } catch { /* already closed */ }
+        return new Response("embed upstream unavailable", { status: 502, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return new Response("embed upstream unavailable", { status: 502, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+  }
+  const body = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) { body.set(c, off); off += c.byteLength; }
+  headers.set("content-length", String(total));
+  return new Response(body, { status: res.status, headers });
 }
