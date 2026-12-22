@@ -13388,5 +13388,15 @@
   "phrases_added": 0,
   "markets_extended": 0,
   "names_completed": 0
- }
+ },
+ "phase3b": [
+  {"lang": "ar", "form": "أسعار الصرف من USD إلى CHF اليوم", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://wise.com/ar/currency-converter/usd-to-chf-rate?amount=9800"},
+  {"lang": "ar", "form": "المخطط من USD إلى CHF", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://wise.com/ar/currency-converter/usd-to-chf-rate?amount=9800"},
+  {"lang": "en", "form": "Historical USD/CHF rates", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.currencytoday.org/usd-to-chf/"},
+  {"lang": "en", "form": "US Dollar / Swiss Franc price today", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://tsport.io/usd-chf-price"},
+  {"lang": "en", "form": "USD to CHF Converter", "intent": "converter-calculator", "anchor": "side", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.currencytoday.org/usd-to-chf/"},
+  {"lang": "hi", "form": "यूएस डॉलर से स्विस फ़्रैंक विनिमय दर", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://hi.exchangerates.me/usd/chf"},
+  {"lang": "zh", "form": "今日美元对瑞士法郎汇率", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://tyszxyy05.com/huilv/USD_CHF/"},
+  {"lang": "zh", "form": "美元兑瑞士法郎汇率走势图", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://tyszxyy05.com/huilv/USD_CHF/"}
+ ]
 }
