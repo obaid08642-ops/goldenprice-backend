@@ -54,17 +54,28 @@ export const PLAN_CREDIT_EFFECTIVE_AT = "2026-12-11T00:00:00Z";
 const ownPlan = (table, plan) =>
   typeof plan === "string" && Object.hasOwn(table, plan) ? table[plan] : undefined;
 
+// Only a real instant counts: a truthy poison value from a damaged row
+// (true, [], {}) used to parse as 1970-01-01 and grandfather the key into
+// legacy counting forever. Strings, finite epoch-ms numbers and Dates
+// are the shapes approved_at actually takes; 0 means unset, not 1970.
+const instantMs = (v) =>
+  typeof v === "string" || (typeof v === "number" && v > 0) || v instanceof Date
+    ? new Date(v).getTime()
+    : NaN;
 export function isGrandfathered(plan, approvedAt, effectiveAt = PLAN_CREDIT_EFFECTIVE_AT) {
   if (!plan || plan === "free" || !ownPlan(LEGACY_PLANS, plan) || !approvedAt) return false;
-  const t = new Date(approvedAt).getTime(), e = new Date(effectiveAt).getTime();
+  const t = instantMs(approvedAt), e = instantMs(effectiveAt);
   return Number.isFinite(t) && Number.isFinite(e) && t < e;
 }
 /** Limits that actually apply to a key: new ladder, or grandfathered max. */
 export function effectiveLimits(plan, approvedAt, effectiveAt) {
   const p = ownPlan(PLANS, plan) || PLANS.free;
-  if (!isGrandfathered(plan, approvedAt, effectiveAt)) return { ...p, grandfathered: false };
+  // Copy kinds too: the shallow spread shared PLANS.starter.kinds, so a
+  // caller mutating its limits rewrote the ladder for every later key.
+  const base = p.kinds ? { ...p, kinds: [...p.kinds] } : { ...p };
+  if (!isGrandfathered(plan, approvedAt, effectiveAt)) return { ...base, grandfathered: false };
   const l = ownPlan(LEGACY_PLANS, plan);
-  return { ...p, daily: Math.max(p.daily, l.daily), perMin: Math.max(p.perMin, l.perMin),
+  return { ...base, daily: Math.max(p.daily, l.daily), perMin: Math.max(p.perMin, l.perMin),
     monthly: Math.max(p.monthly, l.monthly), bandwidthMB: null, grandfathered: true };
 }
 // Credit cost per call. REST by path, MCP by tool name.
@@ -84,7 +95,13 @@ export function creditCostFor(pathname, body) {
     if (name === "get_history") return CREDIT_COSTS.chart;
     if (name === "get_rates" || name === "convert_currency") return CREDIT_COSTS.rates;
     if (name === "list_symbols") return CREDIT_COSTS.symbols;
-    if (name === "compare_assets") return Math.max(1, Array.isArray(body?.params?.arguments?.symbols) ? body.params.arguments.symbols.length : 1);
+    if (name === "compare_assets") {
+      // Charge the work the handler does: it String(s).toUpperCase()s and
+      // dedupes before comparing, so 10,000 copies of GOLD are one row —
+      // raw length billed 10,000 credits for it.
+      const syms = body?.params?.arguments?.symbols;
+      return Array.isArray(syms) ? Math.max(1, new Set(syms.map((s) => String(s).toUpperCase())).size) : 1;
+    }
     return CREDIT_COSTS.single; // get_price, search, convert, source, freshness, initialize/ping/tools/list
   }
   if (p === "/v1/overview") return CREDIT_COSTS.overview;
@@ -100,18 +117,26 @@ export const KINDS = ["precious", "industrial", "energy", "agri", "crypto", "sto
 export function validateScopes(plan, scopes, bySym, localCountries = []) {
   const p = ownPlan(PLANS, plan);
   if (!p || !Array.isArray(scopes) || !scopes.length || scopes.length > 60) return "choose what you need";
-  let syms = 0;
+  // A non-array localCountries used to throw (.includes on a number) or
+  // substring-match ("XEGX" contains EG); only a real list covers a cc.
+  const local = Array.isArray(localCountries) ? localCountries : [];
+  const symSet = new Set();
   for (const s of scopes) {
     // Scopes arrive as caller JSON: a non-string entry used to throw
     // TypeError (500) instead of returning the validation error.
     if (typeof s !== "string") return `bad scope ${String(s)}`;
     if (s === "all") { if (p.kinds) return "all assets needs the Pro or Business plan"; continue; }
-    if (s.startsWith("cc:")) { const cc = s.slice(3).toUpperCase(); if (plan !== "local") return "country scopes need the Local plan"; if (!localCountries.includes(cc)) return `no local dataset for ${cc}`; continue; }
+    if (s.startsWith("cc:")) { const cc = s.slice(3).toUpperCase(); if (plan !== "local") return "country scopes need the Local plan"; if (!local.includes(cc)) return `no local dataset for ${cc}`; continue; }
     if (s.startsWith("kind:")) { const k = s.slice(5); if (!KINDS.includes(k)) return `unknown category ${s}`; if (p.kinds && !p.kinds.includes(k)) return `the ${p.name} plan does not include the ${k} category`; continue; }
-    if (s.startsWith("sym:")) { const c = bySym && Object.hasOwn(bySym, s.slice(4)) ? bySym[s.slice(4)] : undefined; if (!c) return `unknown asset ${s}`; if (p.kinds && !p.kinds.includes(c.kind)) return `the ${p.name} plan does not include ${s.slice(4)}`; syms++; continue; }
+    if (s.startsWith("sym:")) { const c = bySym && Object.hasOwn(bySym, s.slice(4)) ? bySym[s.slice(4)] : undefined; if (!c) return `unknown asset ${s}`; if (p.kinds && !p.kinds.includes(c.kind)) return `the ${p.name} plan does not include ${s.slice(4)}`; symSet.add(s.slice(4)); continue; }
     return `bad scope ${s}`;
   }
-  if (plan === "starter" && syms > 25) return "Starter: up to 25 assets";
+  // Duplicate sym scopes are one asset, not 26: count unique symbols.
+  if (plan === "starter" && symSet.size > 25) return "Starter: up to 25 assets";
   return null;
 }
-export const inScope = (scopes, c) => Array.isArray(scopes) && (scopes.includes("all") || scopes.includes(`kind:${c.kind}`) || scopes.includes(`sym:${c.sym}`));
+// A missing catalog item is out of scope, never a TypeError (500): the
+// gateway mirror already guards this, plans.js did not.
+export const inScope = (scopes, c) =>
+  Array.isArray(scopes) &&
+  (scopes.includes("all") || (!!c && (scopes.includes(`kind:${c.kind}`) || scopes.includes(`sym:${c.sym}`))));

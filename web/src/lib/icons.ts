@@ -11,26 +11,44 @@ const found = Object.keys(import.meta.glob("../../public/icons3d/*.{png,webp}"))
 const have = new Map(found.map((f) => [f.replace(/\.(png|webp)$/, ""), f]));
 const VEC_BY_SLUG: Record<string, string> = { silver: "silver", platinum: "jewelry", palladium: "jewelry" };
 const VEC_BY_KIND: Record<string, string> = { precious: "precious", industrial: "industrial", energy: "energy", agri: "agri", crypto: "crypto", index: "index", stock: "stock", forex: "forex", construction: "construction" };
+// Own-property lookup only: these maps are plain objects, so a prototype
+// key ("constructor"/"toString"/"__proto__") otherwise reads as an
+// inherited Object.prototype member — iconFor built a URL out of the
+// Object constructor function and iconTag threw destructuring it as a
+// sprite cell, failing the whole render from one bad asset record.
+const ownOf = <T,>(map: Record<string, T>, key: unknown): T | undefined =>
+  typeof key === "string" && Object.hasOwn(map, key) ? map[key] : undefined;
+const slugOf = (a: { slug: string; kind: string } | null | undefined) =>
+  a && typeof a.slug === "string" ? a.slug : "";
+const kindOf = (a: { slug: string; kind: string } | null | undefined) =>
+  a && typeof a.kind === "string" && /^[a-z][a-z-]*$/.test(a.kind) ? a.kind : "industrial";
 export const iconFor = (a: { slug: string; kind: string }) => {
-  const own = have.get(a.slug) ?? have.get(a.kind);
-  return own ? `/icons3d/${own}` : `/icons-vec/${VEC_BY_SLUG[a.slug] ?? VEC_BY_KIND[a.kind] ?? "industrial"}.svg`;
+  const slug = slugOf(a), kind = kindOf(a);
+  const own = have.get(slug) ?? have.get(kind);
+  return own ? `/icons3d/${own}` : `/icons-vec/${ownOf(VEC_BY_SLUG, slug) ?? ownOf(VEC_BY_KIND, kind) ?? "industrial"}.svg`;
 };
 // Full inner tag for an asset icon: an <img> for 3D artwork, or a sprite
 // <span> positioned on the asset's own cell. px, when given, fixes the box
 // (nav rows); otherwise page CSS sizes it like it sized the <img> before.
 export const iconTag = (a: { slug: string; kind: string }, px?: number) => {
-  const own3d = have.get(a.slug);
-  if (own3d) return `<img src="/icons3d/${own3d}" alt="" width="${px ?? 42}" height="${px ?? 42}" loading="lazy" decoding="async">`;
-  const cell = ICON_SPRITE[a.slug];
-  if (cell) {
+  // px is interpolated into attributes/inline style: only a finite
+  // positive size survives (clamped), anything else is the 42 default —
+  // NaN/Infinity rendered as width="NaN", a string broke out of the tag.
+  const sizePx = typeof px === "number" && Number.isFinite(px) && px > 0
+    ? Math.min(512, Math.max(1, Math.round(px))) : 42;
+  const own3d = have.get(slugOf(a));
+  if (own3d) return `<img src="/icons3d/${own3d}" alt="" width="${sizePx}" height="${sizePx}" loading="lazy" decoding="async">`;
+  const cell = ownOf(ICON_SPRITE, slugOf(a));
+  if (Array.isArray(cell) && typeof cell[0] === "string" && /^[a-z][a-z-]*$/.test(cell[0])
+    && Number.isFinite(cell[1]) && Number.isFinite(cell[2])) {
     const [kind, idx, n] = cell;
-    const pos = n > 1 ? (idx / (n - 1)) * 100 : 0;
-    const size = px ? `width:${px}px;height:${px}px;` : "";
+    const pos = n > 1 ? Math.min(100, Math.max(0, (idx / (n - 1)) * 100)) : 0;
+    const size = typeof px === "number" && Number.isFinite(px) && px > 0 ? `width:${sizePx}px;height:${sizePx}px;` : "";
     // Only the cell position travels inline (as a --bp custom property, rounded
     // to 2 decimals); the image/size/repeat parts live in global.css, one rule
     // per kind (.ics.k-<kind>), instead of a full inline style per span.
     return `<span class="ics k-${kind}" aria-hidden="true" style="${size}--bp:${pos.toFixed(2)}%"></span>`;
   }
-  return `<img src="${iconFor(a)}" alt="" width="${px ?? 42}" height="${px ?? 42}" loading="lazy" decoding="async">`;
+  return `<img src="${iconFor(a)}" alt="" width="${sizePx}" height="${sizePx}" loading="lazy" decoding="async">`;
 };
-export const iconHtml = (a: { slug: string; kind: string }) => `<i class="ic3" data-k="${a.kind}">${iconTag(a)}</i>`;
+export const iconHtml = (a: { slug: string; kind: string }) => `<i class="ic3" data-k="${kindOf(a)}">${iconTag(a)}</i>`;

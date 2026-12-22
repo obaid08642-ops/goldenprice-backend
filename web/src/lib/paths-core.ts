@@ -57,5 +57,11 @@ const SOURCE_DB: Record<string, string> = {
   kk: "Radar Price дерекқоры", fil: "database ng Radar Price",
   ka: "Radar Price-ის მონაცემთა ბაზა",
 };
-export const sourceDbName = (lang: string): string =>
-  SOURCE_DB[lang?.toLowerCase()] ?? "Radar Price database";
+// Own-property only: SOURCE_DB is a plain object, so a prototype key
+// ("constructor"/"toString"/"__proto__") otherwise returned an inherited
+// Object.prototype member as the displayed source name; a non-string
+// lang threw on toLowerCase.
+export const sourceDbName = (lang: string): string => {
+  const key = typeof lang === "string" ? lang.toLowerCase() : "";
+  return Object.hasOwn(SOURCE_DB, key) ? SOURCE_DB[key] : "Radar Price database";
+};

@@ -53,6 +53,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OZ_G = 31.1035; // grams per troy ounce (same constant as card.js)
 export const BADGE_VARIANTS = ["gold-gram", "fuel", "spot"];
 export const BADGE_W = 300, BADGE_H = 118; // same box as the legacy card
+export const BADGE_RENDER_CACHE_MAX = 1024; // render-cache entry cap (byte cap below)
 
 // Country code -> currency. Mirror of web/src/data/countries.ts via
 // card.js CC_CUR (the site's source of truth); regenerate if that
@@ -68,10 +69,15 @@ export function sanitizeBadgeConfig(input) {
   const cfg = defaultBadgeConfig();
   if (!input || typeof input !== "object") return { config: cfg, errors: ["config must be an object"] };
   cfg.enabled = input.enabled === true;
+  // variants must be a plain object: `v in "x"` throws TypeError, so a
+  // poisoned kv config crashed every badge route instead of defaulting.
+  const variants = input.variants && typeof input.variants === "object" && !Array.isArray(input.variants)
+    ? input.variants : null;
+  if (input.variants != null && !variants) errors.push("variants must be an object");
   for (const v of BADGE_VARIANTS) {
-    if (input.variants && v in input.variants) cfg.variants[v] = input.variants[v] === true;
+    if (variants && v in variants) cfg.variants[v] = variants[v] === true;
   }
-  for (const k of Object.keys(input.variants || {})) {
+  for (const k of Object.keys(variants || {})) {
     if (!BADGE_VARIANTS.includes(k)) errors.push(`unknown variant: ${k}`);
   }
   return { config: cfg, errors };
@@ -83,8 +89,11 @@ export function effectiveBadgeConfig(cfg, env = process.env) {
   else if (env.EMBED_BADGES_ENABLED === "0") out.enabled = false;
   return out;
 }
+// Only the three known variants can be enabled: an unknown ?variant=
+// used to pass this gate (variants[junk] !== false), hijacking the
+// legacy card into a 400 and minting junk render-cache keys.
 export const badgeEnabled = (cfg, variant) =>
-  !!cfg?.enabled && cfg.variants?.[variant] !== false;
+  !!cfg?.enabled && BADGE_VARIANTS.includes(variant) && cfg.variants?.[variant] !== false;
 
 // ---------- local datasets (boot-read, card.js pattern) ----------
 // Verified local fuel rows + gold board rows, read once at boot from
@@ -148,6 +157,11 @@ const fmtNum = (v) => new Intl.NumberFormat("en-US", {
   minimumFractionDigits: digitsFor(Math.abs(v)), maximumFractionDigits: digitsFor(Math.abs(v)),
 }).format(v);
 export const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// A usable FX rate / price / change: finite number only. A negative
+// rate times a negative price used to multiply into a fake positive
+// badge price, and NaN/Infinity changePct rendered literally.
+const posNum = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
+const chgOf = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
 // Country asset page the attribution links to (card.js pageUrl rule:
 // tail assets have one global page per language, no country segment).
@@ -185,12 +199,16 @@ export function buildBadgePayload(req, deps) {
     const karat = [24, 22, 21, 18].includes(Number(req.karat)) ? Number(req.karat) : 24;
     const title = `${t.goldGram(karat)} · ${cc}`;
     const board = deps.goldPremium?.[cc];
-    if (board?.grams && rates[board.cur] && rates[cur]) {
+    if (board?.grams && posNum(rates[board.cur]) && posNum(rates[cur])) {
       // Observed board gram: exact karat when published, else the
       // highest published karat scaled by karat ratio (still captioned
       // board + publisher + date; the scaling is arithmetic, not a
       // second observation, so the note says so via `derived`).
-      const published = Object.keys(board.grams).map(Number).filter((k) => Number.isFinite(board.grams[String(k)]));
+      // Only positive gram rows count as published: a negative/zero row
+      // for the requested karat used to poison the whole board path
+      // even when another karat was validly published.
+      const published = Object.keys(board.grams).map(Number)
+        .filter((k) => k > 0 && posNum(board.grams[String(k)]));
       if (published.length) {
         const fromK = published.includes(karat) ? karat : Math.max(...published);
         let perGram = board.grams[String(fromK)];
@@ -204,8 +222,8 @@ export function buildBadgePayload(req, deps) {
         }
       }
     }
-    const spot = deps.item?.price;
-    if (spot == null || !rates[cur]) return { status: 503, error: "price temporarily unavailable" };
+    const spot = posNum(deps.item?.price);
+    if (spot == null || !posNum(rates[cur])) return { status: 503, error: "price temporarily unavailable" };
     const converted = (spot / OZ_G) * rates[cur] * (karat / 24);
     // Same finite/positive guard the board, local-fuel and spot paths
     // apply: a non-finite/non-positive spot price (or rate) must 503,
@@ -215,19 +233,24 @@ export function buildBadgePayload(req, deps) {
     const factor = typeof f === "number" ? f : f?.factor;
     if (Number.isFinite(factor) && factor > 0 && factor !== 1) {
       const value = converted * factor;
-      return { ...base, title, karat, basis: "factor-estimate", value,
-        valueText: `${fmtNum(value)} ${cur}`,
-        note: [t.estimate, f?.date ? t.asOf(f.date) : null].filter(Boolean).join(" · ") };
+      // A huge finite factor overflows to Infinity ("∞ EGP"): the one
+      // path that lacked the finite/positive guard. An unusable factor
+      // falls back to the honestly-labelled converted price.
+      if (Number.isFinite(value) && value > 0) {
+        return { ...base, title, karat, basis: "factor-estimate", value,
+          valueText: `${fmtNum(value)} ${cur}`,
+          note: [t.estimate, typeof f?.date === "string" && f.date ? t.asOf(f.date.slice(0, 32)) : null].filter(Boolean).join(" · ") };
+      }
     }
     return { ...base, title, karat, basis: "converted", value: converted,
       valueText: `${fmtNum(converted)} ${cur}`, note: t.converted,
-      changePct: deps.item?.changePct ?? null };
+      changePct: chgOf(deps.item?.changePct) };
   }
 
   if (variant === "fuel") {
     const title = `${t.fuel} · ${cc}`;
     const row = deps.costsFuel?.[cc];
-    if (row && row.petrol95 != null && rates[row.cur] && rates[cur]) {
+    if (row && posNum(row.petrol95) && posNum(rates[row.cur]) && posNum(rates[cur])) {
       const value = (row.petrol95 / rates[row.cur]) * rates[cur]; // per litre
       if (Number.isFinite(value) && value > 0) {
         return { ...base, title, basis: "local-fuel", value,
@@ -236,8 +259,8 @@ export function buildBadgePayload(req, deps) {
             .filter(Boolean).join(" · ") };
       }
     }
-    const spot = deps.item?.price; // USD per gallon (catalog fuel unit)
-    if (spot == null || !rates[cur]) return { status: 503, error: "price temporarily unavailable" };
+    const spot = posNum(deps.item?.price); // USD per gallon (catalog fuel unit)
+    if (spot == null || !posNum(rates[cur])) return { status: 503, error: "price temporarily unavailable" };
     const value = (spot / 3.785411784) * rates[cur]; // per litre, converted
     if (!Number.isFinite(value) || value <= 0) return { status: 503, error: "price temporarily unavailable" };
     return { ...base, title, basis: "benchmark", value,
@@ -245,15 +268,16 @@ export function buildBadgePayload(req, deps) {
   }
 
   // spot: global price in the country's currency, default catalog unit.
-  const spot = deps.item?.price;
+  const spot = posNum(deps.item?.price);
   if (spot == null) return { status: 503, error: "price temporarily unavailable" };
   let value;
   if (asset.nativeCur) {
-    if (!rates[asset.nativeCur] || !rates[cur]) return { status: 503, error: "price temporarily unavailable" };
+    if (!posNum(rates[asset.nativeCur]) || !posNum(rates[cur])) return { status: 503, error: "price temporarily unavailable" };
     value = (spot / rates[asset.nativeCur]) * rates[cur];
   } else {
-    if (!rates[cur]) return { status: 503, error: "price temporarily unavailable" };
-    const f = asset.units?.[0]?.f ?? 1;
+    if (!posNum(rates[cur])) return { status: 503, error: "price temporarily unavailable" };
+    const f = posNum(asset.units?.[0]?.f ?? 1);
+    if (f == null) return { status: 503, error: "price temporarily unavailable" };
     value = spot * f * rates[cur];
   }
   if (!Number.isFinite(value) || value <= 0) return { status: 503, error: "price temporarily unavailable" };
@@ -263,13 +287,13 @@ export function buildBadgePayload(req, deps) {
     basis: bench ? "benchmark" : "converted", value,
     valueText: `${fmtNum(value)} ${cur}`,
     note: bench ? t.benchmark : t.converted,
-    changePct: deps.item?.changePct ?? null };
+    changePct: chgOf(deps.item?.changePct) };
 }
 
 // ---------- render (same dark box as the legacy card) ----------
 export function renderBadgeHtml(p) {
   const dir = p.lang === "ar" ? ' dir="rtl"' : "";
-  const chg = p.changePct != null
+  const chg = chgOf(p.changePct) != null
     ? ` <small class="${p.changePct >= 0 ? "up" : "dn"}">${p.changePct >= 0 ? "▲" : "▼"} ${Math.abs(p.changePct).toFixed(2)}%</small>` : "";
   return `<!doctype html><html lang="${p.lang}"${dir}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.title)}</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(p.title)}</div><div class="p">${esc(p.valueText)}${chg}</div><div class="sub">${esc(p.note)}</div><a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.powered)}</a></div></body></html>`;
 }
@@ -277,7 +301,7 @@ export function renderBadgeSvg(p) {
   const dir = p.lang === "ar" ? ' direction="rtl"' : "";
   const anchor = p.lang === "ar" ? "end" : "start";
   const x = p.lang === "ar" ? BADGE_W - 14 : 14;
-  const chg = p.changePct != null
+  const chg = chgOf(p.changePct) != null
     ? `<tspan fill="${p.changePct >= 0 ? "#3fb97f" : "#e5604f"}" font-size="13"> ${p.changePct >= 0 ? "▲" : "▼"} ${Math.abs(p.changePct).toFixed(2)}%</tspan>` : "";
   // Attribution text is inside the image itself; the snippet wraps the
   // <img> in the visible backlink anchor (buildSnippet).
@@ -296,13 +320,13 @@ export function buildSnippet({ method, sym, variant, cc, lang, karat, href, titl
   const q = badgeQuery({ variant, cc, lang, karat });
   const label = title || `${sym} price`;
   if (method === "img") {
-    return `<a href="${href}" target="_blank" rel="noopener"><img src="${base}/embed/badge.svg?sym=${encodeURIComponent(sym)}&${q}" width="${BADGE_W}" height="${BADGE_H}" alt="${esc(label)} — Radar Price" loading="lazy" style="border:0;border-radius:12px"></a>`;
+    return `<a href="${esc(href)}" target="_blank" rel="noopener"><img src="${esc(base)}/embed/badge.svg?sym=${encodeURIComponent(sym)}&${q}" width="${BADGE_W}" height="${BADGE_H}" alt="${esc(label)} — Radar Price" loading="lazy" style="border:0;border-radius:12px"></a>`;
   }
   if (method === "script") {
     const karatAttr = variant === "gold-gram" ? ` data-karat="${[24, 22, 21, 18].includes(Number(karat)) ? Number(karat) : 24}"` : "";
-    return `<div data-gp-widget="${sym}" data-variant="${variant}" data-cc="${String(cc).toUpperCase()}" data-lang="${badgeLang(lang)}"${karatAttr}></div>\n<script async src="${base}/widget.js"></script>`;
+    return `<div data-gp-widget="${esc(sym)}" data-variant="${esc(variant)}" data-cc="${esc(String(cc).toUpperCase())}" data-lang="${badgeLang(lang)}"${karatAttr}></div>\n<script async src="${esc(base)}/widget.js"></script>`;
   }
-  return `<iframe src="${base}/embed/${encodeURIComponent(sym)}?${q}" width="${BADGE_W}" height="${BADGE_H}" style="border:0;border-radius:12px" loading="lazy" title="${esc(label)}"></iframe>`;
+  return `<iframe src="${esc(base)}/embed/${encodeURIComponent(sym)}?${q}" width="${BADGE_W}" height="${BADGE_H}" style="border:0;border-radius:12px" loading="lazy" title="${esc(label)}"></iframe>`;
 }
 
 // ---------- routes ----------
@@ -311,14 +335,20 @@ export function buildSnippet({ method, sym, variant, cc, lang, karat, href, titl
 // handleBadge() when variant params are present AND the flag is on;
 // flag off (or no variant) never reaches this module, so the legacy
 // card is untouched.
-export function mountEmbedBadges({ app, limited, clientIp, getOverview, getRates, bySym, loadConfig, site, localData }) {
+export function mountEmbedBadges({ app, limited, clientIp, getOverview, getRates, bySym, loadConfig, site, localData, renderCacheMax }) {
   // localData is injectable so route tests stay hermetic: without it the
   // test read the real web/src/data board/fuel rows and its converted-
   // price assertion broke the day an Egypt board row landed (the header
   // of embed-badge.test.mjs promises fixtures only). Production passes
   // nothing and reads the real files, unchanged.
   const data = localData ?? loadLocalData();
-  const renders = new BoundedLruCache({ maxEntries: 1024, maxBytes: 4 * 1024 * 1024, sizeOf: (e) => Buffer.byteLength(e?.body ?? "") }); // key -> { t, body, etag, type } — 60s, byte-bounded (was a plain Map: no eviction, ever)
+  // renderCacheMax is a test/ops override; anything but a positive
+  // integer falls back to the default cap (the export + override were
+  // dropped when the plain Map became BoundedLruCache, leaving
+  // embed-badge-render-cache-bounded.test.mjs un-runnable).
+  const capEntries = Number.isInteger(renderCacheMax) && renderCacheMax >= 1
+    ? renderCacheMax : BADGE_RENDER_CACHE_MAX;
+  const renders = new BoundedLruCache({ maxEntries: capEntries, maxBytes: 4 * 1024 * 1024, sizeOf: (e) => Buffer.byteLength(e?.body ?? "") }); // key -> { t, body, etag, type } — 60s, byte-bounded (was a plain Map: no eviction, ever)
   const CACHE = "public, max-age=300, s-maxage=300, stale-while-revalidate=600";
 
   async function payloadFor(req) {
@@ -347,7 +377,7 @@ export function mountEmbedBadges({ app, limited, clientIp, getOverview, getRates
     const send = (entry) => {
       res.set({ "Content-Type": entry.type, "Cache-Control": CACHE, ETag: entry.etag });
       const inm = req.headers?.["if-none-match"];
-      if (inm && inm.split(",").map((s) => s.trim().replace(/^W\//, "")).includes(entry.etag))
+      if (inm && (inm.trim() === "*" || inm.split(",").map((s) => s.trim().replace(/^W\//, "")).includes(entry.etag)))
         return res.status(304).end();
       return res.send(entry.body);
     };

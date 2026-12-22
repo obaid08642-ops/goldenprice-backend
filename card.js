@@ -99,8 +99,15 @@ const sendRenderHit = (res, hit) => {
 };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));
-const BY_SYM = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
+// Null-prototype lookup maps: slug/cc/unit arrive from the request, and a
+// plain-object map resolves "constructor"/"toString"/"__proto__" through
+// Object.prototype — BY_SLUG["constructor"] used to yield the Object
+// constructor as a truthy "asset", pass the 404 check, then throw in
+// availableUnits (asset.units undefined) outside the handler's try, so a
+// made-up card URL 500'd/hung instead of answering the documented 404.
+const nullProto = (obj) => Object.assign(Object.create(null), obj);
+const BY_SLUG = nullProto(Object.fromEntries(CATALOG.map((c) => [c.slug, c])));
+const BY_SYM = nullProto(Object.fromEntries(CATALOG.map((c) => [c.sym, c])));
 const OZ_G = 31.1035; // grams per troy ounce (same constant as telegram.js)
 
 // The site's QR (web/public/qr.svg, generated for the app hub), read once at
@@ -120,7 +127,7 @@ try {
 // country with a verified local price leads with it, exactly like the
 // site hero. A backend-only checkout without the web tree simply has no
 // rows, and administered cards fall back to the labelled benchmark.
-let costsFuel = {};
+let costsFuel = Object.create(null);
 try {
   const dataDir = path.join(__dirname, "web", "src", "data");
   const readJson = (p) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; } };
@@ -136,29 +143,29 @@ try {
     const row = auto?.fuel?.[cc] ?? merged[cc]?.fuel;
     if (row) costsFuel[cc] = row;
   }
-} catch { costsFuel = {}; }
+} catch { costsFuel = Object.create(null); }
 
 // Association/official/market board gold gram prices (the gold-premium
 // track), read once at boot from web/src/data/gold-premium/<CC>.json — the
 // same rows the gold country page renders. A gold card in a row country
 // carries the board gram price as its sub-caption, so the shared image tells
 // the same local-market truth as the page. No row, no change.
-let goldPremium = {};
+let goldPremium = Object.create(null);
 try {
   const gpDir = path.join(__dirname, "web", "src", "data", "gold-premium");
   for (const f of fs.readdirSync(gpDir)) {
     const m = f.match(/^([A-Z]{2})\.json$/);
     if (m) { try { goldPremium[m[1]] = JSON.parse(fs.readFileSync(path.join(gpDir, f), "utf8")); } catch { /* skip unreadable row */ } }
   }
-} catch { goldPremium = {}; }
+} catch { goldPremium = Object.create(null); }
 const hasFx = (a) => a.kind !== "index" && a.kind !== "forex";
 
 // Country code -> currency. Mirror of web/src/data/countries.ts (the site's
 // source of truth); regenerate if that file's country set changes.
-const CC_CUR = {"EG": "EGP", "SA": "SAR", "AE": "AED", "KW": "KWD", "QA": "QAR", "BH": "BHD", "OM": "OMR", "JO": "JOD", "LB": "LBP", "IQ": "IQD", "LY": "LYD", "TN": "TND", "DZ": "DZD", "MA": "MAD", "SD": "SDG", "YE": "YER", "TR": "TRY", "IR": "IRR", "IN": "INR", "PK": "PKR", "BD": "BDT", "LK": "LKR", "NP": "NPR", "ID": "IDR", "MY": "MYR", "SG": "SGD", "TH": "THB", "VN": "VND", "PH": "PHP", "CN": "CNY", "HK": "HKD", "TW": "TWD", "JP": "JPY", "KR": "KRW", "KZ": "KZT", "GB": "GBP", "IE": "EUR", "DE": "EUR", "AT": "EUR", "CH": "CHF", "FR": "EUR", "BE": "EUR", "ES": "EUR", "IT": "EUR", "PT": "EUR", "NL": "EUR", "PL": "PLN", "RO": "RON", "GR": "EUR", "UA": "UAH", "RU": "RUB", "SE": "SEK", "CZ": "CZK", "HU": "HUF", "US": "USD", "CA": "CAD", "MX": "MXN", "BR": "BRL", "AR": "ARS", "CO": "COP", "CL": "CLP", "PE": "PEN", "NG": "NGN", "ZA": "ZAR", "KE": "KES", "GH": "GHS", "ET": "ETB", "AU": "AUD", "NZ": "NZD", "IL": "ILS", "SK": "EUR", "BG": "BGN", "RS": "RSD", "HR": "EUR", "DK": "DKK", "NO": "NOK", "FI": "EUR", "LT": "EUR", "LV": "EUR", "EE": "EUR", "SI": "EUR", "LU": "EUR", "CY": "EUR", "MT": "EUR", "IS": "ISK", "BY": "BYN", "UZ": "UZS", "AZ": "AZN", "GE": "GEL", "AM": "AMD", "KG": "KGS", "MN": "MNT", "AF": "AFN", "MM": "MMK", "KH": "KHR", "LA": "LAK", "BN": "BND", "MV": "MVR", "UG": "UGX", "TZ": "TZS", "ZM": "ZMW", "ZW": "USD", "RW": "RWF", "SN": "XOF", "CI": "XOF", "CM": "XAF", "AO": "AOA", "MZ": "MZN", "NA": "NAD", "BW": "BWP", "MU": "MUR", "SO": "SOS", "SY": "SYP", "PS": "ILS", "VE": "VES", "EC": "USD", "BO": "BOB", "PY": "PYG", "UY": "UYU", "CR": "CRC", "PA": "USD", "GT": "GTQ", "DO": "DOP", "HN": "HNL", "NI": "NIO", "JM": "JMD", "TT": "TTD", "MG": "MGA", "CD": "CDF", "ML": "XOF", "BF": "XOF", "GN": "GNF", "TG": "XOF", "BJ": "XOF", "SL": "SLE", "LR": "LRD", "MW": "MWK", "PG": "PGK", "FJ": "FJD", "BS": "BSD", "AD": "EUR", "AG": "XCD", "AL": "ALL", "BA": "BAM", "BB": "BBD", "BT": "BTN", "BZ": "BZD", "BI": "BIF", "CV": "CVE", "CF": "XAF", "TD": "XAF", "KM": "KMF", "CG": "XAF", "CU": "CUP", "DJ": "DJF", "DM": "XCD", "GQ": "XAF", "ER": "ERN", "SZ": "SZL", "GA": "XAF", "GM": "GMD", "GD": "XCD", "GW": "XOF", "GY": "GYD", "HT": "HTG", "KI": "AUD", "XK": "EUR", "LS": "LSL", "LI": "CHF", "MH": "USD", "FM": "USD", "MD": "MDL", "MC": "EUR", "ME": "EUR", "MK": "MKD", "NR": "AUD", "NE": "XOF", "PW": "USD", "KN": "XCD", "LC": "XCD", "VC": "XCD", "WS": "WST", "SM": "EUR", "ST": "STN", "SC": "SCR", "SB": "SBD", "SS": "SSP", "SR": "SRD", "TJ": "TJS", "TL": "USD", "TO": "TOP", "TM": "TMT", "TV": "AUD", "VU": "VUV", "VA": "EUR", "MR": "MRU", "PR": "USD", "MO": "MOP", "GL": "DKK", "BM": "BMD", "KY": "KYD", "RE": "EUR", "NC": "XPF", "PF": "XPF", "GP": "EUR", "MQ": "EUR", "GF": "EUR", "AW": "AWG", "CW": "ANG", "GI": "GIP", "JE": "GBP", "IM": "GBP", "GU": "USD", "VG": "USD", "FO": "DKK"};
+const CC_CUR = nullProto({"EG": "EGP", "SA": "SAR", "AE": "AED", "KW": "KWD", "QA": "QAR", "BH": "BHD", "OM": "OMR", "JO": "JOD", "LB": "LBP", "IQ": "IQD", "LY": "LYD", "TN": "TND", "DZ": "DZD", "MA": "MAD", "SD": "SDG", "YE": "YER", "TR": "TRY", "IR": "IRR", "IN": "INR", "PK": "PKR", "BD": "BDT", "LK": "LKR", "NP": "NPR", "ID": "IDR", "MY": "MYR", "SG": "SGD", "TH": "THB", "VN": "VND", "PH": "PHP", "CN": "CNY", "HK": "HKD", "TW": "TWD", "JP": "JPY", "KR": "KRW", "KZ": "KZT", "GB": "GBP", "IE": "EUR", "DE": "EUR", "AT": "EUR", "CH": "CHF", "FR": "EUR", "BE": "EUR", "ES": "EUR", "IT": "EUR", "PT": "EUR", "NL": "EUR", "PL": "PLN", "RO": "RON", "GR": "EUR", "UA": "UAH", "RU": "RUB", "SE": "SEK", "CZ": "CZK", "HU": "HUF", "US": "USD", "CA": "CAD", "MX": "MXN", "BR": "BRL", "AR": "ARS", "CO": "COP", "CL": "CLP", "PE": "PEN", "NG": "NGN", "ZA": "ZAR", "KE": "KES", "GH": "GHS", "ET": "ETB", "AU": "AUD", "NZ": "NZD", "IL": "ILS", "SK": "EUR", "BG": "BGN", "RS": "RSD", "HR": "EUR", "DK": "DKK", "NO": "NOK", "FI": "EUR", "LT": "EUR", "LV": "EUR", "EE": "EUR", "SI": "EUR", "LU": "EUR", "CY": "EUR", "MT": "EUR", "IS": "ISK", "BY": "BYN", "UZ": "UZS", "AZ": "AZN", "GE": "GEL", "AM": "AMD", "KG": "KGS", "MN": "MNT", "AF": "AFN", "MM": "MMK", "KH": "KHR", "LA": "LAK", "BN": "BND", "MV": "MVR", "UG": "UGX", "TZ": "TZS", "ZM": "ZMW", "ZW": "USD", "RW": "RWF", "SN": "XOF", "CI": "XOF", "CM": "XAF", "AO": "AOA", "MZ": "MZN", "NA": "NAD", "BW": "BWP", "MU": "MUR", "SO": "SOS", "SY": "SYP", "PS": "ILS", "VE": "VES", "EC": "USD", "BO": "BOB", "PY": "PYG", "UY": "UYU", "CR": "CRC", "PA": "USD", "GT": "GTQ", "DO": "DOP", "HN": "HNL", "NI": "NIO", "JM": "JMD", "TT": "TTD", "MG": "MGA", "CD": "CDF", "ML": "XOF", "BF": "XOF", "GN": "GNF", "TG": "XOF", "BJ": "XOF", "SL": "SLE", "LR": "LRD", "MW": "MWK", "PG": "PGK", "FJ": "FJD", "BS": "BSD", "AD": "EUR", "AG": "XCD", "AL": "ALL", "BA": "BAM", "BB": "BBD", "BT": "BTN", "BZ": "BZD", "BI": "BIF", "CV": "CVE", "CF": "XAF", "TD": "XAF", "KM": "KMF", "CG": "XAF", "CU": "CUP", "DJ": "DJF", "DM": "XCD", "GQ": "XAF", "ER": "ERN", "SZ": "SZL", "GA": "XAF", "GM": "GMD", "GD": "XCD", "GW": "XOF", "GY": "GYD", "HT": "HTG", "KI": "AUD", "XK": "EUR", "LS": "LSL", "LI": "CHF", "MH": "USD", "FM": "USD", "MD": "MDL", "MC": "EUR", "ME": "EUR", "MK": "MKD", "NR": "AUD", "NE": "XOF", "PW": "USD", "KN": "XCD", "LC": "XCD", "VC": "XCD", "WS": "WST", "SM": "EUR", "ST": "STN", "SC": "SCR", "SB": "SBD", "SS": "SSP", "SR": "SRD", "TJ": "TJS", "TL": "USD", "TO": "TOP", "TM": "TMT", "TV": "AUD", "VU": "VUV", "VA": "EUR", "MR": "MRU", "PR": "USD", "MO": "MOP", "GL": "DKK", "BM": "BMD", "KY": "KYD", "RE": "EUR", "NC": "XPF", "PF": "XPF", "GP": "EUR", "MQ": "EUR", "GF": "EUR", "AW": "AWG", "CW": "ANG", "GI": "GIP", "JE": "GBP", "IM": "GBP", "GU": "USD", "VG": "USD", "FO": "DKK"});
 
 // English unit labels (mirror of the en dict's u_* keys) for the "per …" line.
-const UNIT_EN = { gram: "gram", ounce: "ounce", kilo: "kilogram", tola: "tola", g10: "10 grams", ton: "tonne", lb: "pound", share: "share", rate: "rate", mbf: "1,000 board feet", barrel: "barrel", mmbtu: "MMBtu", gallon: "gallon", igallon: "imperial gallon", litre: "litre", bushel: "bushel", cwt: "hundredweight", quintal: "quintal (100 kg)", ardeb: "ardeb (150 kg)", therm: "therm", mwh: "MWh", kwh: "kWh", saca: "saca (60 kg)", candy: "candy (355.56 kg)", kgu: "kgU (approx.)", bag50: "bag (50 kg)", bag64: "bag (64 kg)", shortton: "short ton (907 kg)", coin: "coin", point: "points" };
+const UNIT_EN = nullProto({ gram: "gram", ounce: "ounce", kilo: "kilogram", tola: "tola", g10: "10 grams", ton: "tonne", lb: "pound", share: "share", rate: "rate", mbf: "1,000 board feet", barrel: "barrel", mmbtu: "MMBtu", gallon: "gallon", igallon: "imperial gallon", litre: "litre", bushel: "bushel", cwt: "hundredweight", quintal: "quintal (100 kg)", ardeb: "ardeb (150 kg)", therm: "therm", mwh: "MWh", kwh: "kWh", saca: "saca (60 kg)", candy: "candy (355.56 kg)", kgu: "kgU (approx.)", bag50: "bag (50 kg)", bag64: "bag (64 kg)", shortton: "short ton (907 kg)", coin: "coin", point: "points" });
 
 const INK = "#141d33", PAPER = "#f3e9cf", MUT = "#c4b696", GOLD = "#e9c766", LIME = "#D0F010", UP = "#34c98a", DN = "#ff7a85";
 
