@@ -13840,5 +13840,10 @@
   "gap_wired": {},
   "gap_kept": 1,
   "denied_restored": 0
- }
+ },
+ "phase3b": [
+  {"lang": "ar", "form": "USD إلى CAD أسعار الصرف اليوم", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.xe.net/ar/currencyconverter/convert/?Amount=1&From=USD&To=CAD"},
+  {"lang": "en", "form": "US dollar to Canadian dollars exchange rate history", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://wise.com/us/currency-converter/usd-to-cad-rate/history"},
+  {"lang": "hi", "form": "USD से CAD विनिमय दर आज", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://apelsin.money/hi/usd-to-cad"}
+ ]
 }
