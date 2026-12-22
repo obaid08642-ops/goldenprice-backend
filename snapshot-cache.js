@@ -24,6 +24,11 @@ import { acceptsGzip } from "./api-limits.js";
 // falls back to the default, a negative one clamps to zero (retain
 // nothing), never to "unlimited".
 const capOf = (v, dflt) => (Number.isFinite(v) ? Math.max(0, Math.floor(v)) : dflt);
+// 119: a TTL is a freshness bound, so it must be finite too. ttlMs
+// Infinity pinned a snapshot forever (stale prices served as current
+// until eviction), NaN produced expires=NaN and max-age=NaN. A
+// non-finite or negative TTL means "do not retain freshness": 0.
+const ttlOf = (v) => (Number.isFinite(v) ? Math.max(0, v) : 0);
 const sizeOfSafe = (fn, value) => {
   try {
     const n = fn(value);
@@ -59,6 +64,10 @@ export class BoundedLruCache {
     return value;
   }
   set(key, value) {
+    // 119: get() reports undefined as a miss, so retaining an
+    // undefined value only created a phantom entry counting against
+    // both caps and evicting real renders. Refuse it outright.
+    if (value === undefined) { this.delete(key); return false; }
     this.delete(key);
     const size = sizeOfSafe(this.sizeOf, value);
     if (this.maxEntries < 1 || size > this.maxBytes) return false;
@@ -134,6 +143,7 @@ export class SnapshotCache {
    *  Error — errors are never cached). Concurrent identical queries
    *  share one in-flight build. */
   async get(key, ttlMs, build) {
+    ttlMs = ttlOf(ttlMs);
     const t = this.now();
     const cur = this.map.get(key);
     if (cur && cur.expires > t) {
@@ -206,14 +216,15 @@ export class SnapshotCache {
  *  front must never store it; the sharing happens here, after auth. */
 export function sendSnapshot(req, res, { entry, hit }, maxAgeSec) {
   res.set({
-    "Cache-Control": `private, max-age=${maxAgeSec}`,
+    "Cache-Control": `private, max-age=${Math.floor(ttlOf(maxAgeSec))}`,
     ETag: entry.etag,
     "Content-Type": "application/json; charset=utf-8",
     Vary: "Accept-Encoding",
     "X-Snapshot-Cache": hit ? "hit" : "miss",
   });
   const inm = req.headers["if-none-match"];
-  if (inm && inm.split(",").map((x) => x.trim().replace(/^W\//, "")).includes(entry.etag)) {
+  // RFC 9110: If-None-Match: * matches any current representation.
+  if (inm && inm.split(",").map((x) => x.trim().replace(/^W\//, "")).some((x) => x === "*" || x === entry.etag)) {
     return res.status(304).end();
   }
   // Report bytes actually sent for the per-key fair-use bandwidth cap
@@ -240,7 +251,7 @@ export function sendSnapshot(req, res, { entry, hit }, maxAgeSec) {
 export async function serveSnapshot(cache, req, res, key, ttlMs, build) {
   try {
     const got = await cache.get(key, ttlMs, build);
-    return sendSnapshot(req, res, got, Math.max(0, Math.floor(ttlMs / 1000)));
+    return sendSnapshot(req, res, got, Math.floor(ttlOf(ttlMs) / 1000));
   } catch (e) {
     if (e && e.status && e.error) return res.status(e.status).json({ error: e.error });
     throw e;

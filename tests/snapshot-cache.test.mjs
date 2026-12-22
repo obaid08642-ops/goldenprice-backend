@@ -122,3 +122,54 @@ test("sendSnapshot reports sent bytes for the bandwidth cap; 304 reports none", 
   assert.equal(res304.statusCode, 304);
   assert.equal(reported, 0);
 });
+
+test("byte cap evicts LRU: entry count alone retained ~60 MiB of chart bodies", async () => {
+  // Distinct caller-chosen keys (chart days/points) mint unlimited
+  // entries; retained json+gz must stay under maxBytes regardless.
+  const body = (n) => ({ n, data: "x".repeat(4000) });
+  const probe = await new SnapshotCache().get("probe", 60000, async () => body(0));
+  const size = probe.entry.json.length + probe.entry.gz.length;
+  const c = new SnapshotCache({ maxBytes: size * 3 });
+  let builds = 0;
+  const build = (n) => async () => { builds++; return body(n); };
+  for (let i = 0; i < 10; i++) await c.get(`chart|GOLD|${3650 - i / 10}|1500`, 60000, build(i));
+  assert.ok(c.stats().bytes <= size * 3, `retained ${c.stats().bytes} > cap ${size * 3}`);
+  assert.equal(c.stats().entries, 3);
+  // Newest survives as a hit; the oldest was evicted and rebuilds.
+  const before = builds;
+  assert.equal((await c.get("chart|GOLD|3649.1|1500", 60000, build(9))).hit, true);
+  assert.equal((await c.get("chart|GOLD|3650|1500", 60000, build(0))).hit, false);
+  assert.equal(builds, before + 1);
+  assert.ok(c.stats().bytes <= size * 3);
+});
+
+test("a single body larger than the byte cap is served but never retained", async () => {
+  const c = new SnapshotCache({ maxBytes: 1024 });
+  let builds = 0;
+  const build = async () => { builds++; return { data: "y".repeat(8000) }; };
+  const a = await c.get("big", 60000, build);
+  assert.ok(a.entry.json.length > 1024); // served in full
+  // stats() also reports the caps it enforces (maxEntries/maxBytes, added
+  // with the byte-bounded cache); the expectation predates that shape.
+  assert.deepEqual(c.stats(), { entries: 0, bytes: 0, maxEntries: 512, maxBytes: 1024, hits: 0, misses: 1 });
+  const b = await c.get("big", 60000, build); // rebuilds: nothing pinned
+  assert.equal(b.hit, false);
+  assert.equal(builds, 2);
+});
+
+test("expired rebuild releases the old body's bytes (no double count)", async () => {
+  let t = 1000;
+  const c = new SnapshotCache({ maxBytes: 1024 * 1024, now: () => t });
+  const build = async () => ({ data: "z".repeat(4000) });
+  const a = await c.get("k", 1000, build);
+  const size = a.entry.json.length + a.entry.gz.length;
+  assert.equal(c.stats().bytes, size);
+  t += 1001;
+  await c.get("k", 1000, build);
+  assert.equal(c.stats().entries, 1);
+  assert.equal(c.stats().bytes, size);
+  // A failed rebuild of an expired entry leaves no phantom bytes.
+  t += 1001;
+  await assert.rejects(() => c.get("k", 1000, async () => { throw { status: 503, error: "down" }; }));
+  assert.deepEqual(c.stats(), { entries: 0, bytes: 0, maxEntries: 512, maxBytes: 1024 * 1024, hits: 0, misses: 3 });
+});

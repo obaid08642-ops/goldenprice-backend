@@ -25,15 +25,36 @@ const DIR = new URL("./web/src/data/retail/", import.meta.url);
 // while bounding what one file can make the process read and parse.
 export const LOCAL_FILE_MAX_BYTES = 256 * 1024;
 
-function stripEvidence(v) {
-  if (Array.isArray(v)) return Object.freeze(v.map(stripEvidence));
+// Depth bound for stripEvidence: shipped files nest ~4 deep. An unbounded
+// recursion let one deeply nested (yet under the byte cap) file overflow
+// the stack at preload; the RangeError was swallowed and the country's
+// whole dataset silently became null. Past the bound the branch is cut to
+// null and the rest of the dataset survives.
+const STRIP_MAX_DEPTH = 32;
+
+function stripEvidence(v, depth = 0) {
+  if (Array.isArray(v)) {
+    if (depth >= STRIP_MAX_DEPTH) return null;
+    return Object.freeze(v.map((x) => stripEvidence(x, depth + 1)));
+  }
   if (v && typeof v === "object") {
+    if (depth >= STRIP_MAX_DEPTH) return null;
     const o = {};
-    for (const [k, x] of Object.entries(v)) if (k !== "quote" && k !== "__proto__") o[k] = stripEvidence(x);
+    for (const [k, x] of Object.entries(v)) if (k !== "quote" && k !== "__proto__") o[k] = stripEvidence(x, depth + 1);
     return Object.freeze(o);
   }
   return v;
 }
+
+// A malformed cap must neither disable the bound (Infinity: one oversized
+// file read+parsed whole) nor empty the dataset (NaN/string: size <= NaN
+// is false for every file). Only a finite positive number is a cap;
+// anything else falls back to the documented default.
+const capBytesOf = (v) => (Number.isFinite(v) && v > 0 ? Math.floor(v) : LOCAL_FILE_MAX_BYTES);
+
+// Coverage fields are public shape: bounded string or null, never whatever
+// structure a malformed file happened to carry.
+const shortStr = (v) => (typeof v === "string" && v ? v.slice(0, 64) : null);
 
 // Injectable fs seams (readFile/readdir/stat) exist so tests can count sync
 // reads and exercise the caps against a fixture dataset; production uses the
@@ -53,10 +74,14 @@ export function createLocalData({
   catch { countries = []; }
   const allow = new Set(countries);
   const cap = Number.isInteger(cacheMax) && cacheMax >= 1 ? cacheMax : countries.length;
+  const fileCap = capBytesOf(fileMaxBytes);
   const cache = new Map();
 
   function load(cc) {
-    cc = String(cc || "").toUpperCase();
+    // Only a real string can name a country; String() on junk
+    // (Object.create(null), a throwing toString) must not throw here.
+    if (typeof cc !== "string") return null;
+    cc = cc.toUpperCase();
     if (!allow.has(cc)) return null;
     if (cache.has(cc)) {
       const hit = cache.get(cc);
@@ -66,7 +91,7 @@ export function createLocalData({
     let d = null;
     try {
       const file = new URL(`${cc}.json`, dir);
-      if (stat(file).size <= fileMaxBytes) {
+      if (stat(file).size <= fileCap) {
         const raw = JSON.parse(readFile(file, "utf8"));
         if (raw && (raw.gold || raw.silver)) d = stripEvidence(raw);
       }
@@ -79,7 +104,7 @@ export function createLocalData({
   }
 
   function coverage() {
-    return countries.map((cc) => { const d = load(cc); return d ? { country: cc, verifiedAt: d.verifiedAt || null, confidence: d.confidence || null, metals: ["gold", "silver"].filter((m) => d[m]) } : null; }).filter(Boolean);
+    return countries.map((cc) => { const d = load(cc); return d ? { country: cc, verifiedAt: shortStr(d.verifiedAt), confidence: shortStr(d.confidence), metals: ["gold", "silver"].filter((m) => d[m]) } : null; }).filter(Boolean);
   }
 
   if (preload) for (const cc of countries) load(cc);
