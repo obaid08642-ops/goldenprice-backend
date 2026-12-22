@@ -18717,24 +18717,6 @@
    "citation": "S1 Layer A ar-sa rank 3 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
   },
   {
-   "combo": "bn-in",
-   "form": "bnb chart",
-   "status": "proposed",
-   "citation": "S1 Layer A bn-in rank 10 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "bn-in",
-   "form": "bnb chart usd",
-   "status": "proposed",
-   "citation": "S1 Layer A bn-in rank 11 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "bn-in",
-   "form": "bnb chart live",
-   "status": "proposed",
-   "citation": "S1 Layer A bn-in rank 12 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
    "combo": "en-id",
    "form": "bnb price usd",
    "status": "proposed",
@@ -18778,12 +18760,6 @@
   },
   {
    "combo": "en-sa",
-   "form": "bnb price in inr",
-   "status": "proposed",
-   "citation": "S1 Layer A en-sa rank 4 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
-  },
-  {
-   "combo": "en-sa",
    "form": "bnb price today",
    "status": "proposed",
    "citation": "S1 Layer A en-sa rank 5 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
@@ -18799,12 +18775,6 @@
    "form": "bnb price today",
    "status": "proposed",
    "citation": "S1 Layer A en-tr rank 3 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
-  },
-  {
-   "combo": "en-tr",
-   "form": "bnb price in inr",
-   "status": "proposed",
-   "citation": "S1 Layer A en-tr rank 4 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
   },
   {
    "combo": "en-us",
@@ -18841,60 +18811,6 @@
    "form": "precio bnb euro",
    "status": "proposed",
    "citation": "S1 Layer A es-us rank 5 (harvest on disk, mined 2026-12-06); intent F8, satisfiable_by: related/popular (asset page, local-currency rendering)"
-  },
-  {
-   "combo": "fil-sa",
-   "form": "bnb chart all time",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-sa rank 2 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-sa",
-   "form": "bnb chart price",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-sa rank 3 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-sa",
-   "form": "bnb chart usd",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-sa rank 4 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-us",
-   "form": "bnb chart all time",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-us rank 2 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-us",
-   "form": "bnb chart price",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-us rank 3 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "fil-us",
-   "form": "bnb chart usd",
-   "status": "proposed",
-   "citation": "S1 Layer A fil-us rank 4 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
-  },
-  {
-   "combo": "hi-in",
-   "form": "बॉब आज खुला या नहीं",
-   "status": "proposed",
-   "citation": "S1 Layer A hi-in rank 1 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
-  },
-  {
-   "combo": "hi-in",
-   "form": "बॉब आज ओपन है क्या",
-   "status": "proposed",
-   "citation": "S1 Layer A hi-in rank 2 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
-  },
-  {
-   "combo": "hi-in",
-   "form": "आज बॉब बैंक खुला है",
-   "status": "proposed",
-   "citation": "S1 Layer A hi-in rank 4 (harvest on disk, mined 2026-12-06); intent F1, satisfiable_by: related/popular (asset page)"
   },
   {
    "combo": "id-id",
@@ -19017,12 +18933,65 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "en", "form": "BNB price by year", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://swolecharts.com/price-history/bnb?year=2026"},
-  {"lang": "en", "form": "BNB market data", "intent": "country-local-currency", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://investin.news/markets/coins/binancecoin"},
-  {"lang": "hi", "form": "BNB की हाल की डेली कीमतें", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.coinglass.com/hi/currencies/BNB"},
-  {"lang": "hi", "form": "BNB से फिएट में कन्वर्ज़न रेट", "intent": "converter-calculator", "anchor": "side", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://coinmarketcap.com/hi/converter/bnb/inr/"},
-  {"lang": "zh", "form": "BNB 历史价格数据", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://tech.fxxz.com/coin/bnb.html"},
-  {"lang": "zh", "form": "币安币 (BNB) 今日价格", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.gate.com/zh/price/bnb-bnb?fiat=xaf"},
-  {"lang": "en", "form": "Popular Binance Coin (BNB) pairings", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://calculatorcafe.com/crypto/bnb-to-usd/"}
+  {
+   "lang": "en",
+   "form": "BNB price by year",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://swolecharts.com/price-history/bnb?year=2026"
+  },
+  {
+   "lang": "hi",
+   "form": "BNB की हाल की डेली कीमतें",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.coinglass.com/hi/currencies/BNB"
+  },
+  {
+   "lang": "hi",
+   "form": "BNB से फिएट में कन्वर्ज़न रेट",
+   "intent": "converter-calculator",
+   "anchor": "side",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://coinmarketcap.com/hi/converter/bnb/inr/"
+  },
+  {
+   "lang": "zh",
+   "form": "BNB 历史价格数据",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://tech.fxxz.com/coin/bnb.html"
+  },
+  {
+   "lang": "zh",
+   "form": "币安币 (BNB) 今日价格",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.gate.com/zh/price/bnb-bnb?fiat=xaf"
+  },
+  {
+   "lang": "en",
+   "form": "Popular Binance Coin (BNB) pairings",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://calculatorcafe.com/crypto/bnb-to-usd/"
+  }
  ]
 }
