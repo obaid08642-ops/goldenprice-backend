@@ -31284,12 +31284,25 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "أين يمكنني عرض المخطط البياني لسعر Optimism؟", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/ar-SA/price/optimism/"},
-  {"lang": "ar", "form": "ما القيمة السوقية لـ Optimism؟", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/ar-SA/price/optimism/"},
-  {"lang": "zh", "form": "Optimism (OP) 今日价格：实时图表与市值", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/zh-MY/price/optimism/"},
-  {"lang": "zh", "form": "过去 24 小时内 Optimism 的价格有何变化？", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/zh-MY/price/optimism/"},
-  {"lang": "en", "form": "Optimism (OP) Price Today: Live Chart & Market Cap", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.bybit.com/en/price/optimism/"},
-  {"lang": "en", "form": "What is the market cap of OP?", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.cexscan.com/coin-summary?symbol=OP&exchange=bybit"},
-  {"lang": "hi", "form": "आज Optimism का प्राइस", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://coinmag.org/hi/coins/optimism"}
+  {
+   "lang": "zh",
+   "form": "过去 24 小时内 Optimism 的价格有何变化？",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.bybit.com/zh-MY/price/optimism/"
+  },
+  {
+   "lang": "hi",
+   "form": "आज Optimism का प्राइस",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://coinmag.org/hi/coins/optimism"
+  }
  ]
 }
