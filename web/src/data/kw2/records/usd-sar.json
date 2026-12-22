@@ -756,19 +756,6 @@
    "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
-   "text": "usd sar chart",
-   "lang": "bn",
-   "markets": [
-    "BD",
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A bn-bd rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
    "text": "sar usd grafik",
    "lang": "cs",
    "markets": [
@@ -3763,28 +3750,6 @@
    "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
-   "text": "usd sar chart",
-   "lang": "hi",
-   "markets": [
-    "AE",
-    "AU",
-    "BH",
-    "CA",
-    "GB",
-    "IN",
-    "KW",
-    "NZ",
-    "OM",
-    "QA",
-    "SA"
-   ],
-   "source": "S1",
-   "evidence": "Layer A hi-ae rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
    "text": "usd to sar black market",
    "lang": "hu",
    "markets": [
@@ -3795,18 +3760,6 @@
    "mined_at": "2026-12-06",
    "intent": "F8",
    "satisfiable_by": "GAP: parallel/black-market rate is not served — the page carries the official/interbank rate only; phrase recorded, not wired"
-  },
-  {
-   "text": "sar to usd hari ini",
-   "lang": "id",
-   "markets": [
-    "ID"
-   ],
-   "source": "S1",
-   "evidence": "Layer A id-id rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F8",
-   "satisfiable_by": "converter + related/popular (asset page, pair conversion)"
   },
   {
    "text": "kurs usd ke sar hari ini",
@@ -3828,18 +3781,6 @@
    ],
    "source": "S1",
    "evidence": "Layer A id-id rank 3",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "usd sar chart",
-   "lang": "ml",
-   "markets": [
-    "IN"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ml-in rank 1",
    "mined_at": "2026-12-06",
    "intent": "F7",
    "satisfiable_by": "chart/history surfaces (asset page)"
@@ -3880,76 +3821,6 @@
    ],
    "source": "S1",
    "evidence": "Layer A no-no rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F7",
-   "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "saros price usd",
-   "lang": "ru",
-   "markets": [
-    "AM",
-    "BY",
-    "GE",
-    "IL",
-    "KG",
-    "KZ",
-    "MD",
-    "RU",
-    "TJ",
-    "TM",
-    "UA",
-    "UZ"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ru-am rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F10",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "usd sar price",
-   "lang": "ru",
-   "markets": [
-    "AM",
-    "BY",
-    "GE",
-    "IL",
-    "KG",
-    "KZ",
-    "MD",
-    "RU",
-    "TJ",
-    "TM",
-    "UA",
-    "UZ"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ru-am rank 2",
-   "mined_at": "2026-12-06",
-   "intent": "F10",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "sar usd grafik",
-   "lang": "ru",
-   "markets": [
-    "AM",
-    "AZ",
-    "BY",
-    "GE",
-    "IL",
-    "KG",
-    "KZ",
-    "MD",
-    "RU",
-    "TJ",
-    "TM",
-    "UA",
-    "UZ"
-   ],
-   "source": "S1",
-   "evidence": "Layer A ru-am rank 3",
    "mined_at": "2026-12-06",
    "intent": "F7",
    "satisfiable_by": "chart/history surfaces (asset page)"
@@ -4001,18 +3872,6 @@
    "mined_at": "2026-12-06",
    "intent": "F7",
    "satisfiable_by": "chart/history surfaces (asset page)"
-  },
-  {
-   "text": "sar to usd graph",
-   "lang": "th",
-   "markets": [
-    "TH"
-   ],
-   "source": "S1",
-   "evidence": "Layer A th-th rank 1",
-   "mined_at": "2026-12-06",
-   "intent": "F8",
-   "satisfiable_by": "converter + related/popular (asset page, pair conversion)"
   },
   {
    "text": "sar usd grafik",
@@ -6477,46 +6336,6 @@
    "evidence": "Layer C composePhrases output (forex intents include F7F in intents.ts); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "DENIED: no forecast surface for forex assets (gold-only F7f exception); isDenied verified"
-  },
-  {
-   "text": "USD/SAR ریٹ ریٹ آج",
-   "lang": "ur",
-   "markets": [
-    "SA",
-    "AE",
-    "KW",
-    "QA",
-    "BH",
-    "OM",
-    "PK",
-    "GB",
-    "CA"
-   ],
-   "intent": "F1",
-   "source": "S1-composer",
-   "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts forex intent set); provenance: composed-not-mined",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "USD/SAR ریٹ ریٹ چارٹ",
-   "lang": "ur",
-   "markets": [
-    "SA",
-    "AE",
-    "KW",
-    "QA",
-    "BH",
-    "OM",
-    "PK",
-    "GB",
-    "CA"
-   ],
-   "intent": "F7",
-   "source": "S1-composer",
-   "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts forex intent set); provenance: composed-not-mined",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "chart/history surfaces (asset page)"
   },
   {
    "text": "USD/SAR ریٹ کنورٹر",
