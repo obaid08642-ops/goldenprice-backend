@@ -38,15 +38,22 @@ function rpw_symbols() {
 }
 
 function rpw_sanitize_symbol( $symbol ) {
+	if ( ! is_scalar( $symbol ) ) { return 'GOLD'; }
 	$symbol = strtoupper( sanitize_text_field( (string) $symbol ) );
 	return preg_match( '/^[A-Z0-9]{2,12}$/', $symbol ) ? $symbol : 'GOLD';
+}
+
+/** Clamp a dimension; non-scalar input (PHP 8 TypeError in absint) falls back. */
+function rpw_dimension( $value, $min, $max, $fallback ) {
+	if ( ! is_scalar( $value ) ) { return $fallback; }
+	return max( $min, min( $max, absint( $value ) ) );
 }
 
 /** Render the embed. $credit: null = use site setting (default OFF). */
 function rpw_render( $symbol = 'GOLD', $width = 300, $height = 118, $credit = null ) {
 	$symbol = rpw_sanitize_symbol( $symbol );
-	$width  = max( 200, min( 1200, absint( $width ) ) );
-	$height = max( 80, min( 800, absint( $height ) ) );
+	$width  = rpw_dimension( $width, 200, 1200, 300 );
+	$height = rpw_dimension( $height, 80, 800, 118 );
 	if ( null === $credit ) {
 		$credit = (bool) get_option( 'rpw_show_credit', 0 ); // opt-in, default OFF
 	}
@@ -54,7 +61,7 @@ function rpw_render( $symbol = 'GOLD', $width = 300, $height = 118, $credit = nu
 	$label = isset( $names[ $symbol ] ) ? $names[ $symbol ] : $symbol;
 	$html  = '<div class="rpw-widget">';
 	$html .= sprintf(
-		'<iframe src="%s" width="%d" height="%d" style="border:0;border-radius:12px;max-width:100%%" loading="lazy" title="%s"></iframe>',
+		'<iframe src="%s" width="%d" height="%d" style="border:0;border-radius:12px;max-width:100%%" loading="lazy" referrerpolicy="no-referrer" title="%s"></iframe>',
 		esc_url( RPW_EMBED_BASE . $symbol ), $width, $height,
 		/* translators: %s: asset name, e.g. Gold */
 		esc_attr( sprintf( __( '%s live price', 'radar-price-widget' ), $label ) )
@@ -85,6 +92,7 @@ class RPW_Widget extends WP_Widget {
 	}
 	public function widget( $args, $instance ) {
 		$title  = apply_filters( 'widget_title', $instance['title'] ?? '' );
+		$title = is_scalar( $title ) ? (string) $title : '';
 		$symbol = $instance['symbol'] ?? 'GOLD';
 		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( $title ) { echo $args['before_title'] . esc_html( $title ) . $args['after_title']; } // phpcs:ignore
@@ -93,7 +101,10 @@ class RPW_Widget extends WP_Widget {
 	}
 	public function form( $instance ) {
 		$title  = $instance['title'] ?? '';
-		$symbol = $instance['symbol'] ?? 'GOLD';
+		$title = is_scalar( $title ) ? (string) $title : '';
+		$symbol = rpw_sanitize_symbol( $instance['symbol'] ?? 'GOLD' );
+		$names = rpw_symbols();
+		if ( ! isset( $names[ $symbol ] ) ) { $names[ $symbol ] = $symbol; }
 		?>
 		<p><label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title:', 'radar-price-widget' ); ?></label>
 		<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"
@@ -102,15 +113,17 @@ class RPW_Widget extends WP_Widget {
 		<p><label for="<?php echo esc_attr( $this->get_field_id( 'symbol' ) ); ?>"><?php esc_html_e( 'Asset:', 'radar-price-widget' ); ?></label>
 		<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'symbol' ) ); ?>"
 			name="<?php echo esc_attr( $this->get_field_name( 'symbol' ) ); ?>">
-			<?php foreach ( rpw_symbols() as $sym => $name ) : ?>
+			<?php foreach ( $names as $sym => $name ) : ?>
 				<option value="<?php echo esc_attr( $sym ); ?>" <?php selected( $symbol, $sym ); ?>><?php echo esc_html( $name ); ?></option>
 			<?php endforeach; ?>
 		</select></p>
 		<?php
 	}
 	public function update( $new, $old ) {
+		if ( ! is_array( $new ) ) { $new = array(); }
+		$title = $new['title'] ?? '';
 		return array(
-			'title'  => sanitize_text_field( $new['title'] ?? '' ),
+			'title'  => sanitize_text_field( is_scalar( $title ) ? (string) $title : '' ),
 			'symbol' => rpw_sanitize_symbol( $new['symbol'] ?? 'GOLD' ),
 		);
 	}
