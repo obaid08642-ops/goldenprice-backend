@@ -890,7 +890,11 @@ const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
   // Precious tiles price in the country's default unit, agreeing with the
   // asset page the tile links to; every other kind keeps its catalog unit.
   const du = x.kind === "precious" ? defaultUnitFor(country.code, x) : defaultUnit(x);
-  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data), c.gasTier) ?? url(lang, country.code)}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, du))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, du)}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${it?.changePct != null && !(isDelayedItem(it, data) && it.changePct === 0) ? pct(lang, it.changePct) : t(lang, "delayed")}</span></a>`;
+  const href = assetHref(lang, country, x, pricedCore(data), c.gasTier);
+  const inner = `${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, du))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, du)}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${it?.changePct != null && !(isDelayedItem(it, data) && it.changePct === 0) ? pct(lang, it.changePct) : t(lang, "delayed")}</span>`;
+  // No page for this asset in a lite country: a plain tile, never a
+  // self-link to the country home wearing the asset's name (audit 2026-12-23).
+  return href ? `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${href}">${inner}</a>` : `<span class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""}>${inner}</span>`;
 };
 
 /** homepage discovery: one tile section per asset kind, first 8 rendered by the

@@ -1175,7 +1175,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     </div>
     {!isHome && view !== "calc" && view !== "rates" && view !== "compare" && (
       <div class="tiles">
-{sameKind.map((x) => <a class:list={["tile", { on: x.slug === a.slug && view === "asset" }]} href={assetHref(lang, country, x, pricedCoreSlugs) ?? url(lang, country.code)}><Fragment set:html={iconHtml(x)} />{assetName(lang, x)}</a>)}
+{sameKind.filter((x) => assetHref(lang, country, x, pricedCoreSlugs)).map((x) => <a class:list={["tile", { on: x.slug === a.slug && view === "asset" }]} href={assetHref(lang, country, x, pricedCoreSlugs)}><Fragment set:html={iconHtml(x)} />{assetName(lang, x)}</a>)}
       </div>
     )}
 

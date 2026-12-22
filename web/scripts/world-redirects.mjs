@@ -143,6 +143,7 @@ const GENERATED = [
   /^\/en\/:cc\/markets\/ https:\/\/radarprice\.org\/en\/:cc\/ 301$/,
   /^\/en\/:cc\/currencies\/ https:\/\/radarprice\.org\/en\/:cc\/rates\/ 301$/,
   /^\/en\/:cc\/:page\/ https:\/\/radarprice\.org\/en\/:cc\/:page\/ 301$/,
+  /^\/en\/compare\/\* https:\/\/radarprice\.org\/en\/compare\/:splat 301$/,
 ];
 const kept = readFileSync(file, "utf8").split(/\r?\n/).filter((line) => line.trim() && !GENERATED.some((re) => re.test(line.trim())));
 
@@ -156,7 +157,7 @@ const statik = [
   ...ownBuild.flatMap((l) => [`/${l.code} /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`, `/${l.code}/ /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`]),
   ...foreign.map((l) => `/sitemap-${l}.xml ${HOSTS[otherHost]}/sitemap-${l}.xml 301`),
   ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => EN_AR_HUBS.map((p) => `/${l.code}/${p}/ /en/${p}/ 301`)),
-  ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => compareSlugs.map((s) => `/${l.code}/compare/radar-price-vs-${s}/ /en/compare/radar-price-vs-${s}/ 301`)),
+  ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => compareSlugs.map((s) => `/${l.code}/compare/radar-price-vs-${s}/ ${isWorld ? "https://radarprice.org" : ""}/en/compare/radar-price-vs-${s}/ 301`)),
 ];
 const dynamic = [
   // Phase 1: English is built on both hosts (city pages + fallback), so
@@ -183,6 +184,9 @@ const dynamic = [
   // are apex-canonical too, so redirecting them is the same fix.
   ...(isWorld ? [
     "/en/:cc/cities/ /en/:cc/cities/ 200",
+    // en compare subpages are three segments, so /en/:cc/:page/ never
+    // matched them: they served 200 duplicates on world (audit 2026-12-23).
+    "/en/compare/* https://radarprice.org/en/compare/:splat 301",
     "/en/:cc/markets/ https://radarprice.org/en/:cc/ 301",
     "/en/:cc/currencies/ https://radarprice.org/en/:cc/rates/ 301",
     "/en/:cc/ https://radarprice.org/en/:cc/ 301",
