@@ -66,18 +66,18 @@ function runContain() {
   assert.notEqual(plain.style._v.position, "fixed", "plain top div pinned by refix");
   console.log("ok top-level non-creative attribute flips not pinned");
 }
-// 3) external in-flow injection at body level still pinned + close button
+// 3) v6: external in-flow injection NOT pinned (pinning removed entirely)
 {
   const { body, fire } = runContain();
   const ad = el("DIV", "push"); ad.parentElement = body;
   const img = el("IMG"); img.getAttribute = () => "https://cdn.example.net/x.png";
   ad.querySelectorAll = () => [img];
   fire([{ type: "childList", addedNodes: [ad] }]);
-  assert.equal(ad.style._v.position, "fixed", "external injection not pinned");
-  assert.equal(ad.children.length, 1, "pinned creative lost close button");
-  console.log("ok external injection pinned with close button");
+  assert.notEqual(ad.style._v.position, "fixed", "external injection pinned in v6");
+  assert.equal(ad.children.length, 0, "close button injected in v6");
+  console.log("ok external injection not pinned (v6)");
 }
-// 4) seen fixed overlay flipped in-flow is re-pinned (v3 behaviour kept)
+// 4) v6: fixed overlay flipped in-flow is NOT re-pinned
 {
   const { body, fire } = runContain();
   const ad = el("DIV", "push"); ad.parentElement = body; ad.__pos = "fixed";
@@ -85,8 +85,8 @@ function runContain() {
   assert.notEqual(ad.style._v.position, "fixed", "already-fixed overlay touched");
   ad.__pos = "static";
   fire([{ type: "attributes", target: ad }]);
-  assert.equal(ad.style._v.position, "fixed", "flipped overlay not re-pinned");
-  console.log("ok seen overlay flip re-pinned");
+  assert.notEqual(ad.style._v.position, "fixed", "flipped overlay re-pinned in v6");
+  console.log("ok flipped overlay not re-pinned (v6)");
 }
 // 5) first-party PartnerCard (external CTA link) inserted late: not pinned
 {

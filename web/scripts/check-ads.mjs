@@ -577,23 +577,14 @@ for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+
     // in-flow injection containment + slot inline-geometry scrub +
     // LCP-gated loader start must not regress.
     "function contain()", "function guardSlot(el)", "__rpContain",
-    "subtree:true", "creative(n)", "el.__rpCls",
-    // CLS v3 2026-12-21 (desktop 0.168 after #686): attribute-flip
-    // re-pin + body/html inline-geometry strip must not regress.
-    "__rpSeen", "__rpPinned", "function stripRoot(n)", "function refix(n)",
-    'attributeFilter:["style","class"]', "rootBad",
+    "el.__rpCls",
+    // Contain v6 2026-12-22: pinning REMOVED (it froze first-party
+    // markets/partner/header over the page in v2-v5); only the
+    // body/html push-down geometry strip remains.
+    "function stripRoot(n)", "rootBad",
     'po.observe({type:"largest-contentful-paint",buffered:true})',
     "setTimeout(go,2500)", "el.__rpVars",
-    // Overlay v4 2026-12-22 (Nayf video): same-origin media must never
-    // count as a creative (live #markets repaint was pinned fixed over
-    // the whole page), paint containers stay exempt, pinned creatives
-    // keep their close button + height cap.
-    "function xmedia(n)", "xmedia(m[i])", "#markets,#markets-all",
-    "#wl-tiles,.catsec,.tiles", "__rpClose", '"max-height","40vh"',
-    // Overlay v5 2026-12-22: landmarks are ours and refix() must
-    // require pinned/seen/creative at top level too (header pin).
-    "/^(HEADER|NAV|FOOTER|MAIN)$/", "geo|appstrip|partner-card",
-    "if(!n.__rpPinned&&!n.__rpSeen&&!creative(n))return"])
+    "Pinning is therefore REMOVED entirely"])
   if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);
 if (/top>window\.innerHeight\)/.test(ads))
   bad("loader collapses at the viewport edge again (CLS grid pull-up)");
@@ -753,6 +744,9 @@ if (css.includes("@media(max-width:380px)"))
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
 
-// Overlay v4 negative pin: the pre-fix any-img creative test must not return.
-if (/querySelector\("iframe,img"\)\)return true/.test(read("src/lib/ads.ts")))
-  bad("contain creative() counts same-origin imgs again (markets overlay)");
+// Contain v6 negative pin: element pinning must never return. It froze
+// first-party markets table / partner card / header as fixed overlays
+// over the live page (Nayf video 2026-12-22, still live after v5).
+for (const banned of ["2147483000", "__rpPinned", "__rpClose", "function pin(n)", "function refix(n)", "function creative(n)"])
+  if (read("src/lib/ads.ts").includes(banned))
+    bad(`contain pinning returned (${banned}) — freezes first-party content over the page`);
