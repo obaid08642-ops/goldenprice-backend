@@ -17,11 +17,21 @@
 import fs from "node:fs";
 const BLOCK = /globalpetrolprices|numbeo|zahabprice|goodreturns|statista|tradingeconomics|wikipedia|quora|reddit|goldprice|livepriceofgold|saudigoldprice|isagha|kitco/i;
 const dir = "src/data/admin-notices";
-const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^[a-z0-9-]+-[A-Z]{2}\.json$/.test(f)) : [];
-// 0320: vacuous-pass refusal — a missing/emptied data dir used to pass OK with zero admin notices.
-const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json() // 0310: a hung FX endpoint stalled the build/check until the platform timeout;
-const usd = (v, cur) => v / (cur === "USD" ? 1 : fx.rates[cur]);
 const errs = []; const now = Date.now();
+let files = [];
+try { files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^[a-z0-9-]+-[A-Z]{2}\.json$/.test(f)) : []; }
+catch { errs.push("admin-notices dir is unreadable"); }
+// 0320: vacuous-pass refusal — a missing/emptied data dir used to pass OK with zero admin notices.
+// Poisoned shapes must FAIL cleanly: no stack, no implicit-coercion pass
+// (array/object fields, string figures/rates, prototype unit/slug).
+let fx = null;
+try { fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json(); } // 0310: a hung FX endpoint stalled the build/check until the platform timeout;
+catch { errs.push("exchange rates are unreadable"); }
+const rates = fx && typeof fx === "object" && fx.rates && typeof fx.rates === "object" ? fx.rates : {};
+const rateOf = (cur) => cur === "USD" ? 1 : (typeof rates[cur] === "number" && Number.isFinite(rates[cur]) && rates[cur] > 0 ? rates[cur] : null);
+const usd = (v, cur) => v / rateOf(cur);
+const str = (v) => typeof v === "string" && v.trim().length > 0;
+const httpsUrl = (v) => { if (!str(v) || /\s/.test(v)) return false; try { const u = new URL(v); return u.protocol === "https:" && u.hostname.includes("."); } catch { return false; } };
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const grouped = (v) => {
   if (!Number.isInteger(v) || v < 1000) return [];
@@ -53,7 +63,7 @@ const days = (d) => (now - new Date(d).getTime()) / 864e5;
 // A regex-shaped but calendar-invalid date ("2026-99-99", "2026-02-30")
 // must fail: new Date() yields NaN (every age comparison false, so the
 // freshness cap passed) or silently rolls over to a different day.
-const validDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); if (!m) return false; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]; };
+const validDay = (s) => { const m = typeof s === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(s) : null; if (!m) return false; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]; };
 // Exact kg weight per declared local unit (litre has no exact mass factor).
 const UNIT_KG = { quintal: 100, ardeb: 150, bag45: 45, bag50: 50, bag60: 60, bag64: 64, kilo: 1, ton: 1000, litre: null, bushel56: 25.40117272, bushel60: 27.2155422, maund40: 40, rabta830: 0.83, rabta1050: 1.05, tola: 0.011664, bhori: 0.011664, loaf: null }; // bushel = 56/60 lb exactly (0.45359237 kg/lb)
 // Plausible USD-per-kg band per asset (administered floor/farmgate levels,
@@ -61,28 +71,32 @@ const UNIT_KG = { quintal: 100, ardeb: 150, bag45: 45, bag50: 50, bag60: 60, bag
 const BAND = { wheat: [0.05, 2], rice: [0.05, 3], sugar: [0.01, 3], cocoa: [0.5, 30], "palm-oil": [0.1, 5], corn: [0.05, 2], soybeans: [0.05, 3], cotton: [0.1, 5], urea: [0.02, 2], dap: [0.05, 3], jowar: [0.05, 2], bajra: [0.05, 2], ragi: [0.05, 3], tur: [0.1, 4], moong: [0.1, 4], urad: [0.1, 4], groundnut: [0.1, 4], sunflower: [0.05, 3], sesamum: [0.1, 5], nigerseed: [0.1, 5], barley: [0.05, 2], gram: [0.05, 3], lentil: [0.05, 4], rapeseed: [0.05, 3], safflower: [0.05, 3], jute: [0.05, 3], copra: [0.1, 6], sugarcane: [0.005, 0.5], bread: [0.001, 5], coffee: [0.5, 30], silver: [500, 4000] };
 for (const f of files) {
   const m = f.match(/^(.+)-([A-Z]{2})\.json$/); const slug = m[1], cc = m[2], id = `${slug}-${cc}`;
-  const x = JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8"));
-  if (!BAND[slug]) errs.push(`${id}: no plausibility band defined for slug ${slug} — add one deliberately`);
-  if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${id}: url must be an https publisher page (not an aggregator): ${x.url}`);
-  if (!x.src || BLOCK.test(x.src)) errs.push(`${id}: src must name the publishing body`);
+  let x = null;
+  try { x = JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8")); } catch { errs.push(`${id}: unreadable JSON`); continue; }
+  if (!x || typeof x !== "object" || Array.isArray(x)) { errs.push(`${id}: notice must be an object`); continue; }
+  if (!Object.hasOwn(BAND, slug)) errs.push(`${id}: no plausibility band defined for slug ${slug} — add one deliberately`);
+  if (!httpsUrl(x.url) || BLOCK.test(x.url)) errs.push(`${id}: url must be an https publisher page (not an aggregator): ${x.url}`);
+  if (!str(x.src) || BLOCK.test(x.src)) errs.push(`${id}: src must name the publishing body`);
   if (!["official", "association"].includes(x.publisherType)) errs.push(`${id}: publisherType must be official|association`);
-  if (!x.label || !x.season) errs.push(`${id}: label and season are required`);
-  if (!(x.unit in UNIT_KG)) errs.push(`${id}: unit must be one of ${Object.keys(UNIT_KG).join("|")}`);
+  if (!str(x.label) || !str(x.season)) errs.push(`${id}: label and season are required`);
+  if (!str(x.unit) || !Object.hasOwn(UNIT_KG, x.unit)) errs.push(`${id}: unit must be one of ${Object.keys(UNIT_KG).join("|")}`);
   else if (x.kgPerUnit !== UNIT_KG[x.unit]) errs.push(`${id}: kgPerUnit must be exactly ${UNIT_KG[x.unit]} for unit ${x.unit}`);
   if (!validDay(x.date) || days(x.date) > 400 || days(x.date) < -2) errs.push(`${id}: date must be within the last 400 days (annual season prices go stale)`);
-  if (!fx.rates[x.cur] && x.cur !== "USD") errs.push(`${id}: unknown currency ${x.cur}`);
-  if (!(x.value > 0)) errs.push(`${id}: value must be positive`);
-  if (x.valueMax != null && !(x.valueMax >= x.value)) errs.push(`${id}: valueMax must be >= value`);
-  if (typeof x.quote !== "string" || x.quote.length < 20) errs.push(`${id}: quote (verbatim sentence from the page, 20+ chars) is required`);
+  if (!str(x.cur) || rateOf(x.cur) === null) errs.push(`${id}: unknown currency ${x.cur}`);
+  const valueOk = typeof x.value === "number" && Number.isFinite(x.value) && x.value > 0;
+  if (!valueOk) errs.push(`${id}: value must be a positive finite number`);
+  const valueMaxOk = x.valueMax == null || (typeof x.valueMax === "number" && Number.isFinite(x.valueMax) && valueOk && x.valueMax >= x.value);
+  if (!valueMaxOk) errs.push(`${id}: valueMax must be a finite number >= value`);
+  if (typeof x.quote !== "string" || x.quote.trim().length < 20) errs.push(`${id}: quote (verbatim sentence from the page, 20+ chars) is required`);
   else {
     const subIn = (x.subunit === 100 || x.subunit === 1000) && numIn(x.quote, Math.round(x.value * x.subunit)) && /(قرش|قروش|piastres?|millimes?|مليم)/i.test(x.quote);
     const scaleIn = x.quote_scale === 1000 && x.value >= 1000 && numIn(x.quote, x.value / 1000) && /(ألف|thousand)/i.test(x.quote);
     if (x.subunit != null && x.subunit !== 100 && x.subunit !== 1000) errs.push(`${id}: subunit must be 100 or 1000 when declared`);
     if (x.quote_scale != null && x.quote_scale !== 1000) errs.push(`${id}: quote_scale must be 1000 when declared`);
-    if (!numIn(x.quote, x.value) && !subIn && !scaleIn) errs.push(`${id}: the quote does not contain the figure ${x.value}`);
-    if (x.valueMax != null && !numIn(x.quote, x.valueMax) && !((x.subunit === 100 || x.subunit === 1000) && numIn(x.quote, Math.round(x.valueMax * x.subunit)))) errs.push(`${id}: the quote does not contain the range figure ${x.valueMax}`);
+    if (valueOk && !numIn(x.quote, x.value) && !subIn && !scaleIn) errs.push(`${id}: the quote does not contain the figure ${x.value}`);
+    if (x.valueMax != null && valueMaxOk && !numIn(x.quote, x.valueMax) && !((x.subunit === 100 || x.subunit === 1000) && numIn(x.quote, Math.round(x.valueMax * x.subunit)))) errs.push(`${id}: the quote does not contain the range figure ${x.valueMax}`);
   }
-  if (BAND[slug] && x.kgPerUnit) {
+  if (Object.hasOwn(BAND, slug) && x.kgPerUnit && valueOk && rateOf(x.cur) !== null) {
     const perKg = usd(x.value, x.cur) / x.kgPerUnit;
     const [lo, hi] = BAND[slug];
     if (!(perKg >= lo && perKg <= hi)) errs.push(`${id}: ${x.value} ${x.cur}/${x.unit} = ${perKg.toFixed(3)} USD/kg is outside the ${slug} band [${lo}, ${hi}]`);

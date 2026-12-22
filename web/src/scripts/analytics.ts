@@ -18,16 +18,59 @@
 //    log.
 type Params = Record<string, string | number | boolean>;
 
-export function track(event: string, params: Params = {}): void {
+// Hardening (133): the rules above were convention only — this helper
+// forwarded whatever it was handed. An invalid event name, a NaN
+// range_days (dataset.days is only truthiness-checked at the call site),
+// a nested/null param or an unbounded search_term reached gtag raw, and
+// trackOnce's key set grew without bound. GA4's own limits are now
+// enforced here: event/param names are a letter then [A-Za-z0-9_], at
+// most 40 chars; at most 25 params; string values capped at 100 chars;
+// only finite numbers and booleans pass. Anything else is dropped, never
+// forwarded. Every current call site already conforms, so normal events
+// pass through unchanged.
+const NAME_RE = /^[A-Za-z][A-Za-z0-9_]{0,39}$/;
+const MAX_PARAMS = 25;
+const MAX_VALUE_CHARS = 100;
+const MAX_ONCE_KEYS = 256;
+
+function cleanParams(params: Params): Params {
+  const out: Params = {};
+  if (!params || typeof params !== "object" || Array.isArray(params)) return out;
+  let kept = 0;
+  for (const [k, v] of Object.entries(params)) {
+    if (kept >= MAX_PARAMS) break;
+    if (!NAME_RE.test(k)) continue;
+    if (typeof v === "string") { out[k] = v.slice(0, MAX_VALUE_CHARS); kept++; }
+    else if (typeof v === "number" && Number.isFinite(v)) { out[k] = v; kept++; }
+    else if (typeof v === "boolean") { out[k] = v; kept++; }
+  }
+  return out;
+}
+
+function fire(event: string, params: Params): boolean {
+  if (typeof event !== "string" || !NAME_RE.test(event)) return false;
   try {
     const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-    if (typeof w.gtag === "function") w.gtag("event", event, params);
+    if (typeof w.gtag === "function") w.gtag("event", event, cleanParams(params));
   } catch { /* analytics must never break the page */ }
+  return true;
+}
+
+export function track(event: string, params: Params = {}): void {
+  fire(event, params);
 }
 
 const firedOnce = new Set<string>();
 export function trackOnce(key: string, event: string, params: Params = {}): void {
+  if (typeof key !== "string" || key.length === 0 || key.length > 128) return;
   if (firedOnce.has(key)) return;
+  // An invalid event must not consume the key: only a fired event counts.
+  if (!fire(event, params)) return;
   firedOnce.add(key);
-  track(event, params);
+  // Bounded FIFO: evict the oldest key past the cap so a dynamic key
+  // space can never grow this set without limit.
+  if (firedOnce.size > MAX_ONCE_KEYS) {
+    const oldest = firedOnce.values().next().value;
+    if (oldest !== undefined) firedOnce.delete(oldest);
+  }
 }

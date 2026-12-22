@@ -15,24 +15,36 @@ const WARN = 19500;
 
 if (!fs.existsSync(DIST)) { console.log(`check-filecount: no dist at ${DIST} — build first`); process.exit(1); }
 
+// 136: fail closed with a clean message, never a stack — a dist that is a
+// file or an unreadable subtree previously threw uncaught out of readdir.
+const fail = (msg) => { console.error(`check-filecount: FAIL — ${msg}`); process.exit(1); };
+let distStat; try { distStat = fs.statSync(DIST); } catch { fail(`cannot stat dist at ${DIST}`); }
+if (!distStat.isDirectory()) fail(`dist at ${DIST} is not a directory; the gate was not exercised`);
+
 let count = 0;
-const seenDirs = new Set();
-const walk = (dir) => {
-  // Follow symlinked directories: Dirent.isDirectory() is false for a link,
-  // so a symlinked subtree previously counted as ONE file and a cap breach
-  // behind it passed. Realpath set keeps link cycles from recursing forever.
-  let real; try { real = fs.realpathSync(dir); } catch { return; }
-  if (seenDirs.has(real)) return;
-  seenDirs.add(real);
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+// Follow symlinked directories: Dirent.isDirectory() is false for a link,
+// so a symlinked subtree previously counted as ONE file and a cap breach
+// behind it passed. 136: cycle protection is per-ancestor, not global —
+// two aliases of one subtree are two deployed paths and must both count
+// (the global seen-set counted them once, undercounting a cap breach
+// behind aliased links); only a link back to an ancestor is a cycle.
+// Iterative stack: deep nesting cannot overflow the call stack.
+const stack = [{ dir: DIST, ancestors: new Set() }];
+while (stack.length) {
+  const { dir, ancestors } = stack.pop();
+  let real; try { real = fs.realpathSync(dir); } catch { fail(`cannot resolve ${dir}`); }
+  if (ancestors.has(real)) continue;
+  const next = new Set(ancestors); next.add(real);
+  let entries; try { entries = fs.readdirSync(dir, { withFileTypes: true }); }
+  catch { fail(`cannot read directory ${dir}; the count would be incomplete`); }
+  for (const e of entries) {
     const p = path.join(dir, e.name);
     let isDir = e.isDirectory();
     if (e.isSymbolicLink()) { try { isDir = fs.statSync(p).isDirectory(); } catch { count++; continue; } }
-    if (isDir) walk(p);
+    if (isDir) stack.push({ dir: p, ancestors: next });
     else count++;
   }
-};
-walk(DIST);
+}
 
 if (count === 0) { console.error(`check-filecount: FAIL — dist at ${DIST} is empty; the gate was not exercised`); process.exit(1); }
 if (count > CAP) {
