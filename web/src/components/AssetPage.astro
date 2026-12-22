@@ -114,7 +114,11 @@ const isIdx = a.kind === "index";
 const isFx = a.kind === "forex";
 const partnerPageType = (a.sym === "GOLD" || a.sym === "SILVER") ? "gold" : a.kind === "crypto" ? "crypto" : isFx ? "fx" : (a.kind === "stock" || isIdx) ? "stock" : "tradable";
 let title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" || view === "home" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
-let description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : a.kind === "precious" ? `${a1For(unit, uName)} ${t(lang, "desc", { a: aName, country: cn, cur: country.cur })}` : a1For(unit, uName)) : view === "markets" || view === "home" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
+// Full-review pages close-out 2026-12-22: precious meta was a1_fast+desc
+// (>350 chars); Base caps meta at 160 and cut the delayed/indicative
+// warning. Plain a1 carries price+country+delay warning inside the cap
+// in most languages (median 142 chars sampled); no new wording.
+let description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : a.kind === "precious" ? (administered || benchmark ? a1For(unit, uName) : t(lang, "a1", { a: aName, country: cn, p: fmt(lang, singlePrice), cur: country.cur, u: uName })) : a1For(unit, uName)) : view === "markets" || view === "home" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
 // Some templates (index pages, compare, rates, calc, home/list) carry no
 // {country} placeholder — or only {cur}, which same-currency countries
 // share — so every country's page shared one description in a language.
@@ -191,10 +195,14 @@ if (view === "asset" && a.sym === "GOLD" && gp && faq.length) {
 // Administered-price FAQ: the citable official figure with its season,
 // publisher and date, only where a verified notice exists.
 if (view === "asset" && notice && faq.length) {
-  const label = lang === "ar" && notice.labelAr ? notice.labelAr : notice.label;
+  // Pages close-out: notice.label/season are English official text; only
+  // en (and ar with labelAr) may show them. Other languages get the
+  // localized asset name and the season's year figures only.
+  const label = lang === "en" ? notice.label : lang === "ar" && notice.labelAr ? notice.labelAr : aName;
+  const season = lang === "en" ? notice.season : (notice.season.match(/\d{4}(?:[-/]\d{2,4})?/)?.[0] ?? notice.date.slice(0, 4));
   const unit = notice.unit === "bag64" ? unitLabel(lang, "bag64") : notice.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, notice.unit);
   const price = notice.valueMax != null && notice.valueMax !== notice.value ? `${fmt(lang, notice.value)}–${fmt(lang, notice.valueMax)}` : fmt(lang, notice.value);
-  faq.push([t(lang, "an_faq_q", { asset: aName, country: cn }), `${t(lang, "an_line", { label, price, cur: notice.cur, unit, season: notice.season, src: sourceDbName(lang), date: notice.date })} ${t(lang, "an_note", { country: cn })}`]);
+  faq.push([t(lang, "an_faq_q", { asset: aName, country: cn }), `${t(lang, "an_line", { label, price, cur: notice.cur, unit, season, src: sourceDbName(lang), date: notice.date })} ${t(lang, "an_note", { country: cn })}`]);
 }
 // Keyword Layer v2 (Layer C): +2 keyword-phrased FAQ questions on asset
 // pages, from the verified question stems (data/kw2/questions.json), answered
@@ -311,8 +319,13 @@ const SPEC_VENUE_AR: Record<string, string> = {
   "Toronto Stock Exchange": "بورصة تورونتو",
   "Nasdaq": "ناسداك",
 };
-const specVenue = spec ? (lang === "ar" ? SPEC_VENUE_AR[spec.venue] ?? spec.venue : spec.venue) : undefined;
-const specHours = spec?.hours ? (lang === "ar" ? SPEC_HOURS_AR[spec.hours] ?? VENUE_HOURS[spec.hours] : VENUE_HOURS[spec.hours]) : undefined;
+// Pages close-out: venue/hours strings are English. en keeps them, ar has
+// the tables above; other languages keep only proper names / figures
+// (deletion only, no invented translation): generic descriptive venues
+// are omitted, hours keep time ranges + timezone/proper-name tokens.
+const SPEC_GENERIC_VENUE = new Set(["Interbank spot FX", "Interbank spot FX · central-bank reference rates", "Spot crypto markets", "Spot markets aggregated", "US market"]);
+const specVenue = spec ? (lang === "ar" ? SPEC_VENUE_AR[spec.venue] ?? spec.venue : lang === "en" ? spec.venue : SPEC_GENERIC_VENUE.has(spec.venue) ? undefined : spec.venue.replace(/\bor\b/g, "/").replace(/^Monthly benchmark:\s*/, "")) : undefined;
+const specHours = spec?.hours ? (lang === "ar" ? SPEC_HOURS_AR[spec.hours] ?? VENUE_HOURS[spec.hours] : lang === "en" ? VENUE_HOURS[spec.hours] : spec.hours === "monthly" ? undefined : spec.hours === "crypto24" ? "24/7" : spec.hours === "fx24" ? "24" : VENUE_HOURS[spec.hours].replace(/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:–(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun))?\s*·\s*/, "").replace(/, daily break /, " · ").replace(/ \+ night session/, "").replace(/ \((?:London|Shanghai|Riyadh|Zurich|São Paulo|Sydney|Cairo|Istanbul)\)$/, "")) : undefined;
 // Index conversion surface (Keyword Layer v2, F8): indices are point-quoted
 // with no catalog nativeCur — the points are denominated in the listing
 // exchange's currency (KRX → KRW, JPX → JPY, LSE → GBP, …), mapped here from
@@ -959,7 +972,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 
     {view === "asset" && spec && (
       <section class="card" id="specs"><h2>{t(lang, "spec_title")}</h2><div class="tbl" tabindex="0" role="region" aria-label={t(lang, "spec_title")}><table><tbody>
-        <tr><th scope="row">{t(lang, "spec_venue")}</th><td>{specVenue}</td></tr>
+        {specVenue && <tr><th scope="row">{t(lang, "spec_venue")}</th><td>{specVenue}</td></tr>}
         {spec.size && <tr><th scope="row">{t(lang, "spec_size")}</th><td class="n">{spec.size[0]} {unitLabel(lang, spec.size[1])}</td></tr>}
         {spec.extraSizes?.map((xs) => <tr><th scope="row">{t(lang, "spec_size")} · {xs[0]}</th><td class="n">{xs[1]} {unitLabel(lang, xs[2])}</td></tr>)}
         {specHours && <tr><th scope="row">{t(lang, "spec_hours")}</th><td>{specHours}</td></tr>}

@@ -3,10 +3,12 @@
 // currencies; 215 countries; 97 languages = 49 on radarprice.org + 48
 // more on world.radarprice.org; 166 currencies = the live /api/rates feed keys,
 // USD included — 149 country currencies from countries.ts plus 17
-// feed-only codes such as CLF/CNH/XDR; verified 2026-12-10; 198 local-
-// retail countries = web/src/data/retail/[A-Z][A-Z].json count, the
-// folder's 199th entry being the _sources directory — the stale 188/199
-// retail figures survived in comparisons.ts until 2026-12-10). The old figures (164 assets / 51 languages, incl. Arabic
+// feed-only codes such as CLF/CNH/XDR; verified 2026-12-10; 201 local-
+// retail countries = web/src/data/retail/[A-Z][A-Z].json count
+// (re-measured 2026-12-22, claims lane: the folder holds 201 country
+// files plus the _sources directory, and 215 - 201 = 14 catalogue
+// countries have no retail file; the stale 188/198/199 retail figures
+// survived in comparisons.ts/dicts until 2026-12-10/2026-12-22). The old figures (164 assets / 51 languages, incl. Arabic
 // forms) survived in the share card, comparison pages and partners page
 // long after the catalogue was deduplicated and the world host shipped;
 // this gate fails the build if they reappear in shipped copy.
@@ -32,14 +34,14 @@ const STALE = [
   /\b(149|164|165|167|184|188|199|215)[-\s]currencies\b/i,
   /(149|164|165|167|184|188|199|215)\s*عملة/,
   /(١٤٩|١٦٤|١٦٥|١٦٧|١٨٤|١٨٨|١٩٩|٢١٥)\s*عملة/,
-  // Wrong local-retail country counts for our own dataset (198 measured;
-  // a competitor genuinely covering 188/199 countries must be reworded,
-  // e.g. spelled out, rather than weakening this guard).
-  /\b(188|199)[-\s]countries\b/i,
-  /(188|199)\s*دولة/,
-  /(١٨٨|١٩٩)\s*دولة/,
-  /retail data for (188|199)\b/i,
-  /بيانات تجزئة لـ(188|199)\b/,
+  // Wrong local-retail country counts for our own dataset (201 measured
+  // 2026-12-22; a competitor genuinely covering 188/198/199 countries
+  // must be reworded, e.g. spelled out, rather than weakening this guard).
+  /\b(188|198|199)[-\s]countries\b/i,
+  /(188|198|199)\s*دولة/,
+  /(١٨٨|١٩٨|١٩٩)\s*دولة/,
+  /retail data for (188|198|199)\b/i,
+  /بيانات تجزئة لـ(188|198|199)\b/,
   // Stale update-interval claims (owner copy plan 2026-12-10): fast pages
   // CHECK for the latest price every 30 seconds (frontend polls 15-30s),
   // BTC/ETH update every 15 seconds, slow series claim no interval and
@@ -104,10 +106,11 @@ for (const file of files) {
 
 // Conditional-copy guards (live defects 2026-12-10): the costs title/lead
 // templates promise fuel + electricity + Big Mac, so they may only be used
-// behind the fullCosts section-presence guard, and the asset meta template
-// "desc" promises gram/ounce/kilo, so it may only be used for precious
-// metals (other assets compose their description from a1For, which names
-// the asset's real unit). An unguarded use on any line fails the build.
+// behind the fullCosts section-presence guard. The asset meta template
+// "desc" promised gram/ounce/kilo and, appended after a1_fast, pushed the
+// delayed/indicative warning past Base's 160-char meta cap (pages
+// close-out 2026-12-22): precious meta is now the plain a1 answer, and
+// any return of the desc append on that line fails the build.
 const GUARDED = [
   { file: path.join(ROOT, "web", "src", "pages", "[lang]", "[country]", "costs.astro"),
     rules: [
@@ -115,7 +118,7 @@ const GUARDED = [
     ] },
   { file: path.join(ROOT, "web", "src", "components", "AssetPage.astro"),
     rules: [
-      { re: /t\(lang, "desc",/, guard: /kind === "precious"/, why: 'asset meta "desc" (gram/ounce/kilo) used without the precious-only guard' },
+      { re: /let description =.*a\.kind === "precious"/, guard: /t\(lang, "a1",/, why: 'precious meta must be the plain a1 answer (desc append truncates the delay warning at the 160-char cap)' },
     ] },
 ];
 for (const { file, rules } of GUARDED) {
@@ -168,6 +171,11 @@ for (const dir of dictDirs) {
         if (!(text || "").includes(n)) failures.push(`${rel}: ${where} lacks "${n}" of the 323/215/97 breakdown`);
     }
     if (!/(30|٣٠)/.test((d.legal?.methodology || [])[5] || "")) failures.push(`${rel}: legal.methodology[5] lacks the 30-second check wording`);
+    // Claims lane 2026-12-22: the local-retail dataset is 201 countries
+    // (retail/[A-Z][A-Z].json count), distinct from 215-country coverage;
+    // both retail-claim paragraphs must carry 201 in every language.
+    for (const [where, text] of [["legal.about[3]", (d.legal?.about || [])[3]], ["legal.methodology[4]", (d.legal?.methodology || [])[4]]])
+      if (!(text || "").includes("201")) failures.push(`${rel}: ${where} lacks the 201 local-retail country count`);
   }
 }
 if (dictCount !== 97) failures.push(`expected 97 dicts, found ${dictCount}`);

@@ -305,7 +305,7 @@ if (!(llmsSrc.indexOf("Languages on this host") < llmsSrc.indexOf("Main pages pe
 if (!llmsSrc.includes("Citing a price")) fail("llms.txt.ts citation guidance missing");
 if (!base.includes("max-snippet:-1")) fail("Base.astro robots meta must allow full snippets");
 if (!base.includes('rel="alternate" type="text/plain" href="/llms.txt"')) fail("Base.astro llms.txt alternate link missing");
-if (!asset.includes('a.kind === "precious" ? `${a1For(unit, uName)}'))
+if (!asset.includes('a.kind === "precious" ? (administered || benchmark ? a1For(unit, uName) : t(lang, "a1",'))
   fail("AssetPage.astro precious description must lead with the priced answer");
 // Developers costs Dataset (audit 2026-12-21): the DataCatalog node
 // linked /<lang>/<home-cc>/costs/ unconditionally, but costs pages are

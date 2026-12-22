@@ -57,7 +57,7 @@ export const CMP_UI = {
 
 const R_EN = {
   assets: "157 assets · 166 currencies — precious and industrial metals, energy, agriculture, crypto, indices, stocks, forex",
-  countries: "Live prices for 215 countries in local currency; local retail datasets for 198 countries",
+  countries: "Live prices for 215 countries in local currency; local retail datasets for 201 countries",
   local: "Yes — shop and dealer gold prices collected from official sources, with taxes and making charges where the source publishes them",
   bars: "Yes — bars and coins by karat and weight, including local products (gold pound, tola, baht)",
   langs: "97 languages",
@@ -68,7 +68,7 @@ const R_EN = {
 };
 const R_AR = {
   assets: "157 أصلًا · 166 عملة — معادن نفيسة وصناعية، طاقة، سلع زراعية، عملات رقمية، مؤشرات، أسهم، عملات",
-  countries: "أسعار حية لـ215 دولة بالعملة المحلية؛ وبيانات بيع بالتجزئة محلية لـ198 دولة",
+  countries: "أسعار حية لـ215 دولة بالعملة المحلية؛ وبيانات بيع بالتجزئة محلية لـ201 دولة",
   local: "نعم — أسعار محلات وتجار الذهب من مصادر رسمية، مع الضرائب والمصنعية حيث ينشرها المصدر",
   bars: "نعم — سبائك وعملات حسب العيار والوزن، بما فيها منتجات محلية (الجنيه الذهب، التولة، الباهت)",
   langs: "97 لغة",
@@ -88,7 +88,7 @@ export const COMPARISONS: Cmp[] = [
     en: {
       title: "Radar Price vs GoldPrice.org: Local Prices, Languages and API Compared",
       hubLine: "The incumbent for “gold price today” since 2002 — spot charts in 160 currencies and 43 years of history, against local shop prices in 97 languages.",
-      verdict: "Choose GoldPrice.org if you want the deepest gold price archive on the web and a native phone app, and you only need spot prices. Choose Radar Price if the number you need is the one a shop actually charges — local dealer prices with taxes and making charges — or if you follow more than gold: 157 assets, fuel and living costs, in 97 languages, with an API.",
+      verdict: "Choose GoldPrice.org if you want a gold price archive going back up to 43 years and a native phone app, and you only need spot prices. Choose Radar Price if the number you need is the one a shop actually charges — local dealer prices with taxes and making charges — or if you follow more than gold: 157 assets, fuel and living costs, in 97 languages, with an API.",
       rows: [
         ["Assets covered", R_EN.assets, "Gold, silver, platinum, palladium, US dollar index, WTI oil, major currency rates"],
         ["Countries and currencies", R_EN.countries, "Spot prices converted into 160 major currencies"],
@@ -102,14 +102,14 @@ export const COMPARISONS: Cmp[] = [
       ],
       radarPros: ["Local retail prices from official sources, not just converted spot", "157 assets beyond precious metals, plus fuel and living-cost data", "97 languages with per-country pages", "Public API with a free plan and an MCP server"],
       radarCons: ["Launched in December 2026 — a young service with a short archive", "No native app-store apps yet (installable web app instead)", "No newsroom or market commentary"],
-      compPros: ["Operating since 2002; one of the most visited gold sites in the world", "Up to 43 years of price history", "Native iOS and Android apps", "Very fast, simple pages"],
+      compPros: ["Operating since 2002", "Up to 43 years of price history", "Native iOS and Android apps", "Very fast, simple pages"],
       compCons: ["Spot prices only — no local dealer, tax or making-charge figures", "English-first; limited language coverage", "No public API for developers"],
       example: "A buyer in Cairo comparing the price of an 8-gram 21-karat gold pound: GoldPrice.org shows the spot value of its gold content converted to Egyptian pounds. Radar Price shows the gold pound's local retail price as collected from Egyptian official sources, alongside the making-charge context — the number that decides what the buyer actually pays.",
     },
     ar: {
       title: "رادار الأسعار مقابل GoldPrice.org: الأسعار المحلية واللغات والواجهة البرمجية",
       hubLine: "الموقع الأقدم لسعر الذهب منذ 2002 — رسوم السعر العالمي في 160 عملة وأرشيف 43 عامًا، مقابل أسعار المحلات المحلية بـ97 لغة.",
-      verdict: "اختر GoldPrice.org إذا أردت أعمق أرشيف لأسعار الذهب على الإنترنت وتطبيق هاتف أصلي، ويكفيك السعر العالمي. واختر رادار الأسعار إذا كان الرقم الذي يهمك هو ما يطلبه المحل فعليًا — أسعار التجار المحليين مع الضرائب والمصنعية — أو إذا كنت تتابع أكثر من الذهب: 157 أصلًا وأسعار وقود وتكاليف معيشة، بـ97 لغة، ومع واجهة برمجية.",
+      verdict: "اختر GoldPrice.org إذا أردت أرشيف أسعار ذهب يعود إلى 43 عامًا وتطبيق هاتف أصلي، ويكفيك السعر العالمي. واختر رادار الأسعار إذا كان الرقم الذي يهمك هو ما يطلبه المحل فعليًا — أسعار التجار المحليين مع الضرائب والمصنعية — أو إذا كنت تتابع أكثر من الذهب: 157 أصلًا وأسعار وقود وتكاليف معيشة، بـ97 لغة، ومع واجهة برمجية.",
       rows: [
         ["الأصول المغطاة", R_AR.assets, "الذهب والفضة والبلاتين والبلاديوم ومؤشر الدولار ونفط WTI وأسعار العملات الرئيسية"],
         ["الدول والعملات", R_AR.countries, "أسعار عالمية محوّلة إلى 160 عملة رئيسية"],
@@ -123,7 +123,7 @@ export const COMPARISONS: Cmp[] = [
       ],
       radarPros: ["أسعار تجزئة محلية من مصادر رسمية، لا سعر عالمي محوّل فقط", "157 أصلًا تتجاوز المعادن النفيسة، مع بيانات وقود وتكاليف معيشة", "97 لغة وصفحات لكل دولة", "واجهة برمجية بخطة مجانية وخادم MCP"],
       radarCons: ["أُطلق في ديسمبر 2026 — خدمة جديدة بأرشيف قصير", "لا تطبيقات متاجر أصلية بعد (تطبيق ويب قابل للتثبيت بدلًا منها)", "لا غرفة أخبار أو تعليقات سوق"],
-      compPros: ["يعمل منذ 2002؛ ومن أكثر مواقع الذهب زيارة في العالم", "أرشيف أسعار حتى 43 عامًا", "تطبيقات أصلية للآيفون وأندرويد", "صفحات سريعة وبسيطة جدًا"],
+      compPros: ["يعمل منذ 2002", "أرشيف أسعار حتى 43 عامًا", "تطبيقات أصلية للآيفون وأندرويد", "صفحات سريعة وبسيطة جدًا"],
       compCons: ["أسعار عالمية فقط — لا أرقام محلية للتجار أو الضرائب أو المصنعية", "الإنجليزية أولًا؛ وتغطية لغات محدودة", "لا واجهة برمجية عامة للمطورين"],
       example: "مشترٍ في القاهرة يقارن سعر جنيه ذهب عيار 21 وزن 8 جرامات: يعرض GoldPrice.org القيمة العالمية لمحتواه من الذهب محوّلة إلى الجنيه المصري. أما رادار الأسعار فيعرض سعر بيع الجنيه الذهب بالتجزئة محليًا كما جُمع من المصادر الرسمية المصرية، مع سياق المصنعية — وهو الرقم الذي يحدد ما سيدفعه المشتري فعليًا.",
     },
@@ -381,8 +381,8 @@ export const COMPARISONS: Cmp[] = [
       hubLine: "For developers: a mature 4-metal API with unlimited plans, WebSockets and LBMA history since 1968 — against 157 assets plus a local retail dataset.",
       verdict: "Choose GoldAPI.io if you need only the four precious metals, want an unlimited request plan or WebSocket streaming today, or need LBMA benchmark history back to 1968 — it is a mature, focused feed. Choose the Radar Price API if your product needs breadth (157 assets: metals, energy, agriculture, crypto, indices, stocks, forex) or the dataset nobody else sells — local retail prices by country — at $7–$49 instead of $99–$169, with MCP included on standard plans.",
       rows: [
-        ["Assets covered", "157 assets across 8 market families, plus a local retail dataset for 198 countries", "4 metals only: gold, silver, platinum, palladium"],
-        ["Countries and currencies", "166 currencies; prices in the local currency of 215 countries; retail data for 198", "72 currencies"],
+        ["Assets covered", "157 assets across 8 market families, plus a local retail dataset for 201 countries", "4 metals only: gold, silver, platinum, palladium"],
+        ["Countries and currencies", "166 currencies; prices in the local currency of 215 countries; retail data for 201", "72 currencies"],
         ["Local shop / dealer prices", "Yes — a dedicated local-data API serves shop/dealer retail prices by country", "No — spot prices only"],
         ["Bars and coins", "Retail bar and coin prices by karat and weight in the local dataset", "Karat melt values derived from spot"],
         ["Languages", "Documentation in English; data labelled for 97 languages", "English"],
@@ -402,8 +402,8 @@ export const COMPARISONS: Cmp[] = [
       hubLine: "للمطورين: واجهة ناضجة لأربعة معادن بخطط غير محدودة وبث WebSocket وتاريخ LBMA منذ 1968 — مقابل 157 أصلًا ومجموعة بيانات تجزئة محلية.",
       verdict: "اختر GoldAPI.io إذا احتجت المعادن النفيسة الأربعة فقط، أو أردت خطة طلبات غير محدودة أو بث WebSocket اليوم، أو احتجت تاريخ معايير LBMA حتى 1968 — فهي تغذية ناضجة ومركزة. واختر واجهة رادار الأسعار إذا احتاج منتجك الاتساع (157 أصلًا: معادن وطاقة وزراعة وعملات رقمية ومؤشرات وأسهم وعملات) أو مجموعة البيانات التي لا يبيعها غيره — أسعار التجزئة المحلية حسب الدولة — بسعر 7–49 دولارًا بدل 99–169، مع MCP مشمول في الخطط القياسية.",
       rows: [
-        ["الأصول المغطاة", "157 أصلًا عبر 8 عائلات أسواق، مع مجموعة بيانات تجزئة محلية لـ198 دولة", "4 معادن فقط: الذهب والفضة والبلاتين والبلاديوم"],
-        ["الدول والعملات", "166 عملة؛ أسعار بعملة 215 دولة المحلية؛ وبيانات تجزئة لـ198", "72 عملة"],
+        ["الأصول المغطاة", "157 أصلًا عبر 8 عائلات أسواق، مع مجموعة بيانات تجزئة محلية لـ201 دولة", "4 معادن فقط: الذهب والفضة والبلاتين والبلاديوم"],
+        ["الدول والعملات", "166 عملة؛ أسعار بعملة 215 دولة المحلية؛ وبيانات تجزئة لـ201", "72 عملة"],
         ["أسعار المحلات والتجار المحليين", "نعم — واجهة بيانات محلية مخصصة تخدم أسعار تجزئة المحلات والتجار حسب الدولة", "لا — أسعار عالمية فقط"],
         ["السبائك والعملات", "أسعار تجزئة للسبائك والعملات حسب العيار والوزن في البيانات المحلية", "قيم صهر حسب العيار مستمدة من السعر العالمي"],
         ["اللغات", "وثائق بالإنجليزية؛ وبيانات موسومة لـ97 لغة", "الإنجليزية"],
