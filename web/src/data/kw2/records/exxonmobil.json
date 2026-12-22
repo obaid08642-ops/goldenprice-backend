@@ -103,30 +103,6 @@
    "satisfiable_by": "related/popular (asset page)"
   },
   {
-   "text": "price exxonmobil stock",
-   "lang": "bg",
-   "markets": [
-    "BG"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A bg-bg rank 2",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "price exxonmobil",
-   "lang": "bg",
-   "markets": [
-    "BG"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A bg-bg rank 3",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
    "text": "exxonmobil цена",
    "lang": "bg",
    "markets": [
@@ -191,32 +167,6 @@
    "intent": "F1",
    "source": "S1",
    "evidence": "Layer A de-at rank 2",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "price exxonmobil stock",
-   "lang": "el",
-   "markets": [
-    "CY",
-    "GR"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A el-cy rank 1",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "price exxonmobil",
-   "lang": "el",
-   "markets": [
-    "CY",
-    "GR"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A el-cy rank 2",
    "mined_at": "2026-12-06",
    "satisfiable_by": "related/popular (asset page)"
   },
@@ -3453,18 +3403,6 @@
    "satisfiable_by": "related/popular (asset page)"
   },
   {
-   "text": "harga bbm exxonmobil 2025",
-   "lang": "id",
-   "markets": [
-    "ID"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A id-id rank 6",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
    "text": "harga saham exxonmobil",
    "lang": "id",
    "markets": [
@@ -3624,20 +3562,6 @@
    "intent": "F1",
    "source": "S1",
    "evidence": "Layer A ms-bn rank 5",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "harga bbm exxonmobil 2025",
-   "lang": "ms",
-   "markets": [
-    "BN",
-    "MY",
-    "SG"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A ms-bn rank 6",
    "mined_at": "2026-12-06",
    "satisfiable_by": "related/popular (asset page)"
   },
@@ -4149,18 +4073,6 @@
    "satisfiable_by": "related/popular (asset page)"
   },
   {
-   "text": "price exxonmobil stock",
-   "lang": "th",
-   "markets": [
-    "TH"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A th-th rank 1",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
    "text": "exxonmobil ราคา หุ้น",
    "lang": "th",
    "markets": [
@@ -4169,18 +4081,6 @@
    "intent": "F10",
    "source": "S1",
    "evidence": "Layer A th-th rank 2",
-   "mined_at": "2026-12-06",
-   "satisfiable_by": "related/popular (asset page)"
-  },
-  {
-   "text": "price exxonmobil",
-   "lang": "th",
-   "markets": [
-    "TH"
-   ],
-   "intent": "F10",
-   "source": "S1",
-   "evidence": "Layer A th-th rank 3",
    "mined_at": "2026-12-06",
    "satisfiable_by": "related/popular (asset page)"
   },
@@ -11318,8 +11218,35 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "en", "form": "What is the XOM price today?", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://trade-scout.nl/en/fonds/XOM"},
-  {"lang": "hi", "form": "ExxonMobil Holdings Corporation शेयर की वर्तमान कीमत क्या है?", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://candlerank.com/hi/analytics/stocks/XOM"},
-  {"lang": "ar", "form": "ما هو سعر سهم إكسون موبيل (ExxonMobil) اليوم؟", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://stockevents.app/ar/stock/XOM"}
+  {
+   "lang": "en",
+   "form": "What is the XOM price today?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://trade-scout.nl/en/fonds/XOM"
+  },
+  {
+   "lang": "hi",
+   "form": "ExxonMobil Holdings Corporation शेयर की वर्तमान कीमत क्या है?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://candlerank.com/hi/analytics/stocks/XOM"
+  },
+  {
+   "lang": "ar",
+   "form": "ما هو سعر سهم إكسون موبيل (ExxonMobil) اليوم؟",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://stockevents.app/ar/stock/XOM"
+  }
  ]
 }
