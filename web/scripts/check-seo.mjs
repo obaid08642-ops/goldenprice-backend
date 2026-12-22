@@ -50,6 +50,18 @@ if (!robots.includes("Sitemap:")) fail("robots.txt.ts missing Sitemap line");
 // never name one host.
 for (const d of ["/api/","/v1/","/embed/","/boot/","/i18n-data/"])
   if (!robots.includes(`"${d}"`)) fail(`robots.txt.ts DISALLOW missing ${d}`);
+// Visibility audit 2026-12-22: og:image lives under /api/card/ inside the
+// disallowed /api/ prefix — the exact Allow must stay, and nav anchors for
+// assets with no page in a lite country must be omitted, never collapsed
+// onto the country home (81/202 self-links measured on ka/ge/).
+if (!robots.includes('"/api/card/"')) fail("robots.txt.ts ALLOW missing /api/card/ (og:image unfetchable)");
+{
+  const baseNav = readCode("src/layouts/Base.astro");
+  if (baseNav.includes("assetHref(lang, country, a, allSlugs) ?? url(lang, country.code)"))
+    fail("Base.astro navHref collapsed to country home (misleading self-links)");
+  if (!baseNav.includes("priced(a) && navHref(a)"))
+    fail("Base.astro nav lists must omit assets with no page in this country");
+}
 const enDev = readCode("src/pages/en/developers.astro");
 if (!enDev.includes("ALL_LANGS.map")) fail("en/developers.astro hreflang alternates must use ALL_LANGS");
 if (!enDev.includes("alternates={alternates}")) fail("en/developers.astro must pass alternates to Base");

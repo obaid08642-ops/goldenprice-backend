@@ -104,7 +104,12 @@ const priced = (a: (typeof ASSETS)[number]) => data.items[a.sym]?.price != null;
 // though the same page exists in the target language/country. The nav
 // LISTS below still render priced assets only, as tiles do.
 const allSlugs = CORE.map((a) => a.slug);
-const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allSlugs) ?? url(lang, country.code);
+// Visibility audit 2026-12-22: in lite countries most CORE assets have no
+// country page, and the old fallback linked every such nav anchor to the
+// country home itself (81/202 self-links on ka/ge/, anchors promising an
+// asset page). Nav lists now omit assets with no page here instead of
+// emitting misleading self-links that waste internal-link signal.
+const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allSlugs);
 // country switch keeps the current page; language falls back to the country's first language (or English)
 // Rich header dropdowns (owner spec 2026-12-05): every country row shows a
 // flag, the country name and its currency (localized name + code). Flags are
@@ -142,7 +147,7 @@ const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l
 const ddJson = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
 const countryJson = ddJson(countryOpts.map((o) => [o.code, o.name, o.full === o.name ? "" : o.full, o.cur, o.curName, o.href]));
 const langJson = ddJson(langOpts.map((l) => [l.code, l.native, l.href]));
-const mnavJson = ddJson(KINDS.filter((k) => k !== "crypto").map((k) => [t(lang, "cat_" + k), ASSETS.filter((a) => a.kind === k && priced(a)).map((a) => [assetName(lang, a), navHref(a)])]));
+const mnavJson = ddJson(KINDS.filter((k) => k !== "crypto").map((k) => [t(lang, "cat_" + k), ASSETS.filter((a) => a.kind === k && priced(a) && navHref(a)).map((a) => [assetName(lang, a), navHref(a)])]));
 // Inter Tight + Readex Pro load from the Google Fonts CDN (variable woff2
 // subsets), linked directly in <head> below: the previous chain — a
 // /fonts/fonts.css stylesheet whose only job was an @import of the same
@@ -453,7 +458,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         <div class="nvp">
           <a class="nvt" href={url(lang, country.code) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
           <div class="nvd">
-            {ASSETS.filter((a) => a.kind === k && priced(a)).slice(0, 12).map((a) => <a class="nvi" href={navHref(a)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
+            {ASSETS.filter((a) => a.kind === k && priced(a) && navHref(a)).slice(0, 12).map((a) => <a class="nvi" href={navHref(a)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
             <a class="nvi nvall" href={url(lang, country.code)}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -529,7 +534,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     const closeMnav = () => { if (mnavPanel && !mnavPanel.hidden) { mnavPanel.hidden = true; mnavBtn?.setAttribute("aria-expanded", "false"); mnavBtn?.focus(); } };
     mnavPanel?.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMnav(); });
     mnavBtn?.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMnav(); });
-    if ("serviceWorker" in navigator && location.protocol === "https:") { const regSW = () => navigator.serviceWorker.register("/sw.js").catch(() => {}); if (document.readyState === "complete") regSW(); else addEventListener("load", regSW, { once: true }); }
+    // SW immediate-update (2026-12-22, restored after #756 regressed it and
+    // check-ads blocked publish): register bypassing HTTP cache, check for a
+    // new worker on load and on return to the tab, and reload once when a
+    // new worker takes control so no tab keeps serving pre-fix HTML/loader.
+    if ("serviceWorker" in navigator && location.protocol === "https:") { let swReg: ServiceWorkerRegistration | null = null; const regSW = () => navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then((reg) => { swReg = reg; reg.update().catch(() => {}); }).catch(() => {}); if (document.readyState === "complete") regSW(); else addEventListener("load", regSW, { once: true }); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") swReg?.update().catch(() => {}); }); navigator.serviceWorker.addEventListener("controllerchange", () => { try { if (sessionStorage.getItem("rp-sw-reloaded")) return; sessionStorage.setItem("rp-sw-reloaded", "1"); } catch { return; } location.reload(); }); }
     // "Get the app" hub + corner download card. The card (#pwa) is a slim
     // bottom-corner call-to-action (three platform icons + the lime
     // "get the app" button; the icons replaced the old "download the
