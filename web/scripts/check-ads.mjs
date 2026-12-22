@@ -741,6 +741,32 @@ if (css.includes("+ 37px)")) bad("global.css reserve regressed to 37px (3px fill
 if (css.includes("@media(max-width:380px)"))
   bad("global.css mobile ad rules regressed to 380px");
 
+// SW/geo/header contract 2026-12-22: (a) SW cache version pr-v7+ — a
+// bump purges NAV copies of pre-contain-v6 HTML (inline old loader);
+// (b) Base registers with updateViaCache:"none" + update() +
+// controllerchange one-time reload, so a long-lived tab cannot keep an
+// old worker; (c) HTML must not carry stale-while-revalidate (browser
+// served stale page + old loader instantly, refreshed in background);
+// (d) .geo anchors below the header (76px desktop / 136px mobile),
+// never top:8px over it.
+{
+  const swV = /const V = "pr-v(\d+)"/.exec(swText);
+  if (!swV || Number(swV[1]) < 7) bad("sw.js cache version below pr-v7 (old NAV HTML/loader not purged)");
+  if (!swText.includes('fetch(r, { cache: "no-cache" })'))
+    bad("sw.js navigation fetch lost no-cache revalidation");
+  for (const marker of ['register("/sw.js", { updateViaCache: "none" })', "reg.update()", '"controllerchange"', "rp-sw-reloaded"])
+    if (!baseText.includes(marker)) bad(`Base.astro SW immediate-update lost ${marker}`);
+  for (const line of headers.split("\n"))
+    if (line.includes("Cache-Control") && line.includes("s-maxage=900") && line.includes("stale-while-revalidate"))
+      bad("HTML Cache-Control regained stale-while-revalidate (browser serves stale loader)");
+  if (!css.includes(".geo{") || !css.includes("top:calc(76px + env(safe-area-inset-top))"))
+    bad(".geo no longer anchors below the desktop header (76px)");
+  if (!css.includes("@media(max-width:900px){.geo{top:calc(136px + env(safe-area-inset-top))}}"))
+    bad(".geo no longer anchors below the mobile two-row header (136px)");
+  if (/\.geo\{[^}]*top:calc\(8px/.test(css))
+    bad(".geo back at top:8px covering the header");
+}
+
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
 

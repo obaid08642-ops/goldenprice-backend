@@ -1,5 +1,13 @@
 // Minimal service worker: makes the site installable and keeps the app shell available offline. Live prices come from the network; a cached navigation served offline is banner-marked stale (see stale() below).
-const V = "pr-v6", NAV = "pr-nav-v6", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline.html"];
+// 2026-12-22 (contain v6 follow-up): bumped pr-v6 -> pr-v7 so activate
+// deletes every older cache, including the NAV copies of pages visited
+// while contain v3-v5 could pin first-party sections (Egypt gold kept
+// showing the frozen markets/TradingView layer intermittently on the
+// owner's device after the v6 publish, while fresh pages were clean).
+// The ad loader is inline in the HTML, so a cached navigation IS a
+// cached old loader. Any future loader-behaviour change must bump V/NAV
+// in the same PR.
+const V = "pr-v7", NAV = "pr-nav-v7", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline.html"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => {
   // 0315: navigation preload — without it every SW-controlled navigation
@@ -94,7 +102,11 @@ self.addEventListener("fetch", (e) => {
     // failure still lands on the cached page / offline shell.
     let x = null;
     try { x = await e.preloadResponse; } catch { x = null; }
-    if (!x) x = await fetch(r);
+    // no-cache: revalidate before use. HTML ships max-age=0, but the old
+    // stale-while-revalidate=86400 let the browser serve a previously
+    // visited page's stale HTML (old inline loader) instantly and only
+    // refresh in the background — the intermittent, page-specific freeze.
+    if (!x) x = await fetch(r, { cache: "no-cache" });
     if (!x.ok) return x;
     const c = x.clone();
     e.waitUntil(caches.open(NAV).then(async (ch) => { await ch.put(r, c); const ks = await ch.keys(); for (let i = 0; i < ks.length - NAV_MAX; i++) await ch.delete(ks[i]); }));

@@ -523,7 +523,29 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     const closeMnav = () => { if (mnavPanel && !mnavPanel.hidden) { mnavPanel.hidden = true; mnavBtn?.setAttribute("aria-expanded", "false"); mnavBtn?.focus(); } };
     mnavPanel?.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMnav(); });
     mnavBtn?.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMnav(); });
-    if ("serviceWorker" in navigator && location.protocol === "https:") { const regSW = () => navigator.serviceWorker.register("/sw.js").catch(() => {}); if (document.readyState === "complete") regSW(); else addEventListener("load", regSW, { once: true }); }
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      // 2026-12-22: immediate safe SW update. The old bare register() let a
+      // long-lived tab/PWA keep the previous worker (and its NAV cache of
+      // pre-contain-v6 HTML with the old inline ad loader) until every
+      // client closed. updateViaCache:"none" + an explicit update() check
+      // on load and on return-to-visible discovers a new worker at once;
+      // it skipWaiting()+clients.claim()s, and controllerchange reloads
+      // ONCE — only when this page was already controlled (never on first
+      // install) and never twice in a session (sessionStorage latch), so
+      // no reload loop and no first-visit flash.
+      const hadController = !!navigator.serviceWorker.controller;
+      let swReloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController || swReloaded) return;
+        try { if (sessionStorage.getItem("rp-sw-reloaded")) return; sessionStorage.setItem("rp-sw-reloaded", "1"); } catch {}
+        swReloaded = true; location.reload();
+      });
+      const regSW = () => navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then((reg) => {
+        reg.update().catch(() => {});
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+      }).catch(() => {});
+      if (document.readyState === "complete") regSW(); else addEventListener("load", regSW, { once: true });
+    }
     // "Get the app" hub + corner download card. The card (#pwa) is a slim
     // bottom-corner call-to-action (three platform icons + the lime
     // "get the app" button; the icons replaced the old "download the
