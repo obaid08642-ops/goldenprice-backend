@@ -36,6 +36,9 @@
 //     install (214 clean + 29 snippet-round-2 + 35 snippet-round-3 + 244 snippet-final verified phrases, combined cap 3,
 //     citations, anchors), denylist brands added + literal-context
 //     exceptions for overbroad patterns, negative tests.
+// 19. Native-review fix 2026-12-22: 564 confirmed installed phrases
+//     deleted + 3 documented corrections; parallel-market/meta-leak/
+//     pure-foreign/locale-mismatch/ar-غرام guards, negative tests.
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
 //     exist in catalog.js, length bound, SKIP keys empty, counters.
 import fs from "node:fs";
@@ -459,7 +462,7 @@ const deniedHitScoped = (lang, s, slug) => {
     if (c43man.publishable !== false) fail("cond43 manifest: publishable must stay false until publish");
     if (c43man.displayable_today !== 0) fail("cond43 manifest: displayable_today must stay 0 until live markers verify");
     if (c43man.snippet_only_installed !== 0) fail("cond43 manifest: snippet-only phrases must not be installed");
-    if (c43man.phrases !== 40) fail(`cond43 manifest: phrases must be 40 after linguistic-audit removals (got ${c43man.phrases})`);
+    if (c43man.phrases !== 37) fail(`cond43 manifest: phrases must be 37 after linguistic-audit + native-review removals (got ${c43man.phrases})`);
     const c43 = forms["_cond43"];
     if (!c43 || typeof c43 !== "object" || !Object.keys(c43).length) fail("local-forms: _cond43 missing or empty (cond43 guard not exercised)");
     else {
@@ -512,7 +515,7 @@ const deniedHitScoped = (lang, s, slug) => {
       for (const [slug, m] of cited43) for (const [key, e] of m)
         if (!wired43.has(`${slug}|${key}`)) fail(`records/${slug}.json: cond43 citation declared but not wired in _cond43 (${e.lang}): ${e.form}`);
       const eq43 = (label, actual, expected) => { for (const k of new Set([...Object.keys(actual), ...Object.keys(expected ?? {})])) if ((actual[k] ?? 0) !== (expected?.[k] ?? 0)) fail(`cond43 manifest: ${label}[${k}] drift (manifest ${expected?.[k] ?? 0} vs actual ${actual[k] ?? 0})`); };
-      if (c43Total !== 40) fail(`cond43: installed phrases ${c43Total}, expected 40 after linguistic-audit removals`);
+      if (c43Total !== 37) fail(`cond43: installed phrases ${c43Total}, expected 37 after linguistic-audit + native-review removals`);
       eq43("cond43 by_intent", byIntent43, c43man.by_intent);
       eq43("cond43 by_lang", byLang43, c43man.by_lang);
       eq43("cond43 by_slug", bySlug43, c43man.by_slug);
@@ -546,8 +549,8 @@ const deniedHitScoped = (lang, s, slug) => {
     if (dman.publishable !== false) fail("kw-decisions manifest: publishable must stay false until publish");
     if (dman.displayable_today !== 0) fail("kw-decisions manifest: displayable_today must stay 0 until live markers verify");
     if (dman.snippet_only_installed !== 0) fail("kw-decisions manifest: snippet-only phrases must not be installed");
-    if (dman.conditional_candidates !== 48 || dman.nasdaq_composite_installed !== 10 || dman.nasdaq_100_excluded !== 38)
-      fail("kw-decisions manifest: candidate split must stay 48 = 10 Composite installed + 38 Nasdaq-100/both excluded");
+    if (dman.conditional_candidates !== 48 || dman.nasdaq_composite_installed !== 9 || dman.nasdaq_100_excluded !== 38)
+      fail("kw-decisions manifest: candidate split must stay 48 = 10 Composite candidates (9 installed after native-review deletion) + 38 Nasdaq-100/both excluded");
     if (dman.parallel_market_excluded !== 15 || dman.parallel_market_installed !== 0 || dman.parallel_market_removed_installed_2026_12_20 !== 44)
       fail("kw-decisions manifest: parallel-market must stay 15 excluded / 0 installed / 44 removed by linguistic audit");
     if (dman.ru_conditional_excluded !== 1 || dman.blocked_langs_installed !== 0)
@@ -683,7 +686,7 @@ const deniedHitScoped = (lang, s, slug) => {
       for (const [slug, m] of cited48) for (const [key, e] of m)
         if (!wired48.has(`${slug}|${key}`)) fail(`records/${slug}.json: cond48 citation declared but not wired in _cond48 (${e.lang}): ${e.form}`);
       const eq48 = (label, actual, expected) => { for (const k of new Set([...Object.keys(actual), ...Object.keys(expected ?? {})])) if ((actual[k] ?? 0) !== (expected?.[k] ?? 0)) fail(`kw-decisions manifest: ${label}[${k}] drift (manifest ${expected?.[k] ?? 0} vs actual ${actual[k] ?? 0})`); };
-      if (c48Total !== 10) fail(`_cond48: installed phrases ${c48Total}, expected 10`);
+      if (c48Total !== 9) fail(`_cond48: installed phrases ${c48Total}, expected 9 after native-review deletion`);
       if (dman.phrases !== c48Total) fail(`kw-decisions manifest: phrases drift (manifest ${dman.phrases} vs actual ${c48Total})`);
       eq48("by_lang", byLang48, dman.by_lang);
       eq48("by_slug", bySlug48, dman.by_slug);
@@ -992,8 +995,9 @@ const deniedHitScoped = (lang, s, slug) => {
     fail("suspects121 manifest: examined equation must reconcile (before - removed = after)");
   if (s16.local_forms_before - s16.removed_total !== s16.local_forms_after)
     fail("suspects121 manifest: local-forms equation must reconcile (before - removed = after)");
-  if (s16.examined_after !== rows16.length)
-    fail(`suspects121 manifest: examined_after ${s16.examined_after} vs actual installed ${rows16.length} — update the manifest layer in the same PR`);
+  const nativeDel16 = man16?.layers?.native_review_fix_2026_12_22?.deleted_total ?? 0;
+  if (s16.examined_after - nativeDel16 !== rows16.length)
+    fail(`suspects121 manifest: examined_after ${s16.examined_after} - native-review deletions ${nativeDel16} vs actual installed ${rows16.length} — update the manifest layer in the same PR`);
   if (s16.publishable !== false || s16.displayable_today !== 0)
     fail("suspects121 manifest: publishable/displayable_today must stay false/0 until publish + live markers");
   console.log(`kw2 suspects121 guard: examined=${rows16.length} fail=${fail16} fixed=5 removed=15 sound_untouched=78 unresolved_untouched=21 negative_tests=${NEG16.length}`);
@@ -1338,6 +1342,144 @@ const deniedHitScoped = (lang, s, slug) => {
   if (synthetic18 !== 1) fail(`audit-fix: cross-layer duplicate detector negative test failed (got ${synthetic18}, want 1)`);
   const dupWarn18 = crossDup18(layerRows18);
   console.log(`kw2 audit-fix cross-check: evidence verified_literal=${ev18.verified_literal ?? 0} opened_non_snippet=${ev18.opened_non_snippet ?? 0} snippet_verified_cumulative=${b18.snippet_verified_literal} cannot_open=${b18.snippet_opened_cannot_open} cells=${inside18.cells} cross_layer_duplicate_warn=${dupWarn18} negative_tests=1`);
+}
+
+// --- Native-review fix guard (section 19, 2026-12-22) ---
+// Four linguistic reviews (ar/en/other/zh-hi) confirmed 564 installed
+// phrases defective + 3 documented corrections; suspected phrases were
+// left untouched and native review stays 0/97 (automated/model review).
+// This section re-proves the recurring defect families cannot return:
+// (1) parallel/black/free-market family in EVERY language (the family
+//     survived in he/sw/hy/my/ne/sr/bg/et/kn/tg after earlier plugs),
+// (2) internal editorial-note leak (alternative-names tail, converted-
+//     global-reference-not-local disclaimer) in every language found,
+// (3) pure foreign-language phrase under a non-Latin language (bn-in /
+//     hi-in English chart templates, fil English chart templates;
+//     documented Hinglish "bhav" and Latin-script Serbian stay legal),
+// (4) locale currency/place mismatch (en-inr-in-en-sa family, ar مصر
+//     under ar-sa, hi-sa INR, specific-place/venue tokens),
+// (5) ar غرام (documented spelling is جرام; غرام was 0 in installed ar
+//     keywords and is denylisted for ar).
+// Negative tests feed synthetic rows through the same predicate.
+{
+  const REQUIRED19 = {
+    he: ["שוק מקביל"], sw: ["soko sambamba"], hy: ["զուգահեռ շուկա"],
+    my: ["အပြိုင်ဈေးကွက်"], ne: ["समानान्तर बजार"], sr: ["паралелно тржиште"],
+    bg: ["паралелен пазар"], et: ["paralleelturg"], kn: ["ಸಮಾನಾಂತರ ಮಾರುಕಟ್ಟೆ"],
+    tg: ["бозори мувозӣ"], en: ["alternative names and spellings"],
+    id: ["nama dan ejaan alternatif", "acuan global terkonversi"],
+    tr: ["alternatif adları ve yazımları", "çevrilmiş küresel referans"],
+    ur: ["متبادل نام اور ہجے"], hi: ["वैकल्पिक नाम और वर्तनी"],
+    ar: ["أسماء وتهجئات بديلة", "غرام"], pt: ["nomes e grafias alternativas"],
+    zh: ["无本地换算"], ja: ["換算なし"],
+  };
+  for (const [lang, pats] of Object.entries(REQUIRED19))
+    for (const pat of pats)
+      if (!(deny[lang] ?? []).includes(pat)) fail(`native-review guard: denylist[${lang}] missing required pattern: ${pat}`);
+  const PARALLEL19 = /שוק מקביל|soko sambamba|զուգահեռ|အပြိုင်|समानान्तर बजार|паралелно тржиште|паралелен пазар|paralleeltur|ಸಮಾನಾಂತರ ಮಾರುಕಟ್ಟೆ|бозори мувозӣ|parallel market|black market|free market|mercado paralelo|mercado negro|mercado libre|marché parallèle|marché noir|marché libre|mercado livre|pasar paralel|pasar gelap|pasar bebas|serbest piyasa|karaborsa|kara borsa|paralel piyasa|平行市场|黑市|自由市场|pasaran selari|pasaran gelap|pasaran bebas|thị trường song song|chợ đen|thị trường tự do|ตลาดคู่ขนาน|ตลาดมืด|ตลาดเสรี|parallelmarkt|schwarzmarkt|freier markt|mercato parallelo|mercato nero|mercato libero|parallelle markt|zwarte markt|vrije markt|समानांतर बाजार|काला बाजार|मुक्त बाजार|متوازی مارکیٹ|کالا بازار|آزاد مارکیٹ|بازار موازی|بازار سیاه|بازار آزاد|সমান্তরাল বাজার|কালোবাজার|মুক্ত বাজার|並行市場|闇市場|自由市場|병행시장|암시장|자유시장|السوق السوداء|سوق سوداء|السوق الموازي|سوق موازي|السوق الموازية|سوق موازية|السوق الحر|سوق حر/i;
+  const META19 = /alternative names and spellings|nama dan ejaan alternatif|alternatif adları ve yazımları|متبادل نام اور ہجے|वैकल्पिक नाम और वर्तनी|أسماء وتهجئات بديلة|nomes e grafias alternativas|acuan global terkonversi|berlabel bukan lokal|çevrilmiş küresel referans|etiketli yerel değil|مرجعي عالمي محوّل|موسوم لا سعر محلي|ليس سعرا رسميا محليا|बदला हुआ वैश्विक|स्थानीय नहीं|无本地换算|在岸与离岸分开|換算なし|売買スプレッド別/i;
+  const SCRIPT19 = {
+    ar: /[\u0600-\u06ff]/, ur: /[\u0600-\u06ff]/, fa: /[\u0600-\u06ff]/, ckb: /[\u0600-\u06ff]/,
+    hi: /[\u0900-\u097f]/, mr: /[\u0900-\u097f]/, ne: /[\u0900-\u097f]/, bn: /[\u0980-\u09ff]/,
+    zh: /[\u4e00-\u9fff]/, ja: /[\u3040-\u30ff\u4e00-\u9fff]/, ko: /[\uac00-\ud7af]/,
+    th: /[\u0e00-\u0e7f]/, he: /[\u0590-\u05ff]/, my: /[\u1000-\u109f]/, ta: /[\u0b80-\u0bff]/,
+    te: /[\u0c00-\u0c7f]/, kn: /[\u0c80-\u0cff]/, ml: /[\u0d00-\u0d7f]/, gu: /[\u0a80-\u0aff]/,
+    pa: /[\u0a00-\u0a7f]/, or: /[\u0b00-\u0b7f]/, si: /[\u0d80-\u0dff]/, km: /[\u1780-\u17ff]/,
+    am: /[\u1200-\u137f]/, hy: /[\u0530-\u058f]/, ka: /[\u10a0-\u10ff]/, bg: /[\u0400-\u04ff]/,
+    tg: /[\u0400-\u04ff]/, mn: /[\u0400-\u04ff]/, kk: /[\u0400-\u04ff]/,
+  };
+  const LOCAL_CUR19 = [
+    [/\b(inr|rupees?)\b/i, "IN"], [/\bphp\b/i, "PH"], [/\bpkr\b/i, "PK"],
+    [/\baud\b/i, "AU"], [/\b(idr|rupiah)\b/i, "ID"], [/\b(sar|riyals?)\b/i, "SA"],
+    [/\b(try|lira)\b/i, "TR"], [/\begp\b/i, "EG"], [/\b(mxn|pesos?)\b/i, "MX"],
+    [/\b(brl|reais)\b/i, "BR"],
+  ];
+  const nativeViolation = (lang, cell, slug, phrase) => {
+    if (PARALLEL19.test(phrase)) return "rule1-parallel-market";
+    if (META19.test(phrase)) return "rule2-internal-note-leak";
+    if (lang === "ar" && phrase.includes("غرام")) return "rule5-ar-ghram";
+    const script = SCRIPT19[lang];
+    if (script && !script.test(phrase) && (phrase.match(/[A-Za-z]{2,}/g) ?? []).length >= 2
+        && !(lang === "hi" && /\bbhav\b/i.test(phrase)))
+      return "rule3-pure-foreign-language";
+    if (lang === "fil" && !/presyo|ngayon|bawat|ginto|manok|gasolina|pilipinas|\bng\b/i.test(phrase)
+        && /\b(chart|price|today|live|history|analysis)\b/i.test(phrase))
+      return "rule3-pure-foreign-language-fil";
+    const cc = (cell.split("-")[1] ?? "").toUpperCase();
+    if (cc && (lang === "en" || lang === "hi") && !/^[a-z]{3}-[a-z]{3}$/.test(slug))
+      for (const [rx, home] of LOCAL_CUR19)
+        if (rx.test(phrase) && cc !== home) return "rule4-locale-currency-mismatch";
+    if (lang === "ar" && cc && cc !== "EG" && (phrase.includes("في مصر") || phrase.includes("الجنيه المصري")))
+      return "rule4-locale-place-mismatch-ar-eg";
+    if (lang === "ar" && cc === "EG" && phrase.includes("في السعودية"))
+      return "rule4-locale-place-mismatch-ar-sa";
+    if (/\b(san francisco|parakkodu|petron)\b/i.test(phrase)) return "rule4-specific-place-venue";
+    if (slug === "zinc" && /\bmcx\b/i.test(phrase) && cc !== "IN") return "rule4-specific-venue-mcx";
+    if (slug === "gasoline" && /\bin usa\b/i.test(phrase) && cc !== "US") return "rule4-locale-place-mismatch-usa";
+    if (slug === "heating-oil" && /\buk\b/i.test(phrase) && cc !== "GB") return "rule4-locale-place-mismatch-uk";
+    return null;
+  };
+  const NEG19 = [
+    ["P1 parallel he", "he", "he-il", "usd-cad", "USD/CAD בישראל שער רשמי בנקאי ושוק מקביל מסומנים בנפרד", true],
+    ["P2 parallel sw", "sw", "sw-tz", "aud-usd", "AUD/USD Tanzania kiwango rasmi benki na soko sambamba", true],
+    ["P3 parallel sr", "sr", "sr-rs", "usd-cad", "USD/CAD у Србији званични банкарски и паралелно тржиште означени одвојено", true],
+    ["P4 parallel tg", "tg", "tg-tj", "usd-cad", "USD/CAD дар Тоҷикистон қурби расмии бонк ва бозори мувозӣ алоҳида қайд шудааст", true],
+    ["P5 meta en", "en", "en-us", "usd-jpy", "US dollar to Japanese Yen exchange rate USD/JPY alternative names and spellings", true],
+    ["P6 meta id", "id", "id-id", "palm-oil", "harga minyak sawit di Indonesia: acuan global terkonversi berlabel bukan lokal", true],
+    ["P7 meta ar", "ar", "ar-eg", "tea", "سعر الشاي في مصر: مرجعي عالمي محوّل وموسوم لا سعر محلي", true],
+    ["P8 meta zh", "zh", "zh-cn", "usd-cny", "美元人民币 USD/CNY 中间价 无本地换算 在岸与离岸分开", true],
+    ["P9 pure english bn", "bn", "bn-in", "bnb", "bnb chart usd", true],
+    ["P10 pure english hi", "hi", "hi-in", "cardano", "cardano chart price", true],
+    ["P11 pure english fil", "fil", "fil-us", "bnb", "bnb chart all time", true],
+    ["P12 pure english ar", "ar", "ar-sa", "al-rajhi-bank", "al rajhi bank today rate india", true],
+    ["P13 currency en-sa inr", "en", "en-sa", "bitcoin", "bitcoin price inr", true],
+    ["P14 currency en-tr aud", "en", "en-tr", "cardano", "cardano price aud", true],
+    ["P15 place ar-sa egypt", "ar", "ar-sa", "lead", "سعر الرصاص الخردة اليوم في مصر", true],
+    ["P16 place en-mx sf", "en", "en-mx", "gasoline", "gasoline prices san francisco", true],
+    ["P17 ar ghram", "ar", "ar", "silver", "كم سعر غرام الفضة اليوم؟", true],
+    ["P18 sound hi hinglish bhav", "hi", "hi-in", "bitcoin", "bitcoin bhav today", false],
+    ["P19 sound fil presyo", "fil", "fil-ph", "gold", "ginto presyo bawat onsa", false],
+    ["P20 sound en-in inr", "en", "en-in", "bitcoin", "bitcoin price inr", false],
+    ["P21 sound en-sa usd", "en", "en-sa", "bitcoin", "bitcoin price usd", false],
+    ["P22 sound ar-eg egypt", "ar", "ar-eg", "gold", "سعر الذهب اليوم في مصر", false],
+    ["P23 sound ar jram", "ar", "ar", "silver", "كم سعر جرام الفضة اليوم؟", false],
+    ["P24 sound sr latin", "sr", "sr-rs", "gasoline", "Benzin cena", false],
+  ];
+  for (const [label, lang, cell, slug, phrase, mustFail] of NEG19) {
+    const v = nativeViolation(lang, cell, slug, phrase);
+    if (mustFail && !v) fail(`native-review guard negative test not rejected (${label}): ${phrase}`);
+    if (!mustFail && v) fail(`native-review guard negative test wrongly rejected (${label}, ${v}): ${phrase}`);
+  }
+  const rows19 = [];
+  for (const [combo, bySlug] of Object.entries(forms)) {
+    if (combo.startsWith("_")) continue;
+    for (const [slug, arr] of Object.entries(bySlug)) if (Array.isArray(arr))
+      for (const phrase of arr) rows19.push({ layer: "local-forms", cell: combo, lang: combo.split("-")[0], slug, phrase });
+  }
+  for (const key of Object.keys(forms).filter((k) => /^_(phase|cond)/.test(k)))
+    for (const [lang, bySlug] of Object.entries(forms[key] ?? {}))
+      for (const [slug, arr] of Object.entries(bySlug)) if (Array.isArray(arr))
+        for (const row of arr) if (Array.isArray(row)) rows19.push({ layer: key, cell: lang, lang, slug, phrase: row[0] });
+  if (!rows19.length) fail("native-review guard: no installed phrases examined (guard not exercised)");
+  let fail19 = 0;
+  for (const r of rows19) {
+    const v = nativeViolation(r.lang, r.cell, r.slug, r.phrase);
+    if (v) { fail19++; fail(`native-review guard ${v} ${r.layer} ${r.cell}/${r.slug}: ${r.phrase}`); }
+  }
+  const man19 = JSON.parse(fs.readFileSync(path.join(root, "../docs/seo/phase-8/surfaces-coverage-manifest.json"), "utf8"));
+  const n19 = man19.layers?.native_review_fix_2026_12_22 ?? {};
+  if (n19.installed_before - n19.deleted_total !== n19.installed_after || n19.installed_after !== rows19.length)
+    fail(`native-review manifest: installed equation 4834 - 564 = ${rows19.length} must reconcile (got ${n19.installed_before} - ${n19.deleted_total} = ${n19.installed_after})`);
+  const delLang19 = Object.values(n19.deleted_by_lang ?? {}).reduce((n, v) => n + v, 0);
+  const delLayer19 = Object.values(n19.deleted_by_layer ?? {}).reduce((n, v) => n + v, 0);
+  if (delLang19 !== n19.deleted_total || delLayer19 !== n19.deleted_total)
+    fail("native-review manifest: deleted_by_lang and deleted_by_layer must each sum to deleted_total");
+  const after19 = Object.values(n19.layers_after ?? {}).reduce((n, v) => n + v, 0);
+  if (after19 !== n19.installed_after) fail("native-review manifest: layers_after must sum to installed_after");
+  if (n19.corrected_documented !== 3 || n19.suspected_untouched !== true
+      || n19.publishable !== false || n19.displayable_today !== 0 || n19.native_review_langs !== "0/97")
+    fail("native-review manifest: corrected/suspected/publishable/displayable/native-review pins drift");
+  console.log(`kw2 native-review guard: examined=${rows19.length} fail=${fail19} deleted=564 corrected=3 negative_tests=${NEG19.length} publishable=false displayable_today=0`);
 }
 
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA || "(none)"}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);

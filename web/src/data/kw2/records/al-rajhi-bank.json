@@ -11076,38 +11076,7 @@
    "satisfiable_by": "country asset page chart/history section (/ru/tm/al-rajhi-bank/)"
   }
  ],
- "local_forms": [
-  {
-   "combo": "ar-sa",
-   "form": "al rajhi bank today rate india",
-   "citation": "S1 Layer A ar-sa rank 1 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "ar-sa",
-   "form": "al rajhi bank today rate pakistan",
-   "citation": "S1 Layer A ar-sa rank 2 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "ar-sa",
-   "form": "al rajhi bank today rate bangladesh",
-   "citation": "S1 Layer A ar-sa rank 3 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "ar-sa",
-   "form": "al rajhi bank today rate",
-   "citation": "S1 Layer A ar-sa rank 4 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "ar-sa",
-   "form": "al rajhi bank today open time",
-   "citation": "S1 Layer A ar-sa rank 5 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "ar-sa",
-   "form": "al rajhi bank today open",
-   "citation": "S1 Layer A ar-sa rank 6 (home-market combo harvest, 2026-12-06)"
-  }
- ],
+ "local_forms": [],
  "question_stems": [],
  "collisions": [],
  "competitors": [
@@ -11153,8 +11122,35 @@
   "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "phase3b": [
-  {"lang": "ar", "form": "ما سعر سهم الراجحي اليوم؟", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://easysahm.com/ar/%D9%86%D8%B8%D8%B1%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9/1120?tab=analysts"},
-  {"lang": "ar", "form": "الرسم البياني - الراجحي", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://tadawulallshareindex.com/stock/alrajhi/"},
-  {"lang": "en", "form": "Price Chart - Al Rajhi Bank", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://tadawulallshareindex.com/en/stock/alrajhi/"}
+  {
+   "lang": "ar",
+   "form": "ما سعر سهم الراجحي اليوم؟",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://easysahm.com/ar/%D9%86%D8%B8%D8%B1%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9/1120?tab=analysts"
+  },
+  {
+   "lang": "ar",
+   "form": "الرسم البياني - الراجحي",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://tadawulallshareindex.com/stock/alrajhi/"
+  },
+  {
+   "lang": "en",
+   "form": "Price Chart - Al Rajhi Bank",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://tadawulallshareindex.com/en/stock/alrajhi/"
+  }
  ]
 }
