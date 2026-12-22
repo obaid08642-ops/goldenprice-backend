@@ -300,7 +300,7 @@ const deniedHitScoped = (lang, s, slug) => {
     const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
     const inside = ledger.catalogue_inside ?? {};
     const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0) + (inside.weak_classified ?? 0);
-    if (inside.unique_phrases !== 64384 || insideParts !== 64384) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 64384 (got ${inside.unique_phrases}/${insideParts})`);
+    if (inside.unique_phrases !== 64191 || insideParts !== 64191) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 64191 (got ${inside.unique_phrases}/${insideParts})`);
     // Owner decision 2026-12-18: weak is fully classified, never pending.
     if ((inside.pending_classification_excluded ?? 0) !== 0) fail("surfaces manifest: weak must be fully classified (pending inside must stay 0)");
     if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
@@ -1023,8 +1023,8 @@ const deniedHitScoped = (lang, s, slug) => {
     fail("big4-review manifest: ledger equation 64927 - 247 + 65 = 64745 must reconcile");
   if (b17.pending !== 0 || b17.publishable !== false || b17.displayable_today !== 0)
     fail("big4-review manifest: pending/publishable/displayable_today must stay 0/false/0");
-  if (b17.snippet_unopened_documented_weak !== 22)
-    fail("big4-review manifest: unopened snippet phrases must stay documented at 22 weak/uninstalled (2552 - 2394 verified - 136 deleted, final round 2026-12-22)");
+  if (b17.snippet_unopened_documented_weak !== 7)
+    fail("big4-review manifest: cannot-open phrases must stay documented at 7 weak/uninstalled (22 - 6 verified - 9 deleted, big4 final 2026-12-22)");
   const sn4 = man17.layers?.big4_snippet4_2026_12_22 ?? {};
   if (sn4.snippet_before !== 2552 || sn4.verified_literal + sn4.not_found_deleted + sn4.wrong_entity_deleted + sn4.cannot_open_remaining_weak_uninstalled !== 2552)
     fail("big4-snippet4 manifest: verdicts must reconcile 2394 + 119 + 17 + 22 = 2552");
@@ -1032,6 +1032,17 @@ const deniedHitScoped = (lang, s, slug) => {
     fail("big4-snippet4 manifest: ledger equation 64520 - 136 = 64384 must reconcile");
   if (sn4.installed_new_phase3b !== 244 || sn4.pending !== 0 || sn4.publishable !== false || sn4.displayable_today !== 0)
     fail("big4-snippet4 manifest: installed_new/pending/publishable/displayable_today drift");
+  const fin17 = man17.layers?.big4_final_2026_12_22 ?? {};
+  if (fin17.cannot_open_verified_literal + fin17.cannot_open_deleted_proven + fin17.cannot_open_remaining_weak_uninstalled !== fin17.cannot_open_before || fin17.cannot_open_before !== 22)
+    fail("big4-final manifest: cannot-open must reconcile 6 + 9 + 7 = 22");
+  if (fin17.suspected_confirmed_deleted !== 174 || fin17.unresolved_deleted_proven + fin17.unresolved_installed_new + fin17.unresolved_remaining_weak_documented !== fin17.unresolved_before || fin17.unresolved_before !== 294)
+    fail("big4-final manifest: suspected/unresolved equations must reconcile (174; 10 + 1 + 283 = 294)");
+  if (fin17.suspected_sound_installed_new + fin17.suspected_sound_remaining_ledger !== fin17.suspected_sound_before || fin17.suspected_sound_before !== 165)
+    fail("big4-final manifest: sound equation 8 + 157 = 165 must reconcile");
+  if (fin17.deleted_total !== 193 || fin17.ledger_inside_before - fin17.deleted_total !== fin17.ledger_inside_after || fin17.ledger_inside_after !== 64191)
+    fail("big4-final manifest: ledger equation 64384 - 193 = 64191 must reconcile");
+  if (fin17.installed_new_phase3b !== 18 || fin17.phase3b_before + 18 !== fin17.phase3b_after || fin17.total_installed_before + 18 !== fin17.total_installed_after || fin17.pending !== 0 || fin17.publishable !== false || fin17.displayable_today !== 0)
+    fail("big4-final manifest: installed/pending/publishable/displayable_today drift");
   const inst17 = b17.install ?? {};
   if (inst17.snippet_only_installed !== 0 || inst17.blocked_langs_installed !== 0)
     fail("big4-review manifest: snippet-only and blocked-language installs must stay 0");
@@ -1081,6 +1092,8 @@ const deniedHitScoped = (lang, s, slug) => {
     if (deniedHitScoped(lang, phrase, slug)) return `denylisted phrase installed: ${phrase}`;
     if (/\b(AUS200|EURO50|US30|UK100|GER40|EUR50|NCDEX|CBOT|XNYS|USDT)\b/i.test(phrase) || phrase.includes("العقود الدائمة"))
       return `venue/CFD/perpetual marker installed: ${phrase}`;
+    if (/\bdividend\b/i.test(phrase) || phrase.includes("常见问题") || /^Questions About [A-Z]$/.test(phrase) || /^0700\b/.test(phrase) || (lang === "hi" && phrase.includes("Indian Rupee")))
+      return `dividend/FAQ-template/ambiguous-entity marker installed: ${phrase}`;
     if (phrase.length > 90 || phrase.split(/\s+/).length > 12 || phrase.includes("|") || phrase.includes("_"))
       return `phrase too long or title fragment: ${phrase}`;
     if (priorRows.length >= 3) return `combined cap 3 per asset/language exceeded at ${lang}/${slug}`;
@@ -1125,6 +1138,11 @@ const deniedHitScoped = (lang, s, slug) => {
     ["B31 etoro brand", "en", "gold", "Gold price on eToro", "price-today", "hero", "verified_literal", [], true],
     ["B32 xe.com brand", "en", "eur-usd", "EUR USD rate xe.com", "price-today", "hero", "verified_literal", [], true],
     ["B33 zerodha brand", "en", "nifty-50", "Nifty price zerodha", "price-today", "hero", "verified_literal", [], true],
+    ["B34 dividend intent", "en", "tencent", "Tencent Holdings dividend", "price-today", "hero", "verified_literal", [], true],
+    ["B35 zh FAQ template", "zh", "decentraland", "MANA (Decentraland) 常见问题", "price-today", "hero", "verified_literal", [], true],
+    ["B36 ambiguous V", "en", "visa", "Questions About V", "price-today", "hero", "verified_literal", [], true],
+    ["B37 bare 0700", "en", "tencent", "0700 price trend", "chart-history", "chartbox", "verified_literal", [], true],
+    ["B38 Indian Rupee in hi", "hi", "pepe", "Pepe से Indian Rupee वाले आम सवाल", "price-today", "hero", "verified_literal", [], true],
   ];
   for (const [label, lang, slug, phrase, intent, anchor, evidence, prior, mustFail] of NEG17) {
     const v = big4Violation(lang, slug, phrase, intent, anchor, evidence, prior);
@@ -1220,7 +1238,7 @@ const deniedHitScoped = (lang, s, slug) => {
       fail("big4-review manifest: total_installed_evidenced_in_code must equal local-forms + phase3 + phase3b + cond43 + cond48");
     if (!kw2.includes('forms["_phase3b"]') || !kw2.includes("phase3bFor")) fail("kw2.ts: phase3bFor accessor missing");
     if (!page.includes("phase3bFor")) fail("AssetPage.astro: phase3bFor wiring missing");
-    console.log(`kw2 big4-review install: phrases=${total17} by_lang=${Object.entries(byLang17).map(([k, v]) => `${k}:${v}`).join(",")} slugs=${Object.keys(bySlug17).length} verified_literal=${verified17} snippet_unopened_weak=22 negative_tests=${NEG17.length} publishable=false displayable_today=0`);
+    console.log(`kw2 big4-review install: phrases=${total17} by_lang=${Object.entries(byLang17).map(([k, v]) => `${k}:${v}`).join(",")} slugs=${Object.keys(bySlug17).length} verified_literal=${verified17} snippet_unopened_weak=7 negative_tests=${NEG17.length} publishable=false displayable_today=0`);
   }
 }
 
@@ -1248,8 +1266,9 @@ const deniedHitScoped = (lang, s, slug) => {
   const af = man18.layers?.audit_fix_2026_12_22 ?? {};
   if (b18.snippet_verified_literal !== 143 + sn2.verified_literal + sn3.verified_literal + sn4.verified_literal)
     fail(`audit-fix manifest: cumulative snippet_verified_literal must be 143+245+197+2394=2979 (got ${b18.snippet_verified_literal})`);
-  if (b18.snippet_opened_cannot_open !== sn4.cannot_open_remaining_weak_uninstalled || b18.snippet_unopened_documented_weak !== sn4.cannot_open_remaining_weak_uninstalled)
-    fail("audit-fix manifest: cannot_open remaining must stay 22 across big4/snippet4 layers");
+  const fin18 = man18.layers?.big4_final_2026_12_22 ?? {};
+  if (b18.snippet_opened_cannot_open !== fin18.cannot_open_remaining_weak_uninstalled || b18.snippet_unopened_documented_weak !== fin18.cannot_open_remaining_weak_uninstalled || sn4.cannot_open_remaining_weak_uninstalled !== 22)
+    fail("audit-fix manifest: cannot_open remaining must stay 7 across big4/final layers");
   if (af.installed_before - af.parallel_free_market_local_forms_removed - af.phase3b_deleted_entityless_or_unanswerable !== af.installed_after)
     fail("audit-fix manifest: installed equation 4843 - 26 - 6 = 4811 must reconcile");
   const inside18 = man18.layers?.evidence_ledger_2026_12_18?.catalogue_inside ?? {};
