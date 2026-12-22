@@ -36,13 +36,19 @@ const CRAWLERS = [
 // endpoints llms.txt advertises), /widget.js (the embeddable widget script)
 // and /_astro/ (JS/CSS Google needs to render pages).
 const DISALLOW = ["/api/", "/v1/", "/embed/", "/boot/", "/i18n-data/"];
+// Visibility audit 2026-12-22: og:image for asset pages is /api/card/…,
+// inside the disallowed /api/ prefix, so robots-respecting fetchers
+// (FacebookBot, AI preview fetchers) could not fetch the share image the
+// page itself advertises. Allow exactly that image prefix; the longer
+// Allow wins over the /api/ Disallow in robots semantics.
+const ALLOW = ["/api/card/"];
 export function GET({ site }: { site?: URL }) {
   const base = (site?.toString() ?? "").replace(/\/$/, "");
   // Robots semantics: a crawler obeys only its most specific group, so the
   // Disallow lines must be repeated inside every named group — putting them
   // only under "*" would leave every named crawler free to crawl them.
   const group = (ua: string) =>
-    [`User-agent: ${ua}`, "Allow: /", ...DISALLOW.map((p) => `Disallow: ${p}`)].join("\n");
+    [`User-agent: ${ua}`, "Allow: /", ...ALLOW.map((p) => `Allow: ${p}`), ...DISALLOW.map((p) => `Disallow: ${p}`)].join("\n");
   const rules = ["*", ...CRAWLERS].map(group).join("\n\n");
   // Sitemap must be an absolute URL; with no site configured a relative
   // "Sitemap: /sitemap.xml" is invalid and can be dropped/misread, so the
