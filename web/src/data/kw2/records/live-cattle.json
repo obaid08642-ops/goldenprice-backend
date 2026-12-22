@@ -15494,8 +15494,25 @@
   "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "phase3b": [
-  {"lang": "ar", "form": "الماشية الحية سجل الأسعار", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.ifcmarkets.net/historical-data/commodities-history/lcattle"},
-  {"lang": "en", "form": "Cattle Live Chart: Live cattle Price Today", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.thedtterminal.com/markets/cattle"},
-  {"lang": "en", "form": "Live Cattle historical data", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://trading-commodity.com/m/le/"}
+  {
+   "lang": "en",
+   "form": "Cattle Live Chart: Live cattle Price Today",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.thedtterminal.com/markets/cattle"
+  },
+  {
+   "lang": "en",
+   "form": "Live Cattle historical data",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://trading-commodity.com/m/le/"
+  }
  ]
 }
