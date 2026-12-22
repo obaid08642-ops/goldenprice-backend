@@ -21,7 +21,13 @@ export async function onRequest(context) {
   // site domain.
   if (url.pathname !== "/widget.js")
     return new Response("/* not found */", { status: 404, headers: { "content-type": "application/javascript", "cache-control": "no-store" } });
-  const target = "https://goldenprice-backend.onrender.com" + url.pathname + url.search;
+  // 153: the backend handler serves one static script and reads no
+  // query parameter, so forwarding url.search only fragmented the
+  // public cache — every invented ?x= was a distinct cache key that
+  // missed shared caches and re-hit the backend, and an unbounded
+  // query rode along verbatim. The canonical script URL is the bare
+  // path; drop the query (the fragment never reaches a server).
+  const target = "https://goldenprice-backend.onrender.com" + url.pathname;
   let res;
   try {
     // 0305: bounded wait (15 s, client-read parity) — see embed/[symbol].js.
@@ -54,7 +60,10 @@ export async function onRequest(context) {
     let loc = null;
     try { loc = new URL(res.headers.get("location") || "", "https://goldenprice-backend.onrender.com"); } catch { loc = null; }
     if (loc && loc.origin === "https://goldenprice-backend.onrender.com" && loc.pathname === "/widget.js")
-      return new Response(null, { status: res.status, headers: { location: url.origin + loc.pathname + loc.search + loc.hash, "cache-control": "no-store" } });
+      // 153: same query discipline on the way back — a redirect
+      // target carrying an invented query would re-fragment the
+      // cache key the strip above just canonicalised.
+      return new Response(null, { status: res.status, headers: { location: url.origin + loc.pathname, "cache-control": "no-store" } });
     return new Response("/* widget upstream unavailable */", { status: 502, headers: { "content-type": "application/javascript", "cache-control": "no-store" } });
   }
   // 0630: only a JavaScript body is the widget script. A wake/error
@@ -179,5 +188,44 @@ export async function onRequest(context) {
   else headers.set("cache-control", "no-store");
   // 0305: null-body statuses throw on the proxied stream (0218 class).
   const nullBody = res.status === 204 || res.status === 205 || res.status === 304;
-  return new Response(nullBody ? null : res.body, { status: res.status, headers });
+  if (nullBody || context.request.method === "HEAD")
+    return new Response(null, { status: res.status, headers });
+  // 153: the upstream body was streamed through unbounded — the
+  // real script is under 1 KiB, so a buggy or compromised upstream
+  // answering megabytes of JavaScript (or an endless chunked body)
+  // was served verbatim under the public cache to every embedding
+  // site. Buffer with a hard cap instead: a declared length over
+  // the cap is refused unread, a streamed body is cancelled the
+  // chunk it crosses, and either is the same no-store 502 a thrown
+  // fetch answers. 256 KiB is two orders over the real script, so
+  // legitimate growth is untouched.
+  const MAX_BODY = 256 * 1024;
+  const declared = Number(headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_BODY) {
+    try { await res.body?.cancel(); } catch { /* already closed */ }
+    return new Response("/* widget upstream unavailable */", { status: 502, headers: { "content-type": "application/javascript", "cache-control": "no-store" } });
+  }
+  if (!res.body) return new Response(null, { status: res.status, headers });
+  const chunks = [];
+  let total = 0;
+  try {
+    const reader = res.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY) {
+        try { await reader.cancel(); } catch { /* already closed */ }
+        return new Response("/* widget upstream unavailable */", { status: 502, headers: { "content-type": "application/javascript", "cache-control": "no-store" } });
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return new Response("/* widget upstream unavailable */", { status: 502, headers: { "content-type": "application/javascript", "cache-control": "no-store" } });
+  }
+  const body = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) { body.set(c, off); off += c.byteLength; }
+  headers.set("content-length", String(total));
+  return new Response(body, { status: res.status, headers });
 }

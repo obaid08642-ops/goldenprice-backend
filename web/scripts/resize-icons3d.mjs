@@ -20,38 +20,109 @@
 // prebuilt binary; if not, fallback is Python Pillow in the same slot.
 // Fail loud: any icon that cannot be resized fails the build — never ship
 // a silent mix of 1024px and 128px icons.
-import { readdir, stat, rename } from "node:fs/promises";
+import { readdir, stat, rename, rm } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
 const DIST_ICONS = path.resolve(process.cwd(), "dist/icons3d");
 const SIZE = 128;
 const QUALITY = 80;
+// Real sources are 1024x1024 and <=96.7 KB. Caps sit far above that and
+// far below a decompression bomb: reject before sharp decodes anything.
+const MAX_DIM = 4096;
+const MAX_BYTES = 2 * 1024 * 1024;
 
-const files = (await readdir(DIST_ICONS)).filter((f) => /\.webp$/i.test(f));
-if (!files.length) throw new Error(`resize-icons3d: no icons in ${DIST_ICONS}`);
+class Fail extends Error {}
+const fail = (msg) => { throw new Fail(msg); };
 
-let before = 0, after = 0;
-for (const f of files) {
-  const src = path.join(DIST_ICONS, f);
-  const tmp = src + ".tmp.webp";
-  before += (await stat(src)).size;
-  const meta = await sharp(src).metadata();
-  // Fail loud means fail loud: unreadable dimensions must not silently
-  // ship the original (a missing width used to read as 0 <= SIZE and
-  // skip), and a tall-but-narrow icon must not skip on width alone.
-  if (!Number.isFinite(meta.width) || !Number.isFinite(meta.height) || meta.width <= 0 || meta.height <= 0) {
-    throw new Error(`resize-icons3d: unreadable dimensions for ${f} (${meta.width}x${meta.height})`);
+async function main() {
+  let entries;
+  try {
+    entries = await readdir(DIST_ICONS, { withFileTypes: true });
+  } catch {
+    fail(`cannot read ${DIST_ICONS}`);
   }
-  if (meta.width <= SIZE && meta.height <= SIZE) { after += (await stat(src)).size; continue; }
-  await sharp(src)
-    .resize(SIZE, SIZE, { fit: "inside", withoutEnlargement: true })
-    .webp({ quality: QUALITY, effort: 6 })
-    .toFile(tmp);
-  await rename(tmp, src); // same filename, webp in -> webp out
-  after += (await stat(src)).size;
+  if (!entries.length) fail(`no icons in ${DIST_ICONS}`);
+
+  // dist/icons3d must contain exactly the icon set: a stray file ships
+  // against the file cap, a symlink/subdirectory is not an icon, and a
+  // case-duplicate pair resolves differently per filesystem.
+  const seen = new Set();
+  const files = [];
+  for (const e of entries) {
+    // .gitkeep rides along from web/public/icons3d; it is the one
+    // non-icon entry the normal build may legitimately emit here.
+    if (e.name === ".gitkeep" && e.isFile()) continue;
+    if (!/^[a-z0-9][a-z0-9-]*\.webp$/.test(e.name)) fail(`unexpected entry in dist/icons3d: ${e.name}`);
+    if (!e.isFile()) fail(`not a regular file: ${e.name}`);
+    const id = e.name.toLowerCase();
+    if (seen.has(id)) fail(`duplicate icon id: ${e.name}`);
+    seen.add(id);
+    files.push(e.name);
+  }
+  if (!files.length) fail(`no icons in ${DIST_ICONS}`);
+  files.sort();
+
+  let before = 0, after = 0;
+  for (const f of files) {
+    const src = path.join(DIST_ICONS, f);
+    const tmp = src + ".tmp.webp";
+    const { size } = await stat(src);
+    if (size <= 0 || size > MAX_BYTES) fail(`icon size out of bounds: ${f} (${size} bytes)`);
+    before += size;
+
+    let meta;
+    try {
+      meta = await sharp(src).metadata();
+    } catch {
+      fail(`unreadable icon: ${f}`);
+    }
+    // Content must really be a still webp: a png renamed .webp would be
+    // silently converted, an animated webp silently flattened to frame 1.
+    if (meta.format !== "webp") fail(`not webp content: ${f} (${meta.format})`);
+    if ((meta.pages ?? 1) !== 1) fail(`animated icon: ${f} (${meta.pages} pages)`);
+    // Fail loud means fail loud: unreadable dimensions must not silently
+    // ship the original (a missing width used to read as 0 <= SIZE and
+    // skip), and a tall-but-narrow icon must not skip on width alone.
+    if (!Number.isFinite(meta.width) || !Number.isFinite(meta.height) || meta.width <= 0 || meta.height <= 0) {
+      fail(`unreadable dimensions for ${f} (${meta.width}x${meta.height})`);
+    }
+    if (meta.width > MAX_DIM || meta.height > MAX_DIM) {
+      fail(`icon dimensions out of bounds: ${f} (${meta.width}x${meta.height})`);
+    }
+    if (meta.width <= SIZE && meta.height <= SIZE) { after += size; continue; }
+
+    try {
+      await sharp(src)
+        .resize(SIZE, SIZE, { fit: "inside", withoutEnlargement: true })
+        .webp({ quality: QUALITY, effort: 6 })
+        .toFile(tmp);
+      // Verify the tmp output before it replaces the original: a bad
+      // resize must fail the build, never ship, and never leave the
+      // .tmp behind in dist (+1 file against the cap).
+      const out = await sharp(tmp).metadata();
+      if (out.format !== "webp" || (out.pages ?? 1) !== 1 ||
+          !Number.isFinite(out.width) || !Number.isFinite(out.height) ||
+          out.width <= 0 || out.height <= 0 || out.width > SIZE || out.height > SIZE) {
+        fail(`bad resize output for ${f} (${out.format} ${out.width}x${out.height})`);
+      }
+      await rename(tmp, src); // same filename, webp in -> webp out
+    } catch (err) {
+      await rm(tmp, { force: true }).catch(() => {});
+      if (err instanceof Fail) throw err;
+      fail(`resize failed for ${f}`);
+    }
+    after += (await stat(src)).size;
+  }
+  console.log(
+    `resize-icons3d: ${files.length} icons, ${(before / 1024).toFixed(0)} KiB -> ` +
+    `${(after / 1024).toFixed(0)} KiB in dist (same filenames, +0 files)`,
+  );
 }
-console.log(
-  `resize-icons3d: ${files.length} icons, ${(before / 1024).toFixed(0)} KiB -> ` +
-  `${(after / 1024).toFixed(0)} KiB in dist (same filenames, +0 files)`,
-);
+
+try {
+  await main();
+} catch (err) {
+  console.error(`resize-icons3d: FAIL — ${err instanceof Fail ? err.message : "unexpected error"}`);
+  process.exit(1);
+}

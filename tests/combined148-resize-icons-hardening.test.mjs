@@ -1,0 +1,128 @@
+// Combined 148: resize-icons3d.mjs structural hardening. Poisoned dist
+// shapes must FAIL cleanly (never a silent pass, never an uncaught stack,
+// never a leftover .tmp in dist); the normal icon set resizes unchanged.
+// sharp is stubbed: fixtures are JSON markers the stub reads as metadata.
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const script = process.env.RESIZE_SCRIPT ||
+  fileURLToPath(new URL("../web/scripts/resize-icons3d.mjs", import.meta.url));
+let pass = 0, fail = 0;
+const ok = (name, cond, extra = "") => { if (cond) { pass++; } else { fail++; console.log("FAIL", name, extra); } };
+
+const STUB = `
+import fs from "node:fs";
+export default function sharp(src) {
+  let data = null;
+  try { data = JSON.parse(fs.readFileSync(src, "utf8")); } catch {}
+  const api = {
+    async metadata() {
+      if (!data || typeof data !== "object") throw new Error("Input file contains unsupported image format");
+      return data;
+    },
+    resize() { return api; },
+    webp() { return api; },
+    async toFile(tmp) {
+      if (!data) throw new Error("Input file contains unsupported image format");
+      if (data.failWrite) { fs.writeFileSync(tmp, "partial"); throw new Error("write failed"); }
+      const out = data.badOutput
+        ? { format: "webp", width: 512, height: 512, pages: 1 }
+        : { format: "webp", width: Math.min(128, data.width), height: Math.min(128, data.height), pages: 1 };
+      fs.writeFileSync(tmp, JSON.stringify(out));
+    },
+  };
+  return api;
+}
+`;
+
+const marker = (over = {}) => JSON.stringify({ format: "webp", width: 1024, height: 1024, pages: 1, ...over });
+
+function run(setup) {
+  return new Promise((resolve) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "resize148-"));
+    fs.copyFileSync(script, path.join(dir, "script.mjs"));
+    const nm = path.join(dir, "node_modules/sharp");
+    fs.mkdirSync(nm, { recursive: true });
+    fs.writeFileSync(path.join(nm, "package.json"), JSON.stringify({ name: "sharp", type: "module", main: "index.mjs", exports: "./index.mjs" }));
+    fs.writeFileSync(path.join(nm, "index.mjs"), STUB);
+    const icons = path.join(dir, "dist/icons3d");
+    const ctx = { dir, icons };
+    if (setup !== "missing-dir") {
+      fs.mkdirSync(icons, { recursive: true });
+      if (typeof setup === "function") setup(ctx);
+      else fs.writeFileSync(path.join(icons, "gold.webp"), marker());
+    }
+    const child = spawn("node", ["script.mjs"], { cwd: dir });
+    let out = "";
+    child.stdout.on("data", (x) => { out += x; });
+    child.stderr.on("data", (x) => { out += x; });
+    child.on("close", (status) => {
+      const listing = fs.existsSync(icons) ? fs.readdirSync(icons).sort() : [];
+      const read = (f) => { try { return fs.readFileSync(path.join(icons, f), "utf8"); } catch { return null; } };
+      const result = { status, out, listing, read, isLink: (f) => { try { return fs.lstatSync(path.join(icons, f)).isSymbolicLink(); } catch { return false; } } };
+      // Snapshot contents before cleanup for assertions.
+      result.contents = Object.fromEntries(listing.map((f) => [f, read(f)]));
+      result.links = Object.fromEntries(listing.map((f) => [f, result.isLink(f)]));
+      fs.rmSync(dir, { recursive: true, force: true });
+      resolve(result);
+    });
+  });
+}
+const cleanFail = async (name, setup) => {
+  const r = await run(setup);
+  ok(name, r.status === 1 && /resize-icons3d/.test(r.out) && !/\n\s+at\s/.test(r.out) &&
+    !r.listing.some((f) => f.includes(".tmp")),
+    `status=${r.status} listing=${r.listing} out=${r.out.slice(0, 240)}`);
+  return r;
+};
+
+{ const r = await run();
+  const m = JSON.parse(r.contents["gold.webp"] || "{}");
+  ok("normal 1024 icon resized to 128, no tmp", r.status === 0 && m.width === 128 && r.listing.length === 1, r.out); }
+{ const small = marker({ width: 64, height: 64 });
+  const r = await run(({ icons }) => fs.writeFileSync(path.join(icons, "gold.webp"), small));
+  ok("small icon untouched", r.status === 0 && r.contents["gold.webp"] === small, r.out); }
+{ const r = await run(({ icons }) => {
+    fs.writeFileSync(path.join(icons, "gold.webp"), marker());
+    fs.writeFileSync(path.join(icons, ".gitkeep"), "");
+  });
+  ok(".gitkeep from public/ tolerated", r.status === 0, r.out); }
+await cleanFail("missing dist dir fails cleanly", "missing-dir");
+await cleanFail("empty dist dir fails cleanly", () => {});
+await cleanFail("symlink icon rejected", ({ dir, icons }) => {
+  const outside = path.join(dir, "outside.webp");
+  fs.writeFileSync(outside, marker());
+  fs.symlinkSync(outside, path.join(icons, "gold.webp"));
+});
+await cleanFail("subdirectory named .webp rejected", ({ icons }) => fs.mkdirSync(path.join(icons, "gold.webp")));
+await cleanFail("png content named .webp rejected", ({ icons }) =>
+  fs.writeFileSync(path.join(icons, "gold.webp"), marker({ format: "png" })));
+await cleanFail("animated webp rejected, not flattened", ({ icons }) =>
+  fs.writeFileSync(path.join(icons, "gold.webp"), marker({ pages: 3 })));
+await cleanFail("huge dimensions rejected before decode", ({ icons }) =>
+  fs.writeFileSync(path.join(icons, "gold.webp"), marker({ width: 20000, height: 20000 })));
+await cleanFail("oversize file rejected before decode", ({ icons }) =>
+  fs.writeFileSync(path.join(icons, "gold.webp"), marker({ pad: "x".repeat(3 * 1024 * 1024) })));
+await cleanFail("case-duplicate icons rejected", ({ icons }) => {
+  fs.writeFileSync(path.join(icons, "gold.webp"), marker());
+  fs.writeFileSync(path.join(icons, "Gold.webp"), marker());
+});
+await cleanFail("stray non-icon file in dist rejected", ({ icons }) => {
+  fs.writeFileSync(path.join(icons, "gold.webp"), marker());
+  fs.writeFileSync(path.join(icons, "notes.txt"), "stray");
+});
+await cleanFail("corrupt icon fails cleanly, no tmp", ({ icons }) =>
+  fs.writeFileSync(path.join(icons, "gold.webp"), "not an image"));
+await cleanFail("write failure cleans tmp", ({ icons }) =>
+  fs.writeFileSync(path.join(icons, "gold.webp"), marker({ failWrite: true })));
+{ const r = await cleanFail("bad resize output rejected, original intact", ({ icons }) =>
+    fs.writeFileSync(path.join(icons, "gold.webp"), marker({ badOutput: true })));
+  ok("original intact after bad output", (r.contents["gold.webp"] || "").includes("badOutput"), r.out); }
+await cleanFail("zero dimensions fail cleanly", ({ icons }) =>
+  fs.writeFileSync(path.join(icons, "gold.webp"), marker({ width: 0, height: 0 })));
+
+console.log(`combined148 resize-icons hardening: ${pass}/${pass + fail}`);
+process.exit(fail ? 1 : 0);
