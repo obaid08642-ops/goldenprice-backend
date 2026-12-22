@@ -151,8 +151,8 @@
     "gp_title": "Paikallinen kullan grammahinta markkinoilla maassa {country}",
     "gp_board": "Paikallinen markkinahinta",
     "gp_diff": "Ero maailmanhintaan",
-    "gp_note_excl": "Tauluhinnat eivät sisällä {term}-maksua — valmistusmaksua, jonka kaupat lisäävät kappaletta kohti — eivätkä veroa. Ero vertaa tauluhintaa tämän päivän Maailmanmarkkinahinta-hinnasta johdettuun grammahintaan.",
-    "gp_note_incl": "Tauluhinnat sisältävät {term}-maksun (valmistusmaksun). Ero vertaa tauluhintaa tämän päivän Maailmanmarkkinahinta-hinnasta johdettuun grammahintaan.",
+    "gp_note_excl": "Tauluhinnat eivät sisällä {term}-maksua — valmistusmaksua, jonka kaupat lisäävät kappaletta kohti — eivätkä veroa.",
+    "gp_note_incl": "Tauluhinnat sisältävät {term}-maksun (valmistusmaksun).",
     "gp_range": "Tyypillinen {term}: {range}.",
     "gp_faq_q": "Mikä on paikallinen kullan grammahinta markkinoilla maassa {country}?",
     "gp_faq_a": "{k}K-gramman tauluhinta maassa {country} on {p} {cur} päivämääränä {date} ({src}), ennen {term}-maksua ja veroa.",
@@ -549,7 +549,7 @@
     "fuel_tier_super_premium": "Super Premium 97",
     "fuel_tiers_note": "Kaikki hintatasot litraa kohti: {tiers}.",
     "mb_title": "Paikallinen {metal}-hinta markkinoilla maassa {country}",
-    "mb_note": "Tauluhinta per {unit}, ilman GST:tä ja valmistusmaksuja. Ero vertaa tauluhintaa tämän päivän Maailmanmarkkinahinta-pohjaiseen hintaan.",
+    "mb_note": "Tauluhinta per {unit}, ilman GST:tä ja valmistusmaksuja.",
     "gp_wedge": "Miksi tauluhinta eroaa spotista: {why} ({date}; lähde: {src}).",
     "lg_title": "Kullan grammahinta: {country}",
     "lg_making": "valmistusmaksu",
@@ -705,7 +705,7 @@
       "{site} — 323 hintatietuetta — 157 omaisuuserää ja 166 valuuttaa Yhdysvaltain dollaria vastaan — 215 maassa ja 97 kielellä (49 radarprice.org-sivustolla ja 48 lisää world.radarprice.org-sivustolla), vahvistetuilla paikallisilla hinnoilla ja ilmaisella API:lla.",
       "Hinnat tulevat julkisesta markkinadatasta. Avoimet sivut tarkistavat uusimman hinnan 30 sekunnin välein nopeilla markkinoilla (kulta, hopea, energia, kryptovaluutat); muut hinnat voivat joskus viivästyä. Jotkin hinnat päivitetään julkisilta sivuilta tai käsin ja näyttävät päivämääränsä.",
       "Paikalliset vähittäisarviot lisäävät maailmanmarkkinahintaan tavanomaiset verot, valmistuspalkkiot ja jälleenmyyjien lisähinnat, ja lähde ja päivämäärä näkyvät. Ne ovat arvioita, eivät tarjouksia.",
-      "Tarjoamme myös kullan arvon, zakatin, voiton ja yksiköiden laskureita, valuuttamuuntimen ja hintahälytyksiä. Radar Price on riippumaton hintatietopalvelu: sen tarkoitus on näyttää maailmanhinnat kielelläsi ja valuutassasi sekä alkuperäistä paikallista tutkimusta — mitä jälleenmyyjät, yhdistykset ja viralliset lähteet 198 maassa todella veloittavat, julkaistuna lähteen ja päivämäärän kanssa. Julkaisemme dataa, emme ennusteita tosiasioina; osoitteeseen support@radarprice.org ilmoitetut vahvistetut virheet korjataan, ja menetelmäsivu selittää, miten jokainen luku tuotetaan."
+      "Tarjoamme myös kullan arvon, zakatin, voiton ja yksiköiden laskureita, valuuttamuuntimen ja hintahälytyksiä. Radar Price on riippumaton hintatietopalvelu: sen tarkoitus on näyttää maailmanhinnat kielelläsi ja valuutassasi sekä alkuperäistä paikallista tutkimusta — mitä jälleenmyyjät, yhdistykset ja viralliset lähteet 201 maassa todella veloittavat, julkaistuna lähteen ja päivämäärän kanssa. Julkaisemme dataa, emme ennusteita tosiasioina; osoitteeseen support@radarprice.org ilmoitetut vahvistetut virheet korjataan, ja menetelmäsivu selittää, miten jokainen luku tuotetaan."
     ],
     "privacy": [
       "Radar Price-palvelun tarjoaa Radar Price. Sivustolla ei ole tilejä tai kirjautumisia. Jos käytät yhteydenottolomaketta, asetat hintahälytyksen tai pyydät API-avainta, tallennamme antamasi tiedot (kuten sähköpostiosoitteesi) vain kyseisen toiminnon toteuttamiseksi. Kieli-, maa- ja teemavalintasi tallennetaan selaimeesi.",
@@ -732,7 +732,7 @@
       "Menneisyyden tuotto ei ennusta tulevaa. Metallien, osakkeiden ja kryptovaluuttojen sijoittamiseen liittyy riski, mukaan lukien sijoitetun rahan menetys."
     ],
     "cookies": [
-      "Käytämme vain selaimen tallennustilaa, joka tarvitaan kieli-, maa- ja teemavalintasi muistamiseen.",
+      "Kieli-, maa- ja teemavalintasi tallennetaan selaimeesi.",
       "Mainokset, kun ne ovat käytössä, toimittaa Google AdSense, Adsterra, Adcash, HilltopAds, Monetag, joka voi asettaa evästeitä relevanttien mainosten näyttämiseen. Voit hallita tätä Google-mainosasetuksissasi. Kolmannet osapuolet, mukaan lukien Google, käyttävät evästeitä personoitujen mainosten toimittamiseen aiempien käyntiesi perusteella; voit kieltäytyä Google Ads Settings (adssettings.google.com) -asetuksissa tai osoitteessa aboutads.info.",
       "Alueilla, joilla vaaditaan suostumus, kävijältä kysytään ennen mainosevästeiden käyttöä.",
       "Analytiikkaevästeet: Google Analytics asettaa evästeitä (kuten _ga) käyntien laskemiseksi ja sen mittaamiseksi, miten sivustoa käytetään koottuna. Euroopan talousalueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä nämä evästeet pysyvät oletusarvoisesti pois käytöstä."
@@ -748,7 +748,7 @@
       "Maailmanlaajuiset viitehinnat tulevat julkisista markkinatietosyötteistä (pörssifutuurit ja spot-viitehinnat). Teollisuusmetallien hinnat tarkistetaan useammasta kuin yhdestä julkisesta lähteestä ennen niiden näyttämistä, ja kryptovaluuttojen hinnat tulevat julkisista pörssitiedoista. Jos syöte ilmoittaa arvon, joka on omaisuuserän uskottavan vaihteluvälin ulkopuolella, arvo hylätään automaattisesti ja viimeisin vahvistettu hinta jää voimaan.",
       "Hintahistoria tallennetaan pysyvästi omaan tietokantaamme.",
       "Paikallinen hinta on maailmanlaajuinen viitehinta muunnettuna nykyisellä valuuttakurssilla ja ilmaistuna kyseisellä markkinalla käytetyssä yksikössä (gramma, unssi, tola, kilo, tynnyri, litra ja muut). Kulta muunnetaan tarkalla troy-unssilla, joka on 31.1034768 grammaa, ja karaattihinnat ovat puhtaan metallin hinta skaalattuna pitoisuuden mukaan (24, 21, 18 ja 14 karaattia). Valuuttakurssit ovat viitekorkoja ja voivat joskus viivästyä.",
-      "215 maan joukosta tutkimme 198 maassa, mitä paikalliset kauppiaat ja viralliset lähteet todella veloittavat — mukaan lukien verot, valmistusmaksut ja tavanomaiset lisät — ja näytämme nämä luvut lähteineen. Muissa maissa sekä harkko- ja kolikkohinnoissa, joista ei ole tutkittua lukua, näytämme arvion, joka perustuu tutkittujen maiden mediaaniin, ja merkitsemme sen arvioksi. Arviota ei koskaan esitetä tutkittuna paikallisena hintana.",
+      "215 maan joukosta tutkimme 201 maassa, mitä paikalliset kauppiaat ja viralliset lähteet todella veloittavat — mukaan lukien verot, valmistusmaksut ja tavanomaiset lisät — ja näytämme nämä luvut lähteineen. Muissa maissa sekä harkko- ja kolikkohinnoissa, joista ei ole tutkittua lukua, näytämme arvion, joka perustuu tutkittujen maiden mediaaniin, ja merkitsemme sen arvioksi. Arviota ei koskaan esitetä tutkittuna paikallisena hintana.",
       "Markkinoiden ollessa auki avoimet sivut tarkistavat uusimman hinnan 30 sekunnin välein nopeilla markkinoilla (kulta, hopea, energia, kryptovaluutat), ja Bitcoin ja Ethereum päivittyvät 15 sekunnin välein. Muut sarjat päivittyvät harvemmin ja voivat joskus viivästyä, ja sivut rakennetaan uudelleen kiinteän aikataulun mukaan. Markkinat sulkeutuvat viikonloppuisin ja pyhäpäivinä, ja jotkin sarjat ovat luonteeltaan kuukausittaisia — näissä tapauksissa näytetään viimeisin saatavilla oleva arvo päivämäärineen. Jos emme saa hintaa mistään lähteestä, näytämme sen ei-saatavilla olevana: emme koskaan keksi hintaa, täydennä sitä tai siirrä vanhaa hintaa eteenpäin esittäen sen ajankohtaisena.",
       "Emme julkaise ennusteita tosiasioina. Sivuston ainoa ennustesivu luettelee nimettyjen pankkien ja laitosten julkaisemat hintatavoitteet, kukin lähteineen ja tarkistuspäivämäärineen. Jos huomaat virheen, kirjoita osoitteeseen support@radarprice.org — vahvistetut virheet korjataan tietoihin, ja koska jokainen sivuston luku luodaan näistä tiedoista, korjaus näkyy kaikkialla, missä luku näytetään."
     ]

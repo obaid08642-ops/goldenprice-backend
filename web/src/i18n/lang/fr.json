@@ -232,8 +232,8 @@
     "gp_title": "Prix local du gramme d'or sur le marché en {country}",
     "gp_board": "Prix local du marché",
     "gp_diff": "Écart par rapport au prix mondial",
-    "gp_note_excl": "Les prix affichés n'incluent ni {term} — les frais de fabrication que les boutiques ajoutent par pièce — ni les taxes. L'écart compare le prix affiché au prix du gramme dérivé aujourd'hui du cours Prix mondial.",
-    "gp_note_incl": "Les prix affichés incluent {term} (les frais de fabrication). L'écart compare le prix affiché au prix du gramme dérivé aujourd'hui du cours Prix mondial.",
+    "gp_note_excl": "Les prix affichés n'incluent ni {term} — les frais de fabrication que les boutiques ajoutent par pièce — ni les taxes. L'écart compare le prix affiché au prix du gramme dérivé aujourd'hui du prix mondial.",
+    "gp_note_incl": "Les prix affichés incluent {term} (les frais de fabrication). L'écart compare le prix affiché au prix du gramme dérivé aujourd'hui du prix mondial.",
     "gp_range": "{term} habituel : {range}.",
     "gp_faq_q": "Quel est le prix local du gramme d'or sur le marché en {country} ?",
     "gp_faq_a": "Le prix affiché du gramme {k}K en {country} est de {p} {cur} au {date} ({src}), avant {term} et taxes.",
@@ -549,7 +549,7 @@
     "fuel_tier_super_premium": "Super Premium 97",
     "fuel_tiers_note": "Tous les niveaux de prix par litre : {tiers}.",
     "mb_title": "Prix local de {metal} sur le marché en {country}",
-    "mb_note": "Prix au tableau par {unit}, hors GST et frais de fabrication. L'écart compare le Prix local du marché au prix du jour dérivé du Prix mondial.",
+    "mb_note": "Prix au tableau par {unit}, hors GST et frais de fabrication. L'écart compare le prix local du marché au prix du jour dérivé du prix mondial.",
     "gp_wedge": "Pourquoi le Prix local du marché diffère du Prix mondial : {why} ({date} ; source : {src}).",
     "lg_title": "Prix du gramme d'or en {country}",
     "lg_making": "frais de fabrication",
@@ -1420,7 +1420,7 @@
       "Merci de citer le site lorsque vous affichez nos cours."
     ],
     "cookies": [
-      "Nous utilisons uniquement le stockage du navigateur nécessaire pour mémoriser votre langue, votre pays et votre thème.",
+      "Vos choix de langue, de pays et de thème sont conservés dans votre navigateur.",
       "Les annonces, lorsqu'elles sont activées, sont diffusées par Google AdSense, Adsterra, Adcash, HilltopAds, Monetag, qui peut placer des cookies pour afficher des annonces pertinentes. Vous pouvez gérer cela dans vos paramètres d'annonces Google. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces personnalisées selon vos visites antérieures ; vous pouvez les refuser dans Google Ads Settings (adssettings.google.com) ou sur aboutads.info.",
       "Les visiteurs des régions qui exigent un consentement seront interrogés avant l'utilisation de cookies publicitaires.",
       "Cookies analytiques : Google Analytics dépose des cookies (tels que _ga) pour compter les visites et mesurer, de manière agrégée, la façon dont le site est utilisé. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, ces cookies restent désactivés par défaut."
@@ -1434,7 +1434,7 @@
       "{site} — 323 enregistrements de prix — 157 actifs plus 166 devises par rapport au dollar américain — dans 215 pays et 97 langues (49 sur radarprice.org et 48 de plus sur world.radarprice.org), avec des prix locaux vérifiés et une API gratuite.",
       "Les prix proviennent de flux publics de données de marché. Les pages ouvertes vérifient le prix le plus récent toutes les 30 secondes sur les marchés rapides (or, argent, énergie, cryptomonnaies) ; d'autres prix peuvent parfois être différés. Certains prix sont mis à jour depuis des pages publiques ou à la main et affichent leur date.",
       "Les estimations de détail locales ajoutent au cours mondial les taxes, façons et primes de revendeur habituelles. Ce sont des estimations, pas des devis.",
-      "Nous proposons aussi des calculateurs de valeur de l'or, de zakat, de profit et d'unités, un convertisseur de devises et des alertes de prix. Radar Price est un service indépendant d'information sur les prix : son but est d'afficher les prix mondiaux dans votre langue et votre devise, avec une recherche locale originale — ce que les négociants, associations et sources officielles de 198 pays facturent réellement, publié avec source et date. Nous publions des données, pas des prévisions comme des faits ; les erreurs confirmées signalées à support@radarprice.org sont corrigées, et la page de méthodologie explique comment chaque nombre est produit."
+      "Nous proposons aussi des calculateurs de valeur de l'or, de zakat, de profit et d'unités, un convertisseur de devises et des alertes de prix. Radar Price est un service indépendant d'information sur les prix : son but est d'afficher les prix mondiaux dans votre langue et votre devise, avec une recherche locale originale — ce que les négociants, associations et sources officielles de 201 pays facturent réellement, publié avec source et date. Nous publions des données, pas des prévisions comme des faits ; les erreurs confirmées signalées à support@radarprice.org sont corrigées, et la page de méthodologie explique comment chaque nombre est produit."
     ],
     "terms": [
       "En utilisant {site}, vous acceptez ces conditions. Le site est fourni à titre d'information générale. Dernière mise à jour : 11 décembre 2026. Les pages peuvent contenir de la publicité étiquetée et des liens partenaires (affiliés) divulgués ; un achat via un lien d'affiliation peut nous rapporter une commission sans coût supplémentaire pour vous, et la publicité ne modifie jamais les prix ni les estimations affichés.",
@@ -1449,7 +1449,7 @@
       "Les prix de référence mondiaux proviennent de flux publics de données de marché (contrats à terme sur les bourses et références au comptant). Les prix des métaux industriels sont recoupés avec plus d'une source publique avant d'être affichés, et les prix des cryptomonnaies proviennent de données publiques des plateformes d'échange. Si un flux signale une valeur située hors de la fourchette plausible pour un actif, la valeur est rejetée automatiquement et le dernier prix vérifié reste en place.",
       "L'historique des prix est conservé de façon permanente dans notre propre base de données.",
       "Un prix local est le prix de référence mondial converti au taux de change actuel et exprimé dans l'unité utilisée sur ce marché (gramme, once, tola, kilo, baril, litre et autres). L'or est converti sur la base de l'once troy exacte de 31.1034768 grammes, et les prix par carat sont le prix du métal pur pondéré par la finesse (24, 21, 18 et 14 carats). Les taux de change sont des taux de référence et peuvent parfois être différés.",
-      "Pour 198 pays, nous recherchons ce que les revendeurs locaux et les sources officielles facturent réellement — taxes, frais de fabrication et primes habituelles compris — et nous affichons ces chiffres avec leur source. Pour les autres pays, ainsi que pour les prix des lingots et des pièces lorsqu'aucun chiffre étudié n'existe, nous affichons une estimation fondée sur la médiane des pays étudiés et nous l'étiquetons comme une estimation. Une estimation n'est jamais présentée comme un prix local étudié.",
+      "Pour 201 pays, nous recherchons ce que les revendeurs locaux et les sources officielles facturent réellement — taxes, frais de fabrication et primes habituelles compris — et nous affichons ces chiffres avec leur source. Pour les autres pays, ainsi que pour les prix des lingots et des pièces lorsqu'aucun chiffre étudié n'existe, nous affichons une estimation fondée sur la médiane des pays étudiés et nous l'étiquetons comme une estimation. Une estimation n'est jamais présentée comme un prix local étudié.",
       "Pendant l'ouverture des marchés, les pages ouvertes vérifient le prix le plus récent toutes les 30 secondes sur les marchés rapides (or, argent, énergie, cryptomonnaies), et Bitcoin et Ethereum sont mis à jour toutes les 15 secondes. D'autres séries sont actualisées moins souvent et peuvent parfois être différées, et les pages sont reconstruites selon un calendrier fixe. Les marchés ferment les week-ends et les jours fériés, et certaines séries sont mensuelles par nature — dans ces cas, la dernière valeur disponible est affichée avec sa date. Si nous ne pouvons pas obtenir un prix auprès d'une source, nous l'affichons comme indisponible : nous n'inventons jamais un prix, ne le complétons pas et ne reportons pas un ancien prix en le présentant comme actuel.",
       "Nous ne publions pas de prévisions comme des faits. La seule page de prévisions du site répertorie des objectifs de prix publiés par des banques et institutions nommées, chacun avec sa source et la date à laquelle il a été vérifié. Si vous repérez une erreur, écrivez à support@radarprice.org — les erreurs confirmées sont corrigées dans les données et, comme chaque chiffre du site est généré à partir de ces données, la correction apparaît partout où le chiffre est affiché."
     ]
