@@ -20,12 +20,20 @@
 // prebuilt binary; if not, fallback is Python Pillow in the same slot.
 // Fail loud: any icon that cannot be resized fails the build — never ship
 // a silent mix of 1024px and 128px icons.
+//
+// 2026-12-23: dist/logo.png shipped the same way — 1024x1024, 83,162 B
+// live on both hosts — but nothing displays it above the Organization
+// JSON-LD logo slot (the header uses /logo.svg at 30px). 512px stays
+// far above search engines' logo minimums; resize it in the same pass,
+// same filename, +0 dist files.
 import { readdir, stat, rename, rm } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
 const DIST_ICONS = path.resolve(process.cwd(), "dist/icons3d");
+const DIST_LOGO = path.resolve(process.cwd(), "dist/logo.png");
 const SIZE = 128;
+const LOGO_SIZE = 512;
 const QUALITY = 80;
 // Real sources are 1024x1024 and <=96.7 KB. Caps sit far above that and
 // far below a decompression bomb: reject before sharp decodes anything.
@@ -114,9 +122,61 @@ async function main() {
     }
     after += (await stat(src)).size;
   }
+  // Organization JSON-LD logo: same fail-loud contract as the icons.
+  // A missing/unreadable logo.png must fail the build, not ship the
+  // 1024px original silently.
+  const logoTmp = DIST_LOGO + ".tmp.png";
+  let logoBefore, logoAfter;
+  try {
+    logoBefore = (await stat(DIST_LOGO)).size;
+  } catch {
+    fail(`cannot read ${DIST_LOGO}`);
+  }
+  if (logoBefore <= 0 || logoBefore > MAX_BYTES) {
+    fail(`logo size out of bounds: ${logoBefore} bytes`);
+  }
+  let logoMeta;
+  try {
+    logoMeta = await sharp(DIST_LOGO).metadata();
+  } catch {
+    fail("unreadable logo.png");
+  }
+  if (logoMeta.format !== "png") fail(`not png content: logo.png (${logoMeta.format})`);
+  if ((logoMeta.pages ?? 1) !== 1) fail(`animated logo.png (${logoMeta.pages} pages)`);
+  if (!Number.isFinite(logoMeta.width) || !Number.isFinite(logoMeta.height) ||
+      logoMeta.width <= 0 || logoMeta.height <= 0) {
+    fail(`unreadable dimensions for logo.png (${logoMeta.width}x${logoMeta.height})`);
+  }
+  if (logoMeta.width > MAX_DIM || logoMeta.height > MAX_DIM) {
+    fail(`logo dimensions out of bounds: ${logoMeta.width}x${logoMeta.height}`);
+  }
+  if (logoMeta.width <= LOGO_SIZE && logoMeta.height <= LOGO_SIZE) {
+    logoAfter = logoBefore;
+  } else {
+    try {
+      await sharp(DIST_LOGO)
+        .resize(LOGO_SIZE, LOGO_SIZE, { fit: "inside", withoutEnlargement: true })
+        .png({ compressionLevel: 9 })
+        .toFile(logoTmp);
+      const out = await sharp(logoTmp).metadata();
+      if (out.format !== "png" || (out.pages ?? 1) !== 1 ||
+          !Number.isFinite(out.width) || !Number.isFinite(out.height) ||
+          out.width <= 0 || out.height <= 0 ||
+          out.width > LOGO_SIZE || out.height > LOGO_SIZE) {
+        fail(`bad resize output for logo.png (${out.format} ${out.width}x${out.height})`);
+      }
+      await rename(logoTmp, DIST_LOGO); // same filename, png in -> png out
+    } catch (err) {
+      await rm(logoTmp, { force: true }).catch(() => {});
+      if (err instanceof Fail) throw err;
+      fail("resize failed for logo.png");
+    }
+    logoAfter = (await stat(DIST_LOGO)).size;
+  }
   console.log(
     `resize-icons3d: ${files.length} icons, ${(before / 1024).toFixed(0)} KiB -> ` +
-    `${(after / 1024).toFixed(0)} KiB in dist (same filenames, +0 files)`,
+    `${(after / 1024).toFixed(0)} KiB, logo.png ${(logoBefore / 1024).toFixed(0)} KiB -> ` +
+    `${(logoAfter / 1024).toFixed(0)} KiB in dist (same filenames, +0 files)`,
   );
 }
 
