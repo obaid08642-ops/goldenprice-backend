@@ -7,7 +7,15 @@
 // The ad loader is inline in the HTML, so a cached navigation IS a
 // cached old loader. Any future loader-behaviour change must bump V/NAV
 // in the same PR.
-const V = "pr-v7", NAV = "pr-nav-v7", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline.html"];
+// 2026-12-23: bumped pr-v7 -> pr-v8 and the offline shell entry is now
+// "/offline", not "/offline.html": the edge 308-redirects the .html
+// path to the extensionless one on both hosts, so cache.addAll stored
+// a REDIRECTED response under /offline.html, and Chrome refuses a
+// redirected cached response for a navigation request (redirect mode
+// is not "follow") — the offline fallback failed exactly when needed.
+// "/offline" answers 200 directly; the bump purges the redirected
+// entry and stale NAV copies.
+const V = "pr-v8", NAV = "pr-nav-v8", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => {
   // 0315: navigation preload — without it every SW-controlled navigation
@@ -86,14 +94,14 @@ self.addEventListener("fetch", (e) => {
   // copy; if it cannot be marked, fall through to the offline shell
   // rather than show unmarked stale prices.
   const stale = async (m) => {
-      if (!m) return caches.match("/offline.html");
+      if (!m) return caches.match("/offline");
       try {
         const html = await m.text();
         const banner = '<div role="alert" style="position:sticky;top:0;z-index:2147483647;background:#7a1f1f;color:#fff;padding:12px 16px;font:600 15px/1.5 system-ui,sans-serif;text-align:center">Offline — saved copy, prices may be outdated. · غير متصل — نسخة محفوظة، قد تكون الأسعار قديمة.</div>';
         const marked = html.replace(/<body[^>]*>/i, (t) => t + banner);
-        if (marked === html) return caches.match("/offline.html");
+        if (marked === html) return caches.match("/offline");
         return new Response(marked, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
-      } catch { return caches.match("/offline.html"); }
+      } catch { return caches.match("/offline"); }
   };
   if (r.mode === "navigate") e.respondWith((async () => {
     // 0315: consume the navigation-preload response when the browser
