@@ -359,19 +359,18 @@ const dataDate = isoOf(data.updated);
 // absolute as-of stamp, so it never silently contradicts the live hero.
 const bakedStampMs = (typeof data.items[a.sym]?.t === "number" && data.items[a.sym]!.t! > 0 ? data.items[a.sym]!.t : data.updated) ?? null;
 const bakedStamp = bakedStampMs ? t(lang, "updated", { t: absStamp(bakedStampMs) }) : "";
-// inLanguage (gap scan 2026-12-23, closing the remainder named in
-// check-a11y's locale pin): the exact locale Base.astro puts in
-// <html lang> — the raw language code on tail pages (their hreflang
-// cluster is language-only), regionLocale on primary country pages
-// (their self-hreflang), and bcpOf on non-primary light pages (no
-// alternates ship, so Base falls back to the BCP tag). The previous
-// `${bcpOf(lang)}-${country.code}` stacked two region subtags wherever
-// bcp already carries one (zh -> zh-CN-EG, zh-tw -> zh-TW-HK/TW/MO —
-// invalid BCP 47, Intl throws) and disagreed with <html lang> for
-// sr/no (sr-Latn-RS vs sr-RS, nb-NO vs no-NO); the FAQPage node
-// declared no language at all, unlike coins/costs. Pinned in
-// scripts/check-a11y.mjs (locale inLanguage pin) and
-// scripts/assetpage-inlanguage.test.mjs.
+// inLanguage (audit 2026-12-23): the exact locale Base.astro puts in
+// <html lang> for this component's three shapes — tail /p/<slug>/ pages
+// carry language-only alternates (hreflang = lang), primary country
+// pages region-qualified ones (regionLocale: zh-Hant-<CC> for zh-tw,
+// `${lang}-${CC}` otherwise), and non-primary country pages no
+// alternates at all, so Base falls back to bcpOf(lang). The previous
+// bcp-based form disagreed with the document on every zh/zh-tw/sr/no
+// page and stacked two region subtags for zh/zh-tw country pages
+// (zh-CN-EG, zh-TW-TW — invalid BCP 47, Intl throws), and the FAQPage
+// node declared no language at all, unlike every sibling family's.
+// Pinned in scripts/check-a11y.mjs (AssetPage inLanguage pin) and
+// scripts/inlanguage-assetpage.test.mjs.
 const pageLocale = tail ? lang : primary ? regionLocale(lang, country.code) : bcpOf(lang);
 const jsonld: unknown[] = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: absLangUrl(lang, pagePath), ...(dataDate ? { dateModified: dataDate } : {}) },
@@ -776,7 +775,8 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 ---
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
   <main class="m" id="main" tabindex="-1" data-boot={boot}>
-    <div class="geo" id="geo" data-cc={country.code}><span id="geo-text" role="status"></span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button></div>
+    {/* LCP: geo info server-rendered so largest bar paints at FCP, not after deferred modules; live.ts swaps suggestion in same reserve on mismatch. */}
+    <div class="geo show info" id="geo" data-cc={country.code}><span id="geo-text" role="status">{cn} · {country.cur}</span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button></div>
     <script is:inline>
       // Start the geo-suggestion country lookup during parse. live.ts is a
       // deferred module: when it started this fetch itself — and then waited
