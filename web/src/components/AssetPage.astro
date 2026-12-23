@@ -6,7 +6,7 @@ import PartnerCard from "./PartnerCard.astro";
 import "../i18n/load";
 import { ASSETS, CORE, GOLD, KINDS, defaultUnitFor, hasFx, perUnit, type Asset } from "../data/assets";
 import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countries";
-import { ALL_LANGS, absLangUrl, bcpOf, type Lang } from "../data/languages";
+import { ALL_LANGS, absLangUrl, bcpOf, regionLocale, type Lang } from "../data/languages";
 import { retailFor, GOLD_ESTIMATE_BASIS } from "../data/retail";
 import { costsFor } from "../data/costs";
 import { goldPremiumFor } from "../data/gold-premium";
@@ -359,14 +359,28 @@ const dataDate = isoOf(data.updated);
 // absolute as-of stamp, so it never silently contradicts the live hero.
 const bakedStampMs = (typeof data.items[a.sym]?.t === "number" && data.items[a.sym]!.t! > 0 ? data.items[a.sym]!.t : data.updated) ?? null;
 const bakedStamp = bakedStampMs ? t(lang, "updated", { t: absStamp(bakedStampMs) }) : "";
+// inLanguage (gap scan 2026-12-23, closing the remainder named in
+// check-a11y's locale pin): the exact locale Base.astro puts in
+// <html lang> — the raw language code on tail pages (their hreflang
+// cluster is language-only), regionLocale on primary country pages
+// (their self-hreflang), and bcpOf on non-primary light pages (no
+// alternates ship, so Base falls back to the BCP tag). The previous
+// `${bcpOf(lang)}-${country.code}` stacked two region subtags wherever
+// bcp already carries one (zh -> zh-CN-EG, zh-tw -> zh-TW-HK/TW/MO —
+// invalid BCP 47, Intl throws) and disagreed with <html lang> for
+// sr/no (sr-Latn-RS vs sr-RS, nb-NO vs no-NO); the FAQPage node
+// declared no language at all, unlike coins/costs. Pinned in
+// scripts/check-a11y.mjs (locale inLanguage pin) and
+// scripts/assetpage-inlanguage.test.mjs.
+const pageLocale = tail ? lang : primary ? regionLocale(lang, country.code) : bcpOf(lang);
 const jsonld: unknown[] = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: tail ? bcpOf(lang) : `${bcpOf(lang)}-${country.code}`, url: absLangUrl(lang, pagePath), ...(dataDate ? { dateModified: dataDate } : {}) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: absLangUrl(lang, pagePath), ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: cn, item: absLangUrl(lang, url(lang, country.code)) }, ...(slug ? [{ "@type": "ListItem", position: 2, name: title, item: absLangUrl(lang, pagePath) }] : [])] },
 ];
-if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
+if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: pageLocale, mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
 const it0 = view === "asset" ? data.items[a.sym] : undefined;
 const itemDate = it0?.t ? isoOf(it0.t) ?? dataDate : dataDate;
-if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "a3")}`, license: absLangUrl(lang, `/${lang}/terms/`), inLanguage: tail ? bcpOf(lang) : `${bcpOf(lang)}-${country.code}`, url: absLangUrl(lang, pagePath), creator: { "@type": "Organization", name: "Radar Price", url: absLangUrl(lang, "/"), sameAs: ["https://www.wikidata.org/wiki/Q142381375"] }, measurementTechnique: t(lang, "dataset_technique"), ...(itemDate ? { dateModified: itemDate } : {}), ...(it0.since && itemDate ? { temporalCoverage: `${it0.since}/${itemDate.slice(0, 10)}` } : {}), ...(!tail ? { spatialCoverage: { "@type": "Place", name: cn, address: { "@type": "PostalAddress", addressCountry: country.code } } } : {}), variableMeasured: [...(!tail && !isIdx ? [{ "@type": "PropertyValue", name: aName, value: local(c, a, unit), unitText: country.cur }] : []), { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" }], distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${API}/api/history/${a.sym}` } });
+if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "a3")}`, license: absLangUrl(lang, `/${lang}/terms/`), inLanguage: pageLocale, url: absLangUrl(lang, pagePath), creator: { "@type": "Organization", name: "Radar Price", url: absLangUrl(lang, "/"), sameAs: ["https://www.wikidata.org/wiki/Q142381375"] }, measurementTechnique: t(lang, "dataset_technique"), ...(itemDate ? { dateModified: itemDate } : {}), ...(it0.since && itemDate ? { temporalCoverage: `${it0.since}/${itemDate.slice(0, 10)}` } : {}), ...(!tail ? { spatialCoverage: { "@type": "Place", name: cn, address: { "@type": "PostalAddress", addressCountry: country.code } } } : {}), variableMeasured: [...(!tail && !isIdx ? [{ "@type": "PropertyValue", name: aName, value: local(c, a, unit), unitText: country.cur }] : []), { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" }], distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${API}/api/history/${a.sym}` } });
 
 const isHome = view === "home";
 // The home tools band sits between the metals sections and Energy (owner
