@@ -61,6 +61,10 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
     getBoundingClientRect() { return { top: opts.top ?? 0 }; },
   });
   const body = mk("BODY"); const main = mk("MAIN", { id: "main", cls: "m" });
+  // Initial first-party section (present before contain starts):
+  // late foreign-link content painted inside it must never relocate it.
+  const initSec = mk("SECTION", { h: 400, kids: [mk("A", { href: "https://www.tradingview.com/" })] });
+  main.appendChild(initSec);
   const slot = mk("DIV", { cls: "adslot", h: 290, top: 2000 });
   body.appendChild(main);
   let moCb = null;
@@ -104,10 +108,44 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
   added(body, tag);
   ok(tag.parentNode === body, "0-height tag iframe must be untouched");
 
+  // v8 wrapper-then-fill: empty wrapper inserted first (untouched),
+  // foreign iframe appended inside it a beat later -> whole wrapper
+  // relocates into the reserved slot before the filled layout paints.
+  delete slot.attrs["data-ad-filled"];
+  const wrapKids = [];
+  const wrap = mk("DIV", { h: 0, kids: wrapKids });
+  added(body, wrap);
+  ok(wrap.parentNode === body, "empty wrapper must be untouched at insertion");
+  wrap.offsetHeight = 250;
+  const frame = mk("IFRAME", { src: "https://ads.example/z" });
+  wrapKids.push(frame); frame.parentNode = wrap;
+  if (moCb) moCb([{ type: "childList", target: wrap, addedNodes: [frame] }]);
+  ok(wrap.parentNode === slot, "wrapper filled later must relocate into the reserved slot");
+
+  // Descendant mutation inside an initial first-party root: untouched.
+  const late = mk("DIV", { h: 200, kids: [mk("A", { href: "https://www.tradingview.com/" })] });
+  added(initSec, late);
+  ok(initSec.parentNode === main && late.parentNode === initSec,
+     "initial first-party root must never be relocated by descendant mutations");
+
   // Same-origin sized node -> untouched.
   const own = mk("DIV", { h: 120, kids: [mk("IMG", { src: "https://radarprice.org/icons3d/gold.webp" })] });
   added(main, own);
   ok(own.parentNode === main, "same-origin node must be untouched");
+}
+
+// Partner slot reserve: card fills reserved space, empty reserve
+// collapses only below the viewport.
+{
+  const partner = read("src/components/PartnerCard.astro");
+  ok(partner.includes('.partner-slot[data-partner-slot="primary"] { min-height: 140px; }'),
+     "partner primary reserve missing");
+  ok(partner.includes('.partner-slot[data-partner-slot="secondary"] { min-height: 88px; }'),
+     "partner secondary reserve missing");
+  ok(!/data-tpl-disclosure=\{tpl\.disclosure\} hidden/.test(partner),
+     "partner slot must ship reserved, not hidden");
+  ok(partner.includes("window.innerHeight + 600"),
+     "partner empty reserve must collapse only below the viewport");
 }
 
 if (fail) { console.error(`cls-geo-contain: ${fail} failure(s)`); process.exit(1); }

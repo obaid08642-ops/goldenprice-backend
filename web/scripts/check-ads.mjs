@@ -778,6 +778,20 @@ if (css.includes("@media(max-width:380px)"))
   }
   for (const marker of ["function relocate(n)", "function foreign(n)", "function ours(n)"])
     if (!ads.includes(marker)) bad(`loader lost contain v7 relocation ${marker}`);
+  // CLS 2026-12-23 desktop 0.335/0.408: contain v8 re-judges an
+  // added root on descendant mutations (wrapper-then-fill), initial
+  // roots exempt; partner slot ships reserved, collapses below fold.
+  for (const marker of ["function rootOf(n)", "function judge(n)", "initial.indexOf(r)"])
+    if (!ads.includes(marker)) bad(`loader lost contain v8 re-judge ${marker}`);
+  {
+    const partner = read("src/components/PartnerCard.astro");
+    for (const marker of ['.partner-slot[data-partner-slot="primary"] { min-height: 140px; }',
+                          '.partner-slot[data-partner-slot="secondary"] { min-height: 88px; }',
+                          "window.innerHeight + 600"])
+      if (!partner.includes(marker)) bad(`PartnerCard lost CLS reserve ${marker}`);
+    if (/data-tpl-disclosure=\{tpl\.disclosure\} hidden/.test(partner))
+      bad("PartnerCard slot ships hidden again (late card pushes content)");
+  }
   const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
   if (!geoRule.includes("position:static"))
     bad(".geo is not position:static in-flow (fixed overlay covered search/chart on device)");
