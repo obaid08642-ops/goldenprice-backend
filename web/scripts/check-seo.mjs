@@ -39,7 +39,7 @@ for (const [label, needle] of [
 ]) if (!asset.includes(needle)) fail(`AssetPage.astro missing ${label}`);
 
 const robots = readCode("src/pages/robots.txt.ts");
-for (const ua of ["Googlebot","Bingbot","Applebot","YandexBot","Baiduspider","Naverbot","Seznambot","DuckDuckBot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Applebot-Extended","Meta-ExternalAgent","Bytespider","Amazonbot","cohere-ai","Diffbot","FacebookBot","DuckAssistBot","MistralAI-Index","MistralAI-User","MistralAI-Training","YouBot","AI2Bot","GoogleOther","Meta-ExternalFetcher","BingPreview","Bravebot","OAI-AdsBot","Amzn-SearchBot","Amzn-User","Meta-WebIndexer","Google-Agent","Google-GeminiNotebook","Google-CloudVertexBot","Claude-Agent"])
+for (const ua of ["Googlebot","Bingbot","Applebot","YandexBot","Baiduspider","Naverbot","Yeti","Seznambot","DuckDuckBot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Applebot-Extended","Meta-ExternalAgent","Bytespider","Amazonbot","cohere-ai","Diffbot","FacebookBot","DuckAssistBot","MistralAI-Index","MistralAI-User","MistralAI-Training","YouBot","AI2Bot","GoogleOther","Meta-ExternalFetcher","BingPreview","Bravebot","OAI-AdsBot","Amzn-SearchBot","Amzn-User","Meta-WebIndexer","Google-Agent","Google-GeminiNotebook","Google-CloudVertexBot","Claude-Agent"])
   if (!robots.includes(`"${ua}"`)) fail(`robots.txt.ts crawler list missing ${ua}`);
 if (!robots.includes("Sitemap:")) fail("robots.txt.ts missing Sitemap line");
 // Remeasure 2026-12-18: apex live robots was the pre-audit copy (21 agents,
@@ -421,7 +421,8 @@ for (const f of ["src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"]) {
 // not name the redirecting /{lang}/ hub, (4) the root shell must carry
 // Organization/WebSite JSON-LD like every inner page.
 {
-  for (const needle of ["const crossLangs = ALL_LANGS.filter((l) => l.host !== CURRENT_HOST).slice(0, 6)",
+  for (const needle of ["const crossPool = ALL_LANGS.filter((l) => l.host !== CURRENT_HOST);",
+    "const crossLangs = [...crossPool.slice(crossStart), ...crossPool.slice(0, crossStart)].slice(0, 6)",
     "crossLangs.map((l) => <a href={l.href} hreflang={l.code}",
     'const langBase = hostOf(lang) === CURRENT_HOST ? "" : absLangUrl(lang, "");',
     "const lh = (path: string) => langBase + path;",
