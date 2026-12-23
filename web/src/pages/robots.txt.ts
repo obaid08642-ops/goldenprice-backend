@@ -27,6 +27,18 @@ const CRAWLERS = [
   "OAI-AdsBot", "Amzn-SearchBot", "Amzn-User", "Meta-WebIndexer",
   "Google-Agent", "Google-GeminiNotebook", "Google-CloudVertexBot",
   "Claude-Agent",
+  // Share-preview + remaining search pass 2026-12-23: the fetchers that
+  // build the card when a price page is shared (facebookexternalhit is
+  // Meta's documented preview token, distinct from FacebookBot above;
+  // Twitterbot/Slackbot-LinkExpanding documented by X/Slack; LinkedInBot,
+  // Discordbot, TelegramBot, WhatsApp, Pinterestbot reported in bot
+  // lists) and two documented search crawlers (Mojeek, Huawei Petal)
+  // were covered only by "*". Naming them keeps the explicit Allow —
+  // including Allow: /api/card/ for the og:image they fetch — applying
+  // to the preview fetch itself instead of relying on "*" alone.
+  "facebookexternalhit", "Twitterbot", "LinkedInBot", "Slackbot-LinkExpanding",
+  "Discordbot", "TelegramBot", "WhatsApp", "Pinterestbot",
+  "MojeekBot", "PetalBot",
 ];
 // Non-content machine paths only (audit 2026-12-17, lane 2 §7): JSON API
 // proxies, the embed renderer and the per-language boot payloads. None of
