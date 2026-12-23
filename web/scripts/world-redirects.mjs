@@ -44,6 +44,23 @@ const file = join(process.cwd(), "dist", "_redirects");
 const isWorld = process.env.BUILD_SET === "world";
 const HOSTS = { main: "https://radarprice.org", world: "https://world.radarprice.org" };
 const EN_AR_HUBS = ["widget", "compare", "status", "partners", "data-deletion"];
+// English single-segment hubs (audit 2026-12-23): English is built on
+// both hosts, and the world dynamic rules below cover /en/<cc>/ and
+// /en/<cc>/<page>/ — but a one-segment hub (/en/crypto/, /en/news/,
+// /en/methodology/, …) matched neither, so all 18 served 200 duplicates
+// of their apex canonical on world (live-verified /en/crypto/,
+// /en/methodology/, /en/p/). The list is every one-segment English hub
+// route: the all-language global boards (crypto/currencies/news/p —
+// forecast is two-segment and already caught), developers/my-gold, the
+// 7 legal pages ([legal].astro PAGES), and the en/ar-only hubs above.
+// World build only: each 301s to the apex canonical, the same fix the
+// country/asset family got. English city pages stay on world.
+const EN_HUBS = [
+  "crypto", "currencies", "news", "p",
+  "developers", "my-gold",
+  "about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology",
+  ...EN_AR_HUBS,
+];
 // Language → home country for the /<lang>/ root redirect. Mirrors
 // langHomeCountry() in src/lib/paths.ts (first country whose combined
 // language list leads with the language, else first listing it) including
@@ -136,7 +153,12 @@ const GENERATED = [
   /^\/[a-z-]+\/\* https:\/\/(world\.)?radarprice\.org\/[a-z-]+\/:splat 301$/,
   /^\/sitemap-[a-z-]+\.xml https:\/\/(world\.)?radarprice\.org\/sitemap-[a-z-]+\.xml 301$/,
   new RegExp(`^\\/[a-z-]+\\/(${EN_AR_HUBS.join("|")})\\/ \\/en\\/\\1\\/ 301$`),
-  /^\/[a-z-]+\/compare\/radar-price-vs-([a-z0-9-]+)\/ \/en\/compare\/radar-price-vs-\1\/ 301$/,
+  // The world build writes these with an absolute apex target (below);
+  // the strip must match both spellings or a world regeneration keeps
+  // every compare-subpage rule as "hand-authored", re-emits it into the
+  // dynamic set, and blows the 100-dynamic budget (audit 2026-12-23:
+  // second world run measured 395 dynamic rules and refused to write).
+  /^\/[a-z-]+\/compare\/radar-price-vs-([a-z0-9-]+)\/ (?:https:\/\/radarprice\.org)?\/en\/compare\/radar-price-vs-\1\/ 301$/,
   /^\/[a-z-]+\/? \/[a-z-]+\/[a-z]{2}\/ 301$/,
   /^\/en\/:cc\/ https:\/\/radarprice\.org\/en\/:cc\/ 301$/,
   /^\/en\/:cc\/cities\/ \/en\/:cc\/cities\/ 200$/,
@@ -144,6 +166,7 @@ const GENERATED = [
   /^\/en\/:cc\/currencies\/ https:\/\/radarprice\.org\/en\/:cc\/rates\/ 301$/,
   /^\/en\/:cc\/:page\/ https:\/\/radarprice\.org\/en\/:cc\/:page\/ 301$/,
   /^\/en\/compare\/\* https:\/\/radarprice\.org\/en\/compare\/:splat 301$/,
+  new RegExp(`^\\/en\\/(${EN_HUBS.join("|")})\\/ https:\\/\\/radarprice\\.org\\/en\\/\\1\\/ 301$`),
 ];
 const kept = readFileSync(file, "utf8").split(/\r?\n/).filter((line) => line.trim() && !GENERATED.some((re) => re.test(line.trim())));
 
@@ -158,6 +181,10 @@ const statik = [
   ...foreign.map((l) => `/sitemap-${l}.xml ${HOSTS[otherHost]}/sitemap-${l}.xml 301`),
   ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => EN_AR_HUBS.map((p) => `/${l.code}/${p}/ /en/${p}/ 301`)),
   ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => compareSlugs.map((s) => `/${l.code}/compare/radar-price-vs-${s}/ ${isWorld ? "https://radarprice.org" : ""}/en/compare/radar-price-vs-${s}/ 301`)),
+  // English one-segment hubs duplicate their apex canonical on world
+  // (see EN_HUBS); static rules are written before dynamic ones, so
+  // /en/compare/ lands here and /en/compare/<cmp>/ on the splat below.
+  ...(isWorld ? EN_HUBS.map((p) => `/en/${p}/ https://radarprice.org/en/${p}/ 301`) : []),
 ];
 const dynamic = [
   // Phase 1: English is built on both hosts (city pages + fallback), so
@@ -215,6 +242,15 @@ const compareRules = statik.filter((r) => r.includes("/compare/radar-price-vs-")
 const expectedCompare = ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").length * compareSlugs.length;
 if (compareRules.length !== expectedCompare || compareRules.some((r) => r.startsWith("/en/") || r.startsWith("/ar/"))) {
   console.error(`world-redirects: compare subpage rules ${compareRules.length}, expected ${expectedCompare} with no en/ar rule — refusing to write.`);
+  process.exit(1);
+}
+// The English-hub family must be exactly EN_HUBS on the world build and
+// absent on main (where those pages are the canonical copies) — a silent
+// shortfall ships a 200 duplicate, an extra rule shadows a real page.
+const enHubRules = statik.filter((r) => /^\/en\/[a-z-]+\/ https:\/\/radarprice\.org\/en\/[a-z-]+\/ 301$/.test(r));
+const expectedEnHubs = isWorld ? EN_HUBS.length : 0;
+if (enHubRules.length !== expectedEnHubs) {
+  console.error(`world-redirects: English hub rules ${enHubRules.length}, expected ${expectedEnHubs} on the ${isWorld ? "world" : "main"} build — refusing to write.`);
   process.exit(1);
 }
 writeFileSync(file, [...statik, ...dynamic].join("\n") + "\n");
