@@ -80,7 +80,12 @@ const diffMaps = (fresh, live) => {
   const added = [], changed = [], removed = [];
   for (const [loc, lm] of fresh) {
     if (!live.has(loc)) added.push(loc);
-    else if (live.get(loc) !== lm) changed.push(loc);
+    // Visibility fix 2026-12-23: a transition TO an empty lastmod is the
+    // honesty policy dropping an unproven stamp, not a content change —
+    // counting it would bulk-submit ~90% of the sitemap on that deploy,
+    // the abuse pattern this diff exists to avoid. Only a proven new
+    // date (both sides dated, different) counts as changed.
+    else if (lm && live.get(loc) && live.get(loc) !== lm) changed.push(loc);
   }
   for (const loc of live.keys()) if (!fresh.has(loc)) removed.push(loc);
   return { added, changed, removed };
@@ -102,6 +107,8 @@ function selfTest() {
     ["duplicate counted", stats.dupes === 1],
     ["cross-host skipped", skipped === 1 && own.size === 1],
     ["diff added/removed", d.added.length === 1 && d.removed.length === 1 && d.changed.length === 0],
+    ["diff empty-lastmod not changed", diffMaps(new Map([[`${ORIGIN}/x/`, ""]]), new Map([[`${ORIGIN}/x/`, "2026-12-01"]])).changed.length === 0],
+    ["diff dated change counts", diffMaps(new Map([[`${ORIGIN}/x/`, "2026-12-23"]]), new Map([[`${ORIGIN}/x/`, "2026-12-01"]])).changed.length === 1],
     ["key content exact", keyFileOk(` ${KEY}\n`) && !keyFileOk("wrong")],
   ];
   const bad = checks.filter(([, ok]) => !ok).map(([name]) => name);

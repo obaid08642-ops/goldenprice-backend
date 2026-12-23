@@ -287,7 +287,14 @@ for (const needle of ["const costsDay = (cc: string)", 's === "costs" ? costsDay
   if (!smap.includes(needle)) fail(`sitemap lastmod honesty pin missing: ${needle}`);
 if (/sitemapLastmodDay\(data\.items\[a\.sym\]\?\.t\)\)\s*\|\|\s*dataDay/.test(smap)) fail("sitemap assetDay snapshot fallback returned (§7.2)");
 const root = readCode("src/pages/index.astro");
-if (!root.includes('rel="canonical" href={absLangUrl("en", "/en/us/")}')) fail("root canonical must point directly at apex /en/us/ (no chain)");
+// Brand root (visibility fix 2026-12-23): apex root self-canonical, world
+// root canonicalises to the apex root — never back to /en/us/ (that gave
+// the domain's strongest URL to a country page and left brand searches
+// pageless), and no noscript meta-refresh (loops against self-canonical).
+if (!root.includes('rel="canonical" href={absLangUrl("en", "/")}')) fail("root canonical must be the apex brand root /");
+if (root.includes('rel="canonical" href={absLangUrl("en", "/en/us/")}')) fail("root canonical regressed to /en/us/");
+if (/http-equiv="refresh"/.test(root)) fail("root noscript meta-refresh returned (brand root must serve its content)");
+if (!root.includes("ORG_SAME_AS")) fail("root Organization sameAs missing (ORG_SAME_AS)");
 for (const f of ["src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"])
   if (!readCode(f).includes("Languages on this host")) fail(`${f} world-language lead missing`);
 {

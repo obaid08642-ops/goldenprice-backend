@@ -71,7 +71,7 @@ if (page) {
   let data: Data | null = null;
   let updatedAt = 0;
   const $ = (id: string) => document.getElementById(id);
-  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, fuel: boot.fuel ?? null, gp: boot.gp ?? null, heroHref: boot.heroHref, basis: boot.basis ?? null, gasTier: boot.gasTier ?? [] });
+  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, fuel: boot.fuel ?? null, gp: boot.gp ?? null, heroHref: boot.heroHref, h1: boot.h1, basis: boot.basis ?? null, gasTier: boot.gasTier ?? [] });
   const num = (id: string) => { const v = parseFloat(($(id) as HTMLInputElement)?.value || "0"); return Number.isFinite(v) && v > 0 ? v : 0; }; // 0300: every num() input is min="0" in markup, but typed -10 / 1e999 bypassed it (negative zakat/melt, Infinity results); making-calc already pos()-clamps
   // 0255: search matching folds diacritics like the header country
   // dropdown (Base.astro norm) — "dolar" must find "dólar" and unvowelled
