@@ -653,9 +653,16 @@ for (const file of walk(DIST)) {
 // coins/costs/p-index are built on both hosts, so a dist missing any of
 // them fails (no vacuous pass); cities/city exist only on the world
 // build, detected by a built /ka/ page (ka is world-only), and are
-// required exactly then. AssetPage families (country asset pages, tail
-// /p/<slug>/) still declare bcp-based inLanguage — that component is the
-// keyword lane's file, named remaining, not pinned here.
+// required exactly then. AssetPage families (country home, country
+// asset/rates/calculators/compare pages, tail /p/<slug>/) were the
+// named remainder: they declared `${bcpOf(lang)}-${CC}` (zh-CN-EG /
+// zh-TW-HK — invalid BCP 47) and an FAQPage with no language. Closed
+// 2026-12-23: AssetPage now declares pageLocale, the exact <html lang>
+// Base emits (raw code on tail, regionLocale on primary country
+// pages, bcpOf on non-primary light pages), so those families pin
+// inLanguage = <html lang> directly (locale: null below) with
+// Dataset/FAQPage counts left variable (datasets/faqs: null — a
+// Dataset rides only priced asset views, an FAQ only views with one).
 {
   // regionLocale mirror (src/data/languages.ts): zh-tw + country stacks
   // two region subtags (zh-tw-HK — invalid BCP 47); the valid tag is
@@ -672,6 +679,16 @@ for (const file of walk(DIST)) {
       locale: (lang, cc) => (lang === "en" ? "en" : regionLocale(lang, cc)) },
     { name: "p-index", re: /^\/([a-z-]+)\/p\/$/, datasets: 0, faqs: 0,
       locale: (lang) => lang },
+    // AssetPage families (2026-12-23): locale/datasets/faqs null = pin
+    // inLanguage to the page's own <html lang>, counts variable. The
+    // asset pattern runs after coins/costs/cities above, so those
+    // families keep their exact-count pins.
+    { name: "country-home", re: /^\/([a-z-]+)\/([a-z]{2})\/$/, datasets: null, faqs: null,
+      locale: null },
+    { name: "country-asset", re: /^\/([a-z-]+)\/([a-z]{2})\/[a-z0-9-]+\/$/, datasets: null, faqs: null,
+      locale: null },
+    { name: "tail", re: /^\/([a-z-]+)\/p\/[^/]+\/$/, datasets: null, faqs: null,
+      locale: null },
   ];
   const counts = Object.fromEntries(families.map((f) => [f.name, 0]));
   let worldBuild = false;
@@ -681,11 +698,15 @@ for (const file of walk(DIST)) {
     const fam = families.find((f) => f.re.test(page));
     if (!fam) continue;
     const [, lang, cc] = page.match(fam.re);
-    const want = fam.locale(lang, cc);
     counts[fam.name]++;
     const html = fs.readFileSync(file, "utf8");
     const htmlLang = html.match(/<html\b[^>]*\blang=["']([^"']*)["']/i)?.[1] ?? null;
-    if (htmlLang !== want)
+    // locale: null families (AssetPage) pin inLanguage to <html lang>
+    // itself; the rest derive the expected locale from the URL.
+    const want = fam.locale ? fam.locale(lang, cc) : htmlLang;
+    if (!want)
+      fail(`${fam.name} page has no <html lang> to pin inLanguage against`, page);
+    else if (htmlLang !== want)
       fail(`${fam.name} page <html lang> "${htmlLang}" is not the family locale "${want}"`, page);
     const canonM = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']*)["']/i)
       || html.match(/<link\b[^>]*\bhref=["']([^"']*)["'][^>]*\brel=["']canonical["']/i);
@@ -706,9 +727,9 @@ for (const file of walk(DIST)) {
     const faqs = nodes.filter((n) => n["@type"] === "FAQPage");
     if (webPages.length !== 1)
       fail(`${fam.name} page has ${webPages.length} WebPage JSON-LD nodes, expected exactly 1`, page);
-    if (datasets.length !== fam.datasets)
+    if (fam.datasets !== null && datasets.length !== fam.datasets)
       fail(`${fam.name} page has ${datasets.length} Dataset JSON-LD nodes, expected exactly ${fam.datasets}`, page);
-    if (faqs.length !== fam.faqs)
+    if (fam.faqs !== null && faqs.length !== fam.faqs)
       fail(`${fam.name} page has ${faqs.length} FAQPage JSON-LD nodes, expected exactly ${fam.faqs}`, page);
     for (const n of [...webPages, ...datasets, ...faqs]) {
       if (n.inLanguage !== want)
