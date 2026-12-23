@@ -558,6 +558,25 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     // stylesheet. Failure mode is the fallback font stack only.
     const rpFonts = document.querySelector<HTMLLinkElement>("link[data-rp-fonts]");
     if (rpFonts) rpFonts.rel = "stylesheet";
+    // LCP 2026-12-23 (world ka/ge/gold mobile 5.6s, apex en/us 4.2s): the
+    // geo bar is the largest painted element on long-sentence languages,
+    // but it shipped visibility:hidden and only live.ts filled it — after
+    // the ~102 KB AssetPage module downloaded/executed AND the trace
+    // fetch settled, so its first paint landed seconds in and became
+    // LCP. This hub module (~10 KB, deferred, executes before the
+    // AssetPage module) now paints the same country/currency info line
+    // geoInfo() would, from the country JSON already on the page, with
+    // no extra request. live.ts is unchanged: stored/match/error paths
+    // re-assert the identical info line, and a mismatch still swaps in
+    // the suggestion (same exact-height reserve, no CLS either way).
+    try {
+      const geoEl = document.getElementById("geo"), geoTx = document.getElementById("geo-text");
+      if (geoEl && geoTx && !geoTx.textContent) {
+        const rows = JSON.parse(document.querySelector('script[data-dd-json="country"]')?.textContent || "[]");
+        const row = Array.isArray(rows) ? rows.find((r: unknown) => Array.isArray(r) && r[0] === geoEl.getAttribute("data-cc")) : null;
+        if (row) { geoTx.textContent = `${row[2] || row[1]} · ${row[3]}`; geoEl.classList.add("show", "info"); }
+      }
+    } catch { /* malformed JSON: live.ts geoInfo() still fills the reserve */ }
     // theme toggle, language/country switch (any page keeps its place), remembered choice
     const root = document.documentElement;
     const themeBtn = document.getElementById("theme-btn");
