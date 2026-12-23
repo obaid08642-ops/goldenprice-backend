@@ -97,7 +97,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
             <iframe src={`${api}/embed/${a.sym}`} width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title={`${label(a)} — ${w.title}`}></iframe>
             <div class="wg-row">
               <span>{label(a)}</span>
-              <button class="btn wg-use" type="button" data-sym={a.sym}>{w.useLabel}</button>
+              <button class="btn wg-use" type="button" data-sym={a.sym} aria-label={`${w.useLabel}: ${label(a)}`}>{w.useLabel}</button>
             </div>
           </div>
         ))}

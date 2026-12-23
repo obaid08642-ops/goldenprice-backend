@@ -127,7 +127,7 @@ if (bootEl) {
         return `<div class="card mg-row" data-id="${esc(h.id)}">
   <div class="mg-row-main"><strong>${esc(boot.metalNames[h.sym] || h.sym)}</strong> <span class="k">${esc(spec)}</span>${sub ? `<div class="k">${sub}</div>` : ""}</div>
   <div class="mg-row-val"><strong>${money(r.value)}</strong><div class="k">${r.cost == null ? ui("mg_cost_unknown") : `${ui("mg_total_cost")}: ${money(r.cost)}`}</div>${r.gain != null ? `<div class="${r.gain >= 0 ? "up" : "dn"}">${money(r.gain)} (${pct(lang, r.gainPct)})</div>` : ""}</div>
-  <div class="mg-row-act"><button type="button" class="btn mg-edit" data-id="${esc(h.id)}">${ui("mg_edit")}</button><button type="button" class="btn mg-del" data-id="${esc(h.id)}">${ui("mg_delete")}</button></div>
+  <div class="mg-row-act"><button type="button" class="btn mg-edit" data-id="${esc(h.id)}" aria-label="${esc(ui("mg_edit"))}: ${esc(boot.metalNames[h.sym] || h.sym)} ${esc(spec)}">${ui("mg_edit")}</button><button type="button" class="btn mg-del" data-id="${esc(h.id)}" aria-label="${esc(ui("mg_delete"))}: ${esc(boot.metalNames[h.sym] || h.sym)} ${esc(spec)}">${ui("mg_delete")}</button></div>
 </div>`;
       }).join("");
       // 0315: unchanged holdings HTML is not re-parsed on the 60 s poll
@@ -253,7 +253,7 @@ if (bootEl) {
     const b = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
     if (!b) return;
     const id = b.dataset.id!;
-    if (b.classList.contains("mg-del")) { holdings = holdings.filter((h) => h.id !== id); if (editingId === id) resetForm(); save(); render(); }
+    if (b.classList.contains("mg-del")) { const idx = holdings.findIndex((h) => h.id === id); holdings = holdings.filter((h) => h.id !== id); if (editingId === id) resetForm(); save(); render(); const next = document.querySelectorAll<HTMLButtonElement>("#mg-list .mg-del")[Math.min(Math.max(idx, 0), holdings.length - 1)]; (next || $("mg-holdings-title"))?.focus(); }
     if (b.classList.contains("mg-edit")) { const h = holdings.find((x) => x.id === id); if (h) { editingId = id; fillForm(h); const add = $("mg-add-title"); if (add) { add.textContent = ui("mg_edit"); add.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); add.focus({ preventScroll: true }); } } } // 0134: reduced-motion + focus follows the edit form (0710: braces before the comment — inside it they never closed and the staged file did not parse)
   });
   $("mg-cur")?.addEventListener("change", () => {
