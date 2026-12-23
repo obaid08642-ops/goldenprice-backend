@@ -115,18 +115,36 @@ const isIdx = a.kind === "index";
 const isFx = a.kind === "forex";
 const partnerPageType = (a.sym === "GOLD" || a.sym === "SILVER") ? "gold" : a.kind === "crypto" ? "crypto" : isFx ? "fx" : (a.kind === "stock" || isIdx) ? "stock" : "tradable";
 let title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" || view === "home" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
-// Search-intent title (visibility fix 2026-12-23): gold searchers type the
-// karat and the currency NAME ("سعر الذهب عيار 21 … بالريال"), neither of
-// which the old title carried (bare SAR code, no karat). Both additions are
-// dictionary/CLDR-sourced, never invented: currencyName() is the Intl/CLDR
-// name in this language, kwOf karat is the dictionary word. Gold only —
-// karat is meaningless for other assets; other assets keep their title.
-if (view === "asset" && !tail && a.slug === "gold") {
+// Search-intent title (visibility fix 2026-12-23, deepened 2026-12-24):
+// searchers type the currency NAME, not the bare code — harvested phrases
+// in this repo prove it beyond gold: bitcoin "سعر البيتكوين بالدولار /
+// بالريال / بالمصري", brent "سعر خام برنت اليوم بالدولار", silver "سعر
+// الفضة اليوم 925 / 999" (keywords/ar-eg.json, ar-sa.json). Every addition
+// is dictionary/CLDR-sourced, never invented: currencyName() is the
+// Intl/CLDR name in this language, kwOf karat / t purity are dictionary
+// words present in all 97 dicts. Index pages keep points (no currency).
+if (view === "asset" && !tail && !isIdx) {
   const curName = currencyName(lang, country.cur);
   if (curName && curName !== country.cur && title.includes(country.cur))
     title = title.replace(country.cur, `${curName} (${country.cur})`);
-  const karat21 = `${kwOf(lang, "karat")} 21`;
-  if (!title.includes("21")) title += ` | ${karat21}`;
+  if (a.slug === "gold") {
+    const karat21 = `${kwOf(lang, "karat")} 21`;
+    if (!title.includes("21")) title += ` | ${karat21}`;
+  }
+  if (a.slug === "silver" && !title.includes("925"))
+    title += ` | ${t(lang, "purity")} 925/999`;
+}
+// Forex pair pages are tail (one per language) and their title carried
+// only the codes ("سعر USD/EGP اليوم"); harvested phrases name the
+// currencies ("سعر الدولار", "مقابل الجنيه المصري", "الاسترليني مقابل
+// الدولار"). Append both CLDR names; codes stay in the pair label itself.
+if (view === "asset" && tail && isFx) {
+  const pair = a.slug.match(/^([a-z]{3})-([a-z]{3})$/);
+  if (pair) {
+    const names = [pair[1], pair[2]].map((c) => currencyName(lang, c.toUpperCase()));
+    if (names.every((n, i) => n && n !== pair[i + 1].toUpperCase() && !title.includes(n)))
+      title += ` | ${names[0]} / ${names[1]}`;
+  }
 }
 // Full-review pages close-out 2026-12-22: precious meta was a1_fast+desc
 // (>350 chars); Base caps meta at 160 and cut the delayed/indicative
@@ -391,7 +409,7 @@ const bakedStamp = bakedStampMs ? t(lang, "updated", { t: absStamp(bakedStampMs)
 // scripts/inlanguage-assetpage.test.mjs.
 const pageLocale = tail ? lang : primary ? regionLocale(lang, country.code) : bcpOf(lang);
 const jsonld: unknown[] = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: absLangUrl(lang, pagePath), ...(dataDate ? { dateModified: dataDate } : {}) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: absLangUrl(lang, pagePath), publisher: { "@type": "Organization", name: "Radar Price", url: absLangUrl(lang, "/"), sameAs: [...ORG_SAME_AS] }, ...(view === "asset" ? { significantLink: absLangUrl(lang, `/${lang}/methodology/`) } : {}), ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: cn, item: absLangUrl(lang, url(lang, country.code)) }, ...(slug ? [{ "@type": "ListItem", position: 2, name: title, item: absLangUrl(lang, pagePath) }] : [])] },
 ];
 if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: pageLocale, mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
@@ -466,7 +484,7 @@ const kw = keywordsFor(lang, country.code);
 // own verified components by scripts/expand-keywords-v3.mjs), and assets
 // covered only by layer B are appended after the harvested ones. Where
 // layer A is complete the output is exactly what it was before layer B.
-const relFill: { text: string; href: string }[] = [];
+const relFill: { text: string; href: string; slug: string }[] = [];
 if (view === "asset" && kw) {
   const seen = new Set<string>();
   for (const [k, phrases] of Object.entries(kw)) {
@@ -474,14 +492,14 @@ if (view === "asset" && kw) {
     const ax = ASSETS.find((x) => x.slug === k);
     const ph = phrases?.length ? phrases : kw[`${k}__structured`];
     const href = ax && hasPrice(data, ax) ? assetHref(lang, country, ax, pricedCoreSlugs) : null;
-    if (ax && ph?.[0] && href && !seen.has(k) && !isDenied(lang, ph[0])) { relFill.push({ text: ph[0], href }); seen.add(k); }
+    if (ax && ph?.[0] && href && !seen.has(k) && !isDenied(lang, ph[0])) { relFill.push({ text: ph[0], href, slug: k }); seen.add(k); }
   }
   for (const ax of ASSETS) {
     if (relFill.length >= 12) break;
     if (ax.slug === a.slug || seen.has(ax.slug)) continue;
     const ph = kw[`${ax.slug}__structured`];
     const href = hasPrice(data, ax) ? assetHref(lang, country, ax, pricedCoreSlugs) : null;
-    if (ph?.[0] && href && !isDenied(lang, ph[0])) { relFill.push({ text: ph[0], href }); seen.add(ax.slug); }
+    if (ph?.[0] && href && !isDenied(lang, ph[0])) { relFill.push({ text: ph[0], href, slug: ax.slug }); seen.add(ax.slug); }
   }
   // Layer C fill (Keyword Layer v2): assets with neither harvested nor
   // structured phrases get a composed F1 phrase, so the row reaches 12 and
@@ -492,7 +510,7 @@ if (view === "asset" && kw) {
     if (ax.slug === a.slug || seen.has(ax.slug) || !hasPrice(data, ax)) continue;
     const href = assetHref(lang, country, ax, pricedCoreSlugs);
     const ph = href ? composePhrases(lang, country, ax, { limit: 1, exclude: seenText })[0] : undefined;
-    if (ph && href) { relFill.push({ text: ph, href }); seen.add(ax.slug); seenText.add(ph.toLowerCase()); }
+    if (ph && href) { relFill.push({ text: ph, href, slug: ax.slug }); seen.add(ax.slug); seenText.add(ph.toLowerCase()); }
   }
 }
 if (view === "asset" && !kw) {
@@ -504,7 +522,7 @@ if (view === "asset" && !kw) {
     if (ax.slug === a.slug || !hasPrice(data, ax)) continue;
     const href = assetHref(lang, country, ax, pricedCoreSlugs);
     const ph = href ? composePhrases(lang, country, ax, { limit: 1, exclude: seenText })[0] : undefined;
-    if (ph && href) { relFill.push({ text: ph, href }); seenText.add(ph.toLowerCase()); }
+    if (ph && href) { relFill.push({ text: ph, href, slug: ax.slug }); seenText.add(ph.toLowerCase()); }
   }
 }
 // Home _general (Layer C): the harvested _general arrays are ~empty, so the
@@ -512,8 +530,12 @@ if (view === "asset" && !kw) {
 const generalC: { text: string; href: string }[] = view === "home"
   ? composeGeneral(lang, country, ASSETS.filter((x) => hasPrice(data, x))).flatMap((g) => { const ax = ASSETS.find((x) => x.slug === g.slug)!; const href = assetHref(lang, country, ax, pricedCoreSlugs); return href ? [{ text: g.text, href }] : []; })
   : [];
+// Same-kind first (2026-12-24): the fill order was catalog order, so a
+// bitcoin page led with gold/silver chips and its crypto sisters fell
+// past the 12 cap. Stable sort keeps harvested order inside each group.
+const kindOfSlug = new Map(ASSETS.map((x) => [x.slug, x.kind]));
 const related: { text: string; href: string }[] = (view === "asset"
-  ? relFill.slice(0, 12)
+  ? [...relFill].sort((x, y) => Number(kindOfSlug.get(y.slug) === a.kind) - Number(kindOfSlug.get(x.slug) === a.kind)).slice(0, 12)
   : kw?._general?.length ? kw._general.slice(0, 10).map((text) => ({ text, href: url(lang, country.code) })) : generalC)
   .filter((r) => r.text?.trim() && r.href);
 const kwSearch = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? [])].find((s) => !isDenied(lang, s)) : undefined;
@@ -1245,6 +1267,15 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     {sisters.length > 0 && (
       <section class="card" id="sisters"><h2>{aName} · {t(lang, "search_country")}</h2>
         <div class="chipsrow">{sisters.map((s) => <a class="chip2" href={s.href}>{s.text}</a>)}</div></section>
+    )}
+
+    {view === "asset" && (
+      <section class="card" id="tools-links"><h2>{t(lang, "nav_calc")}</h2>
+        <div class="chipsrow">
+          {pageExists(lang, country, "calculators", pricedCoreSlugs) && <a class="chip2" href={`/${lang}/${country.code.toLowerCase()}/calculators/`}>{t(lang, "calc_page_title", { country: cn })}</a>}
+          {pageExists(lang, country, "rates", pricedCoreSlugs) && <a class="chip2" href={url(lang, country.code, "rates") + "#converter"}>{t(lang, "conv_title")}</a>}
+          <a class="chip2" href={`/${lang}/methodology/`}>{t(lang, "methodology")}</a>
+        </div></section>
     )}
 
     {view === "asset" && <PartnerCard pageType={partnerPageType} lang={lang} slot="secondary" />}

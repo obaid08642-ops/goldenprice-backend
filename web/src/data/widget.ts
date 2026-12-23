@@ -48,6 +48,13 @@ export interface WidgetText {
   badgeMethodImg: string;
   linkLabel: string;
   linkLine: string;
+  // Optional crawlable attribution line appended to the copied snippet
+  // (links-assets 2026-12-24): a plain text link under the widget,
+  // on by default, removable via the builder checkbox — the widget
+  // works identically without it. Distinct from the in-card
+  // "Powered by" line, which is part of the free card itself.
+  attrLabel: string;
+  attrNote: string;
 }
 
 // Live-preview grid, in display order: the assets a site owner most often
@@ -114,7 +121,7 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     noteH: "Good to know",
     notes: [
       "The card is a fixed size (300 × 118) with a dark design and prices in US dollars; precious metals also show the price per gram.",
-      "Every widget carries a small “Powered by Radar Price” link — that link is part of the free widget and cannot be removed.",
+      "The card itself shows a small “Powered by Radar Price” line — that is part of the free widget. The separate text link the builder adds under the widget is optional: untick it and the code is generated without it, and the widget works exactly the same.",
       "The picker covers the main assets. Any other symbol on Radar Price works too — for example SHIB or XLM: just replace the symbol in the embed code.",
       "You can place several widgets on one page: with the script method, add one block per symbol and include the script only once.",
       "The price on the card refreshes automatically; your page does not need to reload.",
@@ -142,6 +149,8 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     badgeMethodImg: "Image (linked)",
     linkLabel: "Free price widget",
     linkLine: "put a live price card on your own site.",
+    attrLabel: "Include a source link under the widget (optional)",
+    attrNote: "A small text link to this asset\u2019s page on Radar Price, so your readers can check the full price, unit and update time. Optional \u2014 untick it and the generated code carries no link.",
   },
   ar: {
     title: "ودجت الأسعار المجاني",
@@ -163,7 +172,7 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     noteH: "معلومات مفيدة",
     notes: [
       "البطاقة بحجم ثابت (300 × 118) وبتصميم داكن والأسعار بالدولار الأمريكي؛ والمعادن الثمينة تعرض أيضاً السعر لكل جرام.",
-      "كل ودجت يحمل رابطاً صغيراً «Powered by Radar Price» — هذا الرابط جزء من الودجت المجاني ولا يمكن إزالته.",
+      "البطاقة نفسها تعرض سطراً صغيراً «Powered by Radar Price» — وهو جزء من الودجت المجاني. أما رابط النص المنفصل الذي يضيفه المنشئ تحت الودجت فهو اختياري: ألغِ تحديده وسيُولَّد الكود بدونه، ويعمل الودجت بالطريقة نفسها تماماً.",
       "القائمة تغطي الأصول الرئيسية. وأي رمز آخر موجود في رادار الأسعار يعمل أيضاً — مثل SHIB أو XLM: بدّل الرمز في كود التضمين فقط.",
       "يمكنك وضع عدة ودجتات في صفحة واحدة: بطريقة السكربت، أضف كتلة لكل رمز وأدرج السكربت مرة واحدة فقط.",
       "السعر على البطاقة يتجدد تلقائياً؛ صفحة موقعك لا تحتاج إلى إعادة تحميل.",
@@ -191,5 +200,7 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     badgeMethodImg: "صورة (مرتبطة)",
     linkLabel: "ودجت الأسعار المجاني",
     linkLine: "ضع بطاقة سعر حية في موقعك.",
+    attrLabel: "إضافة رابط مصدر تحت الودجت (اختياري)",
+    attrNote: "رابط نصي صغير إلى صفحة هذا الأصل في رادار الأسعار، ليتحقق قرّاؤك من السعر الكامل والوحدة ووقت التحديث. اختياري — ألغِ تحديده وسيُولَّد الكود بلا أي رابط.",
   },
 };

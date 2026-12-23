@@ -185,6 +185,8 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
       <section class="card prose">
         <p><a href={`/${lang}/widget/`}>{WIDGET[lang].linkLabel}</a> — {WIDGET[lang].linkLine}</p>
         <p><a href={`/${lang}/status/`}>{STATUS[lang].linkLabel}</a> — {STATUS[lang].linkLine}</p>
+        <p><a href={`/${lang}/about/#press`}>{lang === "ar" ? "للصحفيين والباحثين: كيف تستشهد برقم" : "For journalists and researchers: how to cite a figure"}</a> · <a href="/openapi.json">OpenAPI</a> · <a href="/llms.txt">llms.txt</a></p>
+        <p class="k small">{lang === "ar" ? "حدود صريحة: هذه ليست رخصة بيانات مفتوحة. الأسعار تقريبية وقد تتأخر، ولا تمنح أي خطة بذاتها حقوق استخدام تجاري أو إعادة توزيع، ومفاتيح الخطة المجانية تُعتمد يدويًا ونطلب من مستخدميها نسبة المصدر إلى رادار الأسعار مع رابط." : "Honest limits: this is not an open-data licence. Prices are indicative and may be delayed, no plan by itself grants commercial-use or redistribution rights, and free keys are approved manually — we ask free-tier users to credit Radar Price with a link."}</p>
       </section>
     )}
 

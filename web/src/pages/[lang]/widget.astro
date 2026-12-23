@@ -84,7 +84,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
 
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/widget/`} alternates={alternates} title={`${w.title} – ${SITE_NAME}`} description={w.intro} jsonld={jsonld}>
-  <main class="m" id="main" tabindex="-1" data-api={api} data-names={JSON.stringify(names)} data-config-api={API} data-badge-slugs={JSON.stringify(badgeSlugs)} data-lang={lang} data-widget-title={w.title} data-badge-title={w.badgeH}>
+  <main class="m" id="main" tabindex="-1" data-api={api} data-names={JSON.stringify(names)} data-config-api={API} data-badge-slugs={JSON.stringify(badgeSlugs)} data-lang={lang} data-home-cc={country.code.toLowerCase()} data-widget-title={w.title} data-badge-title={w.badgeH}>
     <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{w.title}</h1>
@@ -123,6 +123,8 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
             </select>
           </label>
         </div>
+        <label class="chk"><input type="checkbox" id="wg-attr" checked /> {w.attrLabel}</label>
+        <p class="k small">{w.attrNote}</p>
         <p>{w.demoNote}</p>
         <p><iframe id="wg-demo" src={`${api}/embed/GOLD`} width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title={`${names.GOLD} — ${w.title}`}></iframe></p>
         <label>{w.codeLabel}<textarea id="wg-code" rows="4" readonly dir="ltr"></textarea></label>
@@ -195,6 +197,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
           <li>{n}</li>
         ))}
       </ul>
+      <p><a href={`/${lang}/developers/`}>{widAr ? "واجهة برمجية (API) مجانية للمطورين" : "Free developer API"}</a> · <a href={`/${lang}/about/#press`}>{widAr ? "للصحفيين: كيف تستشهد برقم من رادار الأسعار" : "For journalists: how to cite a Radar Price figure"}</a> · <a href="/openapi.json">OpenAPI</a></p>
     </section>
     <AdSlot name="feed" lang={lang} />
     </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
@@ -229,14 +232,33 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
       });
     };
     const sym = document.getElementById("wg-sym") as HTMLSelectElement;
+    const attr = document.getElementById("wg-attr") as HTMLInputElement;
+    const slugs = JSON.parse(page.dataset.badgeSlugs || "{}");
     const method = document.getElementById("wg-method") as HTMLSelectElement;
     const code = document.getElementById("wg-code") as HTMLTextAreaElement;
     const demo = document.getElementById("wg-demo") as HTMLIFrameElement;
     const build = () => {
       const s = sym.value;
-      code.value = method.value === "script"
+      const embed = method.value === "script"
         ? `<div data-gp-widget="${s}"></div>\n<script async src="${api}/widget.js"><\/script>`
         : `<iframe src="${api}/embed/${s}" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="${(names[s] || s).replace(/"/g, "&quot;")} — Radar Price"></iframe>`;
+      // Optional attribution (links-assets 2026-12-24): a plain,
+      // crawlable text link under the widget to the asset's own page
+      // (tail assets live under /p/, the rest under the home country),
+      // so readers can verify unit/currency/update time. Default on,
+      // one untick removes it; no hidden-link trickery either way —
+      // it is a normal source citation the site owner chooses to keep.
+      if (attr.checked) {
+        const meta = slugs[s] || { slug: s.toLowerCase(), tail: false };
+        const lang = page.dataset.lang || "en";
+        const href = meta.tail
+          ? `${api}/${lang}/p/${meta.slug}/`
+          : `${api}/${lang}/${page.dataset.homeCc || "us"}/${meta.slug}/`;
+        const label = lang === "ar" ? `سعر ${names[s] || s} — رادار الأسعار` : `${names[s] || s} price — Radar Price`;
+        code.value = `${embed}\n<p style="font:12px system-ui,sans-serif;margin:4px 0"><a href="${href}">${label.replace(/</g, "&lt;")}</a></p>`;
+      } else {
+        code.value = embed;
+      }
       // 0134: build() runs on load with the demo already pointing at GOLD;
       // re-setting src to the same URL reloads the iframe for nothing.
       const demoUrl = `${api}/embed/${s}`;
@@ -248,6 +270,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
     };
     sym.addEventListener("change", build);
     method.addEventListener("change", build);
+    attr.addEventListener("change", build);
     build();
     document.querySelectorAll(".wg-use").forEach((b) => b.addEventListener("click", () => {
       sym.value = (b as HTMLButtonElement).dataset.sym!;
@@ -265,7 +288,6 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
       .then((r) => (r.ok ? r.json() : null))
       .then((cfg) => {
         if (!cfg || !cfg.enabled) return;
-        const slugs = JSON.parse(page.dataset.badgeSlugs || "{}");
         const variant = document.getElementById("wg-b-variant") as HTMLSelectElement;
         const bSym = document.getElementById("wg-b-sym") as HTMLSelectElement;
         const symWrap = document.getElementById("wg-b-sym-wrap")!;
