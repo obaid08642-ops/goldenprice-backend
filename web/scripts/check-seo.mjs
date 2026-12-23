@@ -189,6 +189,14 @@ if (/body \.(rg|seg|tk|ft|nav|mnl)[^{]*\{[^}]*min-(height|width):44px/.test(base
   fail("Base.astro body-prefixed 44px touch rule returned (beats global 48px floor)");
 for (const sel of [".pwa .pw-ics{flex:none", ".pwa .pw-ic{flex:none;width:48px;height:48px", ".pwa .btn{flex:none"])
   if (!globalCss.includes(sel)) fail(`global.css lost app-bar no-cover rule ${sel}`);
+// Live check 2026-12-23: app-strip QR caption must use the translated
+// app_dl_qr string (it was the bare domain while the popup caption was
+// translated), and ticker items need inner gap so name/price/unit do
+// not render glued together.
+if ((baseAstro.match(/<figcaption>\{t\(lang, "app_dl_qr"\)\}<\/figcaption>/g) || []).length !== 2)
+  fail("Base.astro QR figcaption must use translated app_dl_qr in both app strip and popup");
+if (!globalCss.includes(".tk a.tk-i{display:inline-flex;align-items:center;gap:6px;"))
+  fail("global.css ticker item lost inner gap (name/price/unit glued)");
 for (const sel of [".tk a.tk-i,.chip,.chip2", ".dd-si,.sr input{min-height:48px}", ".sel,.dd-b,.nvt,.share-btn,.sr button{min-height:48px}", ".chartfoot a{display:inline-flex;align-items:center;min-height:48px}", ".chk input{width:24px;height:24px}", ".hacts .share-btn{width:auto;min-width:48px;height:48px;flex:0 0 auto;white-space:nowrap}", ".hacts .wl-star{flex:0 0 auto}"])
   if (!globalCss.includes(sel)) fail(`global.css lost tap-target floor ${sel}`);
 
@@ -266,6 +274,11 @@ if (!hdrs.includes("! Access-Control-Allow-Origin")) fail("_headers must detach 
 if ((hdrs.match(/Cross-Origin-Resource-Policy: same-site/g) || []).length !== 3) fail("_headers CORP same-site must stay HTML-scoped (3 rules)");
 const smap = readCode("src/pages/sitemap-[lang].xml.ts");
 if (!/EDITORIAL_DATE = "\d{4}-\d{2}-\d{2}"/.test(smap) || !smap.includes("lm(e.endsWith")) fail("sitemap editorial lastmod missing");
+// Lastmod honesty 2026-12-23: no snapshot-day fallback for assets/cities,
+// costs pages carry their newest source date, non-editorial extras omit.
+for (const needle of ["const costsDay = (cc: string)", 's === "costs" ? costsDay(c.code)', 'cityDate(cities.map((x) => x.items)) || ""'])
+  if (!smap.includes(needle)) fail(`sitemap lastmod honesty pin missing: ${needle}`);
+if (/sitemapLastmodDay\(data\.items\[a\.sym\]\?\.t\)\)\s*\|\|\s*dataDay/.test(smap)) fail("sitemap assetDay snapshot fallback returned (§7.2)");
 const root = readCode("src/pages/index.astro");
 if (!root.includes('rel="canonical" href={absLangUrl("en", "/en/us/")}')) fail("root canonical must point directly at apex /en/us/ (no chain)");
 for (const f of ["src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"])
@@ -371,6 +384,45 @@ if (!devSrc.includes('...(pageExists(lang, country, "costs", []) ? ['))
     if (!src.includes("dated local fuel and gold price layers where documented"))
       fail(`${f} lost the dated local-layer wording`);
   }
+}
+// Audit 2026-12-23: world-language lead in both llms files must link
+// silver/rates/calculators too (litePage slugs, exist for every home
+// country) — gold+home only left AI crawlers no citable entry to the
+// world host currency/calculator pages in their own language.
+for (const f of ["src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"]) {
+  const src = readCode(f);
+  for (const slug of ['"silver"', '"rates"', '"calculators"'])
+    if (!src.includes(`url(l.code, h.code, ${slug})`)) fail(`${f} world-language lead missing ${slug} link`);
+}
+// Audit 2026-12-23: compound-question guidance in llms.txt (multi-part
+// price questions must be answered per country/language page, dated).
+{
+  const src = readCode("src/pages/llms.txt.ts");
+  for (const needle of ["## Compound questions", "answer each part from its own country/language page"])
+    if (!src.includes(needle)) fail(`llms.txt.ts missing compound-question pin: ${needle}`);
+}
+// Visibility audit 2026-12-23: (1) inner pages must carry crawlable
+// cross-host footer anchors (switchers are JSON-rendered; hreflang alone
+// passed no anchor signal into the world hubs), (2) layout language links
+// must be canonical-host absolute when the page language lives on the other
+// build (en city pages on world: relative /en/... anchors all 301'd), with
+// the cities nav link staying relative, (3) BreadcrumbList home items must
+// not name the redirecting /{lang}/ hub, (4) the root shell must carry
+// Organization/WebSite JSON-LD like every inner page.
+{
+  for (const needle of ["const crossLangs = ALL_LANGS.filter((l) => l.host !== CURRENT_HOST).slice(0, 6)",
+    "crossLangs.map((l) => <a href={l.href} hreflang={l.code}",
+    'const langBase = hostOf(lang) === CURRENT_HOST ? "" : absLangUrl(lang, "");',
+    "const lh = (path: string) => langBase + path;",
+    'href={url(lang, country.code, "cities")}',
+    "{!IS_WORLD && hasCities(country.code) && <a href={HOST_BASE.world + url(\"en\" as Lang, country.code, \"cities\")}",
+    "<a href={lh(`/${lang}/status/`)}>",
+    "const normJsonld = jsonld.map(",
+    "item: crumbHome"])
+    if (!base.includes(needle)) fail(`Base.astro missing visibility pin: ${needle}`);
+  const rootSrc = readCode("src/pages/index.astro");
+  for (const needle of ['"@type": "Organization"', '"@type": "WebSite"', "application/ld+json"])
+    if (!rootSrc.includes(needle)) fail(`index.astro root shell missing JSON-LD pin: ${needle}`);
 }
 console.log(bad ? `check-seo: ${bad} problem(s)` : "check-seo: OK");
 process.exit(bad ? 1 : 0);

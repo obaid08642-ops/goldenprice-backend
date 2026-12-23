@@ -5,6 +5,7 @@ import { getData } from "../lib/api";
 import { url, pageExists } from "../lib/paths";
 import { COMPARISONS } from "../data/comparisons";
 import { CITY_COUNTRIES, cityList, cityLangs, cityDate } from "../data/cities";
+import { costsFor } from "../data/costs";
 import { SITEMAP_CHUNKS, sitemapChunkIds, sitemapLastmodDay } from "../lib/sitemap-chunks";
 // Chunked sitemap children (see lib/sitemap-chunks.ts): the route param
 // keeps its historical name but now carries the chunk id ("1".."4"), so
@@ -42,7 +43,21 @@ export async function GET({ params }: { params: { lang: string } }) {
   const assetSlugs = new Set(ASSETS.map((a) => a.slug));
   const assetDay = (slug: string) => {
     const a = ASSETS.find((x) => x.slug === slug);
-    return (a && sitemapLastmodDay(data.items[a.sym]?.t)) || dataDay;
+    // No dataDay fallback (2026-12-23 honesty): an asset with no valid own
+    // timestamp has no proven content date; stamping the snapshot day
+    // claimed a change that may not have happened. Omit instead (§7.2).
+    return (a && sitemapLastmodDay(data.items[a.sym]?.t)) || "";
+  };
+  // Costs pages carry dated source figures (fuel/electricity/water/Big Mac),
+  // not live prices: their lastmod is the newest valid source date/period
+  // on the page, never the snapshot day (live sitemap stamped all 607
+  // costs URLs with the build/data day while figures were weeks old).
+  const costsDay = (cc: string) => {
+    const c = costsFor(cc); if (!c) return "";
+    const days = [c.fuel?.date, c.electricity?.period, c.water?.period, c.lpg_cylinder?.period, c.gas?.period, c.bigmac?.date]
+      .filter((d): d is string => typeof d === "string" && /^\d{4}-\d{2}(-\d{2})?$/.test(d))
+      .map((d) => (d.length === 7 ? `${d}-01` : d)).sort();
+    return days.length ? days[days.length - 1] : "";
   };
   const lm = (d: string) => (d ? `<lastmod>${d}</lastmod>` : "");
   const entriesFor = (lang: any): string[] => {
@@ -63,7 +78,7 @@ export async function GET({ params }: { params: { lang: string } }) {
     if (!langsFor(c).includes(lang)) continue;
     for (const s of slugs.filter((x) => pageExists(lang, c, x, slugs))) {
       const alts = allLangsFor(c).map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, c.code)}" href="${absLangUrl(l, url(l, c.code, s))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${absLangUrl("en", url("en", c.code, s))}"/>`;
-      out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc>${lm(assetSlugs.has(s) ? assetDay(s) : dataDay)}${alts}</url>`);
+      out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc>${lm(assetSlugs.has(s) ? assetDay(s) : s === "costs" ? costsDay(c.code) : dataDay)}${alts}</url>`);
     }
   }
   // City pages exist only in the world build (gated in src/data/cities.ts);
@@ -73,7 +88,7 @@ export async function GET({ params }: { params: { lang: string } }) {
       const cls = cityLangs(cc);
       if (!cls.includes(lang)) continue;
       const cities = cityList(cc);
-      const mod = cityDate(cities.map((x) => x.items)) || dataDay;
+      const mod = cityDate(cities.map((x) => x.items)) || ""; // no snapshot fallback: undated city stock omits lastmod (§7.2)
       const altFor = (p: (l: (typeof cls)[number]) => string) => cls.map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, cc)}" href="${l === "en" ? HOST_BASE.world + p(l) : absLangUrl(l, p(l))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${HOST_BASE.world}${p("en")}"/>`; // x-default = en version of THIS page (city entries pointed at the cities index, contradicting the HTML cluster)
       out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, "cities")}</loc>${lm(mod)}${altFor((l) => url(l, cc, "cities"))}</url>`);
       for (const city of cities) out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, `cities/${city.slug}`)}</loc>${lm(mod)}${altFor((l) => url(l, cc, `cities/${city.slug}`))}</url>`);
@@ -98,7 +113,7 @@ export async function GET({ params }: { params: { lang: string } }) {
   // (its dateModified is the data snapshot), so it takes dataDay.
   const EDITORIAL_DATE = "2026-12-17";
   const extra = [`/${lang}/developers/`, `/${lang}/my-gold/`, ...["about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology"].map((p) => `/${lang}/${p}/`), ...cmpExtra, ...delExtra, ...svcExtra, ...ptnExtra];
-  if (ownHost) for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(e.endsWith("/status/") ? dataDay : EDITORIAL_DATE)}</url>`);
+  if (ownHost) for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(e.endsWith("/status/") ? dataDay : /\/(about|terms|privacy|disclaimer|cookies|contact|methodology)\/$/.test(e) ? EDITORIAL_DATE : "")}</url>`); // developers/my-gold/widget/partners/compare/data-deletion copy is not the 2026-12-17 editorial revision; omit rather than misdate
   return out;
   };
   const all = LANG_CODES.flatMap((l) => entriesFor(l));

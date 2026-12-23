@@ -236,11 +236,14 @@ for (const file of walk(DIST)) {
     }
     if (crumbs.length === 1) {
       const items = Array.isArray(crumbs[0].itemListElement) ? crumbs[0].itemListElement : [];
-      const home = `${origin}/${lang}/`;
+      // Visibility audit 2026-12-23: item 1 must be the language's final
+      // home-COUNTRY page (/{lang}/{cc}/), never the /{lang}/ hub, which
+      // 301-redirects there — a redirecting breadcrumb URL.
+      const homeRe = new RegExp(`^${origin}/${lang}/[a-z]{2}/$`);
       if (items.length !== 2) fail(page, `my-gold BreadcrumbList has ${items.length} items, expected exactly 2 (language home -> page)`);
       else {
-        if (items[0].position !== 1 || items[0].item !== home || !items[0].name)
-          fail(page, `my-gold breadcrumb item 1 must be a named language home ${home}, got position=${items[0].position} name="${items[0].name}" item=${items[0].item}`);
+        if (items[0].position !== 1 || !homeRe.test(items[0].item || "") || !items[0].name)
+          fail(page, `my-gold breadcrumb item 1 must be a named language home-country page ${origin}/${lang}/<cc>/, got position=${items[0].position} name="${items[0].name}" item=${items[0].item}`);
         if (items[1].position !== 2 || items[1].item !== canon || items[1].name !== title)
           fail(page, `my-gold breadcrumb item 2 must end on the canonical with the page title as its name, got position=${items[1].position} name="${items[1].name}" item=${items[1].item}`);
       }
@@ -357,11 +360,13 @@ for (const file of walk(DIST)) {
     }
     if (crumbs.length === 1) {
       const items = Array.isArray(crumbs[0].itemListElement) ? crumbs[0].itemListElement : [];
-      const home = `${origin}/${lang}/`;
+      // Visibility audit 2026-12-23: see the my-gold pin above — item 1 is
+      // the final home-country page, not the redirecting /{lang}/ hub.
+      const homeRe = new RegExp(`^${origin}/${lang}/[a-z]{2}/$`);
       if (items.length !== 2) fail(page, `${label} BreadcrumbList has ${items.length} items, expected exactly 2 (language home -> page)`);
       else {
-        if (items[0].position !== 1 || items[0].item !== home || !items[0].name)
-          fail(page, `${label} breadcrumb item 1 must be a named language home ${home}, got position=${items[0].position} name="${items[0].name}" item=${items[0].item}`);
+        if (items[0].position !== 1 || !homeRe.test(items[0].item || "") || !items[0].name)
+          fail(page, `${label} breadcrumb item 1 must be a named language home-country page ${origin}/${lang}/<cc>/, got position=${items[0].position} name="${items[0].name}" item=${items[0].item}`);
         if (items[1].position !== 2 || items[1].item !== canon || (identity.length === 1 && items[1].name !== identity[0].name))
           fail(page, `${label} breadcrumb item 2 must end on the canonical with the page title as its name, got position=${items[1].position} name="${items[1].name}" item=${items[1].item}`);
       }

@@ -83,6 +83,13 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       301 handover hop (en is a main-host language), the exact chain the
       canonical fix removed. check-pages pins the absolute target. */}
   <noscript><meta http-equiv="refresh" content={`0; url=${absLangUrl("en", "/en/us/")}`} /></noscript>
+  {/* Visibility audit 2026-12-23: the root shell was the only indexable
+      surface with no JSON-LD at all (inner pages carry Organization/WebSite
+      from Base.astro), so the homepage entity was absent exactly where
+      engines and AI fetchers land first. Same nodes/values as Base.astro,
+      addressed at the canonical apex origin the canonical link already
+      names; no ratings or claims added. */}
+  <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: absLangUrl("en", "/"), logo: absLangUrl("en", "/logo.png"), contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, inLanguage: "en", url: absLangUrl("en", "/") }]).replace(/</g, "\\u003c")} />
   <script is:inline define:vars={{ map, hosts }}>
     (async function () {
       var go = function (p) { location.replace(p); };

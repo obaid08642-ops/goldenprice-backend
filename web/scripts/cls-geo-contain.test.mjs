@@ -1,0 +1,114 @@
+// CLS apex 2026-12-23 regression test (geo reserve collapse +
+// contain v7 relocation). Pure node, no deps:
+//   node scripts/cls-geo-contain.test.mjs
+// CLS_TEST_ROOT overrides the web/ root for negative fixtures
+// (point it at a pre-fix tree: this test must fail there).
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const root = process.env.CLS_TEST_ROOT
+  ? new URL(`file://${process.env.CLS_TEST_ROOT}/`)
+  : new URL("../", import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), "utf8");
+let fail = 0;
+const ok = (cond, msg) => { if (!cond) { console.error(`FAIL ${msg}`); fail++; } };
+
+const css = read("src/styles/global.css");
+const live = read("src/scripts/live.ts");
+const ads = read("src/lib/ads.ts");
+
+// Geo: reserve never collapses after paint; exact height; info fill;
+// only the user's dismiss (.gone) removes it; still static in-flow.
+ok(!css.includes(".geo.off{display:none}"), ".geo.off must not collapse the reserve");
+ok(css.includes(".geo.gone{display:none}"), ".geo.gone (user dismiss) missing");
+ok(css.includes(".geo.info{visibility:visible}"), ".geo.info fill rule missing");
+ok(/\.geo\{[^}]*height:68px/.test(css), ".geo desktop exact height 68px missing");
+ok(css.includes("@media(max-width:900px){.geo{height:118px}}"), ".geo mobile exact height 118px missing");
+ok(/\.geo\{[^}]*position:static/.test(css), ".geo must stay position:static");
+ok(!/\.geo\{[^}]*position:(fixed|absolute)/.test(css), ".geo must never overlay");
+ok(!live.includes('classList.add("off")'), "live.ts must never collapse the geo reserve");
+ok(live.includes("const geoInfo"), "live.ts geoInfo reserve fill missing");
+ok(live.includes('classList.add("gone")'), "live.ts user dismiss must use .gone");
+
+// Contain v7: relocation only, pinning stays banned, loader parses.
+for (const banned of ["2147483000", "__rpPinned", "__rpClose", "function pin(n)", "function refix(n)", "function creative(n)"])
+  ok(!ads.includes(banned), `pinning returned: ${banned}`);
+const m = ads.match(/export const AD_LOADER_JS = `([\s\S]*?)`;/);
+ok(!!m, "AD_LOADER_JS template not found");
+let emitted = "";
+if (m) {
+  emitted = Function("return `" + m[1].replace(/\$\{[^}]*\}/g, "0") + "`")();
+  try { new Function(emitted); } catch (e) { ok(false, `emitted loader does not parse: ${e.message}`); }
+}
+ok(emitted.includes("function relocate(n)"), "contain v7 relocate missing from emitted loader");
+ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set position:fixed");
+
+// Behaviour: run contain() against a fake DOM and drive its
+// MutationObserver callback with the injection shapes that matter.
+{
+  const containSrc = emitted.slice(emitted.indexOf("function contain()"), emitted.indexOf("\nfunction guardSlot"));
+  ok(containSrc.length > 100, "contain() extraction failed");
+  const mk = (tag, opts = {}) => ({
+    nodeType: 1, tagName: tag, id: opts.id || "", className: opts.cls || "",
+    offsetHeight: opts.h ?? 0, parentNode: null, children: [],
+    attrs: {}, style: { getPropertyValue: () => "", removeProperty: () => {} },
+    src: opts.src || "", href: opts.href || "",
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    setAttribute(k, v) { this.attrs[k] = v; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    appendChild(n) { n.parentNode = this; this.children.push(n); return n; },
+    querySelectorAll() { return opts.kids || []; },
+    getBoundingClientRect() { return { top: opts.top ?? 0 }; },
+  });
+  const body = mk("BODY"); const main = mk("MAIN", { id: "main", cls: "m" });
+  const slot = mk("DIV", { cls: "adslot", h: 290, top: 2000 });
+  body.appendChild(main);
+  let moCb = null;
+  const ctx = {
+    window: { innerHeight: 940 },
+    document: {
+      body, documentElement: mk("HTML"),
+      getElementById: (id) => (id === "main" ? main : null),
+      querySelectorAll: (sel) => (sel === ".adslot" ? [slot] : []),
+    },
+    MutationObserver: class { constructor(cb) { moCb = cb; } observe() {} },
+    getComputedStyle: (n) => ({ position: n.__pos || "static" }),
+    location: { protocol: "https:", host: "radarprice.org" },
+    console,
+  };
+  ctx.window.__rpContain = 0; ctx.window.MutationObserver = ctx.MutationObserver;
+  vm.createContext(ctx);
+  vm.runInContext(containSrc + "\ncontain();", ctx);
+  ok(typeof moCb === "function", "contain() did not register a MutationObserver");
+  const added = (parent, node) => { node.parentNode = parent; if (moCb) moCb([{ type: "childList", target: parent, addedNodes: [node] }]); };
+
+  // Sized foreign in-flow injection at body start -> reserved slot.
+  const inj = mk("DIV", { h: 250, kids: [mk("IFRAME", { src: "https://ads.example/x" })] });
+  added(body, inj);
+  ok(inj.parentNode === slot, "foreign in-flow injection must relocate into the reserved slot");
+  ok(slot.getAttribute("data-ad-filled") === "1", "host slot must be marked filled");
+
+  // First-party container with a foreign link -> never touched.
+  const card = mk("SECTION", { cls: "card", h: 400, kids: [mk("A", { href: "https://www.tradingview.com/" })] });
+  added(main, card);
+  ok(card.parentNode === main, "first-party card must never be relocated");
+
+  // Fixed foreign format -> left exactly as the network placed it.
+  const fixed = mk("DIV", { h: 100, kids: [mk("IFRAME", { src: "https://ads.example/y" })] });
+  fixed.__pos = "fixed";
+  added(body, fixed);
+  ok(fixed.parentNode === body, "fixed foreign format must be untouched");
+
+  // 0x0 tag iframe -> untouched (must not block a slot).
+  const tag = mk("IFRAME", { h: 0, src: "https://www.googletagmanager.com/x" });
+  added(body, tag);
+  ok(tag.parentNode === body, "0-height tag iframe must be untouched");
+
+  // Same-origin sized node -> untouched.
+  const own = mk("DIV", { h: 120, kids: [mk("IMG", { src: "https://radarprice.org/icons3d/gold.webp" })] });
+  added(main, own);
+  ok(own.parentNode === main, "same-origin node must be untouched");
+}
+
+if (fail) { console.error(`cls-geo-contain: ${fail} failure(s)`); process.exit(1); }
+console.log("cls-geo-contain OK");

@@ -611,11 +611,13 @@ for (const file of walk(DIST)) {
     }
     if (crumbs.length === 1) {
       const items = Array.isArray(crumbs[0].itemListElement) ? crumbs[0].itemListElement : [];
-      const home = `${origin}/${lang}/`;
+      // Visibility audit 2026-12-23: breadcrumb home is the final
+      // home-country page, not the redirecting /{lang}/ hub.
+      const homeRe = new RegExp(`^${origin}/${lang}/[a-z]{2}/$`);
       if (items.length !== 2) fail(`partners BreadcrumbList has ${items.length} items, expected exactly 2 (language home -> page)`, page);
       else {
-        if (items[0].position !== 1 || items[0].item !== home || !items[0].name)
-          fail(`partners breadcrumb item 1 must be a named language home ${home}, got position=${items[0].position} name="${items[0].name}" item=${items[0].item}`, page);
+        if (items[0].position !== 1 || !homeRe.test(items[0].item || "") || !items[0].name)
+          fail(`partners breadcrumb item 1 must be a named language home-country page ${origin}/${lang}/<cc>/, got position=${items[0].position} name="${items[0].name}" item=${items[0].item}`, page);
         if (items[1].position !== 2 || items[1].item !== canon || (webPages.length === 1 && items[1].name !== webPages[0].name))
           fail(`partners breadcrumb item 2 must end on the canonical with the WebPage name, got position=${items[1].position} name="${items[1].name}" item=${items[1].item}`, page);
       }

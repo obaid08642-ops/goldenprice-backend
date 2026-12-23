@@ -256,7 +256,9 @@ function checkFile(file) {
       const el = bc[0].itemListElement;
       if (!Array.isArray(el) || el.length !== 2) fail(page, `developers pin: BreadcrumbList must have 2 items, found ${Array.isArray(el) ? el.length : "none"}`);
       else {
-        if (!canonicalOrigin || el[0].item !== `${canonicalOrigin}/${lang}/`) fail(page, `developers pin: breadcrumb home "${el[0].item}" != "${canonicalOrigin}/${lang}/"`);
+        // Visibility audit 2026-12-23: breadcrumb home is the final
+        // home-country page, not the redirecting /{lang}/ hub.
+        if (!canonicalOrigin || !new RegExp(`^${canonicalOrigin}/${lang}/[a-z]{2}/$`).test(el[0].item || "")) fail(page, `developers pin: breadcrumb home "${el[0].item}" is not a home-country page ${canonicalOrigin}/${lang}/<cc>/`);
         if (!canonicalOrigin || el[1].item !== canonicalOrigin + page) fail(page, `developers pin: breadcrumb end "${el[1].item}" != canonical "${canonicalOrigin + page}"`);
         if (norm(el[1].name) !== wantName) fail(page, `developers pin: breadcrumb last name "${norm(el[1].name)}" != "${wantName}"`);
         if (!norm(el[0].name)) fail(page, "developers pin: breadcrumb home name empty");
