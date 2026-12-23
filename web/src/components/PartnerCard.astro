@@ -147,13 +147,14 @@ const tpl = {
   /* Reserved heights (CLS): primary card ~140px desktop, stacked
      ~210px mobile; secondary button+disclosure ~88px. The card
      fills this space; growth beyond it is only the excess. */
-  .partner-slot[data-partner-slot="primary"] { min-height: 140px; }
-  .partner-slot[data-partner-slot="secondary"] { min-height: 88px; }
+  .partner-slot[data-partner-slot="primary"] { height: 140px; overflow: hidden; }
+  .partner-slot[data-partner-slot="secondary"] { height: 88px; overflow: hidden; }
   @media (max-width: 719px) {
-    .partner-slot[data-partner-slot="primary"] { min-height: 210px; }
+    .partner-slot[data-partner-slot="primary"] { height: 210px; }
   }
   .partner-slot[hidden] { display: none; }
   .partner-card {
+    height: 100%; box-sizing: border-box;
     position: relative; overflow: hidden;
     display: grid; grid-template-columns: minmax(0, 1fr) auto;
     align-items: center; gap: 6px 20px;
