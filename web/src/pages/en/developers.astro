@@ -117,6 +117,15 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
     <section class="card"><h2>Supported assets</h2>
       {KINDS.map((k) => <><h3>{catNames[k]}</h3><p class="syms">{ASSETS.filter((a) => a.kind === k).map((a) => `${a.name} (${a.sym})`).join(" · ")}</p></>)}</section>
 
+    <section class="card prose"><h2>Cite, embed, or build on this data</h2>
+      <p>Three legitimate ways to reuse Radar Price, each with its own terms — pick the one that matches what you are doing:</p>
+      <ul>
+        <li><a href="/en/widget/">Free price widget</a> — a live price card for your site or blog, no key and no sign-up. The builder can add an optional source link under the card; you may remove it and the widget works the same.</li>
+        <li><a href="/en/about/#press">Citing a figure (press &amp; research)</a> — quote the price with its unit, currency and the date shown on the asset page, and link that page so readers can verify it. Attribution wording is suggested there, not imposed.</li>
+        <li>This API — machine-readable prices under the plan limits above. The full contract is the <a href="/openapi.json">OpenAPI specification</a> (also at <a href="https://api.radarprice.org/openapi.json">api.radarprice.org/openapi.json</a>), and <a href="/llms.txt">llms.txt</a> indexes the citable pages for AI tools.</li>
+      </ul>
+      <p class="k small">Honest limits: this is not an open-data licence. Prices are indicative and may be delayed; no plan offers tick-by-tick data or a guaranteed maximum data age, and no plan by itself grants commercial-use or redistribution rights (see the <a href="/en/terms/">terms</a>). Free keys are approved manually and we ask free-tier users to credit Radar Price with a link; local retail figures are labelled estimates or dated researched values, never a shop quote. How every figure is computed: <a href="/en/methodology/">methodology</a> · feed freshness: <a href="/en/status/">service status</a>.</p></section>
+
     <section class="card faq"><h2>Frequently asked questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
   </main>
   <script>

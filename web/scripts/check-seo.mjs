@@ -36,6 +36,15 @@ for (const [label, needle] of [
   ["BreadcrumbList JSON-LD", "BreadcrumbList"], ["FAQPage JSON-LD", "FAQPage"],
   ["Dataset JSON-LD", '"Dataset"'], ["direct-answer block", 'class="card ans"'],
   ["x-default alternate", '"x-default"'],
+  // Search-intent titles deepened 2026-12-24: currency NAME on every
+  // priced asset page (not gold only), silver purity, forex pair names,
+  // same-kind related order, tools/methodology links, publisher sameAs.
+  ["currency-name title (all priced assets)", "view === \"asset\" && !tail && !isIdx"],
+  ["silver purity title", 't(lang, "purity")'],
+  ["forex pair currency names", "view === \"asset\" && tail && isFx"],
+  ["tools/methodology links", 'id="tools-links"'],
+  ["WebPage publisher sameAs", "publisher: { \"@type\": \"Organization\""],
+  ["methodology significantLink", "significantLink"],
 ]) if (!asset.includes(needle)) fail(`AssetPage.astro missing ${label}`);
 
 const robots = readCode("src/pages/robots.txt.ts");
