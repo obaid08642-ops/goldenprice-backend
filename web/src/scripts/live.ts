@@ -1241,7 +1241,7 @@ if (page) {
         // 0130: label/sym come back from the API (label is user-typed) —
         // escape before innerHTML, incl. quotes for the aria-label attr.
         const esc = (s: unknown) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-        list.innerHTML = rows.map((a) => `<li><span>${esc(a.sym)} · ${a.dir === "below" ? "↓" : "↑"} ${esc(a.label || a.target)}</span><button class="btn ghost" type="button" data-del="${esc(a.id)}" aria-label="${esc(ptxt("pushDel", "Delete"))}">×</button></li>`).join("");
+        list.innerHTML = rows.map((a) => `<li><span>${esc(a.sym)} · ${a.dir === "below" ? "↓" : "↑"} ${esc(a.label || a.target)}</span><button class="btn ghost" type="button" data-del="${esc(a.id)}" aria-label="${esc(ptxt("pushDel", "Delete"))}: ${esc(a.sym)} ${a.dir === "below" ? "↓" : "↑"} ${esc(a.label || a.target)}">×</button></li>`).join("");
       } catch { /* the list is a nicety; saving still works without it */ }
     };
     const ensureSub = async (): Promise<PushSubscription | null> => {
