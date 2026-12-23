@@ -5,6 +5,7 @@ import { ALL_LANGS, LANG_CODES, absLangUrl, type Lang } from "../data/languages"
 import { CORE } from "../data/assets";
 import { SITE_NAME, langHomeCountry, url } from "../lib/paths";
 import { countryName } from "../lib/format";
+import { ORG_SAME_AS } from "../data/app";
 // Only languages this build actually ships (a no-op filter on the main build,
 // where every country language is in LANG_CODES; on the world build it keeps
 // the root redirect from sending visitors to main-only language paths).
@@ -54,7 +55,7 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       outside the central <=160 clamp — shortened to 146 using only the
       existing wording (and dropping the "official sources" claim). */}
   <meta name="description" content="Live gold, silver, metal, energy, crypto and currency prices in your local currency for 200+ countries, with calculators and a free developer API." />
-  <meta property="og:title" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" /><meta property="og:description" content="Live gold, silver, metal, energy, crypto and currency prices in your local currency for 200+ countries, with calculators and a free developer API." /><meta property="og:type" content="website" /><meta property="og:url" content={absLangUrl("en", "/en/us/")} /><meta property="og:site_name" content="Radar Price" /><meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" /><meta property="og:description" content="Live gold, silver, metal, energy, crypto and currency prices in your local currency for 200+ countries, with calculators and a free developer API." /><meta property="og:type" content="website" /><meta property="og:url" content={absLangUrl("en", "/")} /><meta property="og:site_name" content="Radar Price" /><meta property="og:locale" content="en_US" />
   <meta property="og:image" content={`${site}og.png`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" /><meta name="twitter:description" content="Live gold, silver, metal, energy, crypto and currency prices in your local currency for 200+ countries, with calculators and a free developer API." /><meta name="twitter:image" content={`${site}og.png`} /><meta property="og:image:alt" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" /><meta name="twitter:image:alt" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" />
   <meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
@@ -71,25 +72,27 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
   <meta name="mnd-ver" content="eddcsbkaiclaylvputt0g" />
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
   {/* 0123: canonical/hreflang fallback aligned with the og:url fallback above — an empty Astro.site previously emitted a relative canonical (invalid) while og stayed absolute. No change when Astro.site is set, as in both real builds. */}
-  {/* Phase 1: canonical/og/hreflang point DIRECTLY at the final apex
-      /en/us/ on BOTH builds. The world root previously canonicalised to
-      world/en/us/, which 301s to apex — a canonical chain. Roots stay
-      non-self-canonical on purpose: the shell is a geo/language router
-      (saved pref > Cloudflare country + device language, script below),
-      and self-canonical roots + hreflang pair would index two duplicate
-      router shells against that rule. */}<link rel="canonical" href={absLangUrl("en", "/en/us/")} /><link rel="alternate" hreflang="en" href={absLangUrl("en", "/en/us/")} /><link rel="alternate" hreflang="x-default" href={absLangUrl("en", "/en/us/")} />
-  {/* No-JS fallback must land DIRECTLY on the canonical apex /en/us/ like
-      the canonical above: the relative /en/us/ on the world build is a
-      301 handover hop (en is a main-host language), the exact chain the
-      canonical fix removed. check-pages pins the absolute target. */}
-  <noscript><meta http-equiv="refresh" content={`0; url=${absLangUrl("en", "/en/us/")}`} /></noscript>
+  {/* Brand root (visibility fix 2026-12-23): the apex root is a real,
+      self-canonical brand page — title, answer paragraph, crawlable
+      asset/country/language/trust links and Organization/WebSite JSON-LD
+      below — instead of canonicalising itself away to /en/us/. That old
+      canonical gave the strongest URL on the domain to a country page and
+      left brand/domain searches with no page to rank. The world root
+      carries the identical shell and canonicalises to the apex root (one
+      brand page, no duplicate router shells, no chain through /en/us/).
+      Human visitors are untouched: the geo/language redirect script below
+      still runs exactly as before (saved pref > Cloudflare country +
+      device language — owner rule unchanged); crawlers and no-JS visitors
+      now get the brand page itself, so the old noscript meta-refresh to
+      /en/us/ is gone (it would also loop against a self-canonical root). */}
+  <link rel="canonical" href={absLangUrl("en", "/")} /><link rel="alternate" hreflang="en" href={absLangUrl("en", "/")} /><link rel="alternate" hreflang="x-default" href={absLangUrl("en", "/")} />
   {/* Visibility audit 2026-12-23: the root shell was the only indexable
       surface with no JSON-LD at all (inner pages carry Organization/WebSite
       from Base.astro), so the homepage entity was absent exactly where
       engines and AI fetchers land first. Same nodes/values as Base.astro,
       addressed at the canonical apex origin the canonical link already
       names; no ratings or claims added. */}
-  <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: absLangUrl("en", "/"), logo: absLangUrl("en", "/logo.png"), contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, inLanguage: "en", url: absLangUrl("en", "/") }]).replace(/</g, "\\u003c")} />
+  <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, alternateName: "رادار الأسعار", url: absLangUrl("en", "/"), logo: absLangUrl("en", "/logo.png"), sameAs: [...ORG_SAME_AS], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: "رادار الأسعار", inLanguage: "en", url: absLangUrl("en", "/"), publisher: { "@type": "Organization", name: SITE_NAME, url: absLangUrl("en", "/") } }]).replace(/</g, "\\u003c")} />
   <script is:inline define:vars={{ map, hosts }}>
     (async function () {
       var go = function (p) { location.replace(p); };
@@ -174,5 +177,5 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
   </style>
   <noscript><style>#rp-root-splash{display:none}</style></noscript>
 </head>
-<body style="font-family:system-ui;padding:2rem;line-height:1.6"><style>main a{display:inline-flex;align-items:center;min-height:48px;padding-inline:4px}</style><div id="rp-root-splash" aria-hidden="true"><svg class="dots" viewBox="0 0 512 512" aria-hidden="true"><g stroke="#685f7e" stroke-width="20" stroke-linecap="round" fill="none"><path d="M80 144L256 80M80 144L256 232M80 144L256 432M80 352L256 80M80 352L256 432M256 232L432 256M256 232V432M432 256L256 432M256 80L432 256"/></g><circle cx="80" cy="144" r="56" fill="#94cbd8"/><circle cx="256" cy="80" r="56" fill="#f7968b"/><circle cx="256" cy="232" r="56" fill="#ec6470"/><circle cx="432" cy="256" r="56" fill="#ffce82"/><circle cx="80" cy="352" r="56" fill="#4d9aba"/><circle cx="256" cy="432" r="56" fill="#94cbd8"/></svg><div class="wm"><b dir="ltr">Radar Price</b><span>رادار الأسعار</span></div></div><script is:inline>setTimeout(function(){var e=document.getElementById("rp-root-splash");if(e)e.remove();},2800);</script><main id="main"><h1>Radar Price – Gold, silver, metals, crypto and currency prices worldwide</h1><p>Radar Price tracks live gold, silver, platinum, metal, energy, cryptocurrency and currency prices in local currency for {COUNTRIES.length} countries, in {ALL_LANGS.length} languages, with karat and zakat calculators, price charts, a currency converter and a free developer API. Pick a country or language below — or wait a moment and we will open your local prices automatically.</p><p role="status">Loading your local prices…</p><nav aria-label="Popular prices"><h2>Popular prices</h2><p>{rootAssets.map((a: any, i: number) => <>{i > 0 ? " · " : ""}<a href={a.href}>{a.label}</a></>)}</p></nav><nav aria-label="Gold price by country"><h2>Gold price by country</h2><p>{rootCountries.map((c: any, i: number) => <>{i > 0 ? " · " : ""}<a href={c.href}>{c.label}</a></>)}</p></nav><nav aria-label="Languages"><h2>Languages</h2><p>{rootLangs.map((l: any, i: number) => <>{i > 0 ? " · " : ""}<a href={l.href} lang={l.code} dir={l.dir}>{l.label}</a></>)}</p></nav></main></body>
+<body style="font-family:system-ui;padding:2rem;line-height:1.6"><style>main a{display:inline-flex;align-items:center;min-height:48px;padding-inline:4px}</style><div id="rp-root-splash" aria-hidden="true"><svg class="dots" viewBox="0 0 512 512" aria-hidden="true"><g stroke="#685f7e" stroke-width="20" stroke-linecap="round" fill="none"><path d="M80 144L256 80M80 144L256 232M80 144L256 432M80 352L256 80M80 352L256 432M256 232L432 256M256 232V432M432 256L256 432M256 80L432 256"/></g><circle cx="80" cy="144" r="56" fill="#94cbd8"/><circle cx="256" cy="80" r="56" fill="#f7968b"/><circle cx="256" cy="232" r="56" fill="#ec6470"/><circle cx="432" cy="256" r="56" fill="#ffce82"/><circle cx="80" cy="352" r="56" fill="#4d9aba"/><circle cx="256" cy="432" r="56" fill="#94cbd8"/></svg><div class="wm"><b dir="ltr">Radar Price</b><span>رادار الأسعار</span></div></div><script is:inline>setTimeout(function(){var e=document.getElementById("rp-root-splash");if(e)e.remove();},2800);</script><main id="main"><h1>Radar Price – Gold, silver, metals, crypto and currency prices worldwide</h1><p>Radar Price tracks live gold, silver, platinum, metal, energy, cryptocurrency and currency prices in local currency for {COUNTRIES.length} countries, in {ALL_LANGS.length} languages, with karat and zakat calculators, price charts, a currency converter and a free developer API. Pick a country or language below — or wait a moment and we will open your local prices automatically.</p><p role="status">Loading your local prices…</p><nav aria-label="Popular prices"><h2>Popular prices</h2><p>{rootAssets.map((a: any, i: number) => <>{i > 0 ? " · " : ""}<a href={a.href}>{a.label}</a></>)}</p></nav><nav aria-label="Gold price by country"><h2>Gold price by country</h2><p>{rootCountries.map((c: any, i: number) => <>{i > 0 ? " · " : ""}<a href={c.href}>{c.label}</a></>)}</p></nav><nav aria-label="About Radar Price"><h2>About Radar Price</h2><p><a href={absLangUrl("en", "/en/methodology/")}>Methodology</a> · <a href={absLangUrl("en", "/en/about/")}>About</a> · <a href={absLangUrl("en", "/en/contact/")}>Contact</a> · <a href={absLangUrl("en", "/en/developers/")}>Developer API</a> · <a href={absLangUrl("en", "/en/currencies/")}>Currency rates</a> · <a href={absLangUrl("en", "/en/crypto/")}>Crypto prices</a> · <a href={absLangUrl("en", "/en/forecast/gold/")}>Gold forecast</a></p></nav><nav aria-label="Languages"><h2>Languages</h2><p>{rootLangs.map((l: any, i: number) => <>{i > 0 ? " · " : ""}<a href={l.href} lang={l.code} dir={l.dir}>{l.label}</a></>)}</p></nav></main></body>
 </html>

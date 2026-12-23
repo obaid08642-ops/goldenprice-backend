@@ -426,24 +426,21 @@ for (const u of sitemapUrls) {
   if (!candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile())) fail(u, "sitemap URL has no file in dist");
 }
 
-// Root no-JS fallback: the meta-refresh target must be the absolute
-// canonical URL, never a root-relative path. The same shell ships on both
-// hosts and en is a main-host language, so url=/en/us/ on the world build
-// is a 301 handover chain — the exact chain the root canonical fix
-// removed, left behind in the noscript refresh.
+// Brand root (visibility fix 2026-12-23): the root is a self-canonical
+// brand page on apex (world canonicalises to it), serving real content to
+// crawlers/no-JS while the JS geo redirect serves humans. Pin: canonical
+// is the apex root, og:url agrees, and NO meta-refresh exists (the old
+// noscript refresh to /en/us/ would loop / re-give the root away).
 {
   const rootFile = path.join(DIST, "index.html");
   if (!fs.existsSync(rootFile)) fail("/", "root index.html missing from dist");
   else {
     const rootHtml = fs.readFileSync(rootFile, "utf8");
-    const refresh = rootHtml.match(/http-equiv=["']refresh["'][^>]*content=["'][^"']*url=([^"']+)["']/i)
-      || rootHtml.match(/content=["'][^"']*url=([^"']+)["'][^>]*http-equiv=["']refresh["']/i);
+    if (/http-equiv=["']refresh["']/i.test(rootHtml)) fail("/", "root meta refresh present (brand root must serve content, not refresh away)");
     const canonical = rootHtml.match(/rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
-    if (!refresh) fail("/", "root noscript meta refresh missing");
-    else if (!/^https:\/\//i.test(refresh[1].trim()))
-      fail("/", `root meta refresh target is not absolute: ${refresh[1].trim()} (host-shared shell — relative target chains through the sister host)`);
-    else if (canonical && refresh[1].trim() !== canonical[1].trim())
-      fail("/", `root meta refresh target ${refresh[1].trim()} != canonical ${canonical[1].trim()}`);
+    if (!canonical) fail("/", "root canonical missing");
+    else if (canonical[1].trim() !== "https://radarprice.org/") fail("/", `root canonical ${canonical[1].trim()} != https://radarprice.org/ (brand root)`);
+    if (!rootHtml.includes("Q142381375")) fail("/", "root Organization sameAs missing Wikidata Q142381375");
   }
 }
 

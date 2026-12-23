@@ -46,7 +46,16 @@ export async function GET({ params }: { params: { lang: string } }) {
     // No dataDay fallback (2026-12-23 honesty): an asset with no valid own
     // timestamp has no proven content date; stamping the snapshot day
     // claimed a change that may not have happened. Omit instead (§7.2).
-    return (a && sitemapLastmodDay(data.items[a.sym]?.t)) || "";
+    // Visibility fix 2026-12-23: item.t is the last POLL time, not a
+    // price-change time — stamping it put 90.6% of apex / 86.5% of world
+    // URLs at "changed today" every day, the exact signal engines learn
+    // to ignore. A lastmod is now emitted only when the data itself
+    // proves a move: a fresh (non-stale) item with a non-zero daily
+    // change. Flat/stale/unpriced assets omit lastmod rather than claim
+    // a change that may not have happened.
+    const it = a ? data.items[a.sym] : undefined;
+    if (!it || it.stale || typeof it.changePct !== "number" || !Number.isFinite(it.changePct) || it.changePct === 0) return "";
+    return sitemapLastmodDay(it.t) || "";
   };
   // Costs pages carry dated source figures (fuel/electricity/water/Big Mac),
   // not live prices: their lastmod is the newest valid source date/period
@@ -60,6 +69,10 @@ export async function GET({ params }: { params: { lang: string } }) {
     return days.length ? days[days.length - 1] : "";
   };
   const lm = (d: string) => (d ? `<lastmod>${d}</lastmod>` : "");
+  // Aggregate/tool slugs (rates/calculators/compare/coins) carry NO
+  // lastmod (visibility fix 2026-12-23): their copy is static tooling and
+  // no per-page change date is proven; the country home keeps dataDay
+  // because its price board genuinely rolls with the snapshot.
   const entriesFor = (lang: any): string[] => {
   const out: string[] = [];
   // Host rule (S5 audit fix): a sitemap file lists only URLs whose
@@ -78,7 +91,7 @@ export async function GET({ params }: { params: { lang: string } }) {
     if (!langsFor(c).includes(lang)) continue;
     for (const s of slugs.filter((x) => pageExists(lang, c, x, slugs))) {
       const alts = allLangsFor(c).map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, c.code)}" href="${absLangUrl(l, url(l, c.code, s))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${absLangUrl("en", url("en", c.code, s))}"/>`;
-      out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc>${lm(assetSlugs.has(s) ? assetDay(s) : s === "costs" ? costsDay(c.code) : dataDay)}${alts}</url>`);
+      out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc>${lm(assetSlugs.has(s) ? assetDay(s) : s === "costs" ? costsDay(c.code) : s === "" ? dataDay : "")}${alts}</url>`);
     }
   }
   // City pages exist only in the world build (gated in src/data/cities.ts);
@@ -117,6 +130,13 @@ export async function GET({ params }: { params: { lang: string } }) {
   return out;
   };
   const all = LANG_CODES.flatMap((l) => entriesFor(l));
+  // Brand root (visibility fix 2026-12-23): the apex root is now a
+  // self-canonical brand page, so it belongs in the apex sitemap (it was
+  // absent entirely while it canonicalised to /en/us/). No lastmod: no
+  // proven content-change date is claimed for it. The world build omits
+  // it — its root canonicalises to the apex root, and a sitemap lists
+  // only its own host's canonical URLs.
+  if (!IS_WORLD) all.unshift(`<url><loc>${absLangUrl("en", "/")}</loc></url>`);
   const per = Math.ceil(all.length / SITEMAP_CHUNKS);
   const i = Number(params.lang) - 1;
   const slice = all.slice(i * per, (i + 1) * per);

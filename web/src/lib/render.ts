@@ -16,7 +16,7 @@ import type { Data } from "./api";
 import { barBuySell, calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
 
 export interface GoldBasis { makingMedianPct: number | null; usedMedianPct: number | null; researchedCountries: number }
-export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string; basis?: GoldBasis | null; gasTier?: string[] }
+export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string; h1?: string; basis?: GoldBasis | null; gasTier?: string[] }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", igallon: "u_igallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point", sheet: "u_sheet", m3: "u_m3", therm: "u_therm", mwh: "u_mwh", kwh: "u_kwh", saca: "u_saca", candy: "u_candy", kgu: "u_kgu", bag50: "u_bag50", bag64: "u_bag64", shortton: "u_shortton" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => {
@@ -296,7 +296,13 @@ export function renderHero(c: Ctx) {
   // and the local price is captioned under the number instead.
   const topLabel = curLabel(c) ? "" : `<span class="plabel">${asset.code}</span>`;
   const nameTag = c.heroHref ? "div" : "h1";
-  return `<div class="hh"><${nameTag} class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</${nameTag}>${seg}</div>
+  // Search-intent H1 (visibility fix 2026-12-23): the asset page H1 is the
+  // page title phrase ("Gold price in Saudi Arabia today | per gram in
+  // Saudi riyal (SAR) | Karat 21"), not the label fragment "Gold · per gram
+  // · Saudi Arabia". AssetPage passes it via ctx.h1 (and boot, so live.ts
+  // re-renders keep it); the home doorway link keeps the short label.
+  const h1Html = c.h1 ? c.h1.replace(/&/g, "&amp;").replace(/</g, "&lt;") : nameHtml;
+  return `<div class="hh"><${nameTag} class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : h1Html}</${nameTag}>${seg}</div>
 <div class="prices">${localFuelHtml}<div class="pwrap">${topLabel}${priceBlock}${administered || benchmark ? `<span class="plabel bench">${t(lang, "benchmark_reference")}</span>${benchmark && asset.benchmarkOrigin ? `<span class="plabel origin">${asset.benchmarkOrigin}</span>` : ""}` : `<span class="plabel loc">${t(lang, "local_price")}</span>`}</div>${second}</div>
 <div class="chips">${chips}</div>${byline}`;
 }

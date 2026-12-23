@@ -211,7 +211,11 @@ export function composePhrases(lang: Lang, country: Country, asset: Asset, opts:
     push(build(intent.tokens)); if (out.length >= limit) return out;
   }
   // F4 grade variants from the catalog dimensions (gold karats / silver fineness).
-  if (asset.slug === "gold" && asset.karats) for (const k of asset.karats.slice(0, 4)) { push(build(["price", "asset", "today", "karat"]) + " " + k); if (out.length >= limit) return out; }
+  // The karat WORD rides along (visibility fix 2026-12-23): tok("karat")
+  // returns "" by design, so the old form appended a bare number —
+  // "ოქრო ფასი დღეს 24" — a broken keyword-stuffing fragment in every
+  // language. kwOf(lang, "karat") is the dictionary word (عيار/karat/კარატი).
+  if (asset.slug === "gold" && asset.karats) for (const k of asset.karats.slice(0, 4)) { push(build(["price", "asset", "today"]) + " " + kwOf(lang, "karat") + " " + k); if (out.length >= limit) return out; }
   if (asset.slug === "silver" && asset.purities) for (const p of asset.purities.filter((x) => x === 999 || x === 925)) { push(build(["price", "asset", "today"]) + " " + p); if (out.length >= limit) return out; }
   // F9 city phrase: first verified city, fuel + gold only (retail intents).
   const city = citiesFor(lang, country.code)[0];
