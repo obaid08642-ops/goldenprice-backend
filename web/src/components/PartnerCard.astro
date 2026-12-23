@@ -26,7 +26,7 @@ const tpl = {
 };
 ---
 <div class="partner-slot" data-partner-slot={slot} data-page-type={pageType} data-lang={lang} data-api={API}
-  data-tpl-title={tpl.title} data-tpl-body={tpl.body} data-tpl-cta={tpl.cta} data-tpl-disclosure={tpl.disclosure} hidden></div>
+  data-tpl-title={tpl.title} data-tpl-body={tpl.body} data-tpl-cta={tpl.cta} data-tpl-disclosure={tpl.disclosure}></div>
 {/* PageSpeed 2026-12-16: processed (not is:inline) script — Astro bundles
     component scripts and includes them once per page, instead of repeating
     this ~3.7 KB inline after every partner slot. It waits for
@@ -44,18 +44,33 @@ const tpl = {
     const init = () => {
     const els = document.querySelectorAll("[data-partner-slot]");
     if (!els.length) return;
+    // CLS 2026-12-23 (desktop 0.335/0.408): the slot ships with a
+    // reserved min-height (CSS below) instead of hidden, so the
+    // fetch-late card fills reserved space instead of pushing the
+    // content under the chart down. When no partner renders, the
+    // reserve collapses only while >600px below the viewport
+    // (same rule as ad-slot collapse), never in view.
+    const collapseEmpty = (el) => {
+      const tryHide = () => {
+        if (el.getBoundingClientRect().top > window.innerHeight + 600) { el.hidden = true; return true; }
+        return false;
+      };
+      if (tryHide()) return;
+      let n = 0;
+      const iv = setInterval(() => { if (tryHide() || ++n > 60) clearInterval(iv); }, 1000);
+    };
     const api = els[0].dataset.api;
     (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(api + "/api/partners", { credentials: "omit", signal: ctl.signal }); })() // 0300: hung partner config fetch never settled
       .then((r) => (r.ok ? r.json() : null))
       .then((cfg) => {
-        if (!cfg || !cfg.enabled) return;
+        if (!cfg || !cfg.enabled) { els.forEach(collapseEmpty); return; }
         for (const el of els) {
           const pl = (cfg.placements || {})[el.dataset.pageType] || {};
           const id = pl[el.dataset.partnerSlot];
           const p = id && cfg.partners ? cfg.partners[id] : null;
           // 0134: only https partner links render (an admin-entered
           // javascript:/data: URL must never become a live href).
-          if (!p || !/^https:\/\//i.test(p.link || "")) continue;
+          if (!p || !/^https:\/\//i.test(p.link || "")) { collapseEmpty(el); continue; }
           const lang = el.dataset.lang;
           const ar = lang === "ar";
           const specific = ar || lang === "en";
@@ -71,7 +86,7 @@ const tpl = {
           const body = (specific ? (ar ? p.bodyAr : p.bodyEn) : "") || fill(el.dataset.tplBody);
           const cta = (specific ? (ar ? p.ctaAr : p.ctaEn) : "") || fill(el.dataset.tplCta);
           const disclosure = (specific && cfg.disclosure ? (ar ? cfg.disclosure.ar : cfg.disclosure.en) : "") || el.dataset.tplDisclosure;
-          if (!cta) continue;
+          if (!cta) { collapseEmpty(el); continue; }
           // Build via DOM API, not innerHTML string concatenation: an
           // href="..." + expr pattern in inline JS is extracted by
           // check-links as thousands of broken internal links and fails
@@ -112,7 +127,7 @@ const tpl = {
           });
         }
       })
-      .catch(() => {});
+      .catch(() => { els.forEach(collapseEmpty); });
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
     else init();
@@ -129,6 +144,14 @@ const tpl = {
      navy #141d33 surface, gold rule/CTA, cream text (theme-invariant,
      like .globox — the card reads the same in light and dark mode). */
   .partner-slot { margin: 14px 0 4px; }
+  /* Reserved heights (CLS): primary card ~140px desktop, stacked
+     ~210px mobile; secondary button+disclosure ~88px. The card
+     fills this space; growth beyond it is only the excess. */
+  .partner-slot[data-partner-slot="primary"] { min-height: 140px; }
+  .partner-slot[data-partner-slot="secondary"] { min-height: 88px; }
+  @media (max-width: 719px) {
+    .partner-slot[data-partner-slot="primary"] { min-height: 210px; }
+  }
   .partner-slot[hidden] { display: none; }
   .partner-card {
     position: relative; overflow: hidden;
