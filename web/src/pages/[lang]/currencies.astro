@@ -79,8 +79,18 @@ const currHead = arC ? "قراءتنا للوحة — تحليل رادار ال
 // absLangUrl(lang, "") is that canonical origin with no trailing slash,
 // so every `${site}/...` URL below is unchanged on the canonical build.
 const site = absLangUrl(lang, "");
-const title = `${t(lang, "curr_title", { cur: "USD" })} – ${SITE_NAME}`;
-const description = t(lang, "curr_desc", { cur: "USD" });
+// Board-count truth (audit 2026-12-23): the dict curr_title/curr_desc
+// bake in "166" — the raw /api/rates feed-key count, USD and the three
+// defunct codes (HRK/SLL/ZWL, dropped by allCurrencies) included. This
+// board shows rows.length currencies against USD (162 live-measured:
+// 166 feed keys − USD itself − 3 defunct), so the title, description
+// and JSON-LD name contradicted the board's own count badge and
+// editorial paragraph on the same page. Substitute the board's real
+// row count for the baked literal; the dicts stay untouched (97-file
+// parity) and the figure self-corrects if the feed grows or shrinks.
+const withBoardCount = (s: string) => s.replaceAll("166", String(rows.length));
+const title = `${withBoardCount(t(lang, "curr_title", { cur: "USD" }))} – ${SITE_NAME}`;
+const description = withBoardCount(t(lang, "curr_desc", { cur: "USD" }));
 // Freshness stamp = the rates feed's own update time (same pattern as
 // AssetPage.astro's dataDate), never the build date: a rebuild with stale
 // cached data must not claim a fresher stamp than the data carries.
@@ -95,7 +105,7 @@ const jsonld = [
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nav_rates"), item: `${site}/${lang}/currencies/` }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "rates_title", { cur: "USD" }), numberOfItems: codes.length, itemListElement: codes.map((code, i) => ({ "@type": "ListItem", position: i + 1, name: `${currencyName(lang, code)} (${code})` })) },
   { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "rates_title", { cur: "USD" }), description, license: `${site}/${lang}/terms/`, inLanguage: lang, url: `${site}/${lang}/currencies/`, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique"), ...(dataDate ? { dateModified: dataDate } : {}), variableMeasured: rows.slice(0, 12).map((r) => ({ "@type": "PropertyValue", name: `${r.code}/USD`, value: r.rate, unitText: r.code })), distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${api}/api/rates` } },
-  { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "curr_title", { cur: "USD" }), itemListElement: rows.slice(0, 12).map((r) => ({ "@type": "ExchangeRateSpecification", currency: "USD", currentExchangeRate: { "@type": "UnitPriceSpecification", price: r.rate, priceCurrency: r.code } })) },
+  { "@context": "https://schema.org", "@type": "ItemList", name: withBoardCount(t(lang, "curr_title", { cur: "USD" })), itemListElement: rows.slice(0, 12).map((r) => ({ "@type": "ExchangeRateSpecification", currency: "USD", currentExchangeRate: { "@type": "UnitPriceSpecification", price: r.rate, priceCurrency: r.code } })) },
 ];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/currencies/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
