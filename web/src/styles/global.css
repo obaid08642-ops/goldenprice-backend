@@ -13,31 +13,10 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{font:16px/1.6 "Inter Tight","Readex Pro",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-:lang(ar),:lang(bal),:lang(ckb),:lang(fa),:lang(ps),:lang(sd),:lang(ur){font-family:"Readex Pro","Inter Tight",system-ui,sans-serif}
+:lang(ar){font-family:"Readex Pro","Inter Tight",system-ui,sans-serif}
 :lang(hi){font-family:"Noto Sans Devanagari","Inter Tight",system-ui,sans-serif}
 :lang(zh){font-family:"Noto Sans SC","Inter Tight",system-ui,sans-serif}
 :lang(ja){font-family:"Noto Sans JP","Inter Tight",system-ui,sans-serif}
-:lang(zh-tw){font-family:"Noto Sans TC","Inter Tight",system-ui,sans-serif}
-:lang(ko){font-family:"Noto Sans KR","Inter Tight",system-ui,sans-serif}
-:lang(ka){font-family:"Noto Sans Georgian","Inter Tight",system-ui,sans-serif}
-:lang(hy){font-family:"Noto Sans Armenian","Inter Tight",system-ui,sans-serif}
-:lang(he){font-family:"Noto Sans Hebrew","Inter Tight",system-ui,sans-serif}
-:lang(th){font-family:"Noto Sans Thai","Inter Tight",system-ui,sans-serif}
-:lang(lo){font-family:"Noto Sans Lao","Inter Tight",system-ui,sans-serif}
-:lang(km){font-family:"Noto Sans Khmer","Inter Tight",system-ui,sans-serif}
-:lang(my){font-family:"Noto Sans Myanmar","Inter Tight",system-ui,sans-serif}
-:lang(bn),:lang(as){font-family:"Noto Sans Bengali","Inter Tight",system-ui,sans-serif}
-:lang(hi),:lang(mr),:lang(ne){font-family:"Noto Sans Devanagari","Inter Tight",system-ui,sans-serif}
-:lang(ta){font-family:"Noto Sans Tamil","Inter Tight",system-ui,sans-serif}
-:lang(te){font-family:"Noto Sans Telugu","Inter Tight",system-ui,sans-serif}
-:lang(kn){font-family:"Noto Sans Kannada","Inter Tight",system-ui,sans-serif}
-:lang(ml){font-family:"Noto Sans Malayalam","Inter Tight",system-ui,sans-serif}
-:lang(gu){font-family:"Noto Sans Gujarati","Inter Tight",system-ui,sans-serif}
-:lang(pa){font-family:"Noto Sans Gurmukhi","Inter Tight",system-ui,sans-serif}
-:lang(or){font-family:"Noto Sans Oriya","Inter Tight",system-ui,sans-serif}
-:lang(si){font-family:"Noto Sans Sinhala","Inter Tight",system-ui,sans-serif}
-:lang(am),:lang(ti){font-family:"Noto Sans Ethiopic","Inter Tight",system-ui,sans-serif}
-@media (prefers-contrast:more){:root{--mut:var(--fg);--line:var(--grid)}:focus-visible{outline-width:3px}}
 a{color:inherit;text-decoration:none}
 .n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .k{color:var(--mut);font-size:13px;font-weight:500}.hh h1.k{margin:0;font-weight:600}.small{font-size:12px;margin-top:8px}
@@ -165,25 +144,10 @@ a{color:inherit;text-decoration:none}
    reserve (.off) as soon as the trace says no suggestion — for
    pref/dismissed visitors synchronously during parse, before the
    content below paints — so no permanent empty band remains.
-   Dismissing is a user action (excluded from CLS).
-   CLS 2026-12-23 (apex /en/us/ after #758: mobile CLS 0.134, desktop
-   0.215; world ka/ge/gold 0.005/0.007): the reserve fixed the
-   mismatched-country insertion, but for the matched-country majority
-   (PSI runs from the US, so /en/us/ matches) the trace resolves AFTER
-   ticker/search/hero paint and .off{display:none} collapsed the
-   118px mobile / 68px desktop reserve, shifting everything below up
-   in one shift (headless probe, loc=US delayed 800ms: single shift
-   0.1319 mobile / 0.0467 desktop, sources hero+search+ticker; loc
-   mismatch = 0.0000). A reserve that collapses after paint is the
-   same shift with the sign flipped, so the bar now NEVER collapses
-   except on the user's own dismiss (.gone, input-excluded): exact
-   height (not min-height, so a long suggestion cannot grow it), .off
-   only hides it, and live.ts fills the no-suggestion case with a
-   country/currency info line (.info) inside the same box — no empty
-   band, no shift in either direction, still static in-flow. */
-.geo{display:flex;visibility:hidden;align-items:center;align-content:center;gap:12px;flex-wrap:wrap;background:var(--accbg);border-radius:14px;padding:10px 16px;font-size:14px;position:static;width:100%;max-width:860px;height:68px;overflow:hidden;margin-inline:auto;box-shadow:0 10px 34px rgb(0 0 0/.28)}
-@media(max-width:900px){.geo{height:118px}}
-.geo.off{visibility:hidden}.geo.show{visibility:visible}.geo.info{visibility:visible}.geo.info button{display:none}.geo.gone{display:none}.geo button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}.geo .y{background:var(--ink);color:var(--onink);border:0}
+   Dismissing is a user action (excluded from CLS). */
+.geo{display:flex;visibility:hidden;align-items:center;gap:12px;flex-wrap:wrap;background:var(--accbg);border-radius:14px;padding:10px 16px;font-size:14px;position:static;width:100%;max-width:860px;min-height:68px;margin-inline:auto;box-shadow:0 10px 34px rgb(0 0 0/.28)}
+@media(max-width:900px){.geo{min-height:118px}}
+.geo.show{visibility:visible}.geo.off{display:none}.geo button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}.geo .y{background:var(--ink);color:var(--onink);border:0}
 
 .top{display:grid;grid-template-columns:1.75fr 1fr;gap:14px}
 .card{background:var(--card);border-radius:var(--r);padding:22px 24px;box-shadow:var(--sh);min-width:0}
@@ -640,7 +604,7 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 /* Frame chrome only once a creative actually filled (data-ad-filled,
    set by the loader): a slow/no-fill slot keeps its reserved height
    for CLS but no longer reads as a blank white labelled box. */
-.adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;min-height:calc(var(--adh,90px) + 40px);overflow:hidden;background:transparent;border:1px solid transparent;border-top:3px solid transparent;border-radius:var(--r);padding:26px 0 10px;box-sizing:border-box}
+.adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;height:calc(var(--adh,90px) + 40px);overflow:hidden;background:transparent;border:1px solid transparent;border-top:3px solid transparent;border-radius:var(--r);padding:26px 0 10px;box-sizing:border-box}
 .adslot[data-ad-filled="1"]{background:var(--card);border-color:var(--line);border-top-color:var(--acc)}
 /* CLS 2026-12-19: native bottom creative height is network-chosen; cap the slot at its reserve so it can never grow in-viewport (overflow hidden on .adslot clips any excess) */
 .adslot[data-ad-native]{height:calc(var(--adh,260px) + 40px)}
@@ -662,7 +626,7 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
    the loader never assigns it there (prune in lib/ads.ts), and CSS
    hides its frame pre-loader so it reserves no blank height either;
    rail2 300x250 is the in-flow unit in the single-column flow. */
-@media(max-width:1023px){.adslot{min-height:calc(var(--adhm,50px) + 40px)}.adslot[data-ad-slot-name="rail"]:not([data-ad-filled="1"]){display:none}}
+@media(max-width:1023px){.adslot{height:calc(var(--adhm,50px) + 40px)}.adslot[data-ad-slot-name="rail"]:not([data-ad-filled="1"]){display:none}}
 /* Phase 3 mobile (<=509px; widened 2026-12-12 positions re-audit —
    390/412/430px phones were on the greedy plan and got 160x300 units
    in a full-width column; below 510px the 468x60 cannot fit either): only 320x50/300x250 units exist in the
@@ -1017,7 +981,7 @@ tbody th.n{white-space:nowrap}
    and the share button ~40px, search input ~31px. Hit area only;
    glyphs unchanged. Ticker bar grows to the 44px floor at parse time
    (SSR height, so no CLS); footer is content-visibility reserved. */
-.tk a.tk-i{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-variant-numeric:tabular-nums}
+.tk a.tk-i{display:inline-flex;align-items:center;min-height:44px;font-variant-numeric:tabular-nums}
 .chip{display:inline-flex;align-items:center;min-height:44px}
 footer a{min-height:44px;display:inline-flex;align-items:center}
 .dd-si{min-height:44px}

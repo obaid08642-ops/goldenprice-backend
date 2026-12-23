@@ -223,6 +223,8 @@ if (!css.includes("min-height:calc(var(--adh) + 40px) !important")) bad("global.
 // growth raises --adh/--adhm, and the cap follows the vars.
 if (!css.includes("max-height:calc(var(--adh) + 40px) !important")) bad("global.css lost !important reserved max-height cap");
 if (!css.includes(".adslot iframe,.adslot img,.adslot ins{max-height:100% !important}")) bad("global.css lost !important creative height cap");
+if (!css.includes(".adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;height:calc(var(--adh,90px) + 40px)")) bad("global.css adslot reserve must be fixed height, not min-height (creative max-height % needs definite height; taller fill grew slot = desktop CLS)");
+if (css.includes(".adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;min-height:")) bad("global.css adslot min-height reserve returned");
 if (!ads.includes('data-ad-network="adsense" data-ad-slot-name="${name}" style="--adh:')) bad("AdSense string markup lost plan reserve");
 if (!slot.includes("AD_SLOT_PLAN[name].reserveD")) bad("AdSlot AdSense markup lost plan reserve");
 // Reserve height must cover the first (desktop-picked) creative in every
