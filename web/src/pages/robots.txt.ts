@@ -39,6 +39,17 @@ const CRAWLERS = [
   "facebookexternalhit", "Twitterbot", "LinkedInBot", "Slackbot-LinkExpanding",
   "Discordbot", "TelegramBot", "WhatsApp", "Pinterestbot",
   "MojeekBot", "PetalBot",
+  // Card-fetcher pass 2026-12-23: the share-card function
+  // (web/functions/api/card/[[path]].js) already recognises these
+  // preview fetchers by UA and forwards them to the share document,
+  // but robots named none of them — they were covered only by "*",
+  // so the explicit Allow (including Allow: /api/card/ for the
+  // og:image they fetch) did not apply to them directly, unlike
+  // every other preview fetcher above. Tokens are the documented
+  // UA names (Redditbot, SkypeUriPreview, vkShare, Embedly,
+  // Iframely); Bluesky/Mastodon fetchers carry no single stable
+  // token, so they stay on "*" deliberately.
+  "Redditbot", "SkypeUriPreview", "vkShare", "Embedly", "Iframely",
 ];
 // Non-content machine paths only (audit 2026-12-17, lane 2 §7): JSON API
 // proxies, the embed renderer and the per-language boot payloads. None of

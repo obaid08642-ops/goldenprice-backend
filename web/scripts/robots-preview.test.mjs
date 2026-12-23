@@ -25,6 +25,9 @@ const TOKENS = [
   "facebookexternalhit", "Twitterbot", "LinkedInBot", "Slackbot-LinkExpanding",
   "Discordbot", "TelegramBot", "WhatsApp", "Pinterestbot",
   "MojeekBot", "PetalBot",
+  // Card fetchers the share-card function recognises by UA
+  // (2026-12-23): robots must name them too.
+  "Redditbot", "SkypeUriPreview", "vkShare", "Embedly", "Iframely",
 ];
 for (const ua of TOKENS)
   check(`crawler list names ${ua}`, src.includes(`"${ua}"`));
