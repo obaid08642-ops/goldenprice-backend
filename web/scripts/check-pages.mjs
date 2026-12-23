@@ -342,7 +342,10 @@ for (const file of walk(DIST)) {
       if (first) {
         let firstPath = null;
         try { firstPath = new URL(first.item).pathname; } catch { /* walkNode/host rules already report shape */ }
-        if (firstPath !== `/${lang}/`) fail(url, `BreadcrumbList first item ${first.item} is not the language home /${lang}/`);
+        // #760: /{lang}/ itself 301-redirects to the home-country page,
+        // so the breadcrumb first item is that final /{lang}/{cc}/ URL,
+        // never the redirecting language root.
+        if (!new RegExp(`^/${lang}/[a-z]{2}/$`).test(firstPath ?? "")) fail(url, `BreadcrumbList first item ${first.item} is not the final home-country page /${lang}/{cc}/`);
       }
     }
     const [itemList] = ofType("ItemList");
