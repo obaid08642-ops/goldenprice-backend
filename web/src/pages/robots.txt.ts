@@ -5,7 +5,7 @@
 // Bytespider, Amazonbot, cohere-ai, Diffbot and FacebookBot were covered only
 // by the "*" group).
 const CRAWLERS = [
-  "Googlebot", "Bingbot", "Applebot", "YandexBot", "Baiduspider", "Naverbot",
+  "Googlebot", "Bingbot", "Applebot", "YandexBot", "Baiduspider", "Naverbot", "Yeti",
   "Seznambot", "DuckDuckBot",
   "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
   "PerplexityBot", "Perplexity-User", "Google-Extended", "CCBot", "Applebot-Extended", "Meta-ExternalAgent",

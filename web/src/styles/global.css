@@ -1017,7 +1017,7 @@ tbody th.n{white-space:nowrap}
    and the share button ~40px, search input ~31px. Hit area only;
    glyphs unchanged. Ticker bar grows to the 44px floor at parse time
    (SSR height, so no CLS); footer is content-visibility reserved. */
-.tk a.tk-i{display:inline-flex;align-items:center;min-height:44px;font-variant-numeric:tabular-nums}
+.tk a.tk-i{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-variant-numeric:tabular-nums}
 .chip{display:inline-flex;align-items:center;min-height:44px}
 footer a{min-height:44px;display:inline-flex;align-items:center}
 .dd-si{min-height:44px}
