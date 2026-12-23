@@ -57,7 +57,7 @@ const LANG_HOME = {
   "uk": "UA", "bn": "BD", "ur": "PK", "fa": "IR", "ms": "MY", "sw": "KE", "he": "IL", "sr": "RS",
   "bg": "BG", "hr": "HR", "sk": "SK", "da": "DK", "no": "NO", "fi": "FI", "az": "AZ", "uz": "UZ",
   "ne": "NP", "si": "LK", "fil": "PH", "ps": "AF", "am": "ET", "my": "MM", "ml": "IN", "km": "KH",
-  "ta": "IN", "ka": "GE", "hy": "AM", "as": "IN", "gn": "GN", "gu": "IN", "ha": "NG", "ht": "HT",
+  "ta": "IN", "ka": "GE", "hy": "AM", "as": "IN", "gn": "PY", "gu": "IN", "ha": "NG", "ht": "HT",
   "ig": "NG", "jv": "ID", "su": "ID", "ceb": "PH", "mad": "ID", "min": "ID", "ilo": "PH", "hil": "PH",
   "tt": "RU", "bal": "PK", "kk": "KZ", "kn": "IN", "ky": "KG", "lo": "LA", "mg": "MG", "mn": "MN",
   "mr": "IN", "or": "IN", "pa": "IN", "qu": "PE", "rw": "RW", "sd": "PK", "so": "SO", "sq": "AL",
@@ -65,6 +65,9 @@ const LANG_HOME = {
   "lt": "LT", "lv": "LV", "et": "EE", "ku": "IQ", "ckb": "IQ", "zu": "ZA", "ny": "MW", "sn": "ZW",
   "xh": "ZA",
 };
+// Guarani home is Paraguay (PY lists gn in countries.ts; GN does not
+// publish gn) — a GN home made /gn/ chain two 301s via a nonexistent page.
+if (LANG_HOME.gn !== "PY") throw new Error("world-redirects: gn home must be PY");
 
 // Parse MAIN_LANGS / WORLD_LANGS ({ code, host } entries) from the source
 // of truth. Fails loudly if the shape changes — a silent empty set would
@@ -140,6 +143,7 @@ const GENERATED = [
   /^\/en\/:cc\/markets\/ https:\/\/radarprice\.org\/en\/:cc\/ 301$/,
   /^\/en\/:cc\/currencies\/ https:\/\/radarprice\.org\/en\/:cc\/rates\/ 301$/,
   /^\/en\/:cc\/:page\/ https:\/\/radarprice\.org\/en\/:cc\/:page\/ 301$/,
+  /^\/en\/compare\/\* https:\/\/radarprice\.org\/en\/compare\/:splat 301$/,
 ];
 const kept = readFileSync(file, "utf8").split(/\r?\n/).filter((line) => line.trim() && !GENERATED.some((re) => re.test(line.trim())));
 
@@ -153,7 +157,7 @@ const statik = [
   ...ownBuild.flatMap((l) => [`/${l.code} /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`, `/${l.code}/ /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`]),
   ...foreign.map((l) => `/sitemap-${l}.xml ${HOSTS[otherHost]}/sitemap-${l}.xml 301`),
   ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => EN_AR_HUBS.map((p) => `/${l.code}/${p}/ /en/${p}/ 301`)),
-  ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => compareSlugs.map((s) => `/${l.code}/compare/radar-price-vs-${s}/ /en/compare/radar-price-vs-${s}/ 301`)),
+  ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => compareSlugs.map((s) => `/${l.code}/compare/radar-price-vs-${s}/ ${isWorld ? "https://radarprice.org" : ""}/en/compare/radar-price-vs-${s}/ 301`)),
 ];
 const dynamic = [
   // Phase 1: English is built on both hosts (city pages + fallback), so
@@ -180,6 +184,9 @@ const dynamic = [
   // are apex-canonical too, so redirecting them is the same fix.
   ...(isWorld ? [
     "/en/:cc/cities/ /en/:cc/cities/ 200",
+    // en compare subpages are three segments, so /en/:cc/:page/ never
+    // matched them: they served 200 duplicates on world (audit 2026-12-23).
+    "/en/compare/* https://radarprice.org/en/compare/:splat 301",
     "/en/:cc/markets/ https://radarprice.org/en/:cc/ 301",
     "/en/:cc/currencies/ https://radarprice.org/en/:cc/rates/ 301",
     "/en/:cc/ https://radarprice.org/en/:cc/ 301",

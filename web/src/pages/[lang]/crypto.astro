@@ -56,10 +56,10 @@ const rows = coins.map((a) => {
     change: it?.changePct ?? null,
     localPrice: price != null && localRate != null ? price * localRate : null,
     sentence: contentOf(lang, a.slug)?.about ?? t(lang, "about_crypto", { a: assetName(lang, a) }),
-    // Lite home countries build no core-coin page in this language, so
-    // fall back to the country home (same rule as Base navHref) — never
-    // a /p/ URL, which exists only for tail assets.
-    href: assetHref(lang, country, a, coreSlugs) ?? url(lang, country.code),
+    // Lite home countries build no core-coin page in this language:
+    // no link at all, never a self-link to the country home wearing
+    // the coin's name (audit 2026-12-23; same rule as Base navHref).
+    href: assetHref(lang, country, a, coreSlugs),
   };
 });
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
@@ -128,11 +128,11 @@ const jsonld = [
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: t(lang, "cat_crypto"), item: absLangUrl(lang, `/${lang}/crypto/`) }] },
   // ItemList only — deliberately no Dataset/DataDownload: the board is a
   // display page and must not advertise a redistribution right.
-  { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "crypto_title"), numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: `${r.name} (${r.a.sym})`, url: absLangUrl(lang, r.href) })) },
+  { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "crypto_title"), numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: `${r.name} (${r.a.sym})`, ...(r.href ? { url: absLangUrl(lang, r.href) } : {}) })) },
 ];
 // Visible keyword chips: head phrases this page genuinely answers, composed
 // from the language's own keyword words, each linking to the coin's page.
-const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "price")} ${kwOf(lang, "today")}`, href: r.href }));
+const chips = rows.filter((r) => r.href).slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "price")} ${kwOf(lang, "today")}`, href: r.href }));
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/crypto/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1" data-api={api} data-cur={local} data-rate={localRate ?? ""} data-bcp={bcpOf(lang)} data-lang={lang} data-partner-cta={t(lang, "partner_cta", { name: "{name}" })} data-partner-disc={t(lang, "partner_disclosure")}>
@@ -162,7 +162,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
       <div class="fxgrid" id="cb-grid">
         {rows.map((r) => (
           <div class="fxc" id={r.a.slug} data-s={`${r.a.sym.toLowerCase()} ${r.name.toLowerCase()} ${r.a.slug}`}>
-            <div class="fn"><a href={r.href}>{r.name}</a> <span class="fc">{r.a.sym}</span></div>
+            <div class="fn">{r.href ? <a href={r.href}>{r.name}</a> : <span>{r.name}</span>} <span class="fc">{r.a.sym}</span></div>
             <div class="fv n" data-price={r.a.sym}>${fmtP(r.price)}</div>
             <div class="fl n"><span data-chg={r.a.sym} class={r.change == null ? "" : r.change >= 0 ? "up" : "dn"}>{pct(lang, r.change)}</span> 24h{local !== "USD" && r.localPrice != null && <> · <span data-local={r.a.sym}>{fmtP(r.localPrice)} {local}</span></>}</div>
             <p class="cb-sent">{r.sentence}</p>
