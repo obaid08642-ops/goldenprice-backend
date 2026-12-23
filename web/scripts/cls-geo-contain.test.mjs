@@ -128,11 +128,21 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
   if (moCb) moCb([{ type: "childList", target: wrap, addedNodes: [frame] }]);
   ok(wrap.parentNode === slot, "wrapper filled later must relocate into the reserved slot");
 
-  // Descendant mutation inside an initial first-party root: untouched.
-  const late = mk("DIV", { h: 200, kids: [mk("A", { href: "https://www.tradingview.com/" })] });
+  // v10: text/CSS banner (foreign link, no media) inside a plain
+  // initial section relocates - the documented v9 escape, matching
+  // fill-dependent desktop CLS variance (.167-.403 after #773).
+  delete slot.attrs["data-ad-filled"];
+  const late = mk("DIV", { h: 200, kids: [mk("A", { href: "https://ads.example/click" })] });
   added(initSec, late);
-  ok(initSec.parentNode === main && late.parentNode === initSec,
-     "initial first-party root must never be relocated by descendant mutations");
+  ok(late.parentNode === slot, "text banner with foreign link must relocate (v10)");
+  ok(initSec.parentNode === main, "initial section itself must never be relocated (v10)");
+
+  // v10 exempt: foreign-link rows inside a first-party .card stay.
+  const cardSec = mk("SECTION", { cls: "card", h: 400 });
+  main.appendChild(cardSec);
+  const row = mk("DIV", { h: 60, kids: [mk("A", { href: "https://www.tradingview.com/" })] });
+  added(cardSec, row);
+  ok(row.parentNode === cardSec, "foreign-link row inside .card must never be relocated");
 
 
   // v9 (a): foreign MEDIA banner inserted INSIDE an initial section

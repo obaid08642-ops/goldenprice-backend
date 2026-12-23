@@ -791,6 +791,11 @@ if (css.includes("@media(max-width:380px)"))
                         "function exemptBox(n)", "ResizeObserver",
                         '"hidden"]', "document.documentElement,{attributes:true,attributeFilter:[\"style\"],childList:true}"])
     if (!ads.includes(marker)) bad(`loader lost contain v9 ${marker}`);
+  // CLS/LCP 2026-12-23 after #772/#773 (apex CLSd .167, world .403,
+  // LCPm 4.2/5.4): contain v10 judges text banners by foreign link
+  // outside first-party containers and never relocates initial nodes.
+  for (const marker of ["initial.indexOf(n)>=0", "#analysis,#cats,#hero,#chartbox"])
+    if (!ads.includes(marker)) bad(`loader lost contain v10 ${marker}`);
   {
     const partner = read("src/components/PartnerCard.astro");
     for (const marker of ['.partner-slot[data-partner-slot="primary"] { min-height: 140px; }',

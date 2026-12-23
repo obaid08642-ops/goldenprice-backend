@@ -1,5 +1,5 @@
-// LCP geo-early gate: the geo info line must paint from the small Base
-// hub module, not wait for live.ts (see Base.astro comment 2026-12-23).
+// LCP geo-early gate: the geo info line must paint from the first Base
+// module (document order before AssetPage; hub module waited for it), not wait for live.ts (see Base.astro comment 2026-12-23).
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,8 +11,10 @@ let fail = 0;
 const ok = (cond, msg) => { if (!cond) { console.error("FAIL", msg); fail++; } };
 
 const start = base.indexOf("// LCP 2026-12-23");
-const end = base.indexOf("// theme toggle", start);
-ok(start > 0 && end > start, "early geo block present before theme toggle");
+const endMark = "still fills the reserve */ }";
+const end = base.indexOf(endMark, start) + endMark.length;
+ok(start > 0 && base.indexOf("<header", start) > end, "early geo block before header/slot");
+ok(start > 0 && end > start, "early geo block in first Base module, before header/slot/AssetPage module");
 const block = start > 0 && end > start ? base.slice(start, end) : "";
 ok(block.includes('document.querySelector(\'script[data-dd-json="country"]\')'), "reads on-page country JSON, no extra request");
 ok(block.includes('geoEl.classList.add("show", "info")'), "paints info state (buttons hidden by .geo.info)");
