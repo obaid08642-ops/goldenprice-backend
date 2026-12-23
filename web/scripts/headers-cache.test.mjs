@@ -62,6 +62,17 @@ for (const p of ["/*.html", "/*/", "/"]) {
   check(`${p} HTML has NO stale-while-revalidate`, !cc(p).includes("stale-while-revalidate"));
   check(`${p} HTML browser max-age=0`, cc(p).includes("max-age=0"));
 }
+// /offline is extensionless, so /*.html and /*/ never matched it and
+// it shipped max-age=0, must-revalidate with no CORP (live both
+// domains 2026-12-23). It must carry the HTML contract verbatim.
+check(
+  "/offline Cache-Control equals /*.html HTML contract",
+  cc("/offline") !== "" && cc("/offline") === cc("/*.html"),
+);
+check(
+  "/offline Cross-Origin-Resource-Policy same-site",
+  rules.get("/offline")?.["cross-origin-resource-policy"] === "same-site",
+);
 check("/_astro/* immutable 1y", cc("/_astro/*") === "public, max-age=31536000, immutable");
 check("/sw.js no-cache", cc("/sw.js") === "no-cache");
 check("/* detaches ACAO", "! access-control-allow-origin" in (rules.get("/*") || {}) ||
