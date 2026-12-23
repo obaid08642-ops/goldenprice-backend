@@ -24,7 +24,25 @@ export async function onRequest(context) {
       status: 404,
       headers: { "content-type": "application/json", "cache-control": "no-store" },
     });
-  const target = "https://goldenprice-backend.onrender.com" + url.pathname + url.search;
+  // 168: /v1 is read-only — every backend route is GET and OPTIONS is
+  // CORS preflight — yet any method was forwarded with its body streamed
+  // unbounded through the edge (a POST/PUT/DELETE carried the client's
+  // x-api-key and an arbitrary body to a backend 404), and the raw query
+  // rode along, so a key pasted as ?api_key= reached backend logs even
+  // though auth is the x-api-key header only. Refuse write methods at
+  // the edge and forward only the documented query keys (price:
+  // unit/currency, chart: days/points, local history:
+  // series/field/since/limit), repeats and order preserved.
+  if (!["GET", "HEAD", "OPTIONS"].includes(request.method))
+    return new Response(JSON.stringify({ error: "method_not_allowed" }), {
+      status: 405,
+      headers: { "content-type": "application/json", "cache-control": "no-store", allow: "GET, HEAD, OPTIONS" },
+    });
+  const QUERY_KEYS = new Set(["unit", "currency", "days", "points", "series", "field", "since", "limit"]);
+  const query = new URLSearchParams();
+  for (const [k, v] of url.searchParams) if (QUERY_KEYS.has(k)) query.append(k, v);
+  const qs = query.toString();
+  const target = "https://goldenprice-backend.onrender.com" + url.pathname + (qs ? "?" + qs : "");
   const headers = new Headers(request.headers);
   headers.delete("host"); // fetch sets Host from the target URL
   // 0415: header discipline the other proxies already had — auth here is
@@ -53,7 +71,6 @@ export async function onRequest(context) {
   // old unbounded fetch instead of 502ing every request.
   const init = { method: request.method, headers, redirect: "manual",
     signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(15000) : undefined };
-  if (request.method !== "GET" && request.method !== "HEAD") init.body = request.body;
   let res;
   try {
     res = await fetch(target, init);
@@ -182,7 +199,60 @@ export async function onRequest(context) {
         headers: { "content-type": "application/json", "cache-control": "no-store" },
       });
     out.set("location", url.origin + loc.pathname + loc.search + loc.hash);
+    // The redirect body is never handed out; cancel it instead of
+    // streaming an unbounded upstream body to a client that only
+    // needs Location, and drop length/encoding describing it.
+    try { await res.body?.cancel(); } catch { /* already closed */ }
+    out.delete("content-length"); out.delete("content-encoding");
+    return new Response(null, { status: res.status, headers: out });
   }
   const nullBody = res.status === 204 || res.status === 205 || res.status === 304;
-  return new Response(nullBody ? null : res.body, { status: res.status, headers: out });
+  if (nullBody || request.method === "HEAD")
+    return new Response(null, { status: res.status, headers: out });
+  // 168: the response body was streamed unbounded and unchecked — a
+  // wake/error HTML page at status 200, a never-ending chunked body, or
+  // a mid-stream cut (truncated JSON at 200) all reached API clients
+  // under the site domain. Every legitimate /v1 answer is bounded JSON
+  // (overview is the 157-asset catalog, chart at most 1500 points,
+  // local history at most 1000 observations), so store with a hard
+  // 4 MiB cap like the MCP proxy: declared-oversize is refused unread,
+  // the stream is cancelled past the cap even if the length lied, and
+  // any exceed/stream error or non-JSON 2xx answers the JSON 502.
+  // Error statuses keep their own body (capped) and status.
+  const upstreamError = () => new Response(JSON.stringify({ error: "upstream_unavailable" }), {
+    status: 502,
+    headers: { "content-type": "application/json", "cache-control": "no-store" },
+  });
+  const MAX_BYTES = 4 * 1024 * 1024;
+  const declared = Number(res.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_BYTES) {
+    try { await res.body?.cancel(); } catch { /* already closed */ }
+    return upstreamError();
+  }
+  if (res.status >= 200 && res.status < 300 &&
+      !/^application\/(json|[\w.+-]+\+json)\b/i.test(res.headers.get("content-type") || "")) {
+    try { await res.body?.cancel(); } catch { /* already closed */ }
+    return upstreamError();
+  }
+  let body;
+  try {
+    const chunks = [];
+    let total = 0;
+    const reader = res.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BYTES) { try { await reader.cancel(); } catch { /* closed */ } return upstreamError(); }
+      chunks.push(value);
+    }
+    body = new Uint8Array(total);
+    let off = 0;
+    for (const c of chunks) { body.set(c, off); off += c.byteLength; }
+  } catch { return upstreamError(); }
+  // Stored bytes are the decoded body: length/encoding/validators of
+  // the wire form no longer describe them (ETag stays for revalidation).
+  out.delete("content-encoding"); out.delete("expires"); out.delete("age"); out.delete("vary");
+  out.set("content-length", String(body.byteLength));
+  return new Response(body, { status: res.status, headers: out });
 }
