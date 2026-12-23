@@ -760,6 +760,24 @@ if (css.includes("@media(max-width:380px)"))
   for (const line of headers.split("\n"))
     if (line.includes("Cache-Control") && line.includes("s-maxage=900") && line.includes("stale-while-revalidate"))
       bad("HTML Cache-Control regained stale-while-revalidate (browser serves stale loader)");
+  // CLS 2026-12-23: the geo reserve must never collapse after paint
+  // (matched-country .off{display:none} measured CLS 0.1319 mobile on
+  // apex /en/us/); exact height + info fill + user-only .gone, and
+  // contain v7 relocation (never positioning) for sized in-flow
+  // foreign injection at body/#main level.
+  if (css.includes(".geo.off{display:none}"))
+    bad(".geo.off collapses the reserve again (matched-country CLS 0.132)");
+  for (const marker of [".geo.gone{display:none}", ".geo.info{visibility:visible}", "height:68px", "height:118px"])
+    if (!css.includes(marker)) bad(`global.css lost geo no-collapse rule ${marker}`);
+  {
+    const live = read("src/scripts/live.ts");
+    if (live.includes('classList.add("off")'))
+      bad("live.ts collapses the geo reserve again (geoInfo fill required)");
+    if (!live.includes("const geoInfo") || !live.includes('classList.add("gone")'))
+      bad("live.ts lost geoInfo reserve fill / user-only .gone dismiss");
+  }
+  for (const marker of ["function relocate(n)", "function foreign(n)", "function ours(n)"])
+    if (!ads.includes(marker)) bad(`loader lost contain v7 relocation ${marker}`);
   const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
   if (!geoRule.includes("position:static"))
     bad(".geo is not position:static in-flow (fixed overlay covered search/chart on device)");

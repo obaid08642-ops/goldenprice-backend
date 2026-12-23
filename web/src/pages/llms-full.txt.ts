@@ -40,7 +40,7 @@ export function GET({ site }: { site?: URL }) {
   // Phase 1: world copy leads with its 48 languages (see llms.txt.ts).
   if (base.includes("world.")) {
     const lead = ["## Languages on this host (world.radarprice.org)", ""];
-    for (const l of ALL_LANGS.filter((x) => x.host !== "main")) { const h = langHomeCountry(l.code); if (h) lead.push(`- ${l.native} (${l.code}): [gold](${absLangUrl(l.code, url(l.code, h.code, "gold"))}) · [all prices](${absLangUrl(l.code, url(l.code, h.code))})`); }
+    for (const l of ALL_LANGS.filter((x) => x.host !== "main")) { const h = langHomeCountry(l.code); if (h) lead.push(`- ${l.native} (${l.code}): [gold](${absLangUrl(l.code, url(l.code, h.code, "gold"))}) · [silver](${absLangUrl(l.code, url(l.code, h.code, "silver"))}) · [all prices](${absLangUrl(l.code, url(l.code, h.code))}) · [currencies](${absLangUrl(l.code, url(l.code, h.code, "rates"))}) · [calculators](${absLangUrl(l.code, url(l.code, h.code, "calculators"))})`); }
     lead.push("");
     lines.splice(4, 0, ...lead);
   }

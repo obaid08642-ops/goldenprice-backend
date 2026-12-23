@@ -8,7 +8,7 @@ import { iconTag } from "../lib/icons";
 import { t, kwOf, legalOf } from "../i18n/ui";
 import { switcherCountryName, switcherCurrencyName } from "../lib/short-names";
 import { countryName } from "../lib/format";
-import { url, assetHref, SITE_NAME, brandName, pageExists, switcherHref } from "../lib/paths";
+import { url, assetHref, SITE_NAME, brandName, pageExists, switcherHref, langHomeCountry } from "../lib/paths";
 import { getData } from "../lib/api";
 import { APP_LINKS, SOCIAL_LINKS } from "../data/app";
 import { hasCosts } from "../data/costs";
@@ -110,6 +110,40 @@ const allSlugs = CORE.map((a) => a.slug);
 // asset page). Nav lists now omit assets with no page here instead of
 // emitting misleading self-links that waste internal-link signal.
 const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allSlugs);
+// Visibility audit 2026-12-23 (live-measured): English city pages are the one
+// family served on the world build whose language's canonical host is main.
+// Every relative /en/... nav/footer/asset anchor on those 46 pages therefore
+// 301-redirected to the apex (125 of 133 anchors on /en/id/cities/), wasting
+// the crawl hop and diluting the internal-link signal. langBase prefixes the
+// layout's own language links with the language's canonical origin ONLY when
+// it differs from this build's host; on every normal page it is "" and the
+// emitted hrefs are byte-identical. The cities nav link below stays relative
+// on purpose: city pages themselves live on this (world) build.
+const langBase = hostOf(lang) === CURRENT_HOST ? "" : absLangUrl(lang, "");
+const lh = (path: string) => langBase + path;
+// Cross-host discovery (same audit): inner pages carried ZERO crawlable <a>
+// links to the other host — the language/country switchers ship as JSON and
+// render on open, so a crawler that does not interact only ever saw hreflang
+// alternates, and the well-indexed apex passed no anchor signal into the
+// world language hubs (Bing InIndex world 105 vs apex 3,741). The footer now
+// carries six visible links to the other host's leading language homes
+// (native names, hreflang-tagged, canonical-host absolute), mirrored on both
+// builds. No new dist files; footer nav styling/touch targets already apply.
+const crossLangs = ALL_LANGS.filter((l) => l.host !== CURRENT_HOST).slice(0, 6)
+  .map((l) => { const home = langHomeCountry(l.code); return home ? { code: l.code, native: l.native, dir: l.dir, href: absLangUrl(l.code, url(l.code, home.code)) } : null; })
+  .filter(Boolean) as { code: Lang; native: string; dir: string; href: string }[];
+// Breadcrumb home item (same audit): language-only families (legal,
+// developers, news, forecast, p-index, widget, compare, crypto, currencies,
+// my-gold, partners, status, data-deletion) emit their first BreadcrumbList
+// item as /{lang}/, which 301-redirects to the language's home-country page
+// — a redirecting breadcrumb URL on every such page. Normalise at this
+// single emission point to the final home-country URL; items that already
+// name a country page (asset/country/cities families) are untouched.
+const crumbHome = (() => { const home = langHomeCountry(lang); return home ? absLangUrl(lang, url(lang, home.code)) : null; })();
+const normJsonld = jsonld.map((j: any) => {
+  if (!crumbHome || !j || j["@type"] !== "BreadcrumbList" || !Array.isArray(j.itemListElement)) return j;
+  return { ...j, itemListElement: j.itemListElement.map((e: any) => e && typeof e.item === "string" && e.item.endsWith(`/${lang}/`) ? { ...e, item: crumbHome } : e) };
+});
 // country switch keeps the current page; language falls back to the country's first language (or English)
 // Rich header dropdowns (owner spec 2026-12-05): every country row shows a
 // flag, the country name and its currency (localized name + code). Flags are
@@ -147,7 +181,7 @@ const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l
 const ddJson = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
 const countryJson = ddJson(countryOpts.map((o) => [o.code, o.name, o.full === o.name ? "" : o.full, o.cur, o.curName, o.href]));
 const langJson = ddJson(langOpts.map((l) => [l.code, l.native, l.href]));
-const mnavJson = ddJson(KINDS.filter((k) => k !== "crypto").map((k) => [t(lang, "cat_" + k), ASSETS.filter((a) => a.kind === k && priced(a) && navHref(a)).map((a) => [assetName(lang, a), navHref(a)])]));
+const mnavJson = ddJson(KINDS.filter((k) => k !== "crypto").map((k) => [t(lang, "cat_" + k), ASSETS.filter((a) => a.kind === k && priced(a) && navHref(a)).map((a) => [assetName(lang, a), lh(navHref(a)!)])]));
 // Inter Tight + Readex Pro load from the Google Fonts CDN (variable woff2
 // subsets), linked directly in <head> below: the previous chain — a
 // /fonts/fonts.css stylesheet whose only job was an @import of the same
@@ -322,7 +356,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       The Organization sibling gets none: inLanguage is not an Organization
       property. Guard: scripts/check-links.mjs (WebSite inLanguage pin). */}
   {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/", logo: orgSite + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, APP_LINKS.play, "https://www.wikidata.org/wiki/Q142381375"], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], inLanguage: htmlLang, url: orgSite + "/" }]).replace(/</g, "\\u003c")} />}
-  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, "\\u003c")} />)}
+  {normJsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, "\\u003c")} />)}
   {/* Live-browser audit fixes 2026-12-17 (lane A). CSS lives here because
       this lane owns Base/AdSlot/ads only, not styles/global.css; selectors
       carry body/html specificity so they win over global.css regardless of
@@ -414,22 +448,22 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     if ((window as any).Capacitor) import("../scripts/splash.ts");
   </script>
   <header class="hd"><div class="hd-in">
-    <a class="lg" href={url(lang, country.code)}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" decoding="async" fetchpriority="low" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>
+    <a class="lg" href={lh(url(lang, country.code))}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" decoding="async" fetchpriority="low" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>
 
     <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false" aria-controls="mnav-panel">☰</button>
     <div class="mnavp" id="mnav-panel" hidden>
       {/* Audit 2026-12-17: KINDS includes "crypto", which duplicated the explicit /crypto/ link in the quick list below (same label twice). Skip it here; the explicit link keeps the crypto board (all coins) reachable. */}
       <div class="mnl mnq">
-        <a href={url(lang, country.code)}>{t(lang, "nav_all")}</a>
-        {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")}>{t(lang, "nav_rates")}</a>}
-        <a href={`/${lang}/crypto/`}>{t(lang, "cat_crypto")}</a>
-        {pageExists(lang, country, "calculators", allSlugs) && <a href={url(lang, country.code, "calculators")}>{t(lang, "nav_calc")}</a>}
-        {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")}>{t(lang, "nav_compare")}</a>}
-        {hasCosts(country.code) && <a href={url(lang, country.code, "costs")}>{t(lang, "nav_costs")}</a>}
-        <a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a>
-        <a href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a>
-        <a href={`/${lang}/currencies/`}>{t(lang, "curr_title")}</a>
-        <a href={`/${lang}/developers/`}>{t(lang, "nav_dev")}</a>
+        <a href={lh(url(lang, country.code))}>{t(lang, "nav_all")}</a>
+        {pageExists(lang, country, "rates", allSlugs) && <a href={lh(url(lang, country.code, "rates"))}>{t(lang, "nav_rates")}</a>}
+        <a href={lh(`/${lang}/crypto/`)}>{t(lang, "cat_crypto")}</a>
+        {pageExists(lang, country, "calculators", allSlugs) && <a href={lh(url(lang, country.code, "calculators"))}>{t(lang, "nav_calc")}</a>}
+        {pageExists(lang, country, "compare", allSlugs) && <a href={lh(url(lang, country.code, "compare"))}>{t(lang, "nav_compare")}</a>}
+        {hasCosts(country.code) && <a href={lh(url(lang, country.code, "costs"))}>{t(lang, "nav_costs")}</a>}
+        <a href={lh(`/${lang}/news/`)}>{t(lang, "nw_title")}</a>
+        <a href={lh(`/${lang}/my-gold/`)}>{t(lang, "mg_nav")}</a>
+        <a href={lh(`/${lang}/currencies/`)}>{t(lang, "curr_title")}</a>
+        <a href={lh(`/${lang}/developers/`)}>{t(lang, "nav_dev")}</a>
       </div>
     </div>
     <div class="dd dd-cc" hidden={tail}>
@@ -456,23 +490,23 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       {/* Audit 2026-12-17: same crypto dedupe as the mobile menu — explicit /crypto/ link below stays. */}
       {KINDS.filter((k) => k !== "crypto").map((k) => (
         <div class="nvp">
-          <a class="nvt" href={url(lang, country.code) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
+          <a class="nvt" href={lh(url(lang, country.code)) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
           <div class="nvd">
-            {ASSETS.filter((a) => a.kind === k && priced(a) && navHref(a)).slice(0, 12).map((a) => <a class="nvi" href={navHref(a)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
-            <a class="nvi nvall" href={url(lang, country.code)}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true">→</span></a>
+            {ASSETS.filter((a) => a.kind === k && priced(a) && navHref(a)).slice(0, 12).map((a) => <a class="nvi" href={lh(navHref(a)!)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
+            <a class="nvi nvall" href={lh(url(lang, country.code))}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true">→</span></a>
           </div>
         </div>
       ))}
-      {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")} class:list={{ on: slug === "rates" }} aria-current={slug === "rates" ? "page" : undefined}>{t(lang, "nav_rates")}</a>}
-      <a href={`/${lang}/crypto/`} class:list={{ on: path === `/${lang}/crypto/` }} aria-current={path === `/${lang}/crypto/` ? "page" : undefined}>{t(lang, "cat_crypto")}</a>
-      {pageExists(lang, country, "calculators", allSlugs) && <a href={url(lang, country.code, "calculators")} class:list={{ on: slug === "calculators" }} aria-current={slug === "calculators" ? "page" : undefined}>{t(lang, "nav_calc")}</a>}
-      {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")} class:list={{ on: slug === "compare" }} aria-current={slug === "compare" ? "page" : undefined}>{t(lang, "nav_compare")}</a>}
-      {hasCosts(country.code) && <a href={url(lang, country.code, "costs")} class:list={{ on: slug === "costs" }} aria-current={slug === "costs" ? "page" : undefined}>{t(lang, "nav_costs")}</a>}
-      {hasCoins(country.code) && <a href={url(lang, country.code, "coins")} class:list={{ on: slug === "coins" }} aria-current={slug === "coins" ? "page" : undefined}>{t(lang, "nav_coins")}</a>}
+      {pageExists(lang, country, "rates", allSlugs) && <a href={lh(url(lang, country.code, "rates"))} class:list={{ on: slug === "rates" }} aria-current={slug === "rates" ? "page" : undefined}>{t(lang, "nav_rates")}</a>}
+      <a href={lh(`/${lang}/crypto/`)} class:list={{ on: path === `/${lang}/crypto/` }} aria-current={path === `/${lang}/crypto/` ? "page" : undefined}>{t(lang, "cat_crypto")}</a>
+      {pageExists(lang, country, "calculators", allSlugs) && <a href={lh(url(lang, country.code, "calculators"))} class:list={{ on: slug === "calculators" }} aria-current={slug === "calculators" ? "page" : undefined}>{t(lang, "nav_calc")}</a>}
+      {pageExists(lang, country, "compare", allSlugs) && <a href={lh(url(lang, country.code, "compare"))} class:list={{ on: slug === "compare" }} aria-current={slug === "compare" ? "page" : undefined}>{t(lang, "nav_compare")}</a>}
+      {hasCosts(country.code) && <a href={lh(url(lang, country.code, "costs"))} class:list={{ on: slug === "costs" }} aria-current={slug === "costs" ? "page" : undefined}>{t(lang, "nav_costs")}</a>}
+      {hasCoins(country.code) && <a href={lh(url(lang, country.code, "coins"))} class:list={{ on: slug === "coins" }} aria-current={slug === "coins" ? "page" : undefined}>{t(lang, "nav_coins")}</a>}
       {IS_WORLD && hasCityPage(lang, country.code) && <a href={url(lang, country.code, "cities")} class:list={{ on: slug === "cities" }} aria-current={slug === "cities" ? "page" : undefined}>{cstr(lang, "nav_cities", { country: countryName(lang, country.code) })}</a>}
-      <a href={`/${lang}/news/`} class:list={{ on: path === `/${lang}/news/` }} aria-current={path === `/${lang}/news/` ? "page" : undefined}>{lang === "ar" ? "الأخبار والموجز" : lang === "en" ? "News & brief" : t(lang, "nw_title")}</a>
-      <a href={`/${lang}/my-gold/`} class:list={{ on: path === `/${lang}/my-gold/` }} aria-current={path === `/${lang}/my-gold/` ? "page" : undefined}>{t(lang, "mg_nav")}</a>
-      <a href={`/${lang}/developers/`} class:list={{ on: path === `/${lang}/developers/` }} aria-current={path === `/${lang}/developers/` ? "page" : undefined}>{t(lang, "nav_dev")}</a>
+      <a href={lh(`/${lang}/news/`)} class:list={{ on: path === `/${lang}/news/` }} aria-current={path === `/${lang}/news/` ? "page" : undefined}>{lang === "ar" ? "الأخبار والموجز" : lang === "en" ? "News & brief" : t(lang, "nw_title")}</a>
+      <a href={lh(`/${lang}/my-gold/`)} class:list={{ on: path === `/${lang}/my-gold/` }} aria-current={path === `/${lang}/my-gold/` ? "page" : undefined}>{t(lang, "mg_nav")}</a>
+      <a href={lh(`/${lang}/developers/`)} class:list={{ on: path === `/${lang}/developers/` }} aria-current={path === `/${lang}/developers/` ? "page" : undefined}>{t(lang, "nav_dev")}</a>
     </nav></div></header>
   <slot />
   {/* "Get the app" hub: store URLs come from src/data/app.ts — while a store
@@ -498,7 +532,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   </section>
   <footer class="ft">
     <span>{t(lang, "footer_note")}</span>
-    <nav><a href={`/${lang}/about/`}>{t(lang, "about")}</a><a href={`/${lang}/methodology/`}>{t(lang, "methodology")}</a><a href={`/${lang}/terms/`}>{t(lang, "terms")}</a><a href={`/${lang}/privacy/`}>{t(lang, "privacy")}</a><a href={`/${lang}/disclaimer/`}>{t(lang, "disclaimer")}</a><a href={`/${lang}/cookies/`}>{t(lang, "cookies")}</a><a href={`/${lang}/developers/`}>{t(lang, "developers")}</a><a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a>{(lang === "en" || lang === "ar") && <a href={`/${lang}/compare/`}>{lang === "ar" ? "المقارنات" : "Comparisons"}</a>}{(lang === "en" || lang === "ar") && <a href={`/${lang}/partners/`}>{lang === "ar" ? "الشركاء" : "Partners"}</a>}<a href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a><a href={`/${lang}/contact/`}>{t(lang, "contact")}</a><a href="mailto:support@radarprice.org">support@radarprice.org</a></nav>
+    <nav><a href={lh(`/${lang}/about/`)}>{t(lang, "about")}</a><a href={lh(`/${lang}/methodology/`)}>{t(lang, "methodology")}</a><a href={lh(`/${lang}/terms/`)}>{t(lang, "terms")}</a><a href={lh(`/${lang}/privacy/`)}>{t(lang, "privacy")}</a><a href={lh(`/${lang}/disclaimer/`)}>{t(lang, "disclaimer")}</a><a href={lh(`/${lang}/cookies/`)}>{t(lang, "cookies")}</a><a href={lh(`/${lang}/developers/`)}>{t(lang, "developers")}</a><a href={lh(`/${lang}/news/`)}>{t(lang, "nw_title")}</a>{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/compare/`)}>{lang === "ar" ? "المقارنات" : "Comparisons"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/partners/`)}>{lang === "ar" ? "الشركاء" : "Partners"}</a>}<a href={lh(`/${lang}/my-gold/`)}>{t(lang, "mg_nav")}</a><a href={lh(`/${lang}/contact/`)}>{t(lang, "contact")}</a>{crossLangs.map((l) => <a href={l.href} hreflang={l.code} lang={l.code} dir={l.dir}>{l.native}</a>)}<a href="mailto:support@radarprice.org">support@radarprice.org</a></nav>
     <div class="ft-soc">
       <a href={SOCIAL_LINKS.telegram} target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
       <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.52-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.121 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.893 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.892 0-3.18-1.24-6.167-3.488-8.413"/></svg></a>

@@ -128,7 +128,7 @@ const cityHead = cityAr ? `كيف تقرأ أسعار ${city.name} دون أن �
     </section>
     {cityParas.length > 0 && (
       <section class="card prose"><h2>{cityHead}</h2>{cityParas.map((p) => <p>{p}</p>)}
-      <p><a href={`/${lang}/methodology/`}>{cityAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+      <p><a href={absLangUrl(lang, `/${lang}/methodology/`)}>{cityAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
     <AdSlot name="feed" lang={lang} />
     <section class="card"><h2>{cstr(lang, "sources_h")}</h2>

@@ -102,6 +102,18 @@ if (page) {
   // catalogue with the exact expressions the /boot/<lang>.json generator
   // uses (countryName + the langsFor rule), so the banner no longer waits on
   // the statics download either; text and target hrefs are unchanged.
+  // CLS 2026-12-23: the geo reserve must never collapse after paint
+  // (matched-country collapse measured 0.1319 mobile on /en/us/ — see
+  // global.css). Every no-suggestion outcome fills the same exact-
+  // height box with a country/currency info line instead; only the
+  // user's own dismiss (.gone) removes it. The parse-time script in
+  // AssetPage.astro may still add .off — CSS keeps the reserve and
+  // .info/.show win over .off regardless of order.
+  const geoInfo = () => {
+    const g = $("geo"); if (!g) return;
+    g.classList.remove("off", "gone"); g.classList.add("show", "info");
+    const tx = $("geo-text"); if (tx) tx.textContent = `${countryName(boot.lang, boot.cc)} · ${boot.cur}`;
+  };
   (async () => {
     try {
       // 0310: storage access itself can throw (blocked site data); the
@@ -111,7 +123,7 @@ if (page) {
       // their writes, so the suggestion can still show and navigate.
       let stored = false;
       try { stored = !!(localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")); } catch { /* blocked: treat as no preference */ }
-      if (stored) { $("geo")?.classList.add("off"); return; }
+      if (stored) { geoInfo(); return; }
       // Same 1.5 s budget as the root router's trace fetch: a stalled trace
       // endpoint must not leave this hanging forever. The prefetched promise
       // cannot be aborted, so it is raced against the budget instead; the
@@ -126,12 +138,12 @@ if (page) {
           })();
       const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
       const found = COUNTRIES.find((x) => x.code === loc);
-      if (!found || found.code === boot.cc) { $("geo")?.classList.add("off"); return; }
+      if (!found || found.code === boot.cc) { geoInfo(); return; }
       const target = { code: found.code, name: countryName(boot.lang, found.code), cur: found.cur, lang: langsFor(found).includes(boot.lang) ? boot.lang : langsFor(found)[0] };
       // 0134: unhide before setting the role=status text (the 0126/0130
       // status-order class — this banner was the last path setting text
       // inside a display:none container, so it may never announce).
-      $("geo")!.classList.add("show");
+      $("geo")!.classList.remove("off", "info", "gone"); $("geo")!.classList.add("show");
       $("geo-text")!.textContent = boot.ui.geo_ask.replace("{country}", target.name).replace("{cur}", target.cur);
       $("geo-yes")!.textContent = boot.ui.geo_yes; $("geo-no")!.textContent = boot.ui.geo_no;
       // Keep the visitor on the same page in the target country ONLY when that
@@ -151,8 +163,8 @@ if (page) {
         else if (cur && (cur.slug === "gold" || !tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
       }
       $("geo-yes")!.onclick = () => { try { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); } catch { /* storage blocked: cookie + navigation must still happen (0134) */ } try { document.cookie = "pref=" + encodeURIComponent(targetHref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} location.href = targetHref; }; // 0126: pref-cookie mirror restored (staged copy had dropped the main-line mirror; root-function gate depends on it)
-      $("geo-no")!.onclick = () => { try { localStorage.setItem("geo-dismissed", "1"); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show"); $("geo")!.classList.add("off"); };
-    } catch { /* not on Cloudflare (local dev): no suggestion — collapse the reserved height */ $("geo")?.classList.add("off"); }
+      $("geo-no")!.onclick = () => { try { localStorage.setItem("geo-dismissed", "1"); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show", "info"); $("geo")!.classList.add("gone"); };
+    } catch { /* not on Cloudflare (local dev): no suggestion — fill the reserve, never collapse it */ geoInfo(); }
   })();
 
   async function loadDicts() {

@@ -372,5 +372,42 @@ if (!devSrc.includes('...(pageExists(lang, country, "costs", []) ? ['))
       fail(`${f} lost the dated local-layer wording`);
   }
 }
+// Audit 2026-12-23: world-language lead in both llms files must link
+// silver/rates/calculators too (litePage slugs, exist for every home
+// country) — gold+home only left AI crawlers no citable entry to the
+// world host currency/calculator pages in their own language.
+for (const f of ["src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"]) {
+  const src = readCode(f);
+  for (const slug of ['"silver"', '"rates"', '"calculators"'])
+    if (!src.includes(`url(l.code, h.code, ${slug})`)) fail(`${f} world-language lead missing ${slug} link`);
+}
+// Audit 2026-12-23: compound-question guidance in llms.txt (multi-part
+// price questions must be answered per country/language page, dated).
+{
+  const src = readCode("src/pages/llms.txt.ts");
+  for (const needle of ["## Compound questions", "answer each part from its own country/language page"])
+    if (!src.includes(needle)) fail(`llms.txt.ts missing compound-question pin: ${needle}`);
+}
+// Visibility audit 2026-12-23: (1) inner pages must carry crawlable
+// cross-host footer anchors (switchers are JSON-rendered; hreflang alone
+// passed no anchor signal into the world hubs), (2) layout language links
+// must be canonical-host absolute when the page language lives on the other
+// build (en city pages on world: relative /en/... anchors all 301'd), with
+// the cities nav link staying relative, (3) BreadcrumbList home items must
+// not name the redirecting /{lang}/ hub, (4) the root shell must carry
+// Organization/WebSite JSON-LD like every inner page.
+{
+  for (const needle of ["const crossLangs = ALL_LANGS.filter((l) => l.host !== CURRENT_HOST).slice(0, 6)",
+    "crossLangs.map((l) => <a href={l.href} hreflang={l.code}",
+    'const langBase = hostOf(lang) === CURRENT_HOST ? "" : absLangUrl(lang, "");',
+    "const lh = (path: string) => langBase + path;",
+    'href={url(lang, country.code, "cities")}',
+    "const normJsonld = jsonld.map(",
+    "item: crumbHome"])
+    if (!base.includes(needle)) fail(`Base.astro missing visibility pin: ${needle}`);
+  const rootSrc = readCode("src/pages/index.astro");
+  for (const needle of ['"@type": "Organization"', '"@type": "WebSite"', "application/ld+json"])
+    if (!rootSrc.includes(needle)) fail(`index.astro root shell missing JSON-LD pin: ${needle}`);
+}
 console.log(bad ? `check-seo: ${bad} problem(s)` : "check-seo: OK");
 process.exit(bad ? 1 : 0);
