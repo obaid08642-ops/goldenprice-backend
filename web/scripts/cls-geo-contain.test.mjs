@@ -57,6 +57,9 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
     setAttribute(k, v) { this.attrs[k] = v; },
     removeAttribute(k) { delete this.attrs[k]; },
     appendChild(n) { n.parentNode = this; this.children.push(n); return n; },
+    closest(sel) { let cur = this; while (cur) { for (const q of sel.split(",")) {
+      if (q.startsWith(".") && (cur.className || "").split(" ").includes(q.slice(1))) return cur;
+      if (q.startsWith("#") && cur.id === q.slice(1)) return cur; } cur = cur.parentNode; } return null; },
     querySelectorAll() { return opts.kids || []; },
     getBoundingClientRect() { return { top: opts.top ?? 0 }; },
   });
@@ -67,20 +70,23 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
   main.appendChild(initSec);
   const slot = mk("DIV", { cls: "adslot", h: 290, top: 2000 });
   body.appendChild(main);
-  let moCb = null;
+  let moCb = null, roCb = null, loadCb = null;
   const ctx = {
     window: { innerHeight: 940 },
     document: {
       body, documentElement: mk("HTML"),
       getElementById: (id) => (id === "main" ? main : null),
       querySelectorAll: (sel) => (sel === ".adslot" ? [slot] : []),
+      addEventListener: (ev, cb) => { if (ev === "load") loadCb = cb; },
     },
     MutationObserver: class { constructor(cb) { moCb = cb; } observe() {} },
+    ResizeObserver: class { constructor(cb) { roCb = cb; } observe() {} },
     getComputedStyle: (n) => ({ position: n.__pos || "static" }),
     location: { protocol: "https:", host: "radarprice.org" },
     console,
   };
   ctx.window.__rpContain = 0; ctx.window.MutationObserver = ctx.MutationObserver;
+  ctx.window.ResizeObserver = ctx.ResizeObserver;
   vm.createContext(ctx);
   vm.runInContext(containSrc + "\ncontain();", ctx);
   ok(typeof moCb === "function", "contain() did not register a MutationObserver");
@@ -127,6 +133,48 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
   added(initSec, late);
   ok(initSec.parentNode === main && late.parentNode === initSec,
      "initial first-party root must never be relocated by descendant mutations");
+
+
+  // v9 (a): foreign MEDIA banner inserted INSIDE an initial section
+  // (not a direct body/#main child) must relocate; v8 exempted it
+  // forever via rootOf->initial.
+  delete slot.attrs["data-ad-filled"];
+  const inSec = mk("DIV", { h: 250, kids: [mk("IFRAME", { src: "https://ads.example/insec" })] });
+  added(initSec, inSec);
+  ok(inSec.parentNode === slot, "in-section foreign media injection must relocate into the reserved slot");
+  ok(initSec.parentNode === main, "initial section itself must never be relocated");
+
+  // v9 (a2): protocol-relative media URL is foreign too.
+  delete slot.attrs["data-ad-filled"];
+  const protoRel = mk("DIV", { h: 90, kids: [mk("IMG", { src: "//ads.example/banner.png" })] });
+  added(initSec, protoRel);
+  ok(protoRel.parentNode === slot, "protocol-relative foreign media must relocate");
+
+  // v9 (b): growth with no DOM mutation - wrapper inserted at 0px
+  // with a foreign img, img load expands it; ResizeObserver/load
+  // re-judge must relocate before the grown layout paints.
+  delete slot.attrs["data-ad-filled"];
+  const grow = mk("DIV", { h: 0, kids: [mk("IMG", { src: "https://ads.example/grow.png" })] });
+  added(body, grow);
+  ok(grow.parentNode === body, "0px wrapper untouched at insertion (v9)");
+  grow.offsetHeight = 250;
+  if (roCb) roCb([{ target: grow }]);
+  ok(grow.parentNode === slot, "load-grown wrapper must relocate on ResizeObserver re-judge");
+
+  // v9 (b2): hidden removal is observed and re-judged.
+  delete slot.attrs["data-ad-filled"];
+  const hid = mk("DIV", { h: 0, kids: [mk("IFRAME", { src: "https://ads.example/hid" })] });
+  added(body, hid);
+  hid.offsetHeight = 120;
+  if (moCb) moCb([{ type: "attributes", target: hid, attributeName: "hidden" }]);
+  ok(hid.parentNode === slot, "hidden-removal growth must relocate");
+
+  // v9 exempt: foreign media inside #brief (daily video) untouched.
+  const brief = mk("SECTION", { id: "brief", cls: "card", h: 400 });
+  main.appendChild(brief);
+  const vid = mk("DIV", { h: 300, kids: [mk("IFRAME", { src: "https://www.youtube.com/embed/x" })] });
+  added(brief, vid);
+  ok(vid.parentNode === brief, "brief video media must never be relocated");
 
   // Same-origin sized node -> untouched.
   const own = mk("DIV", { h: 120, kids: [mk("IMG", { src: "https://radarprice.org/icons3d/gold.webp" })] });

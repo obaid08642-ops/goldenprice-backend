@@ -783,6 +783,14 @@ if (css.includes("@media(max-width:380px)"))
   // roots exempt; partner slot ships reserved, collapses below fold.
   for (const marker of ["function rootOf(n)", "function judge(n)", "initial.indexOf(r)"])
     if (!ads.includes(marker)) bad(`loader lost contain v8 re-judge ${marker}`);
+  // CLS 2026-12-23 desktop still apex 0.334/world 0.202 after #770:
+  // contain v9 judges in-section foreign-media injection and
+  // mutation-free growth (ResizeObserver/load/hidden), exempting
+  // first-party dynamic boxes; relocation only, never pinning.
+  for (const marker of ["function foreignMedia(n)", "function judgeDeep(n)",
+                        "function exemptBox(n)", "ResizeObserver",
+                        '"hidden"]', "document.documentElement,{attributes:true,attributeFilter:[\"style\"],childList:true}"])
+    if (!ads.includes(marker)) bad(`loader lost contain v9 ${marker}`);
   {
     const partner = read("src/components/PartnerCard.astro");
     for (const marker of ['.partner-slot[data-partner-slot="primary"] { min-height: 140px; }',
