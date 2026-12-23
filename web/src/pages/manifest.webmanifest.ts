@@ -24,6 +24,31 @@ export function GET() {
     start_url: "/",
     scope: "/",
     display: "standalone",
+    display_override: ["standalone", "minimal-ui"],
+    dir: "ltr",
+    // Native app already published on Play (the /:lang/app/ redirect in
+    // _redirects names the same package). Declaring it lets browsers
+    // surface the native app beside the PWA install; prefer=false keeps
+    // the PWA install prompt itself available. Same on both hosts.
+    related_applications: [
+      {
+        platform: "play",
+        url: "https://play.google.com/store/apps/details?id=com.radarprice.app",
+        id: "com.radarprice.app",
+      },
+    ],
+    prefer_related_applications: false,
+    // Richer install UI: the existing 1200x630 og card doubles as the
+    // wide screenshot, so no new dist file is added.
+    screenshots: [
+      {
+        src: "/og.png",
+        sizes: "1200x630",
+        type: "image/png",
+        form_factor: "wide",
+        label: "Radar Price — live gold, silver and currency prices",
+      },
+    ],
     background_color: "#141d33",
     theme_color: "#141d33",
     icons: [
