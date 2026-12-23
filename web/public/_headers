@@ -67,6 +67,16 @@
 /
   Cross-Origin-Resource-Policy: same-site
   Cache-Control: public, max-age=0, s-maxage=900, stale-if-error=86400
+# The offline fallback is served extensionless at /offline (the edge
+# 308s /offline.html to it), so neither /*.html nor /*/ matched it:
+# measured live on both domains 2026-12-23 it shipped
+# max-age=0, must-revalidate, cf-cache-status DYNAMIC and no CORP,
+# while every other HTML document carries the contract above.
+# Same HTML lifetime + CORP; the service worker precache is
+# unaffected (it stores its own copy).
+/offline
+  Cross-Origin-Resource-Policy: same-site
+  Cache-Control: public, max-age=0, s-maxage=900, stale-if-error=86400
 /icons3d/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /icons-vec/*
