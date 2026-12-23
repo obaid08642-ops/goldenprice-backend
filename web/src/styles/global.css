@@ -287,7 +287,7 @@ tbody tr:hover td{background:color-mix(in srgb,var(--lime) 7%,transparent)}
 th.n,td.n{text-align:end}
 .as{display:flex;align-items:center;gap:10px}.as i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:normal 700 11px "Inter Tight";background:var(--accbg);color:var(--acc);flex:none}
 .sp{width:92px;height:28px;display:inline-block;vertical-align:middle}
-.ad{border:1px dashed var(--line);border-radius:16px;color:var(--mut);font-size:11px;letter-spacing:.1em;display:grid;place-items:center;min-height:90px;text-transform:uppercase}
+.ad{border:1px dashed var(--line);border-radius:16px;color:var(--mut);font-size:11px;letter-spacing:.1em;display:grid;place-items:center;height:90px;overflow:hidden;text-transform:uppercase}
 .al{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 22px;flex-wrap:wrap}
 .al .b{width:44px;height:44px;border-radius:14px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font-size:18px}
 .al .go{margin-inline-start:auto;background:var(--ink);color:var(--onink);border-radius:12px;padding:9px 18px;font-weight:600;white-space:nowrap}
@@ -297,7 +297,7 @@ th.n,td.n{text-align:end}
    contain-intrinsic-size:auto remembers the real height after first render,
    so scrollbar/anchor jumps do not shift once it has been seen. Tables and
    ad-bearing sections deliberately do NOT get this (CLS/sticky risk). */
-.faq{content-visibility:auto;contain-intrinsic-size:auto 600px}
+/* CLS v12: no content-visibility estimate on in-page sections — actual height replacing the estimate shifts visible content below. */
 .ft{max-width:1258px;margin:0 auto;padding:6px 20px calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;color:var(--mut);font-size:12px}
 .ft nav{display:flex;flex-wrap:wrap;gap:6px 16px;min-width:0}.ft>*{min-width:0}
 h1{font-size:23px;font-weight:800;letter-spacing:-.01em}
@@ -412,7 +412,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
    padding/font just enough that AR + EN keep one line at the 1218px
    content cap; wrap remains as the net for narrower desktops and for
    wider-rendering languages/fonts. */
-.hd-nav .nav{margin-inline:0;flex-wrap:wrap}
+.hd-nav .nav{margin-inline:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hd-nav .nav::-webkit-scrollbar{display:none}
 @media(min-width:1181px){.hd-nav .nav>a,.hd-nav .nvt{font-size:13.5px;padding:10px 9px}}
 @media(max-width:900px){.hd-nav{display:none}}
 
@@ -944,7 +944,7 @@ footer nav a{padding-block:10px}
    contributor) cannot re-wrap or grow the bars; metric-adjusted
    @font-face fallback values are NOT invented here — they wait for
    the post-publish desktop CLS measurement. */
-.hd-nav{min-height:53px}
+.hd-nav{height:57px;overflow:hidden}
 img{height:auto}
 
 /* PageSpeed 2026-12-17: marquee paused off-screen (live.ts toggles
@@ -1005,10 +1005,10 @@ tbody th.n{white-space:nowrap}
 /* PageSpeed mobile 2026-12-18: below-fold category/prose sections skip
    off-screen layout/paint like .faq already does; intrinsic size auto
    remembers real height after first render. */
-.catsec,.prose{content-visibility:auto;contain-intrinsic-size:auto 800px}
+
 
 /* PageSpeed 2026-12-18: footer is below the fold on every template. */
-.ft{content-visibility:auto;contain-intrinsic-size:auto 220px}
+
 
 /* PageSpeed 2026-12-19 post-publish: mobile Accessibility 96 — the last
    sub-44px tap targets the earlier floors missed. Ticker links were

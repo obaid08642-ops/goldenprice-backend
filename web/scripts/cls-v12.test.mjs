@@ -1,0 +1,12 @@
+import fs from "node:fs";
+const root=new URL("../",import.meta.url);
+const css=fs.readFileSync(new URL("src/styles/global.css",root),"utf8");
+const partner=fs.readFileSync(new URL("src/components/PartnerCard.astro",root),"utf8");
+let fail=0;const ok=(c,m)=>{if(!c){console.error("FAIL",m);fail++}};
+ok(!css.includes("content-visibility:auto"),"no content-visibility estimate");
+ok(css.includes(".hd-nav{height:57px;overflow:hidden}"),"nav exact height");
+ok(css.includes("flex-wrap:nowrap;overflow-x:auto"),"nav never wraps");
+ok(partner.includes('height: 140px; overflow: hidden'),"partner primary exact");
+ok(partner.includes('height: 88px; overflow: hidden'),"partner secondary exact");
+ok(!partner.includes("min-height: 140px"),"partner not min-height");
+if(fail)process.exit(1);console.log("cls-v12 OK");
