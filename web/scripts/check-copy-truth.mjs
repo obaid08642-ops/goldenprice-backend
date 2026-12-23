@@ -65,6 +65,15 @@ const STALE = [
   /max(imum)? data age (of|:)?\s*\d/i,
   /freshnessSec\}s/,
   /t\(lang, "dv_maxage"\)/,
+  // Stale own-app availability (audit 2026-12-24): the Android app is
+  // live on Google Play (com.radarprice.app) and iPhone uses the PWA;
+  // comparison copy still claimed no native store app existed. Exact
+  // own-claim phrases only — a competitor row may truthfully say
+  // "No native app published" and must not trip this guard.
+  /native store apps in preparation/i,
+  /no native (app-)?store apps yet/i,
+  /تطبيقات المتاجر الأصلية قيد الإعداد/,
+  /لا تطبيقات متاجر أصلية بعد/,
   // Wrong record totals for the 323 = 157 + 166 breakdown.
   /\b(322|324)[-\s](price[-\s])?records?\b/i,
   /(322|324)\s*سجل/,
