@@ -239,11 +239,18 @@ for (const f of ["src/pages/index.astro", "src/pages/404.astro"]) {
   for (const m of readCode(f).matchAll(/name="description" content="([^"]*)"|property="og:description" content="([^"]*)"/g))
     if ((m[1] ?? m[2]).length > 160) fail(`${f} static description exceeds 160 chars`);
 }
-try {
-  const man = JSON.parse(read("public/manifest.webmanifest"));
-  if ((man.description ?? "").length > 160) fail("manifest description exceeds 160 chars");
-  if (man.background_color !== man.theme_color) fail("manifest background_color must match theme_color");
-} catch { fail("manifest.webmanifest is not valid JSON"); }
+// Manifest is a per-host endpoint since 2026-12-23 (static shortcuts
+// 301'd cross-host on world after the en handover); a static file back
+// in public/ would shadow it with the broken shortcuts.
+if (fs.existsSync("public/manifest.webmanifest")) fail("static public/manifest.webmanifest shadows the per-host endpoint");
+{
+  const man = readCode("src/pages/manifest.webmanifest.ts");
+  const desc = man.match(/description:\s*\n?\s*"([^"]*)"/)?.[1] ?? "";
+  if (!desc || desc.length > 160) fail("manifest description missing or exceeds 160 chars");
+  const bg = man.match(/background_color: "([^"]*)"/)?.[1];
+  const theme = man.match(/theme_color: "([^"]*)"/)?.[1];
+  if (!bg || bg !== theme) fail("manifest background_color must match theme_color");
+}
 // No public source maps (20,000-file cap + source exposure); the
 // valid-source-maps diagnostic failure is accepted deliberately.
 if (!readCode("astro.config.mjs").includes("sourcemap: false")) fail("astro.config.mjs must keep sourcemap: false explicit");
@@ -283,10 +290,14 @@ const root = readCode("src/pages/index.astro");
 if (!root.includes('rel="canonical" href={absLangUrl("en", "/en/us/")}')) fail("root canonical must point directly at apex /en/us/ (no chain)");
 for (const f of ["src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"])
   if (!readCode(f).includes("Languages on this host")) fail(`${f} world-language lead missing`);
-try {
-  const man = JSON.parse(read("public/manifest.webmanifest"));
-  if (!Array.isArray(man.shortcuts) || man.shortcuts.length < 3) fail("manifest shortcuts missing");
-} catch { fail("manifest.webmanifest is not valid JSON"); }
+{
+  // Shortcuts must stay on the host that serves the manifest: en/us on
+  // apex, ka/ge on world — never a hardcoded /en/ shortcut set for both.
+  const man = readCode("src/pages/manifest.webmanifest.ts");
+  if (!man.includes('CURRENT_HOST === "world" ? "/ka/ge" : "/en/us"'))
+    fail("manifest shortcuts are not per-host (world shortcuts would 301 to apex)");
+  if ((man.match(/shortcut\(/g) || []).length < 4) fail("manifest shortcuts missing");
+}
 
 // Visibility pass 2026-12-20 guards: each was a live finding.
 // (1) Guarani (gn) home country is Paraguay (PY), not Guinea (GN): the

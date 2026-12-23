@@ -20,7 +20,9 @@ const SCRIPTS = [
 // conv_result is a pure placeholder formula, tasi is an index proper name,
 // dv_crypto keeps the loanword "Crypto" + tickers, and "per gram" is already
 // correct wording in the languages that share it (ca/id/jv/mad/min/nl/no/su/sv).
-const SAME_OK = new Set(["ui.conv_result", "assets.tasi", "ui.dv_crypto", "ui.lg_making_g"]);
+const SAME_OK = new Set(["ui.conv_result", "assets.tasi", "ui.dv_crypto", "ui.lg_making_g",
+  // Proper names / unit labels identical by design (2026-12-23 widening below):
+  "ui.fuel_tier_super_premium", "assets.euro-stoxx-50", "ui.u_mbf", "ui.vat_rate", "ui.u_shortton", "ui.tax_vat"]);
 
 // Legal numeric/link parity guard (2026-12-12 translation audit): numbers,
 // emails and domains in legal.* must match en (digit scripts and thousands/
@@ -88,7 +90,11 @@ function walk(a, b, path, errs, stat, code) {
     if (ph(a) !== ph(b)) errs.push(`${path}: placeholders ${ph(a)} vs ${ph(b)}`);
     for (const [name, rx, ok] of SCRIPTS)
       if (!ok.has(code) && rx.test(b)) errs.push(`${path}: ${name}-script leak`);
-    if (code !== "en" && a === b && !SAME_OK.has(path) && (b.match(/[A-Za-z]{3,}/g) || []).length >= 3)
+    // 2026-12-23: also catch 3+-word phrases with only 2 long words
+    // ("Year to date" in fil escaped the 3-long-word rule untranslated).
+    if (code !== "en" && a === b && !SAME_OK.has(path) &&
+        ((b.match(/[A-Za-z]{3,}/g) || []).length >= 3 ||
+         (b.trim().split(/\s+/).length >= 3 && (b.match(/[A-Za-z]{3,}/g) || []).length >= 2)))
       errs.push(`${path}: identical to English sentence (untranslated)`);
     stat.total++; if (a === b) stat.same++; return;
   }

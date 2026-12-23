@@ -1,7 +1,7 @@
 import openpyxl, json, re
-SRC_URL = "https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_26.11.2026.xlsx"
-SRC = "Pakistan Bureau of Statistics (PBS) - Weekly Sensitive Price Indicator (SPI), Appendix-A, week ended 26-11-2026"
-DATE = "2026-11-26"
+SRC_URL = "https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_17.12.2026.xlsx"
+SRC = "Pakistan Bureau of Statistics (PBS) - Weekly Sensitive Price Indicator (SPI), Appendix-A, week ended 17-12-2026"
+DATE = "2026-12-17"
 ITEMS = {  # sl -> (key, unit)
  1:("wheat_flour","bag20kg"), 2:("rice","kg"), 4:("bread","each"), 5:("beef","kg"),
  6:("mutton","kg"), 7:("chicken","kg"), 8:("milk","litre"), 11:("eggs","dozen"),
@@ -9,7 +9,7 @@ ITEMS = {  # sl -> (key, unit)
  22:("onion","kg"), 23:("tomato","kg"), 24:("sugar","kg"), 28:("garlic","kg"),
  41:("electricity","kwh"), 47:("petrol","litre"), 48:("diesel","litre"), 49:("lpg","cylinder11.67kg"),
 }
-wb = openpyxl.load_workbook('/home/hatch/workspace/gp-cities/pk/Annex_26.11.2026.xlsx', data_only=True)
+wb = openpyxl.load_workbook('/tmp/Annex_17.12.2026.xlsx', data_only=True)
 ws = wb['Appendix-A']
 blocks = [(3, 7), (61, 65), (119, 123)]  # (city header row, first data row)
 cities = {}
@@ -36,6 +36,6 @@ for hdr, first in blocks:
             cities.setdefault(city, {})[key] = {"value": av, "unit": unit, "date": DATE, "src": SRC, "url": SRC_URL, "quote": quote}
 out = {"cur": "PKR", "cities": {c: {"items": cities[c]} for c in sorted(cities)}}
 n = sum(len(v["items"]) for v in out["cities"].values())
-json.dump(out, open('/home/hatch/workspace/gp-wt-cities/web/src/data/cities/PK.json','w'), ensure_ascii=False, indent=1)
+json.dump(out, open('/home/hatch/workspace/gp-data-refresh-20261223/web/src/data/cities/PK.json','w'), ensure_ascii=False, indent=1)
 print(f"cities: {len(out['cities'])}, figures: {n}")
 print("sample Karachi petrol:", out["cities"]["Karachi"]["items"]["petrol"])
