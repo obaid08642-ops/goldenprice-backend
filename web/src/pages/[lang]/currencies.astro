@@ -115,7 +115,7 @@ const jsonld = [
         <button class="fxconv-swap" id="fxc-swap" type="button" aria-label={`${t(lang, "conv_from")} ⇄ ${t(lang, "conv_to")}`}>⇄</button>
         <label class="fxconv-f"><span>{t(lang, "conv_to")}</span><select class="fxq" id="fxc-to">{codes.map((c) => (<option value={c} selected={c === convTo}>{c} — {currencyName(lang, c)}</option>))}</select></label>
       </div>
-      <div class="fxconv-out n" id="fxc-out">{t(lang, "conv_result", { amount: "1", from: convFrom, value: fmt(lang, convInit), to: convTo })}</div>
+      <div class="fxconv-out n" id="fxc-out" role="status" aria-live="polite" aria-atomic="true">{t(lang, "conv_result", { amount: "1", from: convFrom, value: fmt(lang, convInit), to: convTo })}</div>
       <script type="application/json" id="fxc-rates" set:html={JSON.stringify(Object.fromEntries(codes.map((c) => [c, data.rates[c]])))}></script>
     </section>
     </div>

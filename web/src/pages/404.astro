@@ -66,7 +66,7 @@ const rescue = JSON.stringify({
   .nav a{color:var(--onhd);text-decoration:none;display:inline-flex;align-items:center;min-height:48px;padding:10px 12px;border-radius:10px;font-size:15px}
   .nav a:hover{background:rgba(243,233,207,.14)}
   a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  main{max-width:44rem;margin:3rem auto;padding:0 16px}
+  main{max-width:44rem;margin:3rem auto;padding:0 16px}main:focus{outline:none}
   .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:2rem;box-shadow:0 6px 24px rgba(20,29,51,.08)}
   .code{font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--acc);margin:0}
   h1{margin:.25rem 0 .5rem;font-size:2rem;line-height:1.25}
@@ -87,7 +87,7 @@ const rescue = JSON.stringify({
     <a href="/en/news/" data-path="news/" data-i18n="news">News &amp; brief</a>
   </nav>
 </div></header>
-<main id="main"><div class="card">
+<main id="main" tabindex="-1"><div class="card">
   <p class="code" aria-hidden="true">404</p>
   <h1 id="h" data-i18n="h">Page not found</h1>
   <p class="sub" data-i18n="sub">This page may have moved, or is not published in this language and country. Try one of these links:</p>
