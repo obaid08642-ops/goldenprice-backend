@@ -93,8 +93,12 @@ export const currencyName = (lang: Lang, cur: string) => {
 };
 // Defunct currencies the feed still carries (audit 2026-12-17): HRK was
 // replaced by the euro in Croatia (2023), SLL by SLE in Sierra Leone
-// (2022), ZWL by ZWG in Zimbabwe (2024). They are not dealing currencies
-// any more, so display surfaces (rates table, converter, currencies index)
-// drop them instead of quoting them as live. The feed data itself is left
-// untouched; allCurrencies() in render.ts applies this filter.
-export const DEFUNCT_CURRENCIES: ReadonlySet<string> = new Set(["HRK", "SLL", "ZWL"]);
+// (2022), ZWL by ZWG in Zimbabwe (2024), ANG by XCG in Curaçao and Sint
+// Maarten (legal tender ended 2025-07-01), and BGN by the euro in
+// Bulgaria (adopted 2026-01-01, sole legal tender from 2026-02-01).
+// They are not dealing currencies any more, so display surfaces (rates
+// table, converter, currencies index) drop them instead of quoting them
+// as live — the live board listed ANG beside its replacement XCG and
+// BGN beside EUR at the fixed conversion pegs. The feed data itself is
+// left untouched; allCurrencies() in render.ts applies this filter.
+export const DEFUNCT_CURRENCIES: ReadonlySet<string> = new Set(["HRK", "SLL", "ZWL", "ANG", "BGN"]);
