@@ -234,6 +234,22 @@ export async function onRequest(context) {
   headers.delete("cross-origin-opener-policy");
   headers.delete("cross-origin-embedder-policy");
   headers.delete("permissions-policy");
+  // Cache-metadata strips (the openapi 157 / mcp discipline these
+  // public proxies missed): the body below is buffered decoded, so an
+  // upstream content-encoding no longer describes it — served verbatim
+  // under the public cache, a browser gunzips plain script/HTML and
+  // the embed breaks on every site that pasted it. Expires/Age rode
+  // along the same way: an upstream Age past the 300 s max-age makes
+  // the fresh copy stale on arrival, defeating the public cache this
+  // proxy exists to feed. Vary named request headers this proxy never
+  // forwards (cookie, accept-encoding — fetch negotiates its own), so
+  // it only fragmented or disabled shared-cache reuse of a response
+  // that cannot vary by them here. Cache-Control itself is untouched:
+  // the backend's TTL choice for its own script/document stays.
+  headers.delete("expires");
+  headers.delete("age");
+  headers.delete("vary");
+  headers.delete("content-encoding");
   // 156: an SVG is an active document when navigated to directly
   // (scripts run in the serving origin; <img> embedding already
   // disables them). The backend badge is escaped text only, but it

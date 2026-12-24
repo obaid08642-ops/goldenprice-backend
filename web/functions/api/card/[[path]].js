@@ -221,9 +221,12 @@ export async function onRequest(context) {
     // 1250: same for an entry cached before the download/isolation
     // strip below (Content-Disposition, COOP, COEP or
     // Permissions-Policy present).
+    // Same for an entry cached before the cache-metadata strips
+    // below (Expires/Age/Content-Encoding present) — not served; the
+    // refetch re-caches it header-clean.
     // 155: same for an entry cached before the body cap — a declared
     // length over the cap is not served; the refetch re-caches capped.
-    if (hit && !(Number(hit.headers.get("content-length")) > MAX_BODY) && !hit.headers.has("refresh") && !hit.headers.has("clear-site-data") && !hit.headers.has("strict-transport-security") && !hit.headers.has("cross-origin-resource-policy") && !hit.headers.has("x-frame-options") && !hit.headers.has("content-disposition") && !hit.headers.has("cross-origin-opener-policy") && !hit.headers.has("cross-origin-embedder-policy") && !hit.headers.has("permissions-policy") && !/(^|[,;\s])frame-ancestors(\s|;|,|$)/i.test(hit.headers.get("content-security-policy") || "") && (variant === "img" ? isImage(hit) : isHtml(hit))) return hit;
+    if (hit && !(Number(hit.headers.get("content-length")) > MAX_BODY) && !hit.headers.has("refresh") && !hit.headers.has("clear-site-data") && !hit.headers.has("strict-transport-security") && !hit.headers.has("cross-origin-resource-policy") && !hit.headers.has("x-frame-options") && !hit.headers.has("content-disposition") && !hit.headers.has("cross-origin-opener-policy") && !hit.headers.has("cross-origin-embedder-policy") && !hit.headers.has("permissions-policy") && !hit.headers.has("expires") && !hit.headers.has("age") && !hit.headers.has("content-encoding") && !/(^|[,;\s])frame-ancestors(\s|;|,|$)/i.test(hit.headers.get("content-security-policy") || "") && (variant === "img" ? isImage(hit) : isHtml(hit))) return hit;
   }
 
   // Serve the long-lived stale copy instead of a backend error (img
@@ -243,6 +246,9 @@ export async function onRequest(context) {
     h.delete("cross-origin-opener-policy"); // 1250: nor isolate the reader either
     h.delete("cross-origin-embedder-policy"); // 1250: nor block its subresources either
     h.delete("permissions-policy"); // 1250: nor govern browser features either
+    h.delete("expires"); // cache-metadata: nor resurrect an upstream expiry
+    h.delete("age"); // nor an Age that makes the stale copy stale on arrival
+    h.delete("content-encoding"); // nor an encoding the decoded body no longer has
     const staleCsp = h.get("content-security-policy");
     if (staleCsp && /(^|[,;\s])frame-ancestors(\s|;|,|$)/i.test(staleCsp)) {
       const cleanedStaleCsp = staleCsp.split(",").map((policy) => policy.split(";").map((d) => d.trim())
@@ -438,6 +444,18 @@ export async function onRequest(context) {
   out.delete("cross-origin-opener-policy");
   out.delete("cross-origin-embedder-policy");
   out.delete("permissions-policy");
+  // Cache-metadata strips (the openapi 157 / mcp discipline this proxy
+  // missed): the body below is buffered decoded, so an upstream
+  // content-encoding no longer describes it — served (and edge-cached,
+  // and kept as the 24 h stale copy) verbatim, a browser/crawler
+  // gunzips a plain PNG/HTML document and the card breaks. Expires/Age
+  // rode along the same way: an upstream Age past the 300 s max-age
+  // makes the fresh copy stale on arrival. Vary is not stripped here:
+  // it is overwritten below with this Function's own Accept/UA split.
+  // Cache-Control itself is untouched (variant policy below).
+  out.delete("expires");
+  out.delete("age");
+  out.delete("content-encoding");
   if (variant === "img" && res.status === 200) {
     out.set("cache-control", "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400");
   } else if (variant === "img" && res.status === 404) {
