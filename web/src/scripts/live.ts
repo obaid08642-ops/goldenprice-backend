@@ -95,24 +95,17 @@ if (page) {
 
   // ---- geo suggestion (never a forced redirect, so search engines and users keep the page they asked for) ----
   // Hoisted to the top of init and fed by the parse-time prefetch in
-  // AssetPage.astro (window.__rpGeoTrace): this banner is the largest painted
-  // element on long-sentence languages (e.g. ka), so every sequential wait
-  // before showing it used to land directly in LCP (3.0 s on /ka/ge/gold/
-  // while sibling pages passed). The target row is computed from the bundled
+  // AssetPage.astro (window.__rpGeoTrace) so the bottom card appears
+  // promptly. The target row is computed from the bundled
   // catalogue with the exact expressions the /boot/<lang>.json generator
   // uses (countryName + the langsFor rule), so the banner no longer waits on
   // the statics download either; text and target hrefs are unchanged.
-  // CLS 2026-12-23: the geo reserve must never collapse after paint
-  // (matched-country collapse measured 0.1319 mobile on /en/us/ — see
-  // global.css). Every no-suggestion outcome fills the same exact-
-  // height box with a country/currency info line instead; only the
-  // user's own dismiss (.gone) removes it. The parse-time script in
-  // AssetPage.astro may still add .off — CSS keeps the reserve and
-  // .info/.show win over .off regardless of order.
-  const geoInfo = () => {
+  // Owner 2026-12-24: no in-flow reserve/info band. Every
+  // no-suggestion outcome keeps the fixed bottom card hidden;
+  // only a proven country mismatch shows it (out of flow, no CLS).
+  const geoHide = () => {
     const g = $("geo"); if (!g) return;
-    g.classList.remove("off", "gone"); g.classList.add("show", "info");
-    const tx = $("geo-text"); if (tx) tx.textContent = `${countryName(boot.lang, boot.cc)} · ${boot.cur}`;
+    g.classList.remove("show", "info"); g.classList.add("gone");
   };
   (async () => {
     try {
@@ -123,7 +116,7 @@ if (page) {
       // their writes, so the suggestion can still show and navigate.
       let stored = false;
       try { stored = !!(localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")); } catch { /* blocked: treat as no preference */ }
-      if (stored) { geoInfo(); return; }
+      if (stored) { geoHide(); return; }
       // Same 1.5 s budget as the root router's trace fetch: a stalled trace
       // endpoint must not leave this hanging forever. The prefetched promise
       // cannot be aborted, so it is raced against the budget instead; the
@@ -138,7 +131,7 @@ if (page) {
           })();
       const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
       const found = COUNTRIES.find((x) => x.code === loc);
-      if (!found || found.code === boot.cc) { geoInfo(); return; }
+      if (!found || found.code === boot.cc) { geoHide(); return; }
       const target = { code: found.code, name: countryName(boot.lang, found.code), cur: found.cur, lang: langsFor(found).includes(boot.lang) ? boot.lang : langsFor(found)[0] };
       // 0134: unhide before setting the role=status text (the 0126/0130
       // status-order class — this banner was the last path setting text
@@ -164,7 +157,7 @@ if (page) {
       }
       $("geo-yes")!.onclick = () => { try { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); } catch { /* storage blocked: cookie + navigation must still happen (0134) */ } try { document.cookie = "pref=" + encodeURIComponent(targetHref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} location.href = targetHref; }; // 0126: pref-cookie mirror restored (staged copy had dropped the main-line mirror; root-function gate depends on it)
       $("geo-no")!.onclick = () => { try { localStorage.setItem("geo-dismissed", "1"); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show", "info"); $("geo")!.classList.add("gone"); };
-    } catch { /* not on Cloudflare (local dev): no suggestion — fill the reserve, never collapse it */ geoInfo(); }
+    } catch { /* not on Cloudflare (local dev): no suggestion, card stays hidden */ geoHide(); }
   })();
 
   async function loadDicts() {

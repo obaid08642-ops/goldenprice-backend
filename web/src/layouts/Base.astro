@@ -481,27 +481,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <script>
     // Splash animation chunk: fetched only inside the Capacitor app.
     if ((window as any).Capacitor) import("../scripts/splash.ts");
-    // LCP 2026-12-23 (world ka/ge/gold mobile 5.6s, apex en/us 4.2s): the
-    // geo bar is the largest painted element on long-sentence languages,
-    // but it shipped visibility:hidden and only live.ts filled it — after
-    // the ~102 KB AssetPage module downloaded/executed AND the trace
-    // fetch settled, so its first paint landed seconds in and became
-    // LCP. This first Base module (deferred, but earlier in
-    // document order than the AssetPage module, so it executes first;
-    // the hub module after the slot waited for AssetPage - live HTML
-    // order Base#0 < AssetPage < Base#1, LCP unchanged 4.2/5.4s) now paints the same country/currency info line
-    // geoInfo() would, from the country JSON already on the page, with
-    // no extra request. live.ts is unchanged: stored/match/error paths
-    // re-assert the identical info line, and a mismatch still swaps in
-    // the suggestion (same exact-height reserve, no CLS either way).
-    try {
-      const geoEl = document.getElementById("geo"), geoTx = document.getElementById("geo-text");
-      if (geoEl && geoTx && !geoTx.textContent) {
-        const rows = JSON.parse(document.querySelector('script[data-dd-json="country"]')?.textContent || "[]");
-        const row = Array.isArray(rows) ? rows.find((r: unknown) => Array.isArray(r) && r[0] === geoEl.getAttribute("data-cc")) : null;
-        if (row) { geoTx.textContent = `${row[2] || row[1]} · ${row[3]}`; geoEl.classList.add("show", "info"); }
-      }
-    } catch { /* malformed JSON: live.ts geoInfo() still fills the reserve */ }
+    // Geo card needs no early fill: hidden until mismatch proven (2026-12-24).
   </script>
   <header class="hd"><div class="hd-in">
     <a class="lg" href={lh(url(lang, country.code))}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" decoding="async" fetchpriority="low" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>

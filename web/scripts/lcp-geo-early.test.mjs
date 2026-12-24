@@ -18,9 +18,10 @@ const css = readFileSync(process.env.CSS_PATH || join(here, "../src/styles/globa
 let fail = 0;
 const ok = (cond, msg) => { if (!cond) { console.error("FAIL", msg); fail++; } };
 
-ok(page.includes('<div class="geo show info" id="geo" data-cc={country.code}><span id="geo-text" role="status">{cn} · {country.cur}</span>'),
-  "geo info server-rendered visible with country/currency text");
-ok(!page.includes('<div class="geo" id="geo"'), "empty hidden geo reserve returned");
+ok(page.includes('<div class="geo show info" id="geo" data-cc={country.code}>'),
+  "geo card ships hidden-info until mismatch proven");
+ok(css.includes(".geo.info{display:none}") && css.includes(".geo.show{display:flex}"),
+  "geo card hidden by default, shown only on mismatch");
 ok(css.includes("text-align:center;height:calc(var(--adh,90px) + 40px)"), "adslot definite desktop height reserve");
 ok(css.includes("@media(max-width:1023px){.adslot{height:calc(var(--adhm,50px) + 40px)}"), "adslot definite mobile height reserve");
 ok(!css.includes("text-align:center;min-height:calc(var(--adh"), "adslot min-height reserve returned (taller fill grows slot)");
