@@ -11,8 +11,8 @@ export interface AdminNotice {
   label: string; labelAr?: string;
   src: string; publisherType: "official" | "association";
   url: string; quote: string;
-  unit: "quintal" | "ardeb" | "bag45" | "bag50" | "bag60" | "bag64" | "kilo" | "ton" | "litre" | "bushel56" | "bushel60";
-  kgPerUnit: number | null; // null for litre (no exact mass conversion)
+  unit: "quintal" | "ardeb" | "bag45" | "bag50" | "bag60" | "bag64" | "kilo" | "ton" | "litre" | "bushel56" | "bushel60" | "maund40" | "rabta830" | "rabta1050" | "tola" | "bhori" | "loaf";
+  kgPerUnit: number | null; // null for litre/loaf (no exact mass conversion)
   value: number; valueMax?: number; // valueMax when the official figure is a range
   note?: string;
 }

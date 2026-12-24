@@ -27,6 +27,18 @@ export const unitLabel = (lang: Lang, unit: string) => {
   const bag = unit.match(/^bag(\d+)$/);
   if (bag) return t(lang, "u_bag50").replace("50", bag[1]);
   if (/^bushel\d+$/.test(unit)) return t(lang, "u_bushel");
+  // The remaining administered-notice units (maund40, rabta830/1050,
+  // bhori, loaf) had no derivation either, so the raw internal key
+  // printed as the unit — live "4,500.00 PKR per maund40" on
+  // /en/pk/wheat/ and /ur/pk/wheat/ (audit 2026-12-24). These are local
+  // unit proper names, like saca/candy/quintal: keep the name, spell
+  // the mass the key encodes instead of gluing digits to it.
+  const maund = unit.match(/^maund(\d+)$/);
+  if (maund) return `maund (${maund[1]} kg)`;
+  const rabta = unit.match(/^rabta(\d+)$/);
+  if (rabta) { const g = Number(rabta[1]); return g < 1000 ? `rabta (${g} g)` : `rabta (${g / 1000} kg)`; }
+  if (unit === "bhori") return "bhori (11.664 g)";
+  if (unit === "loaf") return "loaf";
   return unit;
 };
 export const defaultUnit = (a: Asset) => a.units[0].key;
