@@ -73,15 +73,9 @@ export const SHORT_CURRENCY_NAMES: Record<string, Partial<Record<Lang, string>>>
   // São Tomé & Príncipe Dobra — the currency is simply "the dobra".
   // (my: the stem «ဒိုဘရာ» is the last word of the CLDR string.)
   STN: { ar: "دوبرا", en: "Dobra", pt: "Dobra", pl: "Dobra", my: "ဒိုဘရာ" },
-  // Netherlands Antillean Guilder — common short name drops "Netherlands".
-  ANG: {
-    en: "Antillean Guilder",
-    nl: "Antilliaanse gulden",
-    de: "Antillen-Gulden",
-    ru: "Антильский гульден",
-    uk: "Антильський гульден",
-    pt: "Florim antilhano",
-  },
+  // Curaçao's currency is the Caribbean guilder (XCG) since 2025-03-31;
+  // its ICU names already fit the switcher row, so no short form is needed
+  // (the former ANG entry was removed with the country-currency change).
   // United Arab Emirates Dirham — "Dirham of the Emirates" short forms
   // (the row's AED code and the UAE country name keep it unambiguous;
   // German/Russian CLDR already render the abbreviation form unaided).
