@@ -67,37 +67,61 @@ export class AdminFailTracker {
     this.threshold = posInt(threshold, 10);
     this.windowMs = posMs(windowMs, 15 * 60 * 1000);
     this.fails = new Map(); // ip -> { n, until }
+    // Eviction order, split by lock state, so the cap can prefer
+    // dropping a sub-threshold record over unlocking a locked IP —
+    // in O(1), with no scan. Both sets hold keys of `fails` only.
+    this._subThreshold = new Set(); // insertion order
+    this._locked = new Set(); // promotion (threshold-reached) order
   }
   get size() { return this.fails.size; }
+  _drop(ip) {
+    this.fails.delete(ip);
+    this._subThreshold.delete(ip);
+    this._locked.delete(ip);
+  }
+  // Free one slot at the cap: an expired locked record first, then the
+  // oldest sub-threshold record, and only when every record is locked
+  // (and unexpired) the earliest-promoted locked one. Evicting strictly
+  // by insertion order let ONE new IP at the cap unlock the oldest
+  // record even when it was the locked one and newer records were
+  // still sub-threshold — the spray undid the lockout it exists for.
+  _evictOne(now) {
+    const lockedIt = this._locked.values().next();
+    if (!lockedIt.done) {
+      const rec = this.fails.get(lockedIt.value);
+      if (rec && now >= rec.until) return this._drop(lockedIt.value);
+    }
+    const subIt = this._subThreshold.values().next();
+    if (!subIt.done) return this._drop(subIt.value);
+    if (!lockedIt.done) return this._drop(lockedIt.value);
+    this.fails.delete(this.fails.keys().next().value);
+  }
   // True while this IP is locked out. Expired records are dropped on sight
   // (previously sub-threshold records were kept forever).
   locked(ip, now = Date.now()) {
     now = stamp(now);
     const rec = this.fails.get(ip);
     if (!rec) return false;
-    if (now >= rec.until) { this.fails.delete(ip); return false; }
+    if (now >= rec.until) { this._drop(ip); return false; }
     return rec.n >= this.threshold;
   }
   recordFailure(ip, now = Date.now()) {
     now = stamp(now);
     let rec = this.fails.get(ip);
-    if (rec && now >= rec.until) { this.fails.delete(ip); rec = null; }
+    if (rec && now >= rec.until) { this._drop(ip); rec = null; }
     if (!rec) {
-      if (this.fails.size >= this.maxKeys) {
-        // Evict the oldest record. Insertion order is expiry order
-        // (until = creation + windowMs, and a refreshed record
-        // re-inserts at the end), so the oldest is also the earliest
-        // to expire: an expired record, if any, is evicted first,
-        // exactly as the old prefer-expired scan chose. Scanning the
-        // whole map for one made every sprayed new IP at the cap pay
-        // O(maxKeys) CPU (~0.5ms/req at 10k keys) — the bound itself
-        // became the DoS. Bounded memory wins, in O(1).
-        this.fails.delete(this.fails.keys().next().value);
-      }
+      // Bounded memory, in O(1): scanning the whole map for a victim
+      // made every sprayed new IP at the cap pay O(maxKeys) CPU
+      // (~0.5ms/req at 10k keys) — the bound itself became the DoS.
+      // _evictOne keeps the O(1) bound without unlocking a locked IP
+      // while a sub-threshold record could be dropped instead.
+      if (this.fails.size >= this.maxKeys) this._evictOne(now);
       rec = { n: 0, until: now + this.windowMs };
       this.fails.set(ip, rec);
+      this._subThreshold.add(ip);
     }
     rec.n += 1;
+    if (rec.n >= this.threshold && this._subThreshold.delete(ip)) this._locked.add(ip);
     return rec.n;
   }
 }
