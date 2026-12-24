@@ -21,6 +21,46 @@ class RadarPriceError(Exception):
         self.body = body
 
 
+def _origin(url):
+    parts = urllib.parse.urlsplit(url)
+    port = parts.port
+    if port is None:
+        port = {"https": 443, "http": 80}.get(parts.scheme)
+    return (parts.scheme.lower(), (parts.hostname or "").lower(), port)
+
+
+class _KeySafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    # urllib's default redirect handling copies every request header —
+    # x-api-key included — onto the redirect target, whatever its origin
+    # (http/https/ftp). A 3xx from a misrouted/compromised upstream (or a
+    # base_url that redirects) therefore handed the caller's key to that
+    # other origin, the same channel the site's own proxies were hardened
+    # against. Keep the key only on a same-origin redirect, and refuse an
+    # https -> http downgrade outright instead of following it keyless:
+    # the response body would still be trusted as API JSON.
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is None:
+            return None
+        old_origin, new_origin = _origin(req.full_url), _origin(newurl)
+        if old_origin[0] == "https" and new_origin[0] != "https":
+            raise urllib.error.HTTPError(
+                newurl, code,
+                f"{code} - Redirection from https to {new_origin[0] or 'relative'} is not allowed",
+                headers, fp)
+        if new_origin != old_origin:
+            new.headers = {k: v for k, v in new.headers.items()
+                           if k.lower() != "x-api-key"}
+            new.unredirected_hdrs = {
+                k: v for k, v in getattr(new, "unredirected_hdrs", {}).items()
+                if k.lower() != "x-api-key"}
+        return new
+
+
+def _default_opener():
+    return urllib.request.build_opener(_KeySafeRedirectHandler).open
+
+
 class RadarPrice:
     # Response bodies are read in chunks under a hard byte cap and a
     # total deadline. res.read() used to buffer a body of ANY size
@@ -40,7 +80,10 @@ class RadarPrice:
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.max_response_bytes = max_response_bytes
-        self._opener = opener or urllib.request.urlopen
+        # A caller-injected opener owns its own redirect policy; the
+        # default opener strips x-api-key on cross-origin redirects
+        # (see _KeySafeRedirectHandler).
+        self._opener = opener or _default_opener()
 
     def _read_capped(self, res, cap, deadline):
         read1 = getattr(res, "read1", None) or res.read
@@ -68,7 +111,14 @@ class RadarPrice:
         try:
             with self._opener(req, timeout=self.timeout) as res:
                 raw = self._read_capped(res, self.max_response_bytes, deadline)
-                return json.loads(raw.decode("utf-8"))
+                try:
+                    return json.loads(raw.decode("utf-8"))
+                except (ValueError, UnicodeDecodeError):
+                    # The README contract is "errors raise RadarPriceError
+                    # with .status"; a 200 with a non-JSON body (wake/error
+                    # page, truncated stream) used to leak a bare
+                    # ValueError/UnicodeDecodeError with no .status.
+                    raise RadarPriceError(0, "response was not valid JSON") from None
         except urllib.error.HTTPError as e:
             # Error bodies are small JSON; cap the read so a huge error
             # page cannot balloon memory or the exception message.
@@ -81,6 +131,12 @@ class RadarPrice:
             except ValueError:
                 body = raw
             raise RadarPriceError(e.code, body) from None
+        except (urllib.error.URLError, OSError) as e:
+            # DNS/connect/TLS/reset/timeout failures likewise used to leak
+            # bare URLError/OSError instead of the documented
+            # RadarPriceError with .status (0 = no HTTP response).
+            reason = getattr(e, "reason", e)
+            raise RadarPriceError(0, f"request failed: {reason}") from None
 
     def plans(self):
         """Plans and limits (no key needed)."""
