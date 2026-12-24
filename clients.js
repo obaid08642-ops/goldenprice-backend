@@ -51,7 +51,34 @@ export async function readPaymentJson(response) {
 }
 const payFetchJson = async (url, opts) => readPaymentJson(await fetch(url, opts));
 
+// Body-parser client errors are not server errors. server.js installs
+// express.json()/urlencoded() before mountClients and its final error
+// handler after it, and that handler flattens every error to 500 — so a
+// malformed JSON body (entity.parse.failed, 400), a body over the 256kb
+// limit (entity.too.large, 413) and an unsupported charset/encoding (415)
+// all answered 500 "internal error" live (gap scan 2026-12-24: POST /mcp
+// with `not-json{`, `null`, `"str"` or a 300kb body, and POST
+// /api/freshness with malformed JSON). Registering this scoped handler
+// here — after the parsers, before the final handler — maps only the
+// known body-parser types to their real status and passes everything
+// else through untouched. /mcp gets the JSON-RPC parse error (-32700)
+// its protocol expects instead of the generic API error shape.
+export function bodyParseErrorHandler(err, req, res, next) {
+  const type = err && err.type;
+  const status = type === "entity.parse.failed" ? 400
+    : type === "entity.too.large" ? 413
+    : type === "charset.unsupported" || type === "encoding.unsupported" ? 415
+    : null;
+  if (!status) return next(err);
+  if (res.headersSent) return;
+  if (typeof res.set === "function") res.set("Cache-Control", "no-store");
+  if (status === 400 && req && req.path === "/mcp")
+    return res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "parse error" } });
+  return res.status(status).json({ error: status === 400 ? "invalid json" : status === 413 ? "payload too large" : "unsupported media type" });
+}
+
 export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail, sqlImpl = sql }) {
+  app.use(bodyParseErrorHandler);
   const env = process.env;
   const SITE = env.SITE_URL || "https://radarprice.org", API_PUBLIC = env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com";
   const need = (res) => (sql ? true : (res.status(503).json({ ok: false, error: "storage unavailable" }), false));
