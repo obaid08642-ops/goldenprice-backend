@@ -73,6 +73,30 @@ let data = readJson("src/data/costs-manual.json", "costs-manual.json");
 if (!isObj(data)) { if (data !== null) errs.push("costs-manual.json: top level must be an object"); data = {}; }
 try { for (const f of fs.readdirSync("src/data/costs-extra")) if (/^[A-Z]{2}\.json$/.test(f)) { const extra = readJson(`src/data/costs-extra/${f}`, f); if (isObj(extra)) data[f.slice(0, 2)] = extra; else if (extra !== null) errs.push(`${f}: top level must be an object`); } }
 catch { errs.push("src/data/costs-extra: unreadable directory"); }
+// Country-code integrity (audit 2026-12-24): a costs row keyed by a source
+// geo alias or aggregate is unreachable from every country page. Greece's
+// documented household-gas row shipped as costs-extra/EL.json (the Eurostat
+// geo code) while the site publishes Greece as GR, so /en/gr/costs/ omitted
+// gas and claimed no documented figure existed; costs.json likewise carried
+// the EA euro-area aggregate as if it were a country. Source aliases must be
+// mapped to published country codes (EL -> GR, UK -> GB) and aggregates must
+// not ship as country rows.
+{
+  let countryCodes = new Set();
+  try {
+    const countriesSrc = fs.readFileSync("src/data/countries.ts", "utf8");
+    countryCodes = new Set([...countriesSrc.matchAll(/\bcode:\s*"([A-Z]{2})"/g)].map((m) => m[1]));
+  } catch { /* reported below */ }
+  if (!countryCodes.size) errs.push("countries.ts: country codes unreadable");
+  else {
+    for (const cc of Object.keys(data))
+      if (!countryCodes.has(cc)) errs.push(`${cc}: costs row key is not a published country code (map source geo aliases, e.g. EL -> GR)`);
+    const automated = readJson("src/data/costs.json", "costs.json");
+    if (isObj(automated)) for (const section of ["bigmac", "fuel", "electricity"])
+      if (isObj(automated[section])) for (const cc of Object.keys(automated[section]))
+        if (!countryCodes.has(cc)) errs.push(`costs.json.${section}.${cc}: not a published country code (aggregates such as EA must not ship as countries)`);
+  }
+}
 let fx = null;
 try { fx = process.env.FX_JSON ? readJson(process.env.FX_JSON, "FX_JSON") : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json(); }
 catch { errs.push("fx: rates fetch failed"); }
