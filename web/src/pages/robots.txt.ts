@@ -50,6 +50,21 @@ const CRAWLERS = [
   // Iframely); Bluesky/Mastodon fetchers carry no single stable
   // token, so they stay on "*" deliberately.
   "Redditbot", "SkypeUriPreview", "vkShare", "Embedly", "Iframely",
+  // Citation pass 2026-12-24: major model/search crawlers still covered
+  // only by "*" — DeepSeek, Alibaba Qwen, Moonshot Kimi, Zhipu ChatGLM
+  // and 01.AI Yi (the model makers whose answers cite price pages in
+  // their home markets), Exa's search crawler (the retrieval layer
+  // behind many AI answers), Amazon Bedrock's, Cohere's training
+  // crawler (distinct from cohere-ai above) and AI2's Dolma crawler.
+  // Tokens are the ones Google's own robots.txt named in its
+  // __usage_ai-training group (read 2026-11-29), i.e. documented in a
+  // primary robots file, not third-party bot lists. Grok is
+  // deliberately absent: xAI publishes no crawler token, so a named
+  // group for it would be invented — it stays on "*" like any
+  // undocumented fetcher.
+  "DeepSeekBot", "QwenBot", "KimiBot", "MoonshotBot", "ChatGLM-Spider",
+  "YiBot", "ExaSearchBot", "bedrockbot", "cohere-training-data-crawler",
+  "Ai2Bot-Dolma",
 ];
 // Non-content machine paths only (audit 2026-12-17, lane 2 §7): JSON API
 // proxies, the embed renderer and the per-language boot payloads. None of
