@@ -213,7 +213,10 @@ export const COUNTRIES: Country[] = [
   { code: "MQ", cur: "EUR", langs: ["fr"], lite: true },
   { code: "GF", cur: "EUR", langs: ["fr"], lite: true },
   { code: "AW", cur: "AWG", langs: ["nl"], lite: true },
-  { code: "CW", cur: "ANG", langs: ["nl"], lite: true },
+  // Curaçao: the Caribbean guilder (XCG) replaced the Netherlands Antillean
+  // guilder (ANG) as legal tender on 2025-03-31, at par (USD peg 1.79 kept);
+  // ANG ceased to be legal tender 2025-07-01 (CBCS). Rates already carry XCG.
+  { code: "CW", cur: "XCG", langs: ["nl"], lite: true },
   { code: "GI", cur: "GIP", langs: [], lite: true },
   { code: "JE", cur: "GBP", langs: [], lite: true },
   { code: "IM", cur: "GBP", langs: [], lite: true },
