@@ -107,7 +107,18 @@ if ((lang === "en" || arK) && pricedCoins.length > 0 && coinMovers[0]) {
 const cryptoHead = arK ? "قراءتنا للوحة — تحليل رادار الأسعار" : "Reading this board — Radar Price analysis";
 
 const title = `${t(lang, "crypto_title")} – ${SITE_NAME}`;
-const description = t(lang, "crypto_desc", { cur: local });
+// crypto_desc names the US dollar AND the page currency ("against the US
+// dollar and {cur}"). For the two languages whose home country itself uses
+// USD (en -> US, sn -> ZW; verified live 2026-12-24 across all 97 crypto
+// boards) that rendered as "against the US dollar and USD" in the meta
+// description, og/twitter cards, JSON-LD and the visible intro paragraph.
+// The {cur} placeholder cannot leave the dictionaries: check-i18n enforces
+// placeholder parity with en for every language. So when the page currency
+// IS USD, drop the conjunction + USD clause from the rendered string
+// (" and USD" / " neUSD"); a template without that clause shape is left
+// unchanged, and every non-USD language renders exactly as before.
+const rawDescription = t(lang, "crypto_desc", { cur: local });
+const description = local === "USD" ? rawDescription.replace(/\s+\p{L}+\s?USD/u, "") : rawDescription;
 // Freshness stamp = the data snapshot's own update time, never the build
 // date (same rule as currencies.astro). The stamp carries the full date,
 // not just the time of day: this static first paint can be served hours
