@@ -1316,7 +1316,12 @@ app.get("/api/chart/:symbol", async (req, res) => {
     if (rows && rows.length > maxPts) { const step = rows.length / maxPts; rows = rows.filter((_, i) => Math.floor(i % step) === 0 || i === rows.length - 1); }
     if (rows && rows.length) { res.set("Cache-Control", "public, max-age=300"); return res.json({ symbol, source: "db", data: rows }); }
   } catch (e) { console.error("chart db error", e.message || e); }
-  res.json({ symbol, source: "cache", data: ((cache.history && cache.history[symbol]) || []).slice(-days) });
+  const cached = ((cache.history && cache.history[symbol]) || []).slice(-days);
+  // Unknown symbol = 404 like /api/history (was 200 [] — typos looked like
+  // a real asset with no data); known-but-empty stays 200 [].
+  if (!cached.length && !BY_SYM[symbol] && !(cache.prices && cache.prices[symbol]))
+    return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
+  res.json({ symbol, source: "cache", data: cached });
 });
 
 app.get("/api/ticks/:symbol", async (req, res) => {
@@ -1324,6 +1329,8 @@ app.get("/api/ticks/:symbol", async (req, res) => {
   const symbol = String(req.params.symbol || "").toUpperCase();
   try {
     const rows = await recentTicks(symbol, Math.min(720, Number(req.query.hours || 24)));
+    if ((!rows || !rows.length) && !BY_SYM[symbol] && !(cache.prices && cache.prices[symbol]))
+      return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
     res.json({ symbol, data: rows || [] });
   } catch (e) { console.error("ticks db error", e.message || e); res.set("Cache-Control", "public, max-age=60"); res.json({ symbol, source: "cache", data: [] }); }
 });
@@ -1334,40 +1341,43 @@ app.get("/api/symbols", async (req, res) => {
 });
 
 // change percent: /api/change/:symbol?period=24h
-app.get("/api/change/:symbol", (req, res) => {
+// Was computed from cache.history alone, which holds at most today's
+// in-memory close per symbol: live 2026-12-24 every sampled symbol
+// answered change_percent:null for 24h and a fabricated 0 for 48h/7d/
+// 30d/365d (last row compared with itself), while /api/overview carried
+// the real changePct for the same symbols. 24h now serves the overview
+// figure (one definition site-wide); longer periods compute from
+// dailyHistory closes (cache.history fallback when the DB is off),
+// comparing the latest close with the last close on/before the target
+// date. No reference row = null, never 0; unknown symbol = 404, matching
+// /api/history; malformed/zero/negative period = 400.
+app.get("/api/change/:symbol", async (req, res) => {
   const symbol = String(req.params.symbol || "").toUpperCase();
-  const period = req.query.period || "24h";
-  const hist = (cache.history && cache.history[symbol]) || [];
-  if (!hist.length) return res.json({ symbol, change_percent: null });
+  const period = String(req.query.period || "24h");
+  const m = period.match(/^(\d+)(h|d)$/);
+  if (!m || Number(m[1]) <= 0) return res.status(400).json({ error: "period must look like 24h or 30d" });
+  if (!BY_SYM[symbol] && !(cache.prices && cache.prices[symbol]))
+    return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
+  const days = m[2] === "d" ? Number(m[1]) : Math.ceil(Number(m[1]) / 24);
   try {
-    if (period.endsWith("h")) {
-      const hrs = Number(period.slice(0, -1));
-      if (hrs <= 24) {
-        if (hist.length < 2) return res.json({ symbol, change_percent: null });
-        const last = hist[hist.length - 1].value;
-        const prev = hist[hist.length - 2].value;
-        const change = ((last - prev) / prev) * 100;
-        return res.json({ symbol, change_percent: Number(change.toFixed(4)) });
-      } else {
-        const daysBack = Math.round(hrs / 24);
-        const idx = Math.max(0, hist.length - 1 - daysBack);
-        const last = hist[hist.length - 1].value;
-        const prev = hist[idx].value;
-        const change = ((last - prev) / prev) * 100;
-        return res.json({ symbol, change_percent: Number(change.toFixed(4)) });
-      }
-    } else if (period.endsWith("d")) {
-      const days = Number(period.slice(0, -1));
-      const idx = Math.max(0, hist.length - 1 - days);
-      const last = hist[hist.length - 1].value;
-      const prev = hist[idx].value;
-      const change = ((last - prev) / prev) * 100;
-      return res.json({ symbol, change_percent: Number(change.toFixed(4)) });
-    } else {
-      return res.status(400).json({ error: "period must look like 24h or 30d" });
+    if (days <= 1 && BY_SYM[symbol]) {
+      const body = await getOverviewBody();
+      return res.json({ symbol, change_percent: body.items[symbol]?.changePct ?? null });
     }
+    let rows = null;
+    try { rows = await dailyHistory(symbol, days + 10); } catch (e) { console.error("change db error", e.message || e); }
+    if (!rows || !rows.length) rows = (cache.history && cache.history[symbol]) || [];
+    rows = rows.filter((r) => r && r.date && Number.isFinite(Number(r.value)) && Number(r.value) > 0);
+    if (rows.length < 2) return res.json({ symbol, change_percent: null });
+    const last = rows[rows.length - 1];
+    const target = new Date(Date.parse(last.date) - days * 86400000).toISOString().slice(0, 10);
+    const prev = [...rows].reverse().find((r) => r.date <= target);
+    if (!prev || prev.date === last.date) return res.json({ symbol, change_percent: null });
+    const change = ((Number(last.value) - Number(prev.value)) / Number(prev.value)) * 100;
+    return res.json({ symbol, change_percent: Number(change.toFixed(4)) });
   } catch (e) {
-    return res.json({ symbol, change_percent: 0 });
+    console.error("change error", e.message || e);
+    return res.json({ symbol, change_percent: null });
   }
 });
 
@@ -1423,17 +1433,33 @@ app.get("/api/health", (req, res) => {
 });
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
+// Universe = catalog ∪ live cache keys (2026-12-24): iterating cache.prices
+// alone hid catalog assets with no live entry (COBALT/LITHIUM were absent
+// here while /api/overview listed them unavailable/delayed — 156 vs 157
+// symbols, one endpoint silently incomplete), and the one non-catalog
+// tracked symbol (FX_USD_EGP) looked like a catalog asset. Missing catalog
+// entries now report ageSec:null / stale:true / status from priceModel
+// (unavailable), and every row carries `catalog` so the overview count
+// (catalog only) and this count (catalog + tracked extras) reconcile.
+// Cache-Control matches /api/overview exactly: stale/status are
+// time-derived, and the generic /api middleware's s-maxage=60/swr=120 let
+// this endpoint contradict overview (s-maxage=10/swr=30) for minutes —
+// e.g. BTC delayed there, near-real-time here, in the same minute.
 app.get("/api/freshness", (req, res) => {
   const now = Date.now();
-  const out = Object.entries(cache.prices || {}).map(([sym, v]) => {
+  const syms = new Set([...CATALOG.map((c) => c.sym), ...Object.keys(cache.prices || {})]);
+  const out = [...syms].map((sym) => {
+    const v = (cache.prices || {})[sym] || null;
     const m = priceModel(sym, v, now);
     return {
-      symbol: sym, src: publicSrc(v.src), ageSec: v.t ? Math.round((now - v.t) / 1000) : null,
-      stale: v.t ? now - v.t > staleWindowMs(v, sym) : true,
+      symbol: sym, catalog: !!BY_SYM[sym], src: v ? publicSrc(v.src) : null,
+      ageSec: v?.t ? Math.round((now - v.t) / 1000) : null,
+      stale: m.stale,
       status: m.dataStatus, delayStatus: m.delayStatus, exchangeStatus: m.exchangeStatus, updateIntervalSec: m.updateIntervalSec,
     };
   }).sort((a, b) => a.symbol.localeCompare(b.symbol));
-  res.json({ ts: now, symbols: out });
+  res.set("Cache-Control", "public, max-age=0, s-maxage=10, stale-while-revalidate=30");
+  res.json({ ts: now, count: out.length, catalogCount: CATALOG.length, symbols: out });
 });
 // Phase 5 (§5.3): the per-asset source attribution registry — primary and
 // backup source, source URL, licensing, update frequency, transformation,
@@ -1840,7 +1866,15 @@ async function buildOverviewBody() {
     const price = cur ? cur.price : closes[closes.length - 1] ?? null;
     // Gold/silver are fed from spot sources while history is futures, so skip the change until a live-recorded previous close exists.
     const prevRow = [...hist].reverse().find((h) => h.date < today);
-    const comparable = prevRow && (!String(prevRow.src || "").startsWith("backfill") || !["GOLD", "SILVER"].includes(sym));
+    // changePct is read as the short-horizon (day) move everywhere it is
+    // displayed. overviewStats now also returns the last closes of series
+    // with no row in 12 days (monthly/manual — for their spark), so the
+    // previous row can be a month or more old: a month-over-month or
+    // stale-feed move must not be presented as the day move (same honesty
+    // rule that nulls perf d7/d30 for monthly below). 4 days covers a
+    // long weekend/holiday gap for daily series.
+    const prevAgeDays = prevRow ? (Date.parse(today) - Date.parse(prevRow.date)) / 86400000 : Infinity;
+    const comparable = prevRow && prevAgeDays <= 4 && (!String(prevRow.src || "").startsWith("backfill") || !["GOLD", "SILVER"].includes(sym));
     const pc = (ref) => (price && ref ? Number((((price - ref) / ref) * 100).toFixed(2)) : null);
     const ag = st?.agg[sym];
     const perf = st ? { d7: pc(st.refs.d7[sym]?.close), d30: pc(st.refs.d30[sym]?.close), d90: pc(st.refs.d90[sym]?.close), ytd: pc(st.refs.ytd[sym]?.close), y1: pc(st.refs.y1[sym]?.close), y5: pc(st.refs.y5[sym]?.close) }
@@ -1860,7 +1894,7 @@ async function buildOverviewBody() {
     const model = priceModel(sym, cur || (closes.length ? { price, src: "history", t: null } : null));
     items[sym] = {
       price, unit: cur?.unit || (BY_SYM[sym]?.index ? "points" : "usd"), src: cur ? publicSrc(cur.src) : (closes.length ? "history" : null), t: cur?.t || null,
-      stale: cur ? Date.now() - cur.t > staleWindowMs(cur, sym) : true,
+      stale: model.stale,
       status: model.dataStatus, delayStatus: model.delayStatus, exchangeStatus: model.exchangeStatus,
       updateIntervalSec: model.updateIntervalSec, provider: model.provider, validated: model.validatedTimestamp,
       changePct: comparable ? pc(prevRow.value) : null,
@@ -1912,8 +1946,31 @@ function ratesPayload() {
   // public payload carries the neutral source only.
   return jsonPayload("rates", { ...RATES, source: "Radar Price" });
 }
+// stale/status are functions of wall-clock time, but the overview body is
+// built at most every 10 s and then shared-cached (s-maxage=10 + swr=30):
+// a BTC/ETH feed crossing its 60 s honesty window inside that span kept
+// reporting stale:false / near-real-time from the baked body while
+// /api/freshness (computed per request) already said delayed — the two
+// endpoints contradicted each other in the same minute (2026-12-24).
+// Re-derive stale at serve time from each item's own t/src (public src
+// keeps the monthly/manual/history classes staleWindowMs keys on, and
+// BTC/ETH key on symbol), downgrading a live status to delayed when the
+// window has passed. Only flipped items are cloned; an unchanged body is
+// returned as-is so its ETag stays stable.
+function refreshOverviewStale(body, now = Date.now()) {
+  let items = null;
+  for (const [sym, it] of Object.entries(body.items)) {
+    const stale = !(typeof it.t === "number" && it.t > 0 && it.t <= now + 5 * 60 * 1000) || now - it.t > staleWindowMs({ src: it.src, t: it.t }, sym);
+    if (stale === it.stale) continue;
+    items ||= { ...body.items };
+    const next = { ...it, stale };
+    if (stale && (next.status === "real-time" || next.status === "near-real-time")) { next.status = "delayed"; next.delayStatus = "delayed"; }
+    items[sym] = next;
+  }
+  return items ? { ...body, items } : body;
+}
 async function overviewPayload(lite, since) {
-  const body = await getOverviewBody();
+  const body = refreshOverviewStale(await getOverviewBody());
   if (!lite) return jsonPayload("overview", body);
   // Delta polls: BTC/ETH now move every 15 s, so the full item set changes
   // on almost every poll and ETag alone would rarely 304. With ?since=<ms>
