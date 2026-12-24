@@ -61,8 +61,17 @@ const payFetchJson = async (url, opts) => readPaymentJson(await fetch(url, opts)
 // /api/freshness with malformed JSON). Registering this scoped handler
 // here — after the parsers, before the final handler — maps only the
 // known body-parser types to their real status and passes everything
-// else through untouched. /mcp gets the JSON-RPC parse error (-32700)
-// its protocol expects instead of the generic API error shape.
+// else through untouched. /mcp gets the JSON-RPC error envelope its
+// protocol expects instead of the generic API error shape — for every
+// status, not just the 400: the 413 answered {"error":"payload too
+// large"} live, which no JSON-RPC client can parse as an error. And
+// every /mcp error here carries Access-Control-Allow-Origin: * — the
+// same open CORS its preflight and its 401 already answer with —
+// because a browser client that passed preflight still could not read
+// the 400/413 body without it (the parsers used to run before
+// pickCors in server.js, so these errors skipped CORS entirely;
+// server.js now registers CORS first, and this header keeps the
+// guarantee even if that order ever regresses).
 export function bodyParseErrorHandler(err, req, res, next) {
   const type = err && err.type;
   const status = type === "entity.parse.failed" ? 400
@@ -72,9 +81,16 @@ export function bodyParseErrorHandler(err, req, res, next) {
   if (!status) return next(err);
   if (res.headersSent) return;
   if (typeof res.set === "function") res.set("Cache-Control", "no-store");
-  if (status === 400 && req && req.path === "/mcp")
-    return res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "parse error" } });
-  return res.status(status).json({ error: status === 400 ? "invalid json" : status === 413 ? "payload too large" : "unsupported media type" });
+  const message = status === 400 ? "invalid json" : status === 413 ? "payload too large" : "unsupported media type";
+  if (req && req.path === "/mcp") {
+    if (typeof res.set === "function") res.set("Access-Control-Allow-Origin", "*");
+    // -32700 is the JSON-RPC parse error (malformed JSON); a body
+    // rejected for size or charset never reached the parser, so it is
+    // -32600 invalid request, with the same message text as elsewhere.
+    const code = status === 400 ? -32700 : -32600;
+    return res.status(status).json({ jsonrpc: "2.0", id: null, error: { code, message: status === 400 ? "parse error" : message } });
+  }
+  return res.status(status).json({ error: message });
 }
 
 export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail, sqlImpl = sql }) {
