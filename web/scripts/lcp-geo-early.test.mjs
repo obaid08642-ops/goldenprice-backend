@@ -22,6 +22,13 @@ ok(page.includes('<div class="geo show info" id="geo" data-cc={country.code}>'),
   "geo card ships hidden-info until mismatch proven");
 ok(css.includes(".geo.info{display:none}") && css.includes(".geo.show{display:flex}"),
   "geo card hidden by default, shown only on mismatch");
+ok(css.includes(".geo{display:none;position:static;"),
+  "geo card must be in-flow position:static, never an overlay");
+{
+  const geoRules = [...css.matchAll(/\.geo(?:\.[a-z]+)?\{([^}]*)\}/g)].map((m) => m[1]);
+  ok(geoRules.length >= 3 && !geoRules.some((r) => /(?:^|;)\s*(?:position\s*:\s*(?!static\b)[a-z-]+|top|bottom|left|right|inset(?:-[a-z]+)?|z-index|transform|translate|rotate|scale)\s*:/.test(r)),
+    "geo overlay/pinning geometry returned");
+}
 ok(css.includes("text-align:center;height:calc(var(--adh,90px) + 40px)"), "adslot definite desktop height reserve");
 ok(css.includes("@media(max-width:1023px){.adslot{height:calc(var(--adhm,50px) + 40px)}"), "adslot definite mobile height reserve");
 ok(!css.includes("text-align:center;min-height:calc(var(--adh"), "adslot min-height reserve returned (taller fill grows slot)");

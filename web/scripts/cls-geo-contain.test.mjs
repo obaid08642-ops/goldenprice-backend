@@ -17,14 +17,20 @@ const css = read("src/styles/global.css");
 const live = read("src/scripts/live.ts");
 const ads = read("src/lib/ads.ts");
 
-// Geo 2026-12-24: suggestion-only fixed bottom card, no reserve.
+// Geo 2026-12-24: suggestion-only in-flow static card, no reserve,
+// never overlay/pinned (fixed bottom in #851 blocked publish).
 ok(css.includes(".geo.gone{display:none}"), ".geo.gone missing");
 ok(css.includes(".geo.info{display:none}"), ".geo.info must stay hidden (no empty band)");
 ok(css.includes(".geo.show{display:flex}"), ".geo.show missing");
-ok(/\.geo\{[^}]*position:fixed/.test(css) && /\.geo\{[^}]*bottom:/.test(css), ".geo must be fixed bottom");
-ok(!/\.geo\{[^}]*top:/.test(css), ".geo must never be top-anchored");
+ok(css.includes(".geo{display:none;position:static;"), ".geo must be hidden position:static in-flow");
+{
+  const geoRules = [...css.matchAll(/\.geo(?:\.[a-z]+)?\{([^}]*)\}/g)].map((m) => m[1]);
+  ok(geoRules.length >= 3 && !geoRules.some((r) => /(?:^|;)\s*(?:position\s*:\s*(?!static\b)[a-z-]+|top|bottom|left|right|inset(?:-[a-z]+)?|z-index|transform|translate|rotate|scale)\s*:/.test(r)),
+    ".geo regained overlay/pinning geometry (non-static position/top/bottom/inset/z-index/transform)");
+}
 ok(!css.includes(".geo{height:112px"), "geo 112px reserve returned");
 ok(live.includes("const geoHide") && !live.includes("geoInfo"), "live.ts geoHide missing / geoInfo returned");
+ok(!/geo[^\n]{0,40}\.style\s*[.=]/.test(live), "live.ts must never pin .geo via inline style");
 ok(live.includes('classList.add("gone")'), "live.ts dismiss/hide must use .gone");
 
 // Contain v7: relocation only, pinning stays banned, loader parses.

@@ -123,16 +123,17 @@ if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR 
     { console.error(`APPLE MARK regressed: ${n} canonical glyphs, want 2`); fail++; }
 }
 // Owner device checks: (1) geo suggestion 2026-12-24 final form:
-// suggestion-only fixed BOTTOM card, no in-flow reserve/info band
-// (112px mobile reserve read as empty band; top overlay covered
-// search/chart 2026-12-22; reserve collapse CLS 2026-12-23).
-// Hidden until mismatch; never top-anchored. (2) hero price colour.
+// suggestion-only in-flow position:static card, no reserve/info
+// band (112px mobile reserve read as empty band) and never a
+// fixed/absolute/sticky overlay or pinned card (overlays covered
+// header/search/chart 2026-12-22; #851 fixed-bottom blocked
+// publish). Hidden until mismatch. (2) hero price colour.
 // (3) currencies 301.
 {
   const css = read("styles/global.css");
-  const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
-  if (!geoRule.includes("position:fixed") || !geoRule.includes("bottom:") || /top:/.test(geoRule) || !geoRule.includes("display:none"))
-    { console.error("GEO CARD .geo must be fixed bottom, hidden by default, never top-anchored"); fail++; }
+  const geoRules = [...css.matchAll(/\.geo(?:\.[a-z]+)?\{([^}]*)\}/g)].map((m) => m[1]);
+  if (!geoRules[0]?.includes("position:static") || !geoRules[0]?.includes("display:none") || geoRules.some((r) => /(?:^|;)\s*(?:position\s*:\s*(?!static\b)[a-z-]+|top|bottom|left|right|inset(?:-[a-z]+)?|z-index|transform|translate|rotate|scale)\s*:/.test(r)))
+    { console.error("GEO CARD .geo must be position:static in-flow, hidden by default, never overlay/pinned"); fail++; }
   if (!css.includes(".geo.show{display:flex}") || !css.includes(".geo.info{display:none}") || !css.includes(".geo.gone{display:none}") || css.includes(".geo{height:112px") || css.includes(".geo.info{visibility:visible"))
     { console.error("GEO CARD show/info/gone rules or empty-band reserve regressed"); fail++; }
   {
