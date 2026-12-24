@@ -17,7 +17,7 @@ print(rp.local("EG"))          # local prices for Egypt
 print(rp.chart("BTC", days=90))
 print(rp.plans())              # no key needed
 ```
-Methods: `plans() symbols() overview() price(sym) chart(sym, days, points) rates() local(cc=None) usage()`.
+Methods: `plans() symbols() overview() price(sym) chart(sym, days, points) rates() currencies() local(cc=None) local_history(cc, series, field, since, limit) usage()`.
 Zero dependencies (stdlib only), Python ≥3.9. Errors raise `RadarPriceError` with `.status`.
 Also available: MCP server for AI agents (`https://radarprice.org/mcp`), embeddable widgets
 (https://radarprice.org/en/widget/), npm client (`npm install radarprice`).
