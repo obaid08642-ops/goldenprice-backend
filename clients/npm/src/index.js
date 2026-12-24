@@ -28,8 +28,17 @@ export class RadarPrice {
       throw new RangeError(`maxResponseBytes must be a positive integer, got ${maxResponseBytes}`);
     this.apiKey = apiKey; this.baseUrl = baseUrl.replace(/\/$/, "");
     this.timeoutMs = timeoutMs; this.maxResponseBytes = maxResponseBytes;
-    this.fetch = fetchImpl || globalThis.fetch;
-    if (!this.fetch) throw new Error("fetch unavailable: pass fetchImpl (Node >=18 has global fetch)");
+    const impl = fetchImpl || globalThis.fetch;
+    if (!impl) throw new Error("fetch unavailable: pass fetchImpl (Node >=18 has global fetch)");
+    if (typeof impl !== "function")
+      throw new TypeError(`fetchImpl must be a function, got ${typeof impl}`);
+    // Bind to globalThis: native fetch in browsers (and Workers) checks its
+    // receiver and throws "Illegal invocation" when called as a method of
+    // this client instance (this.fetch(...)), so storing globalThis.fetch
+    // unbound broke every request outside Node — Node's fetch performs no
+    // receiver check, which hid this from the Node test suite. Binding also
+    // makes a caller-passed unbound window.fetch work.
+    this.fetch = impl.bind(globalThis);
   }
   async #get(path, params, signal) {
     if (signal !== undefined && (signal === null || typeof signal.addEventListener !== "function"))

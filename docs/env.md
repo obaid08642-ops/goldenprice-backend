@@ -3,7 +3,9 @@
 | Name | Used by | Purpose |
 |---|---|---|
 | `PORT` | server.js | HTTP listen port |
-| `DATABASE_URL` | db.js | Neon Postgres connection string; storage is disabled when unset |
+| `DATABASE_URL` | db.js | Postgres connection string (Neon today; the Prisma pooled URL after the owner switch in `docs/PRISMA-MIGRATION-AR.md`); storage is disabled when unset |
+| `PRISMA_DIRECT_URL` | db-migrate.js | Prisma Postgres DIRECT (non-pooled) URL, only during the Neon→Prisma migration; delete after the switch |
+| `DB_EGRESS_SAVER` | db-cadence.js | DB egress saver: on unless `0`; set `0` to restore normal cadence |
 | `ADMIN_TOKEN` | server.js | Gates /api/admin/*; admin endpoints are disabled when unset |
 | `TWELVEDATA_KEY` | server.js | Twelve Data price feed |
 | `ALPHAVANTAGE_KEY` | server.js | Alpha Vantage price feed |
@@ -19,14 +21,25 @@
 | `SITE_URL` | server.js / clients.js | Public base URL of the website (links in mail and API responses) |
 | `API_PUBLIC_URL` | clients.js | Public base URL of this API as shown to API clients |
 | `PINKSHEET_URL` | monthly.js | Source sheet URL for the monthly industrial-metals update |
+| `CF_ACCOUNT_ID`, `CF_API_TOKEN` | video-storage.js | Cloudflare account + scoped token for daily-video storage (both modes) |
+| `CF_KV_NAMESPACE_ID` | video-storage.js | Workers KV namespace (KV mode) |
+| `CF_R2_BUCKET`, `VIDEO_PUBLIC_BASE_URL` | video-storage.js | R2 bucket + public base URL (R2 mode; R2 wins when both modes are set) |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | server.js | Web-push (price alerts); sending stays dark without the key pair |
+| `TELEGRAM_CHANNEL_ID` | server.js | Public Telegram channel @username for the daily-video post/link |
+| `EMBED_BADGES_ENABLED` | server.js | `1`/`0` deploy-time override for embed badges (wins over the kv config) |
 
-## Backup and restore (owner steps, Neon console)
+## Backup and restore (owner steps)
 
-- The production database is a Neon Postgres project. Keep point-in-time recovery
-  enabled on the project (Neon retains history within the plan's window).
-- Restore drill: in the Neon console, create a branch of the database at the target
-  timestamp, verify row counts on `price_daily`, then repoint `DATABASE_URL` at the
-  branch's connection string and restart the service.
+- While production is on Neon (today): keep point-in-time recovery enabled on
+  the Neon project (Neon retains history within the plan's window). Restore
+  drill: in the Neon console, create a branch of the database at the target
+  timestamp, verify row counts on `price_daily`, then repoint `DATABASE_URL`
+  at the branch's connection string and restart the service.
+- After the owner switch to Prisma Postgres (`docs/PRISMA-MIGRATION-AR.md`),
+  the Neon procedure above no longer applies — it remains only as the
+  rollback path during the post-switch window that document describes.
+  Backup/restore then follows the Prisma console procedure for the project
+  (owner-side; not documented here, do not assume Neon branching exists).
 - `price_daily` is the long-lived record (kept indefinitely); `price_ticks` is
-  pruned to 30 days by the application, so a restore older than 30 days still has
-  complete daily history.
+  pruned to 30 days by the application (pruning pauses while the egress saver
+  is on), so a restore older than 30 days still has complete daily history.
