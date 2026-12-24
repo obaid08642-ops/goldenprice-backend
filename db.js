@@ -11,6 +11,7 @@ import { makeSql, createPool } from "./pg-sql-tag.js";
 import { pruneGatewayFlushClaims } from "./gateway/backend/flush-prune.js";
 import crypto from "node:crypto";
 import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv, egressSaverFromEnv, clampIntRange } from "./db-cadence.js";
+import { publicSrc } from "./data-quality.js";
 
 const URL = process.env.DATABASE_URL || "";
 const rawSql = URL ? makeSql(createPool(URL)) : null;
@@ -339,7 +340,11 @@ export async function dailyHistory(symbol, days = 365) {
     FROM price_daily WHERE symbol = ${symbol} AND day >= (now() AT TIME ZONE 'UTC')::date - ${days}::int
     ORDER BY day`);
   const merged = applyQueuedDaily(rows, tickQueue, symbol);
-  return merged === rows ? rows.map((r) => ({ ...r })) : merged;
+  // Owner rule: stored src tags name the upstream provider and stay in
+  // the DB for operations; every dailyHistory consumer is a public or
+  // keyed read surface (/api/history, /api/chart, /v1/chart, MCP
+  // get_history, brief, share card), so rows leave here neutralised.
+  return merged.map((r) => ({ ...r, src: publicSrc(r.src) }));
 }
 
 export async function recentTicks(symbol, hours = 24) {
