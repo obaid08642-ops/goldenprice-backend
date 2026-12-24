@@ -113,7 +113,11 @@ export const bcpOf = (l: Lang) => ALL_LANGS.find((x) => x.code === l)!.bcp;
  * (tw), so zh-tw-HK / zh-tw-TW / zh-tw-MO stack two regions and
  * Intl.getCanonicalLocales throws on them — search engines drop the
  * alternate and the document language is unparseable. Traditional
- * Chinese for a country is zh-Hant-<CC> (script + region). Every other
- * code is a bare primary subtag, so `${l}-${cc}` stays as-is. */
+ * Chinese for a country is zh-Hant-<CC> (script + region). Two more
+ * codes disagree with their own bcp tag: sr content is Latin script
+ * (bcp sr-Latn; bare sr-<CC> implies the Cyrillic default) and no is
+ * the macrolanguage for Bokmål content (bcp nb), so they emit
+ * sr-Latn-<CC> / nb-<CC> — matching og:locale, which already derives
+ * sr_*/nb_* from bcpOf. Every other code stays `${l}-${cc}`. */
 export const regionLocale = (l: Lang, cc: string): string =>
-  l === "zh-tw" ? `zh-Hant-${cc}` : `${l}-${cc}`;
+  l === "zh-tw" ? `zh-Hant-${cc}` : l === "sr" ? `sr-Latn-${cc}` : l === "no" ? `nb-${cc}` : `${l}-${cc}`;

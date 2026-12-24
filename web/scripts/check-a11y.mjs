@@ -666,8 +666,9 @@ for (const file of walk(DIST)) {
 {
   // regionLocale mirror (src/data/languages.ts): zh-tw + country stacks
   // two region subtags (zh-tw-HK — invalid BCP 47); the valid tag is
-  // zh-Hant-<CC>. Every other code takes the plain `${lang}-${CC}`.
-  const regionLocale = (lang, cc) => (lang === "zh-tw" ? `zh-Hant-${cc.toUpperCase()}` : `${lang}-${cc.toUpperCase()}`);
+  // zh-Hant-<CC>; sr is Latin-script (sr-Latn-<CC>) and no is Bokmål
+  // (nb-<CC>). Every other code takes the plain `${lang}-${CC}`.
+  const regionLocale = (lang, cc) => (lang === "zh-tw" ? `zh-Hant-${cc.toUpperCase()}` : lang === "sr" ? `sr-Latn-${cc.toUpperCase()}` : lang === "no" ? `nb-${cc.toUpperCase()}` : `${lang}-${cc.toUpperCase()}`);
   const families = [
     { name: "coins", re: /^\/([a-z-]+)\/([a-z]{2})\/coins\/$/, datasets: 0, faqs: 1,
       locale: regionLocale },
