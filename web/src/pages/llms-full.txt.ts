@@ -21,7 +21,7 @@ export function GET({ site }: { site?: URL }) {
     "",
     "## Methodology",
     "",
-    "- Open pages check for the latest gold, silver and crypto prices every 30 seconds; Bitcoin and Ethereum pages check every 15 seconds. Other prices may be delayed at times; all prices are indicative.",
+    "- Open pages check for the latest gold, silver and crypto prices every 20 seconds; Bitcoin and Ethereum pages check every 15 seconds. Other prices may be delayed at times; all prices are indicative.",
     "- No API plan offers tick-by-tick data or a guaranteed maximum data age; every API response includes its update time.",
     "- Local retail figures (making charges, bar premiums, dealer buyback) are collected per country and published with their source date; the displayed source is the Radar Price database.",
     "- Fuel, electricity and cost-of-living figures are published per country with the tariff date shown; the displayed source is the Radar Price database.",
