@@ -53,6 +53,12 @@ export const PLAN_CREDIT_EFFECTIVE_AT = "2026-12-11T00:00:00Z";
 // unlimited) and validateScopes accepted it. Only own keys are plans.
 const ownPlan = (table, plan) =>
   typeof plan === "string" && Object.hasOwn(table, plan) ? table[plan] : undefined;
+/** Own-property PLANS lookup for callers: planOf("constructor") and
+ *  planOf("toString") are undefined, never Object.prototype members.
+ *  Direct PLANS[plan] indexing at trust boundaries (admin approve,
+ *  checkout, payment webhooks, gateway key sync) accepted those names
+ *  as real plans. */
+export const planOf = (plan) => ownPlan(PLANS, plan);
 
 // Only a real instant counts: a truthy poison value from a damaged row
 // (true, [], {}) used to parse as 1970-01-01 and grandfather the key into

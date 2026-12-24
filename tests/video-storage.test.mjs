@@ -86,8 +86,43 @@ test("prune deletes both keys and never throws", async () => {
   assert.equal(fetchImpl.calls.length, 2);
   assert.ok(fetchImpl.calls.every((c) => c.opts.method === "DELETE"));
   const boom = mockFetch(() => { throw new Error("down"); });
-  // Best-effort: failures are swallowed, publish must never block on prune.
-  assert.equal(await deleteVideoAssets(videoStorageConfig(kvEnv), SHA, { fetchImpl: boom }), true);
+  // Best-effort: never throws (publish must not block on prune), but the
+  // result is honest — a delete that never landed is false, not true.
+  assert.equal(await deleteVideoAssets(videoStorageConfig(kvEnv), SHA, { fetchImpl: boom }), false);
+});
+
+test("poster PUT failure is best-effort: video still publishes, posterUrl null", async () => {
+  // MP4 PUT succeeds, poster PUT is rejected — the stored video must not
+  // be orphaned by failing the whole publish over its poster.
+  const fetchImpl = mockFetch((url) =>
+    url.includes("poster") ? { ok: false, status: 500 } : okRes());
+  const up = await uploadVideoAssets(videoStorageConfig(kvEnv),
+    { buf: Buffer.alloc(100), posterBuf: Buffer.alloc(100), sha: SHA }, { fetchImpl });
+  assert.equal(up.videoUrl, `/api/video/latest.mp4?v=${SHA}`);
+  assert.equal(up.posterUrl, null);
+  assert.equal(fetchImpl.calls.length, 2);
+  // A thrown poster PUT (network) is likewise non-fatal.
+  const throwing = mockFetch((url) => {
+    if (url.includes("poster")) throw new Error("down");
+    return okRes();
+  });
+  const up2 = await uploadVideoAssets(videoStorageConfig(r2Env),
+    { buf: Buffer.alloc(100), posterBuf: Buffer.alloc(100), sha: SHA }, { fetchImpl: throwing });
+  assert.equal(up2.videoUrl, `https://video.radarprice.org/video/${SHA}.mp4`);
+  assert.equal(up2.posterUrl, null);
+});
+
+test("prune: 500 -> false (both keys still attempted), 404 -> true", async () => {
+  const fail = mockFetch(() => ({ ok: false, status: 500 }));
+  assert.equal(await deleteVideoAssets(videoStorageConfig(kvEnv), SHA, { fetchImpl: fail }), false);
+  assert.equal(fail.calls.length, 2);
+  // Already gone is the prune's goal state.
+  const gone = mockFetch(() => ({ ok: false, status: 404 }));
+  assert.equal(await deleteVideoAssets(videoStorageConfig(kvEnv), SHA, { fetchImpl: gone }), true);
+  assert.equal(gone.calls.length, 2);
+  // One key failing fails the prune even when the other deletes cleanly.
+  const mixed = mockFetch((url) => (url.includes("poster") ? { ok: false, status: 403 } : okRes()));
+  assert.equal(await deleteVideoAssets(videoStorageConfig(kvEnv), SHA, { fetchImpl: mixed }), false);
 });
 
 // Negative check (owner order 2026-12-12): no code path writes video
