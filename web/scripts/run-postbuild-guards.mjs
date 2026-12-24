@@ -11,9 +11,9 @@
 // Ordering that is preserved exactly:
 //   1. resize-icons3d.mjs still runs BEFORE this runner (package.json),
 //      so every guard sees the final resized icons, as before.
-//   2. The twelve read-only guards run in parallel (limit below). None of
-//      them writes anything (verified: no writeFile/createWriteStream/
-//      appendFile in any of them) and none reads dist/_redirects
+//   2. The thirteen guards run in parallel (limit below). None of
+//      them writes into dist or the repo (check-schema-distribution.test
+//      writes only synthetic fixtures under os.tmpdir()) and none reads dist/_redirects
 //      (verified: the string does not occur in any of them), so none of
 //      them can observe — or be affected by — world-redirects' output.
 //      check-fallback and check-copy-truth do not read dist at all.
@@ -58,6 +58,10 @@ const PARALLEL_GUARDS = [
   "check-fallback.mjs",
   "check-card-domain.mjs",
   "check-schema.mjs",
+  // Dataset-distribution contract test (#839): self-contained, tmp-only
+  // fixtures, no dist/network — wired here so the publish gate runs it
+  // instead of failing the wiring closure as an unwired check-*.mjs.
+  "check-schema-distribution.test.mjs",
   "check-pages.mjs",
   "check-a11y.mjs",
   "check-copy-truth.mjs",
