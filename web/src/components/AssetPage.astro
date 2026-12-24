@@ -209,6 +209,13 @@ const primary = tail ? true : isPrimary(lang, country);
 const alternates = tail ? ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/p/${asset!.slug}/` })) : allLangsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, slug) }));
 alternates.push({ hreflang: "x-default", href: tail ? `/en/p/${asset!.slug}/` : url("en", country.code, slug) });
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+// a3 cadence truth (audit 2026-12-24): the FAQ/Dataset answer bakes
+// "every 30 seconds" for fast markets, but live.ts polls precious/
+// energy/crypto-alt every 20s (BTC/ETH 15s, stated next in a3). The
+// live gold page therefore said 20s in its direct answer and 30s in
+// its FAQ. Rewrite only the first 30; dictionaries that localise the
+// digits keep the conservative text.
+const a3Cadence = t(lang, "a3").replace("30", "20");
 let faq: [string, string][] = [];
 if (view === "asset" && !isIdx && !isFx && !a.nativeCur) {
   faq = [
@@ -216,7 +223,7 @@ if (view === "asset" && !isIdx && !isFx && !a.nativeCur) {
     // Full-review 2026-12-22: a2 (shops add making charges) is a precious-
     // metals answer; it must not ride on crypto/energy/agri/stock pages.
     ...(a.kind === "precious" ? [[t(lang, "q2"), t(lang, "a2", { country: cn })] as [string, string]] : []),
-    [t(lang, "q3"), t(lang, "a3")],
+    [t(lang, "q3"), a3Cadence],
   ];
 } else if (view === "rates") {
   faq = [
@@ -420,13 +427,13 @@ const bakedStamp = bakedStampMs ? t(lang, "updated", { t: absStamp(bakedStampMs)
 // scripts/inlanguage-assetpage.test.mjs.
 const pageLocale = tail ? lang : primary ? regionLocale(lang, country.code) : bcpOf(lang);
 const jsonld: unknown[] = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: absLangUrl(lang, pagePath), publisher: { "@type": "Organization", name: "Radar Price", url: absLangUrl(lang, "/"), sameAs: [...ORG_SAME_AS] }, ...(view === "asset" ? { significantLink: absLangUrl(lang, `/${lang}/methodology/`) } : {}), ...(dataDate ? { dateModified: dataDate } : {}) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: absLangUrl(lang, pagePath), publisher: { "@type": "Organization", "@id": "https://radarprice.org/#organization", name: "Radar Price", url: "https://radarprice.org/", sameAs: [...ORG_SAME_AS] }, ...(view === "asset" ? { significantLink: absLangUrl(lang, `/${lang}/methodology/`) } : {}), ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: cn, item: absLangUrl(lang, url(lang, country.code)) }, ...(slug ? [{ "@type": "ListItem", position: 2, name: title, item: absLangUrl(lang, pagePath) }] : [])] },
 ];
 if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: pageLocale, mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
 const it0 = view === "asset" ? data.items[a.sym] : undefined;
 const itemDate = it0?.t ? isoOf(it0.t) ?? dataDate : dataDate;
-if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "a3")}`, license: absLangUrl(lang, `/${lang}/terms/`), inLanguage: pageLocale, url: absLangUrl(lang, pagePath), creator: { "@type": "Organization", name: "Radar Price", url: absLangUrl(lang, "/"), sameAs: [...ORG_SAME_AS] }, measurementTechnique: t(lang, "dataset_technique"), ...(itemDate ? { dateModified: itemDate } : {}), ...(it0.since && itemDate ? { temporalCoverage: `${it0.since}/${itemDate.slice(0, 10)}` } : {}), ...(!tail ? { spatialCoverage: { "@type": "Place", name: cn, address: { "@type": "PostalAddress", addressCountry: country.code } } } : {}), variableMeasured: [...(!tail && !isIdx ? [{ "@type": "PropertyValue", name: aName, value: local(c, a, unit), unitText: country.cur }] : []), { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" }], distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${API}/api/history/${a.sym}` } });
+if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${a3Cadence}`, license: absLangUrl(lang, `/${lang}/terms/`), inLanguage: pageLocale, url: absLangUrl(lang, pagePath), creator: { "@type": "Organization", "@id": "https://radarprice.org/#organization", name: "Radar Price", url: "https://radarprice.org/", sameAs: [...ORG_SAME_AS] }, measurementTechnique: t(lang, "dataset_technique"), ...(itemDate ? { dateModified: itemDate } : {}), ...(it0.since && itemDate ? { temporalCoverage: `${it0.since}/${itemDate.slice(0, 10)}` } : {}), ...(!tail ? { spatialCoverage: { "@type": "Place", name: cn, address: { "@type": "PostalAddress", addressCountry: country.code } } } : {}), variableMeasured: [...(!tail && !isIdx ? [{ "@type": "PropertyValue", name: aName, value: local(c, a, unit), unitText: country.cur }] : []), { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" }], distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${API}/api/history/${a.sym}` } });
 
 const isHome = view === "home";
 // The home tools band sits between the metals sections and Energy (owner
