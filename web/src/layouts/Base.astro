@@ -339,7 +339,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   {/* Mondiad ownership verification (owner screenshot 2026-12-13). Verification only. */}
   <meta name="mnd-ver" content="eddcsbkaiclaylvputt0g" />
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" /><link rel="search" type="application/opensearchdescription+xml" title={SITE_NAME} href="/opensearch.xml" />
   {/* Speed audit 2026-12-17: api.radarprice.org is a required origin on
       every page (hit beacon below + live price poll on asset/country
       pages), so preconnect (DNS+TCP+TLS) instead of dns-prefetch only.
@@ -367,7 +367,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       country homes, exactly what <html lang> and the self hreflang carry.
       The Organization sibling gets none: inLanguage is not an Organization
       property. Guard: scripts/check-links.mjs (WebSite inLanguage pin). */}
-  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/", logo: orgSite + "/logo.png", sameAs: [...ORG_SAME_AS], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], inLanguage: htmlLang, url: orgSite + "/" }]).replace(/</g, "\\u003c")} />}
+  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/", logo: orgSite + "/logo.png", sameAs: [...ORG_SAME_AS], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], inLanguage: htmlLang, url: orgSite + "/", potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: orgSite + `/${lang}/${country.code.toLowerCase()}/?q={search_term_string}` }, "query-input": "required name=search_term_string" } }]).replace(/</g, "\\u003c")} />}
   {normJsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, "\\u003c")} />)}
   {/* Live-browser audit fixes 2026-12-17 (lane A). CSS lives here because
       this lane owns Base/AdSlot/ads only, not styles/global.css; selectors
@@ -408,6 +408,29 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     body .chartbox #chart{height:260px;min-height:220px}
     @media(max-width:900px){body .chartbox #chart{height:240px}}
     body .chartbox:fullscreen #chart,body .chartbox.fsx #chart{height:auto}
+    /* 8) Print (audit 2026-12-24): no print CSS existed anywhere, so
+       printing emitted nav/search/ads/app banner on the dark theme.
+       One block here covers every Base consumer. Chrome that only
+       makes sense interactively is dropped; the price's own stamp
+       ([data-updated] chip, render.ts) and the source line
+       (p.k.small, AssetPage) stay, in dark ink on white. Token
+       overrides carry html:root:not([data-theme="light"]) so they
+       beat global.css's dark-scheme and data-theme="dark" tokens. */
+    @media print{
+      @page{margin:14mm}
+      html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"]{--bg:#fff;--card:#fff;--fg:#111;--mut:#333;--line:#bbb;--acc:#111;--accbg:#fff;--thbg:#eee;--thfg:#111;--ink:#111;--onink:#fff;--hd:#fff;--onhd:#111;--hdmut:#333;color-scheme:light}
+      body{background:#fff!important;color:#111!important}
+      body .hd,body .ft,body .appstrip,body .pwa,body .apppop,body #rp-splash,body .skip,body .tk,body .adslot,body .sr,body input[type="search"],body .chart-expand{display:none!important}
+      body a{color:#111;text-decoration:none}
+      body [data-updated]{display:inline-block!important;color:#111!important}
+      body p.k.small{display:block!important;color:#111!important}
+      body table{break-inside:auto}
+      body tr{break-inside:avoid;page-break-inside:avoid}
+      body thead{display:table-header-group}
+      body tfoot{display:table-footer-group}
+      body h1,body h2,body h3{break-after:avoid;page-break-after:avoid}
+      body img,body svg,body canvas{max-width:100%}
+    }
   </style>
 </head>
 <body>
