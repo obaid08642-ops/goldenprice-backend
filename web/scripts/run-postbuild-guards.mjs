@@ -73,6 +73,14 @@ const PARALLEL_GUARDS = [
   "check-wiring.mjs",
   "check-csp-inline.mjs",
   "check-spec-ar.mjs",
+  // Source-level contract tests wired 2026-12-24: they shipped in
+  // #838/#840/#843 but ran in no gate (the wiring closure below only
+  // counted check-*.mjs, so they sat silent). All four are read-only,
+  // source-only, no dist, no network, sub-second.
+  "internal-search.test.mjs",
+  "boot-source-privacy.test.mjs",
+  "404-i18n.test.mjs",
+  "print-css.test.mjs",
 ];
 
 // Guard-wiring closure: every scripts/check-*.mjs must be accounted for
@@ -100,7 +108,8 @@ const WIRING_EXCLUSIONS = new Set([
 ]);
 
 function assertGuardWiringClosure() {
-  const onDisk = readdirSync(join(WEB, "scripts"))
+  const allOnDisk = readdirSync(join(WEB, "scripts"));
+  const onDisk = allOnDisk
     .filter((n) => /^check-.*\.mjs$/.test(n))
     .sort();
   const buildScript = JSON.parse(readFileSync(join(WEB, "package.json"), "utf8"))
@@ -113,7 +122,10 @@ function assertGuardWiringClosure() {
     ...WIRING_EXCLUSIONS,
   ]);
   const unwired = onDisk.filter((n) => !accounted.has(n));
-  const missing = [...accounted].filter((n) => !onDisk.includes(n));
+  // Missing is judged against every script on disk, not only
+  // check-*.mjs: the pool also wires *.test.mjs contract tests
+  // (above), which the check-* filter would falsely report missing.
+  const missing = [...accounted].filter((n) => !allOnDisk.includes(n));
   if (unwired.length > 0 || missing.length > 0) {
     if (unwired.length > 0) {
       console.error(

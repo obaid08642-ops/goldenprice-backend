@@ -793,19 +793,34 @@ if (css.includes("@media(max-width:380px)"))
     if (/data-tpl-disclosure=\{tpl\.disclosure\} hidden/.test(partner))
       bad("PartnerCard slot ships hidden again (late card pushes content)");
   }
+  // Geo geometry, exact contract (owner 2026-12-24, #851): the only
+  // permitted form is the hidden-by-default fixed BOTTOM suggestion
+  // card pinned above. This replaces the pre-#851 position:static
+  // pin that #851 superseded in the contract block above but left
+  // behind here — the two contradicted each other, so every publish
+  // from main failed exactly these two lines before Astro ran.
+  // Stricter, not weaker: exact geometry, never top-anchored (the
+  // 2026-12-22 overlay covered search/chart), no in-flow reserve
+  // height (the empty band), bounded z-index.
   const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
-  if (!geoRule.includes("position:static"))
-    bad(".geo is not position:static in-flow (fixed overlay covered search/chart on device)");
-  if (/position:(fixed|absolute)|top:|z-index:/.test(geoRule))
-    bad(".geo regained overlay geometry (fixed/absolute/top/z-index) covering page content");
+  for (const marker of ["display:none", "position:fixed", "inset-inline:12px",
+                        "bottom:calc(12px + env(safe-area-inset-bottom))",
+                        "z-index:45", "max-width:560px"])
+    if (!geoRule.includes(marker))
+      bad(`.geo bottom-card geometry lost ${marker} (suggestion card contract)`);
+  if (/(^|;)top:/.test(geoRule) || /position:(absolute|static|relative|sticky)/.test(geoRule) ||
+      /(^|;)height:/.test(geoRule))
+    bad(".geo regained top/reserve geometry (top-anchored overlay or in-flow band covering page content)");
 }
-
-if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
-console.log("check-ads OK");
 
 // Contain v6 negative pin: element pinning must never return. It froze
 // first-party markets table / partner card / header as fixed overlays
 // over the live page (Nayf video 2026-12-22, still live after v5).
+// This block sat AFTER the exit/log below, so it could never fail a
+// build; it now runs before the verdict like every other pin.
 for (const banned of ["2147483000", "__rpPinned", "__rpClose", "function pin(n)", "function refix(n)", "function creative(n)"])
   if (read("src/lib/ads.ts").includes(banned))
     bad(`contain pinning returned (${banned}) — freezes first-party content over the page`);
+
+if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
+console.log("check-ads OK");
