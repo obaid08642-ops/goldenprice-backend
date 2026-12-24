@@ -1390,9 +1390,12 @@ if (page) {
     // compare() ran twice per pick (double chart fetches + a self-race);
     // the change handler above is the canonical one.
   });
-  $("search")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const q = ($("q") as HTMLInputElement).value.trim().toLowerCase();
+  // Internal-search no-JS (2026-12-24): the form is a real GET to the
+  // country home (?q=...); resolveSearch is the single matcher used by
+  // both the JS submit handler and a ?q= landing (no-JS submit, OpenSearch
+  // descriptor, WebSite SearchAction), so all three land identically.
+  const resolveSearch = async (raw: string) => {
+    const q = raw.trim().toLowerCase();
     if (!q) return;
     track("search", { search_term: q });
     const st = await loadStatic();
@@ -1412,7 +1415,19 @@ if (page) {
     const asset = a ? ASSETS.find((x) => x.slug === a.slug) : undefined;
     const priced = st.assets.filter((x: any) => !x.tail).map((x: any) => x.slug);
     location.href = (asset && tc ? assetHref(tLang, tc, asset, priced, boot.gasTier ?? []) : null) ?? `/${tLang}/${tCode.toLowerCase()}/`;
+  };
+  $("search")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    void resolveSearch(($("q") as HTMLInputElement).value);
   });
+  // ?q= landing: prefill the box (term stays visible if resolution falls
+  // back to this same country home, which strips q — no loop) and resolve.
+  const qParam = new URLSearchParams(location.search).get("q");
+  if (qParam && qParam.trim()) {
+    const qi = $("q") as HTMLInputElement | null;
+    if (qi) qi.value = qParam;
+    void resolveSearch(qParam);
+  }
 
   // ---- geo suggestion lives at the top of init (see the hoisted block after
   // the helpers above): it is LCP-critical on long-sentence languages, so it
