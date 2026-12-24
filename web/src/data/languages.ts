@@ -118,6 +118,7 @@ export const bcpOf = (l: Lang) => ALL_LANGS.find((x) => x.code === l)!.bcp;
  * (bcp sr-Latn; bare sr-<CC> implies the Cyrillic default) and no is
  * the macrolanguage for Bokmål content (bcp nb), so they emit
  * sr-Latn-<CC> / nb-<CC> — matching og:locale, which already derives
- * sr_*/nb_* from bcpOf. Every other code stays `${l}-${cc}`. */
+ * the sr and nb og locales from bcpOf. Every other code stays
+ * `${l}-${cc}`. */
 export const regionLocale = (l: Lang, cc: string): string =>
   l === "zh-tw" ? `zh-Hant-${cc}` : l === "sr" ? `sr-Latn-${cc}` : l === "no" ? `nb-${cc}` : `${l}-${cc}`;
