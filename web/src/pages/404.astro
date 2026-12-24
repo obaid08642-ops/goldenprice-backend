@@ -1,5 +1,7 @@
 ---
-import { SITE_NAME } from "../lib/paths";
+import { SITE_NAME, brandName } from "../lib/paths";
+import "../i18n/load";
+import { t, assetLabel } from "../i18n/ui";
 import { LANG_CODES, ALL_LANGS, CURRENT_HOST, HOST_BASE, hostOf } from "../data/languages";
 import { COUNTRIES, allLangsFor } from "../data/countries";
 import { CORE, TAIL } from "../data/assets";
@@ -43,9 +45,46 @@ const rescue = JSON.stringify({
     langs: allLangsFor(COUNTRIES.find((c) => c.code === cc)!).filter((l) => l === "en" || hostOf(l) === "world"),
     cities: cityList(cc).map((c) => c.slug),
   }])),
+  // 404 i18n (audit 2026-12-24): the shell copy used to exist only in
+  // ar/en, so the other 95 languages got an English page (lang-tagged,
+  // but English) under their own URL. There are no dedicated 404 keys
+  // in any dictionary (588 ui keys, identical schema in all 97 — see
+  // check-i18n), so every string below is an EXISTING dictionary key,
+  // extracted at build time for all 97 languages; nothing is invented
+  // or machine-translated here. ar/en keep their exact previous copy.
+  // Mapping for the other 95: h = first sentence of ui.dv_notfound
+  // ("Not found." — the second sentence is about a data ID/code),
+  // sub = ui.card_browse, home = ui.card_visit, gold = assets.gold,
+  // cur = ui.nav_rates, crypto = ui.cat_crypto, news = ui.nw_title,
+  // all = ui.nav_all, nav = ui.nav_main, brand = brandName().
+  // No skip-to-content key exists in any dictionary: non-ar/en follows
+  // Base.astro's precedent (language-neutral arrow, aria-label = the
+  // localized heading). dirs/bcps come from ALL_LANGS so he/bal/ckb/
+  // sd/fa/ps/ur/ar are rtl and zh-tw/sr/no get valid BCP 47 tags —
+  // the old hand-list missed he entirely.
+  dirs: Object.fromEntries(ALL_LANGS.map((l) => [l.code, l.dir])),
+  bcps: Object.fromEntries(ALL_LANGS.map((l) => [l.code, l.bcp])),
+  i18n: Object.fromEntries(ALL_LANGS.map((l) => [l.code, l.code === "ar" ? {
+    skip: "تخطَّ إلى المحتوى", brand: "رادار الأسعار", nav: "التنقل الرئيسي",
+    h: "الصفحة غير موجودة", sub: "ربما نُقلت هذه الصفحة أو لم تُنشر بهذه اللغة والدولة. جرّب أحد الروابط التالية:",
+    home: "الذهاب إلى الأسعار المباشرة", gold: "أسعار الذهب", cur: "العملات",
+    crypto: "العملات الرقمية", news: "الأخبار والموجز", all: "كل الأسعار",
+  } : l.code === "en" ? {
+    skip: "Skip to content", brand: "Radar Price", nav: "Main navigation",
+    h: "Page not found", sub: "This page may have moved, or is not published in this language and country. Try one of these links:",
+    home: "Go to the live prices", gold: "Gold prices", cur: "Currencies",
+    crypto: "Crypto", news: "News & brief", all: "All prices",
+  } : {
+    skip: "↓", brand: brandName(l.code), nav: t(l.code, "nav_main"),
+    h: t(l.code, "dv_notfound").split(/(?<=[.!?؟。])\s+/)[0],
+    sub: t(l.code, "card_browse"), home: t(l.code, "card_visit"),
+    gold: assetLabel(l.code, "gold"), cur: t(l.code, "nav_rates"),
+    crypto: t(l.code, "cat_crypto"), news: t(l.code, "nw_title"),
+    all: t(l.code, "nav_all"),
+  }])),
 });
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="description" content="Page not found. Go to the live gold, silver, metal, crypto and currency prices on Radar Price." /><meta name="robots" content="noindex" /><meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light dark" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="manifest" href="/manifest.webmanifest" />
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="description" id="desc404" content="Page not found. Go to the live gold, silver, metal, crypto and currency prices on Radar Price." /><meta name="robots" content="noindex" /><meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light dark" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="manifest" href="/manifest.webmanifest" />
 <style is:global>
   /* is:global is load-bearing (2026-12-22 world publish failure): a plain
      <style> here is Astro-scoped, so the built selectors ship as
@@ -110,35 +149,27 @@ const rescue = JSON.stringify({
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const seg = location.pathname.split("/").filter(Boolean);
   const lang = R.langs.includes(seg[0]) ? seg[0] : (own(R.hostOf, seg[0]) ? seg[0] : "en");
-  const ar = ["ar", "bal", "ckb", "fa", "ps", "sd", "ur"].includes(lang); // 0130: same Arabic-script set as Base.astro (ckb/ps/sd/bal were LTR)
-  document.documentElement.lang = lang;
-  if (ar) document.documentElement.dir = "rtl";
+  document.documentElement.lang = R.bcps[lang] || lang;
+  document.documentElement.dir = R.dirs[lang] || "ltr";
   document.getElementById("home").href = R.hostOf[lang] === R.currentHost ? "/" + lang + "/" : R.hosts[R.hostOf[lang]] + "/" + lang + "/";
-  // Branded shell (audit 2026-12-17): header/nav/useful links in ar/en
-  // (English fallback, explicitly lang-tagged, for every other language).
+  // Branded shell (audit 2026-12-17; i18n audit 2026-12-24): copy in
+  // the URL's language for all 97 languages (build-time extracted
+  // dictionary strings, see the rescue map above; ar/en exact).
   // Links are rewritten to the requested language on ITS canonical host,
   // so a world-language 404 on the apex (or vice versa) never links to a
   // same-host path that build does not publish. There is no site-wide
   // search route/pattern to reuse (only the header country filter in
   // Base.astro), so no search box is invented here.
-  const T404 = lang === "ar" ? {
-    skip: "تخطَّ إلى المحتوى", brand: "رادار الأسعار", nav: "التنقل الرئيسي",
-    h: "الصفحة غير موجودة", sub: "ربما نُقلت هذه الصفحة أو لم تُنشر بهذه اللغة والدولة. جرّب أحد الروابط التالية:",
-    home: "الذهاب إلى الأسعار المباشرة", gold: "أسعار الذهب", cur: "العملات",
-    crypto: "العملات الرقمية", news: "الأخبار والموجز", all: "كل الأسعار",
-  } : {
-    skip: "Skip to content", brand: "Radar Price", nav: "Main navigation",
-    h: "Page not found", sub: "This page may have moved, or is not published in this language and country. Try one of these links:",
-    home: "Go to the live prices", gold: "Gold prices", cur: "Currencies",
-    crypto: "Crypto", news: "News & brief", all: "All prices",
-  };
-  for (const el of document.querySelectorAll("[data-i18n]")) {
+  const T404 = (own(R.i18n, lang) && R.i18n[lang]) || R.i18n.en;
+  for (const el of document.querySelectorAll("[data-i18n]"))
     el.textContent = T404[el.dataset.i18n];
-    if (lang !== "ar" && lang !== "en") { el.lang = "en"; el.dir = "ltr"; }
-  }
   document.getElementById("nav404").setAttribute("aria-label", T404.nav);
-  document.getElementById("skip404").lang = lang === "ar" ? "ar" : "en";
-  document.getElementById("skip404").dir = lang === "ar" ? "rtl" : "ltr";
+  const skip = document.getElementById("skip404");
+  skip.lang = R.bcps[lang] || lang;
+  skip.dir = R.dirs[lang] || "ltr";
+  if (lang !== "ar" && lang !== "en") skip.setAttribute("aria-label", T404.h);
+  document.title = "404 – " + T404.brand;
+  document.getElementById("desc404").setAttribute("content", T404.sub);
   const hostBase = R.hostOf[lang] === R.currentHost ? "" : R.hosts[R.hostOf[lang]];
   document.getElementById("brand404").href = hostBase + "/" + lang + "/";
   for (const el of document.querySelectorAll("[data-path]"))
@@ -223,7 +254,11 @@ const rescue = JSON.stringify({
   if (target && target !== location.pathname && !location.href.endsWith(target)) {
     const a = document.getElementById("home");
     a.href = target;
-    if (lang === "ar") a.textContent = "الذهاب إلى أقرب صفحة منشورة"; else a.textContent = "Go to the nearest published page";
+    // No nearest-page key exists in any dictionary: ar/en keep their
+    // exact text, other languages keep their localized home text
+    // (the href still goes to the nearest published page).
+    if (lang === "ar") a.textContent = "الذهاب إلى أقرب صفحة منشورة";
+    else if (lang === "en") a.textContent = "Go to the nearest published page";
     location.replace(target);
   }
 </script>
