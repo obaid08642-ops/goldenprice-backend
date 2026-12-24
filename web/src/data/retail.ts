@@ -6,6 +6,10 @@ const byCc: Record<string, Retail> = {};
 for (const [p, d] of Object.entries(files)) byCc[p.match(/retail\/(\w\w)\.json$/)![1]] = d;
 export const retailFor = (cc: string): Retail | null => byCc[cc.toUpperCase()] ?? null;
 export const RETAIL_COUNTRY_COUNT = Object.keys(byCc).length;
+/** Every researched retail record, for the dated local-gap/bar-premium
+    series download (data/local-gap.csv). Confidence travels with each
+    record; consumers must not cite low-confidence rows as researched. */
+export const RETAIL_ALL: Retail[] = Object.values(byCc).sort((x, y) => x.country.localeCompare(y.country));
 
 const medianOf = (xs: number[]): number | null => {
   // A median of <5 countries is not a global basis (was: AU's lone 23%

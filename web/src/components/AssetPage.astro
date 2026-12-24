@@ -699,6 +699,46 @@ if ((view === "asset" || view === "home") && (lang === "en" || arLang)) {
   }
 }
 const analysisTitle = arLang ? `تحليل ${aName} في ${cn} — محسوب من بياناتنا` : `${aName} in ${cn}: our computed analysis`;
+// Number-one plan phases 1-2 (2026-12-24): the two Arabic gold pockets
+// (Saudi Arabia, Egypt) get one quotable capsule + a dated "why it moved"
+// block, computed only from data already on this page — global converted
+// gram by karat, the observed local board with its date and gap, dealer
+// buy/sell for a 10 g bar from the researched premium curve (sell = melt
+// minus researched used discount where no bar buyback discount exists,
+// labelled as such), the implied previous close from today's change, the
+// 7-day spark range, and 52-week position. No news cause is claimed: the
+// block decomposes the move into global / local-gap / premium layers and
+// says plainly that no documented cause is attributed. Arabic only, gold
+// only, SA/EG only — no invented translation, no new publish files.
+const pocket = (view === "asset" && arLang && a.sym === "GOLD" && (country.code === "SA" || country.code === "EG")) ? (() => {
+  const it = data.items.GOLD;
+  const g24 = local(c, a, "gram");
+  if (!it?.price || g24 == null) return null;
+  const g21 = g24 * (21 / 24), g18 = g24 * (18 / 24);
+  const boardK = gp ? Math.max(...Object.keys(gp.grams).map(Number)) : null;
+  const board = gp && boardK ? (gp.grams[String(boardK)] / (data.rates[gp.cur] ?? NaN)) * (calcRate ?? NaN) : null;
+  const boardGlobal = boardK ? g24 * (boardK / 24) : null;
+  const gap = board != null && Number.isFinite(board) && boardGlobal ? ((board - boardGlobal) / boardGlobal) * 100 : null;
+  const prem = retail?.confidence !== "low" ? retail?.gold.barPremiumPct : undefined;
+  const prem10 = prem?.["10g"], prem1 = prem?.["1g"], prem100 = prem?.["100g"];
+  const buy10 = prem10 != null ? g24 * 10 * (1 + prem10 / 100) : null;
+  const usedDisc = retail?.confidence !== "low" ? retail?.gold.usedGoldDiscountPct?.typical : null;
+  const sell10 = g24 * 10 * (1 - (usedDisc ?? 0) / 100);
+  const prevClose = it.changePct != null && it.changePct > -100 ? it.price / (1 + it.changePct / 100) : null;
+  const sparkVals = (it.spark ?? []).filter((v) => Number.isFinite(v) && v > 0);
+  const lo7 = sparkVals.length > 1 ? g24 * (Math.min(...sparkVals) / it.price) : null;
+  const hi7 = sparkVals.length > 1 ? g24 * (Math.max(...sparkVals) / it.price) : null;
+  const pos52 = it.hi52 != null && it.lo52 != null && it.hi52 > it.lo52 ? Math.round(((it.price - it.lo52) / (it.hi52 - it.lo52)) * 100) : null;
+  const other = country.code === "SA" ? { code: "EG", name: "مصر" } : { code: "SA", name: "السعودية" };
+  const capsule = `سعر جرام الذهب عيار 24 في ${cn} اليوم ${fmt(lang, g24)} ${country.cur}، وعيار 21 ${fmt(lang, g21)} ${country.cur}، وعيار 18 ${fmt(lang, g18)} ${country.cur} — قيمة المعدن الخالص بسعر عالمي ${fmt(lang, it.price)} دولارًا للأونصة${it.changePct != null ? ` (${pct(lang, it.changePct)} اليوم)` : ""} محوّلة بسعر صرف ${country.cur} الحالي، قبل المصنعية والعلاوة والضريبة.${board != null && Number.isFinite(board) && gap != null ? ` وسعر السوق المحلي المرصود لجرام ${fmt(lang, boardK!, 0)} قيراط ${fmt(lang, board)} ${country.cur} بتاريخ ${gp!.date}، بفارق ${pct(lang, Math.round(gap * 10) / 10)} عن القيمة العالمية لمحتواه الخالص اليوم — هذا الفارق هو فجوة السوق المحلية الموثقة عندنا، لا رقمًا مشتقًا من السعر العالمي.` : ""}${buy10 != null ? ` سبيكة 10 جرامات: الشراء من التاجر نحو ${fmt(lang, buy10)} ${country.cur} (قيمة المعدن + علاوة موثقة ${fmt(lang, prem10!, 1)}٪)، والبيع للتاجر نحو ${fmt(lang, sell10)} ${country.cur}${usedDisc != null ? ` (قيمة المعدن ناقص خصم ذهب مستعمل موثق ${fmt(lang, usedDisc, 1)}٪)` : " (قيمة المعدن نفسها)"}، من بحث محلي فُحص بتاريخ ${retail!.verifiedAt}.` : ""} المصدر: قاعدة بيانات رادار الأسعار.`;
+  const why = [
+    `تحرك الذهب عالميًا ${it.changePct != null ? pct(lang, it.changePct) : "—"} اليوم إلى ${fmt(lang, it.price)} دولارًا للأونصة${prevClose != null ? `، مقابل إغلاق سابق مستنتج من نسبة التغير قدره ${fmt(lang, prevClose)} دولارًا` : ""}${it.perf?.d7 != null ? `، و${pct(lang, it.perf.d7)} خلال أسبوع` : ""}${it.perf?.d30 != null ? ` و${pct(lang, it.perf.d30)} خلال شهر` : ""}${pos52 != null ? `، وهو عند ${fmt(lang, pos52, 0)}٪ من نطاق 52 أسبوعًا` : ""}. لا ننسب الحركة إلى سبب خبري بعينه — لا مصدر موثقًا عندنا لذلك — بل نفككها إلى طبقاتها القابلة للقياس.`,
+    lo7 != null && hi7 != null ? `محليًا، مدى جرام عيار 24 في نقاط آخر سبعة أيام بين ${fmt(lang, lo7)} و${fmt(lang, hi7)} ${country.cur} بسعر الصرف الحالي، فأي عرض داخل هذا المدى يتحرك مع السوق العالمي، وما خارجه يستحق سؤالًا عن العلاوة والمصنعية والضريبة بندًا بندًا.` : null,
+    gap != null ? `طبقة السوق المحلية منفصلة عن العالمية: الفجوة المرصودة ${pct(lang, Math.round(gap * 10) / 10)} بتاريخ ${gp!.date} تعني أن سعر المحل في ${cn} لا يتحرك بتحرك الأونصة وحده؛ إذا اتسعت الفجوة غلا الشراء المحلي حتى لو ثبت العالمي، وإذا ضاقت رخص نسبيًا.` : null,
+    prem1 != null && prem100 != null ? `وطبقة العلاوة بحسب الحجم: من ${fmt(lang, prem1, 1)}٪ لسبيكة الجرام الواحد إلى ${fmt(lang, prem100, 1)}٪ لسبيكة 100 جرام في بحثنا المحلي المؤرخ ${retail!.verifiedAt} — لهذا يختلف سعر الجرام داخل السبيكة الصغيرة عنه داخل الكبيرة في اليوم نفسه والسوق نفسه، والمقارنة العادلة دائمًا بسعر الجرام لا بسعر السبيكة الكلي.` : null,
+  ].filter(Boolean) as string[];
+  return { capsule, why, other };
+})() : null;
 const howCalcLabel = arLang ? "كيف حُسب هذا الرقم؟" : lang === "en" ? "How was this number calculated?" : t(lang, "methodology");
 
 
@@ -1005,6 +1045,14 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
       <section class="card ans"><h2 class="sr-only">{aName} · {cn}</h2><p data-live-a1={a1Key !== "a1_local" ? true : undefined}>{a1For(unit, uName)}</p><div class="k small" set:html={statusChipHtml(lang, it0, data)} />{bakedStamp && <div class="k small">{bakedStamp}</div>}</section>
     )}
 
+    {pocket && (
+      <section class="card prose" id="pocket-capsule"><h2>سعر الذهب في {cn} اليوم — كبسولة قابلة للاقتباس</h2>
+        <p id="direct-answer">{pocket.capsule}</p>
+        {bakedStamp && <p class="k small">{bakedStamp}</p>}
+        <p class="k small"><a href={`/ar/${pocket.other.code.toLowerCase()}/gold/`}>سعر الذهب في {pocket.other.name}</a> · <a href="/ar/methodology/#local-gap-series">سلسلة فجوة السعر المحلي وعلاوات السبائك</a> · <a href="/ar/methodology/">كيف حُسب هذا الرقم؟</a></p>
+      </section>
+    )}
+
     {view === "asset" && a.slug === "gold" && (
       <p class="k"><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
     )}
@@ -1077,6 +1125,14 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
         {bakedStamp && <p class="k small">{bakedStamp}</p>}
         {analysisParas.map((p) => <p>{p}</p>)}
         {howCalcText && <p class="k small">{howCalcText} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a>{pageExists(lang, country, "calculators", pricedCoreSlugs) && <> · <a href={`/${lang}/${country.code.toLowerCase()}/calculators/`}>{t(lang, "nav_calc")}</a></>} · <a href={`/${lang}/developers/`}>{t(lang, "developers")}</a></p>}
+      </section>
+    )}
+
+    {pocket && (
+      <section class="card prose" id="why-moved"><h2>لماذا تحرك سعر الذهب في {cn} اليوم؟</h2>
+        {bakedStamp && <p class="k small">{bakedStamp}</p>}
+        {pocket.why.map((p) => <p>{p}</p>)}
+        <p class="k small">المصدر: قاعدة بيانات رادار الأسعار. <a href="/ar/methodology/#local-gap-series">منهجية الفجوة والعلاوات وتنزيل البيانات</a></p>
       </section>
     )}
 
