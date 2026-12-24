@@ -101,12 +101,23 @@ const localFuelFor = (u: string): number | null => {
   const v = perUnit(a, perLitre * 3.785411784, u);
   return Number.isFinite(v) ? v : null;
 };
-// Fast-display kinds poll every 15-30s, so their answer may claim the
-// 30-second check (a1_fast); slow kinds (forex/agri/industrial) use the
-// interval-free a1. BTC/ETH additionally update every 15s (FAQ copy).
-const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : benchmark ? "a1_bench" : ["precious", "crypto", "energy", "index"].includes(a.kind) ? "a1_fast" : "a1"; // full-review 2026-12-22: stock removed — delayed, no 30-second claim
+// Fast-display kinds poll every 15-30s, so their answer may claim a
+// timed check (a1_fast); slow kinds (forex/agri/industrial) use the
+// interval-free a1. The dictionaries bake "30" into a1_fast, but the
+// real cadence in live.ts (POLL_MS) is 15s for BTC/ETH, 20s for
+// precious/energy/crypto-alt and 30s only for indices — so the baked
+// number is rewritten to this page's actual cadence below (audit
+// 2026-12-24: the Bitcoin/Ethereum pages claimed 30s while their own
+// FAQ and poller said 15s). Dictionaries write the number in ASCII
+// digits; a dictionary that ever localises the digits simply keeps
+// the conservative 30.
+const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : benchmark ? "a1_bench" : ["precious", "crypto", "energy", "index"].includes(a.kind) ? "a1_fast" : "a1"; // full-review 2026-12-22: stock removed — delayed, no timed-check claim
+const pollSecs = a.slug === "bitcoin" || a.slug === "ethereum" ? 15 : ["precious", "energy", "crypto"].includes(a.kind) ? 20 : 30;
+// Rewrite only the LAST standalone 30: the cadence sentence follows the
+// price sentence, so a price like 30.50 earlier in the answer is safe.
+const withCadence = (s: string) => a1Key !== "a1_fast" || pollSecs === 30 ? s : s.replace(/\b30\b(?![\s\S]*\b30\b)/, String(pollSecs));
 const a1For = (u: string, label: string) => {
-  const answer = t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : u === unit ? singlePrice : local(c, a, u)), cur: country.cur, u: label });
+  const answer = withCadence(t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : u === unit ? singlePrice : local(c, a, u)), cur: country.cur, u: label }));
   const tiers = a1Key === "a1_local" ? fuelTierNote(lang, fuelRow) : "";
   return tiers ? `${answer} ${tiers}` : answer;
 };
@@ -826,7 +837,7 @@ if (ed4 && view === "asset") {
 }
 
 const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasTier: gasTierCountries(), lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, h1: view === "asset" ? title : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
-  ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), updatedTpl: t(lang, "updated", { t: "{t}" }), a1Tpl: view === "asset" && a1Key !== "a1_local" ? dedupeSentences(t(lang, a1Key, { a: aName, country: cn, p: "{p}", cur: country.cur, u: uName })) : undefined, conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
+  ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), updatedTpl: t(lang, "updated", { t: "{t}" }), a1Tpl: view === "asset" && a1Key !== "a1_local" ? withCadence(dedupeSentences(t(lang, a1Key, { a: aName, country: cn, p: "{p}", cur: country.cur, u: uName }))) : undefined, conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
