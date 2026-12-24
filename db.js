@@ -405,7 +405,26 @@ export async function overviewStats() {
 async function loadOverviewStats() {
   if (!sql) return null;
   const [hist, agg, ...refs] = await Promise.all([
-    sql`SELECT symbol, to_char(day,'YYYY-MM-DD') AS date, close AS value, src FROM price_daily WHERE day >= (now() AT TIME ZONE 'UTC')::date - 12 ORDER BY symbol, day`,
+    // Recent closes for changePct/spark, plus — for series with NO row in
+    // the 12-day window (the 17 monthly series stamped on the 1st, manual
+    // COBALT/LITHIUM) — their last 8 closes within 400 days. The flat
+    // 12-day window left those 18-19 overview items with spark:[] (and
+    // COBALT with price:null despite recorded closes) while perf/hi52
+    // from the refs/agg legs below were populated (live 2026-12-24).
+    // changePct stays honest via the prev-row age guard in server.js.
+    sql`SELECT symbol, date, value, src FROM (
+          SELECT symbol, to_char(day,'YYYY-MM-DD') AS date, close AS value, src FROM price_daily
+           WHERE day >= (now() AT TIME ZONE 'UTC')::date - 12
+          UNION ALL
+          SELECT symbol, date, value, src FROM (
+            SELECT symbol, to_char(day,'YYYY-MM-DD') AS date, close AS value, src,
+                   row_number() OVER (PARTITION BY symbol ORDER BY day DESC) AS rn
+              FROM price_daily
+             WHERE day < (now() AT TIME ZONE 'UTC')::date - 12
+               AND day >= (now() AT TIME ZONE 'UTC')::date - 400
+               AND symbol NOT IN (SELECT symbol FROM price_daily WHERE day >= (now() AT TIME ZONE 'UTC')::date - 12)
+          ) last_rows WHERE rn <= 8
+        ) hist ORDER BY symbol, date`,
     sql`SELECT symbol,
         max(close) FILTER (WHERE day >= (now() AT TIME ZONE 'UTC')::date - 365) AS hi52, min(close) FILTER (WHERE day >= (now() AT TIME ZONE 'UTC')::date - 365) AS lo52,
         max(close) AS ath, min(close) AS atl, to_char(min(day),'YYYY-MM-DD') AS since,
