@@ -793,11 +793,14 @@ if (css.includes("@media(max-width:380px)"))
     if (/data-tpl-disclosure=\{tpl\.disclosure\} hidden/.test(partner))
       bad("PartnerCard slot ships hidden again (late card pushes content)");
   }
+  // Same bottom-card contract as (d) above (owner 2026-12-24, #851):
+  // hidden by default, fixed to the BOTTOM only — a top anchor is what
+  // covered the header/search/chart on device (2026-12-22).
   const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
-  if (!geoRule.includes("position:static"))
-    bad(".geo is not position:static in-flow (fixed overlay covered search/chart on device)");
-  if (/position:(fixed|absolute)|top:|z-index:/.test(geoRule))
-    bad(".geo regained overlay geometry (fixed/absolute/top/z-index) covering page content");
+  if (!geoRule.includes("display:none") || !geoRule.includes("position:fixed") || !geoRule.includes("bottom:"))
+    bad(".geo is not a hidden-by-default fixed bottom card (owner 2026-12-24)");
+  if (/(^|;)top:/.test(geoRule))
+    bad(".geo regained a top anchor covering header/search/chart");
 }
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
