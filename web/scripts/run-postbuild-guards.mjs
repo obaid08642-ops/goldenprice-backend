@@ -85,6 +85,11 @@ const PARALLEL_GUARDS = [
 //   - check-kw2 is the keyword lane's corpus guard; coupling every
 //     publish to the keyword corpus is that lane's call, not this
 //     runner's. It stays in `npm run check` until the lane wires it.
+//   - check-schema-distribution.test.mjs is not a dist guard but the
+//     unit test for check-schema's Dataset distribution rule; like
+//     every other web/scripts/*.test.mjs it runs via the root
+//     `npm test` glob, while check-schema.mjs itself gates publish
+//     in the pool above. Only its check- prefix trips this closure.
 // check-icons.py is not a check-*.mjs and runs in CI validate.yml.
 const WIRING_EXCLUSIONS = new Set([
   "check-retail.mjs",
@@ -92,6 +97,7 @@ const WIRING_EXCLUSIONS = new Set([
   "check-datasets.mjs",
   "check-cities.mjs",
   "check-kw2.mjs",
+  "check-schema-distribution.test.mjs",
 ]);
 
 function assertGuardWiringClosure() {
