@@ -123,22 +123,26 @@ if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR 
     { console.error(`APPLE MARK regressed: ${n} canonical glyphs, want 2`); fail++; }
 }
 // Owner device checks: (1) geo suggestion 2026-12-24 final form:
-// suggestion-only fixed BOTTOM card, no in-flow reserve/info band
-// (112px mobile reserve read as empty band; top overlay covered
-// search/chart 2026-12-22; reserve collapse CLS 2026-12-23).
-// Hidden until mismatch; never top-anchored. (2) hero price colour.
+// suggestion-only in-flow static card at the BOTTOM of <main>
+// (after the bottom ad slot), no reserve/info band (112px mobile
+// reserve read as empty band; fixed top overlay covered
+// search/chart 2026-12-22; reserve collapse CLS 2026-12-23; fixed
+// bottom card #851 failed check-ads publish guard). Hidden until
+// mismatch; never fixed/absolute. (2) hero price colour.
 // (3) currencies 301.
 {
   const css = read("styles/global.css");
   const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
-  if (!geoRule.includes("position:fixed") || !geoRule.includes("bottom:") || /top:/.test(geoRule) || !geoRule.includes("display:none"))
-    { console.error("GEO CARD .geo must be fixed bottom, hidden by default, never top-anchored"); fail++; }
+  if (!geoRule.includes("position:static") || /position:(fixed|absolute)|top:|bottom:|inset|z-index:/.test(geoRule) || !geoRule.includes("display:none"))
+    { console.error("GEO CARD .geo must be position:static in-flow, hidden by default, no overlay geometry"); fail++; }
   if (!css.includes(".geo.show{display:flex}") || !css.includes(".geo.info{display:none}") || !css.includes(".geo.gone{display:none}") || css.includes(".geo{height:112px") || css.includes(".geo.info{visibility:visible"))
     { console.error("GEO CARD show/info/gone rules or empty-band reserve regressed"); fail++; }
   {
     const assetPage = readFileSync(new URL("../src/components/AssetPage.astro", import.meta.url), "utf8");
     for (const marker of ['id="geo" data-cc={country.code}', "window.__rpGeoTrace"])
       if (!assetPage.includes(marker)) { console.error(`GEO marker missing in AssetPage.astro: ${marker}`); fail++; }
+    if (!(assetPage.indexOf('id="geo"') > assetPage.indexOf('<AdSlot name="bottom"')))
+      { console.error("GEO CARD markup must sit at the bottom of <main>, after the bottom ad slot"); fail++; }
     const live = readFileSync(new URL("../src/scripts/live.ts", import.meta.url), "utf8");
     if ((live.match(/geoHide\(\)/g) || []).length < 3 || live.includes("geoInfo") || !live.includes('classList.add("gone")'))
       { console.error("GEO CARD live.ts must hide on stored/no-match/error paths via geoHide()"); fail++; }

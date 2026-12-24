@@ -100,9 +100,10 @@ if (page) {
   // catalogue with the exact expressions the /boot/<lang>.json generator
   // uses (countryName + the langsFor rule), so the banner no longer waits on
   // the statics download either; text and target hrefs are unchanged.
-  // Owner 2026-12-24: no in-flow reserve/info band. Every
-  // no-suggestion outcome keeps the fixed bottom card hidden;
-  // only a proven country mismatch shows it (out of flow, no CLS).
+  // Owner 2026-12-24: no reserve/info band, never a fixed overlay.
+  // Every no-suggestion outcome keeps the in-flow bottom card
+  // hidden; only a proven country mismatch shows it (page bottom,
+  // covers nothing, shifts only the footer).
   const geoHide = () => {
     const g = $("geo"); if (!g) return;
     g.classList.remove("show", "info"); g.classList.add("gone");

@@ -742,8 +742,9 @@ if (css.includes("@media(max-width:380px)"))
 // controllerchange one-time reload, so a long-lived tab cannot keep an
 // old worker; (c) HTML must not carry stale-while-revalidate (browser
 // served stale page + old loader instantly, refreshed in background);
-// (d) .geo suggestion card (owner 2026-12-24): fixed BOTTOM only,
-// hidden until country mismatch; never top (covered search/chart).
+// (d) .geo suggestion card (owner 2026-12-24): in-flow static at
+// the BOTTOM of <main> only, hidden until country mismatch;
+// never a fixed/absolute overlay (covered search/chart).
 {
   const swV = /const V = "pr-v(\d+)"/.exec(swText);
   if (!swV || Number(swV[1]) < 7) bad("sw.js cache version below pr-v7 (old NAV HTML/loader not purged)");
@@ -754,7 +755,7 @@ if (css.includes("@media(max-width:380px)"))
   for (const line of headers.split("\n"))
     if (line.includes("Cache-Control") && line.includes("s-maxage=900") && line.includes("stale-while-revalidate"))
       bad("HTML Cache-Control regained stale-while-revalidate (browser serves stale loader)");
-  // Geo 2026-12-24: suggestion-only fixed bottom card, no reserve.
+  // Geo 2026-12-24: suggestion-only in-flow bottom card, no reserve.
   for (const marker of [".geo.gone{display:none}", ".geo.info{display:none}", ".geo.show{display:flex}"])
     if (!css.includes(marker)) bad(`global.css lost geo card rule ${marker}`);
   if (css.includes(".geo{height:112px") || css.includes(".geo.info{visibility:visible"))
@@ -796,8 +797,10 @@ if (css.includes("@media(max-width:380px)"))
   const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
   if (!geoRule.includes("position:static"))
     bad(".geo is not position:static in-flow (fixed overlay covered search/chart on device)");
-  if (/position:(fixed|absolute)|top:|z-index:/.test(geoRule))
-    bad(".geo regained overlay geometry (fixed/absolute/top/z-index) covering page content");
+  if (/position:(fixed|absolute)|top:|bottom:|inset|z-index:/.test(geoRule))
+    bad(".geo regained overlay geometry (fixed/absolute/top/bottom/inset/z-index) covering page content");
+  if (!geoRule.includes("display:none"))
+    bad(".geo lost display:none default (empty band / CLS returns)");
 }
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
