@@ -1,5 +1,5 @@
 import { ASSETS } from "../../data/assets";
-import { COUNTRIES, TOP_CURRENCIES, langsFor } from "../../data/countries";
+import { COUNTRIES, TOP_CURRENCIES, langsFor, mainLangFor } from "../../data/countries";
 import { LANG_CODES, type Lang } from "../../data/languages";
 import { countryName, currencyName } from "../../lib/format";
 import { getData } from "../../lib/api";
@@ -23,7 +23,16 @@ export async function GET({ params }: { params: { lang: Lang } }) {
   const data = await getData();
   const body = {
     assets: ASSETS.filter((x) => hasPrice(data, x)).map((x) => ({ slug: x.slug, sym: x.sym, tail: x.tail, name: assetName(lang, x), en: assetName("en", x) })),
-    countries: COUNTRIES.map((x) => { const l = langsFor(x).includes(lang) ? lang : langsFor(x)[0]; return { code: x.code, name: countryName(lang, x.code), cur: x.cur, lang: l }; }),
+    // Search target language (audit 2026-12-24): live.ts sends a country
+    // search hit to /{lang}/{cc}/ with this `lang`. The fallback used to be
+    // langsFor(x)[0] — a diaspora language for GB/US/CA/AU/NZ/SG (ur/es/fr/zh)
+    // and, on the world build, the ka overlay for English-main countries
+    // (langs: []), so a Lithuanian reader searching Ireland landed on the
+    // Georgian page. Fall back to the country's main language instead
+    // (mainLangFor, the llms.txt rule), gated to this build's languages so
+    // an apex payload never names a world-host language (LT -> en on apex,
+    // lt on world); English is published for every country.
+    countries: COUNTRIES.map((x) => { const main = mainLangFor(x); const l = langsFor(x).includes(lang) ? lang : LANG_CODES.includes(main) ? main : "en"; return { code: x.code, name: countryName(lang, x.code), cur: x.cur, lang: l }; }),
     currencies: TOP_CURRENCIES.filter((x) => Number.isFinite(data.rates[x]) && data.rates[x] > 0).map((x) => ({ code: x, name: currencyName(lang, x) })),
     // Perf 2026-12-19: client dict subset only. live.ts/render.ts read
     // ui/assets/kw; legal (~9 KB) and content (~18 KB) are server-only
