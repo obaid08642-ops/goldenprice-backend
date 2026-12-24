@@ -196,10 +196,15 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
 // collapses only below the viewport.
 {
   const partner = read("src/components/PartnerCard.astro");
-  ok(partner.includes('.partner-slot[data-partner-slot="primary"] { min-height: 140px; }'),
-     "partner primary reserve missing");
-  ok(partner.includes('.partner-slot[data-partner-slot="secondary"] { min-height: 88px; }'),
-     "partner secondary reserve missing");
+  // Exact height + overflow (not min-height): the reserve must neither
+  // grow when the card fills it nor shrink when empty — a min-height
+  // reserve still lets a taller card push content down (CLS).
+  ok(partner.includes('.partner-slot[data-partner-slot="primary"] { height: 140px; overflow: hidden; }'),
+     "partner primary exact reserve missing");
+  ok(partner.includes('.partner-slot[data-partner-slot="secondary"] { height: 88px; overflow: hidden; }'),
+     "partner secondary exact reserve missing");
+  ok(partner.includes('.partner-slot[data-partner-slot="primary"] { height: 210px; }'),
+     "partner primary mobile exact reserve missing");
   ok(!/data-tpl-disclosure=\{tpl\.disclosure\} hidden/.test(partner),
      "partner slot must ship reserved, not hidden");
   ok(partner.includes("window.innerHeight + 600"),
