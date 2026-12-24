@@ -287,6 +287,18 @@ if (!base.includes("<noscript><style>#hist,#khist{display:none}</style></noscrip
 if (/clip:rect/.test(read("src/styles/global.css"))) fail("global.css deprecated clip:rect returned (use clip-path)");
 const hdrs = read("public/_headers");
 if (!hdrs.includes("! Access-Control-Allow-Origin")) fail("_headers must detach ACAO:* from static/HTML");
+// 405 Allow (2026-12-24): Pages 405s non-GET/HEAD on static assets
+// with an empty body and no Allow (RFC 9110 requires Allow on 405);
+// the /* Allow below is what reaches that Pages-generated 405, since
+// it already carried the /* security headers live. Pin exactly one
+// truthful value: OPTIONS is itself 405 on static paths, so listing
+// it (or any write method) would lie, and a second Allow rule would
+// be comma-joined by Pages into a duplicated method list.
+{
+  const allows = [...hdrs.matchAll(/^\s+Allow:\s*(.+)$/gm)].map((m) => m[1].trim());
+  if (JSON.stringify(allows) !== JSON.stringify(["GET, HEAD"]))
+    fail(`_headers Allow must be exactly one "GET, HEAD" (static 405 contract); found: ${allows.join(" | ") || "none"}`);
+}
 // CORP same-site is HTML-scoped only, so share-card/og/icon images
 // stay loadable cross-origin. Pin the exact selector set, not just a
 // count: /*.html + /*/ + / are the HTML documents and /offline is the

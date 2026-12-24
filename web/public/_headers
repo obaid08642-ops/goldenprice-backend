@@ -11,6 +11,18 @@
   # keep their own CORS. CORP same-site is scoped to HTML documents
   # below only, so share-card/og/icon images stay loadable cross-origin.
   ! Access-Control-Allow-Origin
+  # Static assets answer GET/HEAD only: Pages itself 405s every other
+  # method (measured live both domains 2026-12-24 on /robots.txt and a
+  # missing probe path: OPTIONS/PUT/DELETE/PATCH/POST -> 405, empty
+  # body) but sent no Allow, which RFC 9110 requires on a 405. The 405
+  # already carried this block's security headers and the matched
+  # path's Cache-Control, so Pages applies _headers to its own 405 and
+  # this line reaches it. _headers matches by path, not method, so the
+  # same truthful Allow also rides 200/404 static responses (RFC 9110
+  # permits Allow on any response); Functions keep their own Allow
+  # (_headers never applies to them) and TRACE is refused by the
+  # Cloudflare edge before Pages, so it stays the generic edge 405.
+  Allow: GET, HEAD
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=63072000; includeSubDomains
