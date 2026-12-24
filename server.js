@@ -106,7 +106,7 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.urlencoded({ extended: true }));
-// CORS policy: the key-gated developer API (/v1) and the public embed
+// CORS policy: the key-gated developer API (/v1 and /mcp) and the public embed
 // surfaces stay open to every origin — the API key and the embed product are
 // their control. Everything else (the public /api data that feeds our own
 // site, app and widget, plus billing and admin) answers only to our own
@@ -118,7 +118,7 @@ if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.repla
 const CORS_METHODS = ["GET", "POST", "OPTIONS"], CORS_HEADERS = ["Content-Type", "x-admin-token", "x-api-key"];
 const openCors = cors({ origin: "*", methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
 const ownCors = cors({ origin: (o, cb) => cb(null, !o || OUR_ORIGINS.has(o)), methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
-const pickCors = (req, res, next) => (req.path.startsWith("/v1/") || req.path.startsWith("/embed") || req.path === "/widget.js" ? openCors : ownCors)(req, res, next);
+const pickCors = (req, res, next) => (req.path.startsWith("/v1/") || req.path === "/mcp" || req.path.startsWith("/embed") || req.path === "/widget.js" ? openCors : ownCors)(req, res, next);
 app.use(pickCors);
 app.options("*", pickCors);
 // Origin gate for the public data endpoints: when a browser does send an
