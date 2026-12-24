@@ -11,12 +11,15 @@
 // Ordering that is preserved exactly:
 //   1. resize-icons3d.mjs still runs BEFORE this runner (package.json),
 //      so every guard sees the final resized icons, as before.
-//   2. The twelve read-only guards run in parallel (limit below). None of
-//      them writes anything (verified: no writeFile/createWriteStream/
-//      appendFile in any of them) and none reads dist/_redirects
+//   2. The thirteen guards run in parallel (limit below). None of them
+//      writes to the repo or dist (verified: no writeFile/
+//      createWriteStream/appendFile in any of them, except
+//      check-schema-distribution.test.mjs, which writes only a synthetic
+//      dist under the OS tmp dir) and none reads dist/_redirects
 //      (verified: the string does not occur in any of them), so none of
 //      them can observe — or be affected by — world-redirects' output.
-//      check-fallback and check-copy-truth do not read dist at all.
+//      check-fallback, check-copy-truth and the distribution contract
+//      test do not read the real dist at all.
 //      The last four (check-seo, check-wiring, check-csp-inline,
 //      check-spec-ar) are source-level guards that until 2026-12-21 ran
 //      only in the manual `npm run check` script — never in the publish
@@ -58,6 +61,11 @@ const PARALLEL_GUARDS = [
   "check-fallback.mjs",
   "check-card-domain.mjs",
   "check-schema.mjs",
+  // Contract test for check-schema's Dataset distribution rule (#839):
+  // synthetic tmp dist, ~1s. Wired here (not excluded) so a weakening
+  // of that rule fails the publish build, and the wiring closure below
+  // accounts for this check-*.test.mjs like every other check-*.mjs.
+  "check-schema-distribution.test.mjs",
   "check-pages.mjs",
   "check-a11y.mjs",
   "check-copy-truth.mjs",
