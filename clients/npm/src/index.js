@@ -6,7 +6,12 @@
 // (maxResponseBytes, default 10 MiB, enforced while streaming so an
 // oversized body is cancelled early instead of buffered whole), and every
 // method accepts an optional caller AbortSignal: rp.price("GOLD", { signal }).
+// Redirects are followed manually (see #request): fetch's default following
+// strips only Authorization cross-origin, so x-api-key would otherwise be
+// handed to whatever origin a 3xx points at.
 const DEFAULT_MAX_RESPONSE_BYTES = 10 * 1024 * 1024;
+const MAX_REDIRECTS = 10;
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 
 function abortError(message) {
   try { return new DOMException(message, "AbortError"); }
@@ -40,7 +45,7 @@ export class RadarPrice {
     // makes a caller-passed unbound window.fetch work.
     this.fetch = impl.bind(globalThis);
   }
-  async #get(path, params, signal) {
+  async #get(path, params, signal, { sendKey = true } = {}) {
     if (signal !== undefined && (signal === null || typeof signal.addEventListener !== "function"))
       throw new TypeError("signal must be an AbortSignal");
     if (signal?.aborted) throw signal.reason ?? abortError("Radar Price API request aborted");
@@ -63,21 +68,64 @@ export class RadarPrice {
     };
     signal?.addEventListener("abort", onCallerAbort, { once: true });
     try {
-      return await Promise.race([this.#request(url, ctrl), guard]);
+      return await Promise.race([this.#request(url, ctrl, sendKey), guard]);
     } finally {
       clearTimeout(timer);
       signal?.removeEventListener("abort", onCallerAbort);
     }
   }
-  async #request(url, ctrl) {
-    const res = await this.fetch(url, {
-      headers: { accept: "application/json", ...(this.apiKey ? { "x-api-key": this.apiKey } : {}) },
-      signal: ctrl.signal,
-    });
-    const text = await this.#readText(res, ctrl);
-    let body; try { body = JSON.parse(text); } catch { body = text; }
-    if (!res.ok) throw new RadarPriceError(res.status, body);
-    return body;
+  async #request(url, ctrl, sendKey) {
+    // Manual redirect following, mirroring the Python client's policy:
+    // the key rides only same-origin hops, an https -> http downgrade is
+    // refused outright (the body would still be trusted as API JSON),
+    // non-http(s) targets are refused, and the hop count is capped.
+    // In browsers, redirect:"manual" yields an opaque-redirect response
+    // whose Location is unreadable; that is refused with status 0 rather
+    // than silently re-issued keyless or followed with the key — point
+    // baseUrl at the final origin (the default does not redirect).
+    let current = url;
+    let withKey = sendKey && !!this.apiKey;
+    for (let hop = 0; ; hop++) {
+      let res;
+      try {
+        res = await this.fetch(current, {
+          headers: { accept: "application/json", ...(withKey ? { "x-api-key": this.apiKey } : {}) },
+          signal: ctrl.signal,
+          redirect: "manual",
+        });
+      } catch (e) {
+        // Timeout/caller aborts keep their identity; anything else is a
+        // network failure and honours the README contract (RadarPriceError
+        // with .status, 0 when no HTTP response was received).
+        if (ctrl.signal.aborted || e?.name === "AbortError") throw e;
+        throw new RadarPriceError(0, `network error: ${e?.message || e}`);
+      }
+      if (res.type === "opaqueredirect" || res.status === 0)
+        throw new RadarPriceError(0,
+          "redirect could not be inspected (opaque redirect); set baseUrl to the final origin");
+      const location = REDIRECT_STATUSES.has(res.status)
+        ? res.headers?.get?.("location") : null;
+      if (!location) {
+        const text = await this.#readText(res, ctrl);
+        let body; try { body = JSON.parse(text); } catch { body = undefined; }
+        if (!res.ok) throw new RadarPriceError(res.status, body ?? text);
+        if (body === undefined)
+          throw new RadarPriceError(res.status, `non-JSON response body: ${text.slice(0, 200)}`);
+        return body;
+      }
+      try { await res.body?.cancel?.(); } catch { /* freeing the connection only */ }
+      if (hop >= MAX_REDIRECTS)
+        throw new RadarPriceError(res.status, `too many redirects (>${MAX_REDIRECTS})`);
+      let next;
+      try { next = new URL(location, current); }
+      catch { throw new RadarPriceError(res.status, `invalid redirect Location: ${location}`); }
+      if (next.protocol !== "https:" && next.protocol !== "http:")
+        throw new RadarPriceError(res.status, `redirect to non-http(s) URL refused: ${next.protocol}`);
+      if (current.protocol === "https:" && next.protocol !== "https:")
+        throw new RadarPriceError(res.status, "redirect from https to http refused");
+      if (next.origin !== current.origin) withKey = false;
+      current = next;
+    }
   }
   async #readText(res, ctrl) {
     const cap = this.maxResponseBytes;
@@ -117,7 +165,8 @@ export class RadarPrice {
     if (new TextEncoder().encode(text).byteLength > cap) throw tooLarge();
     return text;
   }
-  plans({ signal } = {}) { return this.#get("/v1/plans", undefined, signal); } // no key needed
+  // No key needed — and none sent, so plans() never exposes it at all.
+  plans({ signal } = {}) { return this.#get("/v1/plans", undefined, signal, { sendKey: false }); }
   symbols({ signal } = {}) { return this.#get("/v1/symbols", undefined, signal); }
   overview({ signal } = {}) { return this.#get("/v1/overview", undefined, signal); }
   price(symbol, { signal } = {}) {
