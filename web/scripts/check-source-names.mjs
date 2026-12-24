@@ -144,10 +144,15 @@ for (const rel of TEMPLATES) {
     ["data-quality.js", /benchmark: null/, "neutral benchmark"],
     ["data-sources.js", /benchmark: null/, "neutral registry benchmark"],
     ["mcp-tools.js", /benchmarkTicker: null/, "neutral MCP benchmarkTicker"],
+    // dailyHistory rows are serialised verbatim by /api/history and
+    // /api/chart, so the neutralisation must happen in db.js itself —
+    // audit 2026-12-24 found raw stored tags ("backfill:<provider>",
+    // "<provider>:<ticker>") reaching both public endpoints.
+    ["db.js", /src: publicSrc\(r\.src\)/, "neutral history row src"],
   ];
   // snapshot-cache.js / api-limits.js also serialise API bodies (shared
   // snapshot sends, origin gzip) — same raw-tag ban applies there.
-  for (const rel of ["server.js", "clients.js", "data-quality.js", "data-sources.js", "mcp-tools.js", "snapshot-cache.js", "api-limits.js"]) {
+  for (const rel of ["server.js", "clients.js", "data-quality.js", "data-sources.js", "mcp-tools.js", "snapshot-cache.js", "api-limits.js", "db.js"]) {
     if (!fs.existsSync(path.join(ROOT, rel))) { failures.push(`${rel}: payload file missing — gate not exercised`); continue; }
     const s = read(rel);
     for (const [re, why] of RAW_PAYLOAD)
