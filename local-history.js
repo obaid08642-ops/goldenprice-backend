@@ -249,9 +249,9 @@ export async function insertObservations(sql, observations, origin) {
 // opts.localGap ({ goldUsdPerOz, globalDate, fxPerUsd, fxDate }) is the
 // live global leg for the append-only local-gap series snapshots
 // (local-gap-snapshots.js), forwarded when the caller has it: the FX
-// basket lives in server memory, so only server.js can supply it (its
-// one-line wiring lands separately; server.js is in the #834 audit
-// lane). Without it the snapshot capture is an explicit skip — never a
+// basket lives in server memory, so server.js builds it from the live
+// GOLD entry + RATES (localGapGlobalInput, freshness-guarded, retried
+// after boot). Without it the snapshot capture is an explicit skip — never a
 // premium-only write that would burn a board country's daily slot.
 export async function ingestLocalHistory(sql, opts = {}) {
   if (!sql) return { skipped: "no database" };
