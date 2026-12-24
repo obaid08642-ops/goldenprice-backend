@@ -152,14 +152,18 @@ const foreign = [...all.entries()].filter(([code, host]) => host === otherHost &
 const GENERATED = [
   /^\/[a-z-]+\/\* https:\/\/(world\.)?radarprice\.org\/[a-z-]+\/:splat 301$/,
   /^\/sitemap-[a-z-]+\.xml https:\/\/(world\.)?radarprice\.org\/sitemap-[a-z-]+\.xml 301$/,
-  new RegExp(`^\\/[a-z-]+\\/(${EN_AR_HUBS.join("|")})\\/ \\/en\\/\\1\\/ 301$`),
+  // Same both-spellings strip as the compare family below: the world
+  // build writes these hub rules (and the /en/ root rules) with an
+  // absolute apex target, so a relative-only strip would keep them as
+  // "hand-authored" on regeneration and duplicate every rule.
+  new RegExp(`^\\/[a-z-]+\\/(${EN_AR_HUBS.join("|")})\\/ (?:https:\\/\\/radarprice\\.org)?\\/en\\/\\1\\/ 301$`),
   // The world build writes these with an absolute apex target (below);
   // the strip must match both spellings or a world regeneration keeps
   // every compare-subpage rule as "hand-authored", re-emits it into the
   // dynamic set, and blows the 100-dynamic budget (audit 2026-12-23:
   // second world run measured 395 dynamic rules and refused to write).
   /^\/[a-z-]+\/compare\/radar-price-vs-([a-z0-9-]+)\/ (?:https:\/\/radarprice\.org)?\/en\/compare\/radar-price-vs-\1\/ 301$/,
-  /^\/[a-z-]+\/? \/[a-z-]+\/[a-z]{2}\/ 301$/,
+  /^\/[a-z-]+\/? (?:https:\/\/radarprice\.org)?\/[a-z-]+\/[a-z]{2}\/ 301$/,
   /^\/en\/:cc\/ https:\/\/radarprice\.org\/en\/:cc\/ 301$/,
   /^\/en\/:cc\/cities\/ \/en\/:cc\/cities\/ 200$/,
   /^\/en\/:cc\/markets\/ https:\/\/radarprice\.org\/en\/:cc\/ 301$/,
@@ -177,9 +181,18 @@ for (const l of ownBuild) {
   }
 }
 const statik = [
-  ...ownBuild.flatMap((l) => [`/${l.code} /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`, `/${l.code}/ /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`]),
+  // English's canonical host is the apex, and the world dynamic rules
+  // below 301 /en/<cc>/ there — so a relative world /en/ root chained
+  // /en/ -> world /en/us/ -> apex /en/us/. Target the apex directly on
+  // the world build (same fix the compare subpages already carry);
+  // every other language root stays relative on its canonical host.
+  ...ownBuild.flatMap((l) => { const home = `${isWorld && l.code === "en" ? "https://radarprice.org" : ""}/${l.code}/${LANG_HOME[l.code].toLowerCase()}/`; return [`/${l.code} ${home} 301`, `/${l.code}/ ${home} 301`]; }),
   ...foreign.map((l) => `/sitemap-${l}.xml ${HOSTS[otherHost]}/sitemap-${l}.xml 301`),
-  ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => EN_AR_HUBS.map((p) => `/${l.code}/${p}/ /en/${p}/ 301`)),
+  // On the world build the relative /en/<hub>/ target is itself 301ed
+  // to the apex by the EN_HUBS rules below, so every non-en/ar hub URL
+  // chained two 301s (e.g. /ka/widget/ -> world /en/widget/ -> apex
+  // /en/widget/). Target the apex directly, as compare subpages do.
+  ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => EN_AR_HUBS.map((p) => `/${l.code}/${p}/ ${isWorld ? "https://radarprice.org" : ""}/en/${p}/ 301`)),
   ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => compareSlugs.map((s) => `/${l.code}/compare/radar-price-vs-${s}/ ${isWorld ? "https://radarprice.org" : ""}/en/compare/radar-price-vs-${s}/ 301`)),
   // English one-segment hubs duplicate their apex canonical on world
   // (see EN_HUBS); static rules are written before dynamic ones, so

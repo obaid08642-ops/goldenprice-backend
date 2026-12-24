@@ -2,7 +2,7 @@
 import { CATALOG } from "../../../catalog.js"; // 106: catalog symbols are the only legitimate items keys (sanitizeItemKeys below); plain JS, so the sanitizers stay headless-importable, and the live bundle already carries the catalog via data/assets
 export const API = (import.meta.env?.PUBLIC_API_URL as string) || "https://api.radarprice.org"; // ?. so the sanitizers below stay headless-importable in node tests (Astro always defines env)
 export interface Perf { d7: number | null; d30: number | null; d90: number | null; ytd: number | null; y1: number | null; y5: number | null }
-export interface OverviewItem { price: number | null; changePct: number | null; spark: number[]; stale?: boolean; t?: number | null; src?: string | null; perf?: Perf | null; hi52?: number | null; lo52?: number | null; ath?: number | null; athDay?: string | null; atl?: number | null; atlDay?: string | null; since?: string | null; status?: string; delayStatus?: string; exchangeStatus?: string; updateIntervalSec?: number | null; provider?: string | null; validated?: number | null }
+export interface OverviewItem { price: number | null; changePct: number | null; spark: number[]; stale?: boolean; t?: number | null; src?: string | null; perf?: Perf | null; hi52?: number | null; lo52?: number | null; ath?: number | null; athDay?: string | null; atl?: number | null; atlDay?: string | null; since?: string | null; status?: string; delayStatus?: string; exchangeStatus?: string; updateIntervalSec?: number | null; provider?: string | null; validated?: number | null; unit?: string | null }
 export interface Data { items: Record<string, OverviewItem>; rates: Record<string, number>; live: boolean; updated?: number }
 // FALLBACK is a dated snapshot of the live tables (backend /api/rates
 // and /api/overview), kept only as a typed sample of
@@ -89,10 +89,42 @@ export function sanitizeRates(raw: unknown): Record<string, number> {
 // the one O(junk) scan, the rest iterate at most the catalog.
 const ITEM_SYMS = new Set((CATALOG as { sym: string }[]).map((c) => c.sym));
 export const ITEM_KEYS_MAX = ITEM_SYMS.size;
+// 110: the unknown item FIELDS were the remaining unbounded dimension.
+// 106 bounded how many items survive and 109 bounded the known string
+// fields, but each surviving item kept every other field the payload
+// shipped — a malformed/compromised overview carrying a megabyte junk
+// field (or a nested object) per catalog item was retained whole by
+// the live poll's delta merge ({...data.items, ...delta}) for the
+// session, and perf kept arbitrary extra keys the same way. The
+// backend contract is the OverviewItem shape above plus `unit`
+// (oz/usd/points/rate/<currency>, shipped on every live item); no
+// consumer reads anything else, so an unknown field can never be
+// displayed — it is pure growth/contamination, exactly like a
+// non-catalog key in 106. Drop every field outside the contract, and
+// every perf key outside the six period changes; a deploy-skewed
+// backend shipping a newer field loses nothing visible (this build
+// has no reader for it).
+const ITEM_FIELDS = new Set(["price", "changePct", "spark", "stale", "t", "src", "perf", "hi52", "lo52", "ath", "athDay", "atl", "atlDay", "since", "status", "delayStatus", "exchangeStatus", "updateIntervalSec", "provider", "validated", "unit"]);
+const PERF_FIELDS = new Set(["d7", "d30", "d90", "ytd", "y1", "y5"]);
+export function sanitizeItemFields<T extends Record<string, unknown>>(items: T): T {
+  if (!items || typeof items !== "object") return items;
+  for (const it of Object.values(items)) {
+    if (!it || typeof it !== "object") continue;
+    const rec = it as Record<string, unknown>;
+    for (const k of Object.keys(rec)) if (!ITEM_FIELDS.has(k)) delete rec[k];
+    const perf = rec.perf;
+    if (perf && typeof perf === "object" && !Array.isArray(perf)) {
+      const pr = perf as Record<string, unknown>;
+      for (const k of Object.keys(pr)) if (!PERF_FIELDS.has(k)) delete pr[k];
+    }
+  }
+  return items;
+}
 export function sanitizeItemKeys<T extends Record<string, unknown>>(items: T): T {
   if (!items || typeof items !== "object") return items;
   const rec = items as Record<string, unknown>;
   for (const k of Object.keys(rec)) if (!ITEM_SYMS.has(k)) delete rec[k];
+  sanitizeItemFields(items); // 110: unknown fields dropped at the same gate
   sanitizeItemStrings(items); // 109: string fields bounded at the same gate
   return items;
 }
@@ -128,6 +160,7 @@ export function sanitizeItemStrings<T extends Record<string, unknown>>(items: T)
     if (rec.delayStatus != null && !ITEM_DELAY.has(rec.delayStatus as string)) rec.delayStatus = "not-applicable";
     if (rec.exchangeStatus != null && !ITEM_EXCHANGE.has(rec.exchangeStatus as string)) rec.exchangeStatus = "unknown";
     if (rec.provider != null && rec.provider !== "Radar Price") rec.provider = null;
+    if (rec.unit != null && !(typeof rec.unit === "string" && /^[a-z]{1,8}$/.test(rec.unit))) rec.unit = null; // 110: unit is kept (contract field) but bounded like the other strings
     if (rec.stale != null && typeof rec.stale !== "boolean") rec.stale = true; // fail closed: junk stale reads delayed, never fresh
     const u = rec.updateIntervalSec;
     if (u != null && (typeof u !== "number" || !Number.isFinite(u) || u <= 0 || u > 30 * 86400)) rec.updateIntervalSec = null;

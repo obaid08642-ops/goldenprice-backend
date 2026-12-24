@@ -83,7 +83,9 @@ try:
             v = d["value"].get(str(gi * nt + ti))
             if v is not None:
                 cc = {"EL": "GR", "UK": "GB"}.get(g, g)
-                if len(cc) == 2: out["electricity"][cc] = {"cur": "EUR", "kwh": round(v, 4), "period": tm[ti], "src": "Eurostat nrg_pc_204, household 2,500-4,999 kWh/yr, all taxes"}
+                # EA is the euro-area aggregate, not a published country:
+                # shipping it as a country row makes it unreachable data.
+                if len(cc) == 2 and cc != "EA": out["electricity"][cc] = {"cur": "EUR", "kwh": round(v, 4), "period": tm[ti], "src": "Eurostat nrg_pc_204, household 2,500-4,999 kWh/yr, all taxes"}
                 break
     if out["electricity"]: refreshed.add("electricity")
 except Exception as e: print("eurostat failed:", e, file=sys.stderr)

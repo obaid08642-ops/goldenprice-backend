@@ -15,6 +15,7 @@
 let flow: Promise<void> | null = null; // in-flight or completed init
 let listening = false;
 let sentKey = ""; // last payload the server accepted (2xx)
+let pendingKey = ""; // payload whose POST is currently in flight
 let ctx: { url: string; platform: string; lang: string; cc: string } | null = null;
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -51,14 +52,28 @@ export function initPush(api: string, lang: string, cc: string): Promise<void> {
           if (!ctx || token.length < 20 || token.length > 512) return; // reject, never post a truncated token
           const body = { token, platform: ctx.platform, lang: ctx.lang, cc: ctx.cc };
           const key = JSON.stringify(body);
-          if (key === sentKey) return;
+          // sentKey alone cannot stop a registration-event repeat that
+          // arrives while the first POST is still in flight: it is only
+          // set on a 2xx response. pendingKey closes that window, and a
+          // failed POST clears flow so a later initPush() retries instead
+          // of returning the completed flow for the rest of the session.
+          if (key === sentKey || key === pendingKey) return;
+          pendingKey = key;
           const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000); // 0300: hung register POST never settled
           fetch(ctx.url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             signal: ctl.signal,
             body: key,
-          }).then((r) => { if (r.ok) sentKey = key; }).catch(() => {}).finally(() => clearTimeout(tm));
+          }).then((r) => {
+            if (r.ok) sentKey = key;
+            else if (sentKey !== key) flow = null; // later init may retry
+          }).catch(() => {
+            if (sentKey !== key) flow = null; // later init may retry
+          }).finally(() => {
+            clearTimeout(tm);
+            if (pendingKey === key) pendingKey = "";
+          });
         });
         PushNotifications.addListener("registrationError", () => { flow = null; }); // next init may retry
       }
