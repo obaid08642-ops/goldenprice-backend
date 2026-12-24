@@ -141,7 +141,7 @@ export const VENUE_HOURS: Record<string, string> = {
   eurex: "Mon–Fri · 09:00–17:30 CET (Xetra)",
   lse: "Mon–Fri · 08:00–16:30 London",
   six: "Mon–Fri · 09:00–17:30 CET (Zurich)",
-  jpx: "Mon–Fri · 09:00–15:00 JST",
+  jpx: "Mon–Fri · 09:00–15:30 JST",
   hkex: "Mon–Fri · 09:30–16:00 HKT",
   krx: "Mon–Fri · 09:00–15:30 KST",
   "india-eq": "Mon–Fri · 09:15–15:30 IST",
