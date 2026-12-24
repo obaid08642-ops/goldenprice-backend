@@ -251,7 +251,17 @@ export function sendSnapshot(req, res, { entry, hit }, maxAgeSec) {
 export async function serveSnapshot(cache, req, res, key, ttlMs, build) {
   try {
     const got = await cache.get(key, ttlMs, build);
-    return sendSnapshot(req, res, got, Math.floor(ttlOf(ttlMs) / 1000));
+    // max-age counts from the response, not from the build: handing a
+    // nearly-expired snapshot the full TTL let clients reuse it for up
+    // to ~2x the TTL, past the freshness bound the entry itself obeys.
+    // Send only the lifetime actually remaining (floored, so the client
+    // copy never outlives entry.expires; under a second left means
+    // max-age=0 and an ETag revalidation instead of a stale serve).
+    const ttlSec = Math.floor(ttlOf(ttlMs) / 1000);
+    const remainingSec = Number.isFinite(got.entry.expires)
+      ? Math.max(0, Math.floor((got.entry.expires - cache.now()) / 1000))
+      : ttlSec;
+    return sendSnapshot(req, res, got, Math.min(ttlSec, remainingSec));
   } catch (e) {
     if (e && e.status && e.error) return res.status(e.status).json({ error: e.error });
     throw e;

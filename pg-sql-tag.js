@@ -5,6 +5,7 @@
 // JS arrays (TEXT[] columns, unnest(${days}::text[])), Date, null.
 // Returns rows array, same as the Neon driver.
 import pg from "pg";
+import { poolOptions, attachPoolErrorHandler } from "./pool-config.js";
 
 const FRAGMENT = Symbol("sql-fragment");
 
@@ -63,12 +64,13 @@ export function makeSql(pool) {
 }
 
 export function createPool(connectionString) {
-  return new pg.Pool({
-    connectionString,
-    // Prisma pooled endpoint (pooled.db.prisma.io) for the app.
-    ssl: { rejectUnauthorized: false },
-    max: 5, // app is batched every 15 min; small pool protects op budget
-    idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 10_000,
-  });
+  // Use the bounded pool-config.js settings: this inline copy predated
+  // them and silently lacked query_timeout/maxUses/keepAlive, and no
+  // 'error' listener was attached — one dropped idle client emitted an
+  // unhandled 'error' event and terminated the whole backend, and one
+  // stuck query could pin a pooled connection forever. pool-config.js
+  // existed (and was unit-tested) but nothing imported it, so none of
+  // that hardening ever reached the only pg.Pool in the repo.
+  // (Prisma pooled endpoint for the app; ssl/max/timeouts unchanged.)
+  return attachPoolErrorHandler(new pg.Pool(poolOptions(connectionString)));
 }

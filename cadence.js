@@ -45,11 +45,16 @@ export const MARKETS = {
   crypto: { tz: "UTC", windows: [W([0, 1, 2, 3, 4, 5, 6], "00:00", "24:00")] },
   // CBOT grains/softs approximation for fetch gating: overnight + day
   // session Mon-Fri CT; livestock day-only is covered by the day window.
+  // The overnight leg runs Sun-Thu evenings into Mon-FRI mornings: the
+  // morning window must include Friday, or the Thursday-evening session
+  // is cut at midnight and Friday 00:00-07:45 CT reads as closed (the
+  // scheduler then sleeps to the 08:30 day session). CME/FX above
+  // already carry their Friday mornings.
   agri: {
     tz: "America/Chicago",
     windows: [
       W([0], "19:00", "24:00"),
-      W([1, 2, 3, 4], "00:00", "07:45"),
+      W(MON_FRI, "00:00", "07:45"),
       W(MON_FRI, "08:30", "13:20"),
       W([1, 2, 3, 4], "19:00", "24:00"),
     ],
