@@ -43,7 +43,8 @@ const STALE = [
   /retail data for (188|198|199)\b/i,
   /بيانات تجزئة لـ(188|198|199)\b/,
   // Stale update-interval claims (owner copy plan 2026-12-10): fast pages
-  // CHECK for the latest price every 30 seconds (frontend polls 15-30s),
+  // CHECK for the latest price every 20 seconds (live.ts POLL_MS:
+  // precious/energy/crypto-alt 20s, indices 30s),
   // BTC/ETH update every 15 seconds, slow series claim no interval and
   // say they may be delayed at times. The old few-minutes/hourly/15-min/
   // 60-second phrasings are false in both directions and must not return.
@@ -204,7 +205,7 @@ for (const rel of ["web/src/pages/llms.txt.ts", "web/src/pages/llms-full.txt.ts"
     "49": /\$\{mainLangs\}/.test(text) && /const mainLangs = ALL_LANGS\.filter\(\(l\) => l\.host === "main"\)\.length/.test(text),
     "48": /\$\{worldLangs\}/.test(text) && /const worldLangs = ALL_LANGS\.length - mainLangs/.test(text),
   };
-  for (const n of ["323", "166", "97", "49", "48", "world.radarprice.org", "30 seconds", "15 seconds"])
+  for (const n of ["323", "166", "97", "49", "48", "world.radarprice.org", "20 seconds", "15 seconds"])
     if (!text.includes(n) && !derived[n]) failures.push(`${rel}: lacks "${n}" of the description/update truth`);
 }
 // The static English developers page shadows [lang]/developers for en, so
