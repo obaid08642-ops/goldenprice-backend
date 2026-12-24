@@ -287,7 +287,25 @@ if (!base.includes("<noscript><style>#hist,#khist{display:none}</style></noscrip
 if (/clip:rect/.test(read("src/styles/global.css"))) fail("global.css deprecated clip:rect returned (use clip-path)");
 const hdrs = read("public/_headers");
 if (!hdrs.includes("! Access-Control-Allow-Origin")) fail("_headers must detach ACAO:* from static/HTML");
-if ((hdrs.match(/Cross-Origin-Resource-Policy: same-site/g) || []).length !== 3) fail("_headers CORP same-site must stay HTML-scoped (3 rules)");
+// CORP same-site is HTML-scoped only, so share-card/og/icon images
+// stay loadable cross-origin. Pin the exact selector set, not just a
+// count: /*.html + /*/ + / are the HTML documents, and /offline is
+// the extensionless HTML fallback (#790 — neither /*.html nor /*/
+// matches it). A count-only pin broke every Pages build when #790
+// added the legitimate fourth rule without updating this guard.
+{
+  const corpSelectors = [];
+  let selector = null;
+  for (const line of hdrs.split("\n")) {
+    if (!line.trim() || line.trimStart().startsWith("#")) continue;
+    if (!/^\s/.test(line)) selector = line.trim();
+    else if (/^\s+Cross-Origin-Resource-Policy:\s*same-site\s*$/.test(line) && selector)
+      corpSelectors.push(selector);
+  }
+  const expected = ["/*.html", "/*/", "/", "/offline"];
+  if (JSON.stringify(corpSelectors) !== JSON.stringify(expected))
+    fail(`_headers CORP same-site must stay HTML-scoped (${expected.join(", ")}); found: ${corpSelectors.join(", ") || "none"}`);
+}
 const smap = readCode("src/pages/sitemap-[lang].xml.ts");
 if (!/EDITORIAL_DATE = "\d{4}-\d{2}-\d{2}"/.test(smap) || !smap.includes("lm(e.endsWith")) fail("sitemap editorial lastmod missing");
 // Lastmod honesty 2026-12-23: no snapshot-day fallback for assets/cities,
