@@ -58,6 +58,11 @@ const PARALLEL_GUARDS = [
   "check-fallback.mjs",
   "check-card-domain.mjs",
   "check-schema.mjs",
+  // Synthetic contract test for check-schema Dataset distribution
+  // (list vs single form); self-contained, no dist reads. Wired here
+  // because the closure below counts every check-*.mjs on disk —
+  // unwired, it blocked the 2026-12-24 apex publish build.
+  "check-schema-distribution.test.mjs",
   "check-pages.mjs",
   "check-a11y.mjs",
   "check-copy-truth.mjs",
