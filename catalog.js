@@ -80,7 +80,8 @@ export const CATALOG = [
   a("URANIUM", "uranium", "industrial", "U", "Uranium", [...U.lb(), { key: "kgu", f: 2.6 }], { manual: true, min: 30, max: 250, pricing: "benchmark", benchmarkOrigin: "U3O8 spot" }),
   a("IRON", "iron-ore", "industrial", "Fe", "Iron ore", U.ton(), { manual: true, min: 50, max: 250, pricing: "benchmark", benchmarkOrigin: "62% Fe CFR China" }),
   a("STEEL", "steel", "industrial", "St", "Steel rebar (China)", U.ton(), { manual: true, min: 300, max: 1500, pricing: "benchmark", benchmarkOrigin: "China rebar" }),
-  a("STEELHRC", "steel-hrc", "industrial", "HRC", "Hot-rolled steel coil (US)", [...U.ton(), { key: "shortton", f: 0.90718474 }], { yahoo: "HRC=F", min: 300, max: 3000, tail: true }),
+  // STEELHRC: CME HRC quoted USD/short ton; factor 1.10231 = short ton -> metric tonne (same conversion as SOYMEAL below; without it the short-ton quote shipped labelled per metric ton, ~9.3% low).
+  a("STEELHRC", "steel-hrc", "industrial", "HRC", "Hot-rolled steel coil (US)", [...U.ton(), { key: "shortton", f: 0.90718474 }], { yahoo: "HRC=F", factor: 1.10231, min: 300, max: 3000, tail: true }),
   // energy
   a("WTI", "wti-oil", "energy", "WTI", "WTI crude oil", U.one("barrel"), { yahoo: "CL=F", min: 20, max: 250, pricing: "benchmark", benchmarkOrigin: "NYMEX WTI (Cushing)" }),
   a("BRENT", "brent-oil", "energy", "BRT", "Brent crude oil", U.one("barrel"), { yahoo: "BZ=F", min: 20, max: 250, pricing: "benchmark", benchmarkOrigin: "ICE Brent" }),
