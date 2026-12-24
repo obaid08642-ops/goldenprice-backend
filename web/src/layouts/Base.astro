@@ -408,6 +408,29 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     body .chartbox #chart{height:260px;min-height:220px}
     @media(max-width:900px){body .chartbox #chart{height:240px}}
     body .chartbox:fullscreen #chart,body .chartbox.fsx #chart{height:auto}
+    /* 8) Print (audit 2026-12-24): no print CSS existed anywhere, so
+       printing emitted nav/search/ads/app banner on the dark theme.
+       One block here covers every Base consumer. Chrome that only
+       makes sense interactively is dropped; the price's own stamp
+       ([data-updated] chip, render.ts) and the source line
+       (p.k.small, AssetPage) stay, in dark ink on white. Token
+       overrides carry html:root:not([data-theme="light"]) so they
+       beat global.css's dark-scheme and data-theme="dark" tokens. */
+    @media print{
+      @page{margin:14mm}
+      html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"]{--bg:#fff;--card:#fff;--fg:#111;--mut:#333;--line:#bbb;--acc:#111;--accbg:#fff;--thbg:#eee;--thfg:#111;--ink:#111;--onink:#fff;--hd:#fff;--onhd:#111;--hdmut:#333;color-scheme:light}
+      body{background:#fff!important;color:#111!important}
+      body .hd,body .ft,body .appstrip,body .pwa,body .apppop,body #rp-splash,body .skip,body .tk,body .adslot,body .sr,body input[type="search"],body .chart-expand{display:none!important}
+      body a{color:#111;text-decoration:none}
+      body [data-updated]{display:inline-block!important;color:#111!important}
+      body p.k.small{display:block!important;color:#111!important}
+      body table{break-inside:auto}
+      body tr{break-inside:avoid;page-break-inside:avoid}
+      body thead{display:table-header-group}
+      body tfoot{display:table-footer-group}
+      body h1,body h2,body h3{break-after:avoid;page-break-after:avoid}
+      body img,body svg,body canvas{max-width:100%}
+    }
   </style>
 </head>
 <body>
