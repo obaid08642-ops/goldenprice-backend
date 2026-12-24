@@ -2,7 +2,7 @@
 // Nothing is activated without either an admin approval (free) or a verified payment webhook (paid).
 import crypto from "node:crypto";
 import { sql, dailyHistory, recordApiHit, recordApiBytes, pendingApiUsage } from "./db.js";
-import { PLANS, KINDS, validateScopes, inScope, CREDIT_COSTS, creditCostFor, effectiveLimits, PLAN_CREDIT_EFFECTIVE_AT } from "./plans.js";
+import { PLANS, planOf, KINDS, validateScopes, inScope, CREDIT_COSTS, creditCostFor, effectiveLimits, PLAN_CREDIT_EFFECTIVE_AT } from "./plans.js";
 import { checkCaps, pruneWindow, windowSum, gzipJson, boundedSet, touchEntry, readResponseBodyCapped } from "./api-limits.js";
 import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor, registryDescriptor } from "./mcp-tools.js";
 import { assetSource } from "./data-sources.js";
@@ -101,7 +101,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     res.json({ clients: rows, plans: PLANS, summary });
   }));
   app.post("/api/admin/clients/:id/approve", adm(async (req, res) => {
-    const id = Number(req.params.id), plan = PLANS[req.body?.plan] ? req.body.plan : "free";
+    const id = Number(req.params.id), plan = planOf(req.body?.plan) ? req.body.plan : "free";
     const scopes = (Array.isArray(req.body?.scopes) ? req.body.scopes : []).map((s) => clean(s, 40));
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ error: bad });
@@ -128,7 +128,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (limited(clientIp(req), "checkout", 10, 24 * 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
     const email = clean(b.email, 200), plan = clean(b.plan, 20), provider = b.provider === "crypto" ? "crypto" : "card";
     const scopes = (Array.isArray(b.scopes) ? b.scopes : []).map((s) => clean(s, 40));
-    if (!EMAIL_RE.test(email) || !PLANS[plan] || plan === "free") return res.status(400).json({ ok: false, error: "invalid input" });
+    if (!EMAIL_RE.test(email) || !planOf(plan) || plan === "free") return res.status(400).json({ ok: false, error: "invalid input" });
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ ok: false, error: bad });
     const ppReady = env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET && env.PAYPAL_WEBHOOK_ID, npReady = env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET;
@@ -165,7 +165,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       const ev = req.body?.event_type, r = req.body?.resource || {};
       if (ev === "PAYMENT.CAPTURE.COMPLETED" && r.status === "COMPLETED") {
         const [id, plan] = String(r.custom_id || "").split(":"), ref = String(r.id || "");
-        if (!PLANS[plan] || !Number(id)) return res.json({ ok: true });
+        if (!planOf(plan) || !Number(id)) return res.json({ ok: true });
         const row = (await sql`SELECT provider_ref, expires_at, status FROM api_clients WHERE id = ${Number(id)}`)[0];
         if (!row || row.provider_ref === ref || row.status === "rejected") return res.json({ ok: true }); // unknown client, capture already counted, or admin-rejected
         const amt = r.amount || {};
@@ -184,7 +184,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!need(res)) return;
     try {
       const [id, plan] = String(req.body.order_id || "").split(":"), ref = String(req.body.payment_id || "");
-      if (req.body.payment_status !== "finished" || !PLANS[plan] || !Number(id)) return res.json({ ok: true });
+      if (req.body.payment_status !== "finished" || !planOf(plan) || !Number(id)) return res.json({ ok: true });
       const row = (await sql`SELECT provider_ref, expires_at, status FROM api_clients WHERE id = ${Number(id)}`)[0];
       if (!row || row.provider_ref === ref || row.status === "rejected") return res.json({ ok: true }); // unknown client, payment already counted, or admin-rejected
       if (Number(req.body.price_amount) !== PLANS[plan].price) { console.error("nowpayments ipn amount mismatch", id, req.body.price_amount); return res.json({ ok: true }); }
@@ -549,5 +549,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       });
     } catch (e) { console.error("local history error", e.message || e); res.status(503).json({ error: "storage unavailable" }); }
   });
-  app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, unit: "credits", creditCosts: CREDIT_COSTS, dailyIsBurst: true, creditEffectiveAt, grandfathering: "Paid keys approved before creditEffectiveAt keep legacy 1-per-request counting and the higher of the old/new caps, with no bandwidth cap, until their first renewal after that date.", categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));
+  // Public, keyless, and changes only on deploy: cacheable for an hour
+  // (stale-while-revalidate a day) instead of hitting the origin per view.
+  app.get("/v1/plans", (req, res) => { res.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400"); res.json({ plans: PLANS, unit: "credits", creditCosts: CREDIT_COSTS, dailyIsBurst: true, creditEffectiveAt, grandfathering: "Paid keys approved before creditEffectiveAt keep legacy 1-per-request counting and the higher of the old/new caps, with no bandwidth cap, until their first renewal after that date.", categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }); });
 }

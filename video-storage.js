@@ -155,8 +155,17 @@ export async function uploadVideoAssets(cfg, { buf, posterBuf, sha }, { fetchImp
   // Oversized poster is dropped, not fatal — same policy as the publish
   // callers (poster over 2 MiB becomes no poster, video still publishes).
   if (posterBuf && posterBuf.length && posterBuf.length <= POSTER_MAX_BYTES) {
-    await putObject(cfg, keys.poster, posterBuf, "image/jpeg", fetchImpl);
-    posterUrl = cfg.mode === "r2" ? `${cfg.publicBase}/${keys.poster}` : `/api/video/latest.jpg?v=${sha}`;
+    // Best-effort, like the oversized-poster drop above: the MP4 is
+    // already stored, so a poster PUT failure must not fail the whole
+    // publish and orphan the uploaded video — publish posterless and
+    // log the storage error code/status for diagnosis.
+    try {
+      await putObject(cfg, keys.poster, posterBuf, "image/jpeg", fetchImpl);
+      posterUrl = cfg.mode === "r2" ? `${cfg.publicBase}/${keys.poster}` : `/api/video/latest.jpg?v=${sha}`;
+    } catch (e) {
+      console.error("video poster upload failed", e?.code || e?.message || e, e?.status || "");
+      posterUrl = null;
+    }
   }
   return {
     storage: cfg.mode === "r2" ? "cloudflare-r2" : "cloudflare-kv",
@@ -176,17 +185,26 @@ export async function fetchStoredVideoAsset(cfg, kind, sha, { fetchImpl } = {}) 
   return readCapped(res, KV_MAX_VALUE_BYTES);
 }
 
-// Best-effort prune of the previous episode's objects so KV/R2 storage
-// stays ~one file instead of growing 1.7 MB/day. Never throws.
+// Best-effort prune of the previous episode's objects so storage stays
+// ~one file instead of growing 1.7 MB/day. Never throws, but the result
+// is honest: a DELETE the storage API rejected (or never answered) is
+// false + a logged status, not the old unconditional true that hid
+// prune failures while storage grew. 404 counts as success — the object
+// being already gone is the prune's goal state.
 export async function deleteVideoAssets(cfg, sha, { fetchImpl } = {}) {
   if (!cfg || !cfg.mode || !sha) return false;
   try {
     const keys = videoKeys(sha);
+    let ok = true;
     for (const key of [keys.mp4, keys.poster]) {
       const res = await cfCall(cfg, "DELETE", objectPath(cfg, key), { fetchImpl }).catch(() => null);
       cancelBody(res);
+      if (!res || (!res.ok && res.status !== 404)) {
+        console.error("video asset delete failed", key, res?.status ?? "no response");
+        ok = false;
+      }
     }
-    return true;
+    return ok;
   } catch {
     return false;
   }

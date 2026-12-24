@@ -12,6 +12,11 @@
 // Requires env GATEWAY_SECRET (same value as the Worker secret). Without
 // it the endpoints are not mounted at all (fail closed).
 import crypto from "node:crypto";
+// Backend-side module (mounted by server.js on the origin), so the root
+// plans.js is two levels up; planOf is the own-property lookup — a stored
+// plan named "constructor"/"toString" must fall back to free limits, not
+// resolve through Object.prototype into a function with undefined caps.
+import { planOf } from "../../plans.js";
 
 const hmac = (secret, msg) => crypto.createHmac("sha256", secret).update(msg).digest("hex");
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
@@ -181,7 +186,7 @@ export async function mountGateway({ app, sql, PLANS, getOverview, getRates, CAT
     const today = new Date().toISOString().slice(0, 10);
     res.json({
       keys: rows.map((r) => {
-        const p = PLANS[r.plan] || PLANS.free;
+        const p = planOf(r.plan) || PLANS.free;
         return {
           id: keyIdFor(secret, r.api_key),
           clientId: r.id, plan: r.plan, planName: p.name, scopes: r.scopes,

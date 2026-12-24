@@ -1182,7 +1182,17 @@ app.get("/api/history/:symbol", async (req, res) => {
     const rows = await dailyHistory(symbol, days);
     if (rows && rows.length) return res.json({ symbol, source: "db", history: rows });
   } catch (e) { console.error("history db error", e.message || e); }
-  res.json({ symbol, source: "cache", history: (cache.history && cache.history[symbol]) || [] });
+  const cached = (cache.history && cache.history[symbol]) || [];
+  // Unknown symbol with no data anywhere is a 404, matching /v1/chart's
+  // { error: "unknown symbol" } — a 200 with an empty history made typos
+  // indistinguishable from a real asset with no rows yet. Known-but-empty
+  // stays 200 []: catalog symbols (BY_SYM) and live non-catalog symbols
+  // recorded outside the catalog (FX_USD_EGP, SLX — present in
+  // cache.prices) are real even when this window has no rows, and any
+  // symbol with DB/cache rows already returned above.
+  if (!cached.length && !BY_SYM[symbol] && !(cache.prices && cache.prices[symbol]))
+    return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
+  res.json({ symbol, source: "cache", history: cached });
 });
 
 // chart endpoint: /api/chart/:symbol?days=30 (daily points; ?days up to 3650 when DB is on)
@@ -1963,18 +1973,43 @@ app.get("/api/partners", async (req, res) => {
   res.set("Cache-Control", "public, max-age=300");
   res.json(publicPartnerConfig(await loadPartnerConfig()));
 });
+// Click counts are authoritative in this process after a one-time seed
+// load: the old read-modify-write awaited kvGet per click, so concurrent
+// clicks each incremented the same stale snapshot and the later kvSet
+// silently overwrote the earlier increment. Increments here are
+// synchronous Map updates (serialized by the event loop, first load
+// shared through one promise), and persistence rides the existing
+// deferred kvSet flush — a crash can still lose up to one cadence
+// window of clicks, exactly as the deferred write already allowed.
+let partnerClicks = null; // Map<partnerId, count>, null until seeded
+let partnerClicksLoad = null;
+async function bumpPartnerClick(id) {
+  if (!partnerClicks) {
+    partnerClicksLoad ??= (async () => {
+      let seed = {};
+      try { const raw = await kvGet(PARTNER_CLICKS_KV_KEY); if (raw) seed = JSON.parse(raw); } catch {}
+      const m = new Map();
+      if (seed && typeof seed === "object")
+        for (const [k, v] of Object.entries(seed)) if (Number.isFinite(Number(v))) m.set(k, Number(v));
+      partnerClicks = m;
+    })();
+    await partnerClicksLoad;
+  }
+  partnerClicks.set(id, (partnerClicks.get(id) || 0) + 1);
+  await kvSet(PARTNER_CLICKS_KV_KEY, JSON.stringify(Object.fromEntries(partnerClicks)), { defer: true });
+}
 app.post("/api/partners/click", async (req, res) => {
+  if (limited(clientIp(req), "partner-click", 30, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   // sendBeacon posts text/plain; body may arrive as string or object.
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
   const id = String(body?.partner || "");
-  if (!PARTNER_REGISTRY.some((p) => p.id === id)) return res.status(400).json({ error: "unknown partner" });
-  try {
-    const raw = await kvGet(PARTNER_CLICKS_KV_KEY);
-    const clicks = raw ? JSON.parse(raw) : {};
-    clicks[id] = (clicks[id] || 0) + 1;
-    await kvSet(PARTNER_CLICKS_KV_KEY, JSON.stringify(clicks), { defer: true });
-  } catch {}
+  // Only a partner the public config actually serves (globally enabled,
+  // partner enabled, real https link) may collect clicks — a registry id
+  // that is disabled or linkless used to count clicks nobody could make.
+  const pub = publicPartnerConfig(await loadPartnerConfig());
+  if (!Object.hasOwn(pub.partners, id)) return res.status(400).json({ error: "unknown partner" });
+  try { await bumpPartnerClick(id); } catch {}
   res.json({ ok: true });
 });
 app.get("/api/admin/partners", async (req, res) => {
