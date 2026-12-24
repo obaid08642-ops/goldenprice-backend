@@ -85,7 +85,7 @@ const snapshotNote = snapshot
 const site = absLangUrl(lang, "");
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: s.title, description: s.intro, inLanguage: lang, url: `${site}/${lang}/status/`, ...(snapshotAt ? { dateModified: snapshotAt } : {}) },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: s.title, item: `${site}/${lang}/status/` }] },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/${country.code.toLowerCase()}/` }, { "@type": "ListItem", position: 2, name: s.title, item: `${site}/${lang}/status/` }] },
 ];
 
 ---

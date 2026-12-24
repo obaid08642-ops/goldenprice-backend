@@ -46,7 +46,7 @@ const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!
 // scripts/check-a11y.mjs.
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: p.title, description: p.intro, inLanguage: lang, url: absLangUrl(lang, `/${lang}/partners/`) },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: p.title, item: absLangUrl(lang, `/${lang}/partners/`) }] },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/${country.code.toLowerCase()}/`) }, { "@type": "ListItem", position: 2, name: p.title, item: absLangUrl(lang, `/${lang}/partners/`) }] },
 ];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/partners/`} alternates={alternates} title={`${p.title} – ${SITE_NAME}`} description={p.intro} jsonld={jsonld}>

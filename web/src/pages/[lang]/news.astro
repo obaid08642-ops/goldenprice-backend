@@ -109,7 +109,7 @@ const dataDate = isoOf(data.updated);
 // the alternates/hreflang and <html lang> carry.
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "nw_title")} | ${SITE_NAME}`, description: t(lang, "nw_desc"), inLanguage: lang, url: `${site}/${lang}/news/`, ...(dataDate ? { dateModified: dataDate } : {}) },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nw_title"), item: `${site}/${lang}/news/` }] },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/${country.code.toLowerCase()}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nw_title"), item: `${site}/${lang}/news/` }] },
 ];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/news/`} alternates={alternates} title={`${t(lang, "nw_title")} | ${SITE_NAME}`} description={t(lang, "nw_desc")} jsonld={jsonld}>

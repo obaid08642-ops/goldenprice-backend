@@ -108,7 +108,7 @@ const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarpric
 // inLanguage: lang, the same raw code as hreflang/<html lang>.
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: `${fcTitle} | ${SITE_NAME}`, description: t(lang, "fc_desc"), inLanguage: lang, url: `${site}/${lang}/forecast/gold/`, dateModified: FC.checkedAt },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "fc_title"), item: `${site}/${lang}/forecast/gold/` }] },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/${country.code.toLowerCase()}/` }, { "@type": "ListItem", position: 2, name: t(lang, "fc_title"), item: `${site}/${lang}/forecast/gold/` }] },
   { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "fc_table"), description: `${t(lang, "fc_desc")} ${t(lang, "fc_note")}`, inLanguage: lang, license: `${site}/${lang}/terms/`, dateModified: FC.checkedAt, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"), distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${api}/api/forecasts` } },
 ];
