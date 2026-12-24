@@ -1,0 +1,269 @@
+{
+    "$comment": "Authority-assets preparation pack (2026-12-24). NOTHING in this file has been submitted anywhere. Every value below is copied from the repo's own public surfaces (openapi-spec.js, developers/widget/methodology pages, clients/, wordpress/, server.json) so a directory listing can be filled without inventing claims. Submitting/publishing to any directory is an OWNER step (accounts, identity, payment/tax where a marketplace requires it). No licence is granted by this file: data rights stay reserved pending an explicit owner decision; only client/plugin CODE carries its stated MIT/GPL licence.",
+    "directories": [
+        {
+            "name": "APIs.guru",
+            "needs": [
+                "OpenAPI spec URL",
+                "provider contact"
+            ],
+            "owner_step": "Submit spec URL from owner account; confirm listing category",
+            "ready_fields": [
+                "openapi_spec",
+                "support_email",
+                "documentation"
+            ]
+        },
+        {
+            "name": "RapidAPI",
+            "needs": [
+                "provider account",
+                "pricing plans mirrored",
+                "terms acceptance",
+                "payout/tax setup for paid plans"
+            ],
+            "owner_step": "Create provider account, mirror plans exactly, decide marketplace commission acceptance",
+            "ready_fields": [
+                "short_description",
+                "long_description",
+                "categories",
+                "pricing",
+                "auth"
+            ]
+        },
+        {
+            "name": "Postman API Network",
+            "needs": [
+                "Postman workspace",
+                "collection generated from OpenAPI",
+                "public workspace decision"
+            ],
+            "owner_step": "Create workspace, import spec, publish collection",
+            "ready_fields": [
+                "openapi_spec",
+                "documentation"
+            ]
+        },
+        {
+            "name": "MCP Registry",
+            "needs": [
+                "server.json",
+                "namespace ownership proof (io.github.*)"
+            ],
+            "owner_step": "Verify GitHub namespace ownership and publish server.json",
+            "ready_fields": [
+                "mcp.server_json_repo_path"
+            ]
+        },
+        {
+            "name": "WordPress.org Plugin Directory",
+            "needs": [
+                "contributor account",
+                "plugin zip",
+                "screenshots/banner/icon assets",
+                "tested-up-to verification"
+            ],
+            "owner_step": "Submit for review; respond to reviewer; upload assets to SVN /assets",
+            "ready_fields": [
+                "clients_prepared_not_published[2]"
+            ]
+        },
+        {
+            "name": "npm / PyPI",
+            "needs": [
+                "registry accounts",
+                "2FA",
+                "name availability check"
+            ],
+            "owner_step": "Publish clients/npm and clients/pypi; verify name ownership",
+            "ready_fields": [
+                "clients_prepared_not_published[0]",
+                "clients_prepared_not_published[1]"
+            ]
+        },
+        {
+            "name": "Dataset catalogues (e.g. Google Dataset Search via schema.org)",
+            "needs": [
+                "Dataset JSON-LD on landing page (staged in this slice)",
+                "licence decision before any open-data catalogue"
+            ],
+            "owner_step": "Decide data licence first; do not list as open data while rights reserved",
+            "ready_fields": [
+                "dataset"
+            ]
+        }
+    ],
+    "do_not_claim": [
+        "Open data / CC BY / free redistribution (no such licence granted)",
+        "Real-time or tick-by-tick data, or a guaranteed maximum data age (no plan offers it)",
+        "Commercial-use rights included in any plan by itself",
+        "npm/PyPI/WordPress.org availability before the owner actually publishes",
+        "Local-price badge availability while the embed-badge flag is OFF",
+        "Any upstream data provider name (owner rule: source shown is the Radar Price database)"
+    ],
+    "owner_decisions_pending": [
+        "Data licence: open-data/CC BY or rights-reserved (currently rights reserved everywhere; do not submit to any directory that requires an open licence until decided)",
+        "Commercial-use/redistribution rights per plan (currently: no plan by itself grants them)",
+        "Directory accounts and identities: WordPress.org contributor username (readme says 'radarprice' - unverified), npm/PyPI organisation, RapidAPI provider account, Postman workspace, APIs.guru listing",
+        "Screenshots/banner/icon assets for WordPress.org and marketplaces (logo exists at web/public/logo.png; screenshots do not)",
+        "Tested-up-to WordPress version bump (readme still says 6.7; verify on a real install before claiming newer)",
+        "Whether to enable the embed-badge flag (ships OFF) before promoting local-price badges in any listing"
+    ],
+    "prepared": "2026-12-24",
+    "product": {
+        "auth": {
+            "free_keys": "approved manually",
+            "header": "x-api-key",
+            "key_request": "https://radarprice.org/en/developers/",
+            "type": "apiKey"
+        },
+        "base_url": "https://api.radarprice.org",
+        "categories": [
+            "Finance",
+            "Commodities",
+            "Currency Exchange",
+            "Cryptocurrency",
+            "Data"
+        ],
+        "citation_page": "https://radarprice.org/en/about/#press",
+        "clients_prepared_not_published": [
+            {
+                "licence": "MIT",
+                "name": "radarprice",
+                "registry": "npm",
+                "repo_path": "clients/npm",
+                "version": "0.1.0"
+            },
+            {
+                "licence": "MIT",
+                "name": "radarprice",
+                "registry": "PyPI",
+                "repo_path": "clients/pypi",
+                "version": "0.1.0"
+            },
+            {
+                "credit_link": "opt-in, off by default",
+                "licence": "GPLv2 or later (code only)",
+                "name": "Radar Price \u2014 Live Price Widget",
+                "registry": "WordPress.org",
+                "repo_path": "wordpress/radar-price-widget",
+                "shortcode": "[radar_price symbol=\"GOLD\"]",
+                "version": "0.2.0"
+            }
+        ],
+        "credit_costs": {
+            "chart_or_history": 10,
+            "full_overview": 25,
+            "local_dataset": 10,
+            "rates": 2,
+            "single_price": 1,
+            "symbols": 5
+        },
+        "dataset": {
+            "csv": "https://radarprice.org/data/local-gap.csv",
+            "landing": "https://radarprice.org/en/methodology/#local-gap-series",
+            "name": "Radar Price Local-Gap and Bar-Premium Series",
+            "rights": "All rights reserved pending explicit owner decision; free download is not an open-data licence. Citation with verified_at + confidence welcome; ask before republishing.",
+            "version": "2026-12-24"
+        },
+        "documentation": "https://radarprice.org/en/developers/",
+        "homepage": "https://radarprice.org",
+        "icon_repo_path": "web/public/icon-512.png",
+        "licence": {
+            "client_code": "MIT (clients/npm, clients/pypi)",
+            "data": "Radar Price API terms (not an open-data licence); all rights reserved pending owner decision",
+            "data_licence_url": "https://radarprice.org/en/terms/",
+            "wordpress_plugin_code": "GPLv2 or later (wordpress/radar-price-widget)"
+        },
+        "llms_txt": "https://radarprice.org/llms.txt",
+        "logo_repo_path": "web/public/logo.png",
+        "long_description": "Radar Price tracks global benchmark prices and the local layer most APIs do not carry: for researched countries, bar premiums by size, buyback and used-gold discounts, jewellery making charge, taxes and the observed local board price with its date and confidence label. The /v1 REST API (x-api-key header) covers overview, single price with currency/unit conversion, daily history, currency rates, symbols, per-country local datasets and local history, plans and usage; the same key works on the read-only MCP endpoint for AI agents. Prices are indicative and may be delayed; every payload carries its update time and data status, and local figures are labelled estimates or dated researched values, never a shop quote. Free keys are approved manually and free-tier users are asked to credit Radar Price with a link. No plan by itself grants commercial-use or redistribution rights.",
+        "mcp": {
+            "auth": "x-api-key header, same key/scopes/limits as /v1",
+            "endpoint": "https://radarprice.org/mcp",
+            "server_json_repo_path": "server.json",
+            "tools": [
+                "list_symbols",
+                "search_assets",
+                "get_prices",
+                "get_price",
+                "get_history",
+                "get_rates",
+                "convert_currency",
+                "convert_units",
+                "compare_assets",
+                "get_source",
+                "get_freshness"
+            ],
+            "transport": "streamable-http"
+        },
+        "methodology": "https://radarprice.org/en/methodology/",
+        "name": "Radar Price API",
+        "openapi_spec": "https://radarprice.org/openapi.json",
+        "openapi_spec_mirror": "https://api.radarprice.org/openapi.json",
+        "pricing": [
+            {
+                "bandwidth_mb_month": 100,
+                "credits_day_burst": 1050,
+                "credits_minute": 110,
+                "credits_month": 10500,
+                "plan": "Free",
+                "price_usd_month": 0
+            },
+            {
+                "bandwidth_mb_month": 500,
+                "credits_day_burst": 3500,
+                "credits_minute": 150,
+                "credits_month": 63000,
+                "plan": "Starter",
+                "price_usd_month": 7
+            },
+            {
+                "bandwidth_mb_month": 2000,
+                "credits_day_burst": 10500,
+                "credits_minute": 300,
+                "credits_month": 210000,
+                "plan": "Pro",
+                "price_usd_month": 19
+            },
+            {
+                "bandwidth_mb_month": 2000,
+                "credits_day_burst": 10500,
+                "credits_minute": 300,
+                "credits_month": 210000,
+                "note": "Pro limits + local data",
+                "plan": "Local",
+                "price_usd_month": 49
+            },
+            {
+                "bandwidth_mb_month": 20000,
+                "credits_day_burst": 105000,
+                "credits_minute": 1000,
+                "credits_month": 2100000,
+                "plan": "Business",
+                "price_usd_month": 49
+            }
+        ],
+        "pricing_summary_source": "openapi-spec.js info.description + developers page (verify against live /v1/plans before submitting)",
+        "privacy": "https://radarprice.org/en/privacy/",
+        "provider": "Radar Price",
+        "short_description": "Gold, metals, energy, agriculture, crypto, stocks, indices and 166 currencies via REST + MCP, plus researched local prices (bar premiums, making charge, taxes, board prices) by country. Free tier, credit-based limits.",
+        "status_page": "https://radarprice.org/en/status/",
+        "support_email": "support@radarprice.org",
+        "tagline": "Live and historical commodity, metal, energy, crop, crypto, stock, index and currency prices, with dated per-country local prices.",
+        "tags": [
+            "gold price",
+            "silver",
+            "commodities",
+            "oil",
+            "crypto",
+            "forex",
+            "fuel prices",
+            "local prices",
+            "mcp"
+        ],
+        "terms": "https://radarprice.org/en/terms/",
+        "widget_builder": "https://radarprice.org/en/widget/"
+    },
+    "status": "prepared_not_submitted"
+}

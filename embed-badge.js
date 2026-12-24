@@ -37,9 +37,14 @@
 //   captioned as a benchmark reference, never as the local price.
 // - Spot: global price converted at the live FX rate, captioned as
 //   converted; benchmark/administered assets keep the benchmark caption.
-// - Attribution is a visible "Prices by Radar Price" link to the
-//   country asset page (rel="noopener", target _blank) — not hidden,
-//   not sponsored (the widget is free; nothing is paid for the link).
+// - Attribution, two distinct layers, both explicit: (1) the card/image
+//   itself shows a visible "Prices by Radar Price" line (a link inside
+//   the iframe card) — that is part of the free badge, never hidden;
+//   (2) the generated snippet's EXTERNAL source link (anchor wrapping
+//   the <img>, or a text link under iframe/script) is optional: on by
+//   default in the builder, removable with one untick /
+//   buildSnippet({ attribution: false }), and the badge works exactly
+//   the same without it. Nothing is paid for either link.
 // - No pop/push/vignette formats exist here by construction: the only
 //   surfaces are an inline iframe, an inline SVG image and the async
 //   script loader, exactly like the existing widget.
@@ -316,17 +321,28 @@ export function badgeQuery({ variant, cc, lang, karat }) {
   if (variant === "gold-gram") q.set("karat", String([24, 22, 21, 18].includes(Number(karat)) ? Number(karat) : 24));
   return q.toString();
 }
-export function buildSnippet({ method, sym, variant, cc, lang, karat, href, title, base = "https://radarprice.org" }) {
+export function buildSnippet({ method, sym, variant, cc, lang, karat, href, title, attribution = true, base = "https://radarprice.org" }) {
   const q = badgeQuery({ variant, cc, lang, karat });
   const label = title || `${sym} price`;
+  // Optional external attribution (authority assets 2026-12-24): default
+  // on, attribution:false removes every external link from the snippet
+  // (the in-card "Prices by Radar Price" line stays — it is part of the
+  // badge itself and is disclosed as such on the builder page). No href
+  // means no link can be built, so the snippet is link-free either way.
+  const link = attribution && href
+    ? `\n<p style="font:12px system-ui,sans-serif;margin:4px 0"><a href="${esc(href)}">${esc(L[badgeLang(lang)].powered)}</a></p>`
+    : "";
   if (method === "img") {
-    return `<a href="${esc(href)}" target="_blank" rel="noopener"><img src="${esc(base)}/embed/badge.svg?sym=${encodeURIComponent(sym)}&${q}" width="${BADGE_W}" height="${BADGE_H}" alt="${esc(label)} — Radar Price" loading="lazy" style="border:0;border-radius:12px"></a>`;
+    const img = `<img src="${esc(base)}/embed/badge.svg?sym=${encodeURIComponent(sym)}&${q}" width="${BADGE_W}" height="${BADGE_H}" alt="${esc(label)} — Radar Price" loading="lazy" style="border:0;border-radius:12px">`;
+    return attribution && href
+      ? `<a href="${esc(href)}" target="_blank" rel="noopener">${img}</a>`
+      : img;
   }
   if (method === "script") {
     const karatAttr = variant === "gold-gram" ? ` data-karat="${[24, 22, 21, 18].includes(Number(karat)) ? Number(karat) : 24}"` : "";
-    return `<div data-gp-widget="${esc(sym)}" data-variant="${esc(variant)}" data-cc="${esc(String(cc).toUpperCase())}" data-lang="${badgeLang(lang)}"${karatAttr}></div>\n<script async src="${esc(base)}/widget.js"></script>`;
+    return `<div data-gp-widget="${esc(sym)}" data-variant="${esc(variant)}" data-cc="${esc(String(cc).toUpperCase())}" data-lang="${badgeLang(lang)}"${karatAttr}></div>\n<script async src="${esc(base)}/widget.js"></script>${link}`;
   }
-  return `<iframe src="${esc(base)}/embed/${encodeURIComponent(sym)}?${q}" width="${BADGE_W}" height="${BADGE_H}" style="border:0;border-radius:12px" loading="lazy" title="${esc(label)}"></iframe>`;
+  return `<iframe src="${esc(base)}/embed/${encodeURIComponent(sym)}?${q}" width="${BADGE_W}" height="${BADGE_H}" style="border:0;border-radius:12px" loading="lazy" title="${esc(label)}"></iframe>${link}`;
 }
 
 // ---------- routes ----------

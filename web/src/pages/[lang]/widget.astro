@@ -68,8 +68,8 @@ const widParas: string[] = [
     ? `طريقتا التضمين ليستا متكافئتين في كل شيء. الإطار المضمّن يعزل الودجت تمامًا عن تنسيقات موقعك وبرمجياته، فلا يتعارض معها ولا يرث أخطاءها، وهو الخيار الأسلم لمعظم المواقع. أما السكربت فيندمج في الصفحة نفسها ويتأقلم مع عرضها بمرونة أكبر، لكنه يشاركها بيئتها، فاختبره على قالبك الفعلي لا على صفحة فارغة. وفي الحالتين حمّل الودجت كسولًا كما في الأمثلة أعلاه، وضع له عنوانًا وصفيًا لقارئات الشاشة، ولا تكدّس ودجتات كثيرة في شاشة واحدة: كل ودجت طلبٌ إضافي وحركةٌ إضافية تنافس نصّك، وثلاثة ودجتات مقروءة خير من عشرة تُتجاهل.`
     : `The two embed methods are not equivalent in everything. An iframe isolates the widget completely from your site's styles and scripts, so it neither clashes with them nor inherits their faults, and it is the safer choice for most sites. The script blends into the page itself and adapts to its width more flexibly, but it shares the page's environment, so test it on your real template, not on an empty page. Either way, load the widget lazily as in the examples above, give it a descriptive title for screen readers, and do not stack many widgets in one screen: each widget is an extra request and extra motion competing with your text, and three widgets that get read beat ten that get ignored.`,
   widAr
-    ? `وأخيرًا، عامل الرقم المعروض بما يستحقه من سياق. سعر عالمي بالدولار ليس سعر متجر في مدينتك: بينهما سعر الصرف وهامش البائع والضرائب والمصنعية إن كان ذهبًا مشغولًا، وأي شارة محلية مشتقة حسابيًا هي تقدير مرجعي موسوم كذلك، لا عرض بيع. أبقِ نسبة المصدر ظاهرة كما يولّدها الكود، لأنها ما يجعل قارئك يثق بالرقم ويعرف أين يتحقق منه، ولا تعرض ودجتًا بلا وقت تحديث ثم تلومه إن بدا قديمًا في عطلة سوق. الودجت الجيد صغير في الحجم وكامل في السياق: أصلٌ مناسب، ووحدة وعملة واضحتان، ومصدر ظاهر، وتقادمٌ معلن لا مخفي. المصدر: قاعدة بيانات رادار الأسعار.`
-    : `Finally, give the displayed number the context it deserves. A global price in dollars is not a shop price in your city: between them sit the exchange rate, the seller's margin, taxes and, for worked gold, workmanship — and any local badge derived arithmetically is a labelled reference estimate, not a selling offer. Keep the source attribution visible exactly as the generated code produces it, because that is what lets your reader trust the number and know where to verify it, and do not show a widget without an update time and then blame it for looking old on a market holiday. A good widget is small in size and complete in context: the right asset, a clear unit and currency, a visible source, and staleness declared rather than hidden. Source: Radar Price database.`,
+    ? `وأخيرًا، عامل الرقم المعروض بما يستحقه من سياق. سعر عالمي بالدولار ليس سعر متجر في مدينتك: بينهما سعر الصرف وهامش البائع والضرائب والمصنعية إن كان ذهبًا مشغولًا، وأي شارة محلية مشتقة حسابيًا هي تقدير مرجعي موسوم كذلك، لا عرض بيع. إن أبقيت رابط المصدر الاختياري الذي يضيفه المنشئ، أمكن قارئك التحقق من الرقم من مصدره؛ وإن أزلته عمل الودجت بالطريقة نفسها وبقيت البطاقة تسمّي مصدرها داخلها، ولا تعرض ودجتًا بلا وقت تحديث ثم تلومه إن بدا قديمًا في عطلة سوق. الودجت الجيد صغير في الحجم وكامل في السياق: أصلٌ مناسب، ووحدة وعملة واضحتان، ومصدر ظاهر، وتقادمٌ معلن لا مخفي. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Finally, give the displayed number the context it deserves. A global price in dollars is not a shop price in your city: between them sit the exchange rate, the seller's margin, taxes and, for worked gold, workmanship — and any local badge derived arithmetically is a labelled reference estimate, not a selling offer. If you keep the optional source link the builder adds, your reader can verify the number where it came from; if you remove it, the widget works the same and the card still names its source inside itself, and do not show a widget without an update time and then blame it for looking old on a market holiday. A good widget is small in size and complete in context: the right asset, a clear unit and currency, a visible source, and staleness declared rather than hidden. Source: Radar Price database.`,
 ];
 // Page JSON-LD (audit 2026-12-21): same gap as compare — this en/ar-only
 // family carried no page-owned structured data. WebPage, not
@@ -182,6 +182,8 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
               </select>
             </label>
           </div>
+          <label class="chk"><input type="checkbox" id="wg-b-attr" checked /> {w.badgeAttrLabel}</label>
+          <p class="k small">{w.badgeAttrNote}</p>
           <p>{w.demoNote}</p>
           <p><iframe id="wg-b-demo" width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title={w.badgeH}></iframe></p>
           <label>{w.codeLabel}<textarea id="wg-b-code" rows="4" readonly dir="ltr"></textarea></label>
@@ -296,6 +298,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
         const karat = document.getElementById("wg-b-karat") as HTMLSelectElement;
         const karatWrap = document.getElementById("wg-b-karat-wrap")!;
         const bMethod = document.getElementById("wg-b-method") as HTMLSelectElement;
+        const bAttr = document.getElementById("wg-b-attr") as HTMLInputElement;
         const bCode = document.getElementById("wg-b-code") as HTMLTextAreaElement;
         const bDemo = document.getElementById("wg-b-demo") as HTMLIFrameElement;
         const buildBadge = () => {
@@ -311,17 +314,24 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
             ? `${api}/${bLang.value}/p/${meta.slug}/`
             : `${api}/${bLang.value}/${cc.value.toLowerCase()}/${meta.slug}/`;
           const title = `${names[s] || s} · ${cc.value}`.replace(/"/g, "&quot;"); // 0134: quote-safe inside copied snippet attrs
+          // Optional external attribution, mirroring buildSnippet() in
+          // embed-badge.js: checked (default) wraps the image / appends
+          // a text link; unticked, the code carries no external link.
+          const bLink = bAttr.checked
+            ? `\n<p style="font:12px system-ui,sans-serif;margin:4px 0"><a href="${href}">${bLang.value === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"}</a></p>`
+            : "";
+          const bImg = `<img src="${api}/embed/badge.svg?sym=${s}&${qs}" width="300" height="118" alt="${title} — Radar Price" loading="lazy" decoding="async" style="border:0;border-radius:12px">`;
           bCode.value = bMethod.value === "img"
-            ? `<a href="${href}" target="_blank" rel="noopener"><img src="${api}/embed/badge.svg?sym=${s}&${qs}" width="300" height="118" alt="${title} — Radar Price" loading="lazy" decoding="async" style="border:0;border-radius:12px"></a>`
+            ? (bAttr.checked ? `<a href="${href}" target="_blank" rel="noopener">${bImg}</a>` : bImg)
             : bMethod.value === "script"
-              ? `<div data-gp-widget="${s}" data-variant="${v}" data-cc="${cc.value}" data-lang="${bLang.value}"${v === "gold-gram" ? ` data-karat="${karat.value}"` : ""}></div>\n<script async src="${api}/widget.js"><\/script>`
-              : `<iframe src="${api}/embed/${s}?${qs}" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="${title}"></iframe>`;
+              ? `<div data-gp-widget="${s}" data-variant="${v}" data-cc="${cc.value}" data-lang="${bLang.value}"${v === "gold-gram" ? ` data-karat="${karat.value}"` : ""}></div>\n<script async src="${api}/widget.js"><\/script>${bLink}`
+              : `<iframe src="${api}/embed/${s}?${qs}" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="${title}"></iframe>${bLink}`;
           const bDemoUrl = `${api}/embed/${s}?${qs}`;
           if (bDemo.src !== bDemoUrl) bDemo.src = bDemoUrl;
           const bDemoTitle = `${names[s] || s} · ${cc.value} — ${page.dataset.badgeTitle || ""}`;
           if (bDemo.title !== bDemoTitle) bDemo.title = bDemoTitle;
         };
-        [variant, bSym, cc, bLang, karat, bMethod].forEach((el) => el.addEventListener("change", buildBadge));
+        [variant, bSym, cc, bLang, karat, bMethod, bAttr].forEach((el) => el.addEventListener("change", buildBadge));
         wireCopy(document.getElementById("wg-b-copy") as HTMLButtonElement, bCode);
         badgeSection.hidden = false;
         buildBadge();

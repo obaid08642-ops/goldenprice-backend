@@ -187,6 +187,12 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
 const site = absLangUrl(lang, "");
 const pageType = legal === "about" ? "AboutPage" : legal === "contact" ? "ContactPage" : "WebPage";
 const jsonld = [
+  // Authority assets 2026-12-24: the named series is a citable Dataset
+  // on its existing methodology landing (no new route/file). Its
+  // licence points at the site terms — explicitly NOT an open-data
+  // licence; rights stay reserved pending an owner decision, exactly
+  // as the visible copy below states. en/ar only, matching the section.
+  ...(legal === "methodology" && (lang === "en" || lang === "ar") ? [{ "@context": "https://schema.org", "@type": "Dataset", name: lang === "ar" ? "سلسلة رادار الأسعار لفجوة السعر المحلي وعلاوات السبائك" : "Radar Price Local-Gap and Bar-Premium Series", description: lang === "ar" ? "علاوات سبائك الذهب بحسب الحجم، وخصومات إعادة الشراء والمستعمل، والمصنعية والضرائب، وسعر جرام عيار 24 المرصود محليًا مع تاريخه، لكل دولة مدروسة — كل قيمة موسومة بأساسها ودرجة ثقتها وتاريخ التحقق." : "Gold bar premiums by size, buyback and used-gold discounts, making charge and taxes, and the observed local 24-karat gram price with its date, for every researched country — every value labelled with basis, confidence and verification date.", url: `${site}/${lang}/methodology/#local-gap-series`, inLanguage: lang, version: "2026-12-24", dateModified: "2026-12-24", isAccessibleForFree: true, creator: { "@type": "Organization", name: SITE_NAME, url: site + "/" }, publisher: { "@type": "Organization", name: SITE_NAME, url: site + "/" }, license: `${site}/${lang}/terms/`, distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${site}/data/local-gap.csv` }] }] : []),
   { "@context": "https://schema.org", "@type": pageType, name: pageTitle, description: paras[0] ?? title, inLanguage: lang, url: `${site}/${lang}/${legal}/`, isPartOf: { "@type": "WebSite", name: SITE_NAME, url: site + "/" }, ...(["about", "methodology", "privacy", "terms", "cookies"].includes(legal) ? { dateModified: legal === "methodology" ? "2026-12-24" : "2026-12-17" } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: pageTitle, item: `${site}/${lang}/${legal}/` }] },
 ];
@@ -235,12 +241,32 @@ const jsonld = [
           <p>هذه سلسلة بياناتنا الأصلية المسماة: لكل دولة مدروسة، علاوة السبيكة فوق قيمة المعدن بحسب الحجم، وخصم إعادة الشراء والذهب المستعمل، والمصنعية والضرائب، وسعر جرام عيار 24 في السوق المحلي المرصود مع تاريخه — وكل قيمة موسومة بأساسها ودرجة ثقتها وتاريخ التحقق منها. الفجوة المحلية هي فارق السعر المرصود عن القيمة العالمية لمحتوى الجرام الخالص في اليوم نفسه، وتُحسب وتُعرض بتاريخيها على صفحة ذهب الدولة نفسها، مثل <a href="/ar/sa/gold/">سعر الذهب في السعودية</a> و<a href="/ar/eg/gold/">سعر الذهب في مصر</a>، لأنها تتغير بتحرك السعر العالمي حتى لو ثبت المحلي.</p>
           <p>التنزيل: <a href="/data/local-gap.csv" download>ملف CSV واحد لكل الدول والأحجام</a> بأعمدة country وverified_at وconfidence وbasis وsize_g وbar_premium_pct وخصومات إعادة الشراء والمستعمل والمصنعية والضرائب وسعر اللوحة المحلية وتاريخها وعدد المصادر وإصدار السلسلة. الصفوف منخفضة الثقة موسومة research-note وهي ملاحظات بحث لا تُقتبس كقيم مدروسة. لا ترخيص بيانات مفتوحة ممنوح بهذا التنزيل؛ الاستخدام التجاري وإعادة التوزيع يخضعان لشروط الموقع حتى قرار مالك صريح.</p>
           <p>سطر استشهاد مقترح: «رادار الأسعار، سلسلة فجوة السعر المحلي وعلاوات السبائك، إصدار 2026-12-24، جدول الدولة والحجم، متاح على radarprice.org/ar/methodology/#local-gap-series، وتم الوصول إليه في [التاريخ]». اذكر دائمًا تاريخ التحقق ودرجة الثقة مع أي رقم تقتبسه، ولا تقدّم قيمة مؤرخة على أنها سعر اليوم.</p>
+          <p>حالة الحقوق صريحة: جميع الحقوق محفوظة لرادار الأسعار في هذه السلسلة حتى قرار مالك صريح بخلاف ذلك — التنزيل المجاني لا يجعلها بيانات مفتوحة، ولا يُمنح أي ترخيص إعادة استخدام أو توزيع تجاري بهذه الصفحة. الاستشهاد برقم منشور مع نسبته وتاريخه كما أعلاه مرحّب به دائمًا؛ ولأي استخدام أوسع (إعادة نشر الجدول، أو دمج في منتج) راسل <a href="mailto:support@radarprice.org">support@radarprice.org</a> قبل الاستخدام، واطّلع على <a href="/ar/terms/">الشروط</a>. للبيانات الحية برمجيًا: <a href="/ar/developers/">واجهة المطورين</a>، ولتضمين سعر حي في موقعك: <a href="/ar/widget/">الودجت المجاني</a>.</p>
+          <p>استشهاد جاهز للنسخ (BibTeX):</p>
+<pre dir="ltr">{`@misc{radarprice-local-gap-2026,
+  author = {{Radar Price}},
+  title = {Local-Gap and Bar-Premium Series},
+  year = {2026},
+  version = {2026-12-24},
+  url = {https://radarprice.org/en/methodology/#local-gap-series},
+  note = {CSV: https://radarprice.org/data/local-gap.csv; quote verified_at and confidence with any figure}
+}`}</pre>
           </>
         ) : (
           <>
           <p>This is our named original data series: for every researched country, the bar premium over metal value by size, buyback and used-gold discounts, making charge and taxes, and the observed local 24-karat gram price with its date — every value labelled with its basis, confidence and verification date. The local gap is the observed price's difference from the global value of the gram's pure content on the same day; it is computed and shown with both dates on the country's own gold page, such as <a href="/en/sa/gold/">gold price in Saudi Arabia</a> and <a href="/en/eg/gold/">gold price in Egypt</a>, because it moves with the global price even when the local price stands still.</p>
           <p>Download: <a href="/data/local-gap.csv" download>one CSV for all countries and sizes</a> with country, verified_at, confidence, basis, size_g, bar_premium_pct, buyback and used discounts, making charge, taxes, the local board price and its date, source count and series version. Low-confidence rows are marked research-note and must not be quoted as researched values. No open-data licence is granted by this download; commercial use and redistribution remain under the site terms pending an explicit owner decision.</p>
           <p>Suggested citation: “Radar Price, Local-Gap and Bar-Premium Series, version 2026-12-24, country/size table, available at radarprice.org/en/methodology/#local-gap-series, accessed [date]”. Always quote the verification date and confidence with any figure, and never present a dated value as today's price.</p>
+          <p>Rights status, explicitly: all rights in this series are reserved by Radar Price pending an explicit owner decision to the contrary — a free download does not make it open data, and no reuse or commercial-redistribution licence is granted by this page. Citing a published figure with its attribution and date, as above, is always welcome; for anything broader (republishing the table, embedding it in a product) write to <a href="mailto:support@radarprice.org">support@radarprice.org</a> before use, and see the <a href="/en/terms/">terms</a>. For live data programmatically: the <a href="/en/developers/">developer API</a>; to embed a live price on your site: the <a href="/en/widget/">free widget</a>.</p>
+          <p>Copy-ready citation (BibTeX):</p>
+<pre dir="ltr">{`@misc{radarprice-local-gap-2026,
+  author = {{Radar Price}},
+  title = {Local-Gap and Bar-Premium Series},
+  year = {2026},
+  version = {2026-12-24},
+  url = {https://radarprice.org/en/methodology/#local-gap-series},
+  note = {CSV: https://radarprice.org/data/local-gap.csv; quote verified_at and confidence with any figure}
+}`}</pre>
           </>
         )}
       </section>

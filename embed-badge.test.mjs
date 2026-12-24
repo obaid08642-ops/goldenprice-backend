@@ -91,13 +91,23 @@ assert.ok(svg.startsWith("<svg") && svg.includes("الأسعار من رادار
 
 // ---- snippet generation (exact strings; widget page mirrors these) ----
 assert.equal(
-  buildSnippet({ method: "iframe", sym: "GOLD", variant: "gold-gram", cc: "EG", lang: "ar", karat: 21, title: "Gold 21K · per gram · EG" }),
+  buildSnippet({ method: "iframe", sym: "GOLD", variant: "gold-gram", cc: "EG", lang: "ar", karat: 21, href: "https://radarprice.org/ar/eg/gold/", title: "Gold 21K · per gram · EG" }),
+  '<iframe src="https://radarprice.org/embed/GOLD?variant=gold-gram&cc=EG&lang=ar&karat=21" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="Gold 21K · per gram · EG"></iframe>\n<p style="font:12px system-ui,sans-serif;margin:4px 0"><a href="https://radarprice.org/ar/eg/gold/">الأسعار من رادار الأسعار</a></p>');
+// Optional attribution off: no external link in any method (in-card line stays).
+assert.equal(
+  buildSnippet({ method: "iframe", sym: "GOLD", variant: "gold-gram", cc: "EG", lang: "ar", karat: 21, href: "https://radarprice.org/ar/eg/gold/", title: "Gold 21K · per gram · EG", attribution: false }),
   '<iframe src="https://radarprice.org/embed/GOLD?variant=gold-gram&cc=EG&lang=ar&karat=21" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="Gold 21K · per gram · EG"></iframe>');
+assert.equal(
+  buildSnippet({ method: "img", sym: "GOLD", variant: "gold-gram", cc: "EG", lang: "ar", karat: 21, href: "https://radarprice.org/ar/eg/gold/", title: "Gold 21K · per gram · EG", attribution: false }),
+  '<img src="https://radarprice.org/embed/badge.svg?sym=GOLD&variant=gold-gram&cc=EG&lang=ar&karat=21" width="300" height="118" alt="Gold 21K · per gram · EG — Radar Price" loading="lazy" style="border:0;border-radius:12px">');
 assert.equal(
   buildSnippet({ method: "img", sym: "GOLD", variant: "gold-gram", cc: "EG", lang: "ar", karat: 21, href: "https://radarprice.org/ar/eg/gold/", title: "Gold 21K · per gram · EG" }),
   '<a href="https://radarprice.org/ar/eg/gold/" target="_blank" rel="noopener"><img src="https://radarprice.org/embed/badge.svg?sym=GOLD&variant=gold-gram&cc=EG&lang=ar&karat=21" width="300" height="118" alt="Gold 21K · per gram · EG — Radar Price" loading="lazy" style="border:0;border-radius:12px"></a>');
 assert.equal(
   buildSnippet({ method: "script", sym: "GASOLINE", variant: "fuel", cc: "SA", lang: "ar" }),
+  '<div data-gp-widget="GASOLINE" data-variant="fuel" data-cc="SA" data-lang="ar"></div>\n<script async src="https://radarprice.org/widget.js"></script>');
+assert.equal(
+  buildSnippet({ method: "script", sym: "GASOLINE", variant: "fuel", cc: "SA", lang: "ar", href: "https://radarprice.org/ar/sa/gasoline/", attribution: false }),
   '<div data-gp-widget="GASOLINE" data-variant="fuel" data-cc="SA" data-lang="ar"></div>\n<script async src="https://radarprice.org/widget.js"></script>');
 
 // ---- routes: flag OFF renders nothing new; flag ON serves + ETag/304 ----

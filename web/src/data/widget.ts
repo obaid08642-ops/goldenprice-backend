@@ -46,6 +46,10 @@ export interface WidgetText {
   badgeLangLabel: string;
   badgeKaratLabel: string;
   badgeMethodImg: string;
+  // Optional external attribution for the badge snippet, same contract
+  // as attrLabel/attrNote for the main widget (authority 2026-12-24).
+  badgeAttrLabel: string;
+  badgeAttrNote: string;
   linkLabel: string;
   linkLine: string;
   // Optional crawlable attribution line appended to the copied snippet
@@ -138,7 +142,7 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     },
     badgeH: "Local-price badges for blogs",
     badgeNote:
-      "A compact badge with the price in your readers' own currency: the local gold gram, the local petrol price, or any asset converted to the local currency. Every badge carries a visible “Prices by Radar Price” link to the country page — that attribution is part of the free badge. Board and pump prices show their publisher and date; estimates are labelled as estimates.",
+      "A compact badge with the price in your readers' own currency: the local gold gram, the local petrol price, or any asset converted to the local currency. The badge itself shows a visible “Prices by Radar Price” line — that is part of the free badge. The separate external source link in the generated code is optional (checkbox below, on by default). Board and pump prices show their publisher and date; estimates are labelled as estimates.",
     badgeVariantLabel: "Badge",
     badgeGold: "Gold gram (local)",
     badgeFuel: "Petrol 95 (local)",
@@ -146,11 +150,13 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     badgeCountryLabel: "Country",
     badgeLangLabel: "Badge language",
     badgeKaratLabel: "Karat",
-    badgeMethodImg: "Image (linked)",
+    badgeMethodImg: "Image",
+    badgeAttrLabel: "Include a source link with the badge (optional)",
+    badgeAttrNote: "On by default: the image is wrapped in a link, and iframe/script code gets a small text link under the badge, to the country page so readers can verify the figure. Untick it and the generated code carries no external link — the badge works exactly the same; the small \u201cPrices by Radar Price\u201d line inside the badge itself remains, as part of the free badge.",
     linkLabel: "Free price widget",
     linkLine: "put a live price card on your own site.",
     attrLabel: "Include a source link under the widget (optional)",
-    attrNote: "A small text link to this asset\u2019s page on Radar Price, so your readers can check the full price, unit and update time. Optional \u2014 untick it and the generated code carries no link.",
+    attrNote: "A small text link to this asset\u2019s page on Radar Price, so your readers can check the full price, unit and update time. Optional \u2014 untick it and the generated code carries no external link (the small \u201cPowered by Radar Price\u201d line inside the card itself remains, as part of the free widget) and the widget works exactly the same.",
   },
   ar: {
     title: "ودجت الأسعار المجاني",
@@ -189,7 +195,7 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     },
     badgeH: "شارات الأسعار المحلية للمدونات",
     badgeNote:
-      "شارة مدمجة بالسعر بعملة قرّائك: جرام الذهب المحلي، أو سعر البنزين المحلي، أو أي أصل محوّل إلى العملة المحلية. كل شارة تحمل رابطاً ظاهراً «الأسعار من رادار الأسعار» إلى صفحة الدولة — وهذه الإشارة جزء من الشارة المجانية. أسعار السوق والمحطات تظهر مع ناشرها وتاريخها، والتقديرات موسومة كتقديرات.",
+      "شارة مدمجة بالسعر بعملة قرّائك: جرام الذهب المحلي، أو سعر البنزين المحلي، أو أي أصل محوّل إلى العملة المحلية. الشارة نفسها تعرض سطراً ظاهراً «الأسعار من رادار الأسعار» — وهو جزء من الشارة المجانية. أما رابط المصدر الخارجي المنفصل في الكود المولَّد فهو اختياري (خانة الاختيار بالأسفل، مفعّلة افتراضيًا). أسعار السوق والمحطات تظهر مع ناشرها وتاريخها، والتقديرات موسومة كتقديرات.",
     badgeVariantLabel: "الشارة",
     badgeGold: "جرام الذهب (محلي)",
     badgeFuel: "بنزين 95 (محلي)",
@@ -197,10 +203,12 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     badgeCountryLabel: "الدولة",
     badgeLangLabel: "لغة الشارة",
     badgeKaratLabel: "العيار",
-    badgeMethodImg: "صورة (مرتبطة)",
+    badgeMethodImg: "صورة",
+    badgeAttrLabel: "إضافة رابط مصدر مع الشارة (اختياري)",
+    badgeAttrNote: "مفعّل افتراضيًا: تُغلَّف الصورة برابط، ويحصل كود الإطار/السكربت على رابط نصي صغير تحت الشارة إلى صفحة الدولة ليتحقق القراء من الرقم. ألغِ تحديده وسيُولَّد الكود بلا أي رابط خارجي — وتعمل الشارة بالطريقة نفسها تماماً؛ ويبقى السطر الصغير «الأسعار من رادار الأسعار» داخل الشارة نفسها، كجزء من الشارة المجانية.",
     linkLabel: "ودجت الأسعار المجاني",
     linkLine: "ضع بطاقة سعر حية في موقعك.",
     attrLabel: "إضافة رابط مصدر تحت الودجت (اختياري)",
-    attrNote: "رابط نصي صغير إلى صفحة هذا الأصل في رادار الأسعار، ليتحقق قرّاؤك من السعر الكامل والوحدة ووقت التحديث. اختياري — ألغِ تحديده وسيُولَّد الكود بلا أي رابط.",
+    attrNote: "رابط نصي صغير إلى صفحة هذا الأصل في رادار الأسعار، ليتحقق قرّاؤك من السعر الكامل والوحدة ووقت التحديث. اختياري — ألغِ تحديده وسيُولَّد الكود بلا أي رابط خارجي (ويبقى السطر الصغير «Powered by Radar Price» داخل البطاقة نفسها، كجزء من الودجت المجاني) ويعمل الودجت بالطريقة نفسها تماماً.",
   },
 };

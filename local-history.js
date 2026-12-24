@@ -19,6 +19,7 @@
 // evidence bundle an observation came from without republishing it.
 import { readFileSync, readdirSync } from "node:fs";
 import crypto from "node:crypto";
+import { ingestLocalGapSnapshots } from "./local-gap-snapshots.js";
 
 const DATA = new URL("./web/src/data/", import.meta.url);
 const sha256 = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
@@ -244,7 +245,15 @@ export async function insertObservations(sql, observations, origin) {
 // Boot/daily capture. First run against an empty table is the backfill
 // (every current row lands with its own effective date); later runs append
 // only what changed. Never throws: a history failure must not break serving.
-export async function ingestLocalHistory(sql) {
+//
+// opts.localGap ({ goldUsdPerOz, globalDate, fxPerUsd, fxDate }) is the
+// live global leg for the append-only local-gap series snapshots
+// (local-gap-snapshots.js), forwarded when the caller has it: the FX
+// basket lives in server memory, so only server.js can supply it (its
+// one-line wiring lands separately; server.js is in the #834 audit
+// lane). Without it the snapshot capture is an explicit skip — never a
+// premium-only write that would burn a board country's daily slot.
+export async function ingestLocalHistory(sql, opts = {}) {
   if (!sql) return { skipped: "no database" };
   try {
     await ensureLocalHistoryTable(sql);
@@ -252,7 +261,8 @@ export async function ingestLocalHistory(sql) {
     const origin = existing[0]?.n ? "capture" : "backfill";
     const { observations, census } = collectObservations();
     const inserted = await insertObservations(sql, observations, origin);
-    const result = { origin, inserted, ...census };
+    const localGap = await ingestLocalGapSnapshots(sql, { global: opts.localGap, now: opts.now });
+    const result = { origin, inserted, ...census, localGap };
     console.log("local-history ingest", JSON.stringify(result));
     return result;
   } catch (e) {
