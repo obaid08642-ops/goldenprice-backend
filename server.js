@@ -85,6 +85,31 @@ const app = express();
 // of no-store. All documented paths are lowercase; segment values
 // (/embed/:symbol) are unaffected.
 app.set("case sensitive routing", true);
+// CORS is registered BEFORE the body parsers below, on purpose: a
+// body-parser error (malformed JSON, a body over the 256kb limit, an
+// unsupported charset) jumps straight to the error handler, skipping
+// every middleware registered after the parser — so with the parsers
+// first, POST /mcp answered its 400/413 with no
+// Access-Control-Allow-Origin and browser MCP clients that had passed
+// preflight could not read the error body (live, 2026-12-24). Running
+// pickCors first stamps the headers before any parser can fail; the
+// own-origins surface is unchanged (foreign origins still get no
+// ACAO, on parse errors exactly as on normal answers).
+// CORS policy: the key-gated developer API (/v1 and /mcp) and the public embed
+// surfaces stay open to every origin — the API key and the embed product are
+// their control. Everything else (the public /api data that feeds our own
+// site, app and widget, plus billing and admin) answers only to our own
+// origins, so another website's browser cannot call our data endpoints from
+// its pages. Non-browser clients send no Origin; they are governed by the
+// per-IP rate limits on each endpoint instead.
+const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "https://world.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com", "https://api.radarprice.org"]);
+if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.replace(/\/$/, ""));
+const CORS_METHODS = ["GET", "POST", "OPTIONS"], CORS_HEADERS = ["Content-Type", "x-admin-token", "x-api-key"];
+const openCors = cors({ origin: "*", methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
+const ownCors = cors({ origin: (o, cb) => cb(null, !o || OUR_ORIGINS.has(o)), methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
+const pickCors = (req, res, next) => (req.path.startsWith("/v1/") || req.path === "/mcp" || req.path.startsWith("/embed") || req.path === "/widget.js" ? openCors : ownCors)(req, res, next);
+app.use(pickCors);
+app.options("*", pickCors);
 // Page-view beacon sends text/plain (simple request, no CORS preflight —
 // application/json beacon failed preflight on every page, PageSpeed 2026-12-16).
 app.use("/api/hit", express.text({ type: "text/plain", limit: "4kb" }));
@@ -106,21 +131,6 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.urlencoded({ extended: true }));
-// CORS policy: the key-gated developer API (/v1 and /mcp) and the public embed
-// surfaces stay open to every origin — the API key and the embed product are
-// their control. Everything else (the public /api data that feeds our own
-// site, app and widget, plus billing and admin) answers only to our own
-// origins, so another website's browser cannot call our data endpoints from
-// its pages. Non-browser clients send no Origin; they are governed by the
-// per-IP rate limits on each endpoint instead.
-const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "https://world.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com", "https://api.radarprice.org"]);
-if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.replace(/\/$/, ""));
-const CORS_METHODS = ["GET", "POST", "OPTIONS"], CORS_HEADERS = ["Content-Type", "x-admin-token", "x-api-key"];
-const openCors = cors({ origin: "*", methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
-const ownCors = cors({ origin: (o, cb) => cb(null, !o || OUR_ORIGINS.has(o)), methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
-const pickCors = (req, res, next) => (req.path.startsWith("/v1/") || req.path === "/mcp" || req.path.startsWith("/embed") || req.path === "/widget.js" ? openCors : ownCors)(req, res, next);
-app.use(pickCors);
-app.options("*", pickCors);
 // Origin gate for the public data endpoints: when a browser does send an
 // Origin that is not ours, the call did not come from our site, app or
 // widget — refuse it. Requests without an Origin (servers, curl, health
