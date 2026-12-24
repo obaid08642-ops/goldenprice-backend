@@ -1,15 +1,22 @@
 ---
 // Root: pick a language + country from the saved choice, the visitor's country (Cloudflare) or the browser language; fall back to English/US.
-import { COUNTRIES, langsFor } from "../data/countries";
-import { ALL_LANGS, LANG_CODES, absLangUrl, type Lang } from "../data/languages";
+import { COUNTRIES, allLangsFor, mainLangFor } from "../data/countries";
+import { ALL_LANGS, absLangUrl, type Lang } from "../data/languages";
 import { CORE } from "../data/assets";
 import { SITE_NAME, langHomeCountry, url } from "../lib/paths";
 import { countryName } from "../lib/format";
 import { ORG_SAME_AS } from "../data/app";
-// Only languages this build actually ships (a no-op filter on the main build,
-// where every country language is in LANG_CODES; on the world build it keeps
-// the root redirect from sending visitors to main-only language paths).
-const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c).filter((l) => LANG_CODES.includes(l)) }));
+// The COMBINED catalogue (allLangsFor), never this build's LANG_CODES:
+// dest() below already absolutises to the language's canonical host, so
+// filtering to the serving build's set only deleted the visitor's own
+// language whenever it lives on the other host — live 2026-12-24 the apex
+// root carried GE as [ru,en] (a Georgian device fell back to Russian) and
+// the world root carried EG as [ka,en] (an Arabic device fell back to
+// Georgian, the world full-set overlay), and a saved pref in the other
+// host's language was ignored outright. main is the country's own language
+// (mainLangFor) for the no-browser-match fallback: langs[0] is a diaspora
+// language for GB/US/CA/AU/NZ/SG and the ka overlay elsewhere.
+const map = COUNTRIES.map((c) => ({ code: c.code, langs: allLangsFor(c), main: mainLangFor(c) }));
 // Canonical host per language: the root redirect must go DIRECTLY to the
 // language's own host. World root -> /en/us/ on world 301s to apex (en is
 // a main language), adding a full document hop before LCP (world mobile
@@ -112,7 +119,7 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
           if (entry.langs.indexOf(navs[j]) > -1) return navs[j];
           var base = navs[j].split("-")[0]; if (entry.langs.indexOf(base) > -1) return base;
         }
-        return entry.langs[0];
+        return entry.main || entry.langs[0];
       };
       // Document-latency overlap (PageSpeed 2026-12-20: root -> destination
       // document request flagged 70-150ms on world, mobile LCP 3.0/3.8s):
