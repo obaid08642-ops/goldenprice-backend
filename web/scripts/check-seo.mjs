@@ -287,7 +287,13 @@ if (!base.includes("<noscript><style>#hist,#khist{display:none}</style></noscrip
 if (/clip:rect/.test(read("src/styles/global.css"))) fail("global.css deprecated clip:rect returned (use clip-path)");
 const hdrs = read("public/_headers");
 if (!hdrs.includes("! Access-Control-Allow-Origin")) fail("_headers must detach ACAO:* from static/HTML");
-if ((hdrs.match(/Cross-Origin-Resource-Policy: same-site/g) || []).length !== 3) fail("_headers CORP same-site must stay HTML-scoped (3 rules)");
+// CORP same-site is HTML-scoped: /*.html, /*/, / and the extensionless
+// /offline fallback (2026-12-24: offline-headers added the fourth rule
+// without updating this count, failing every publish build in
+// check-seo). Pin the /offline block itself so the count cannot be
+// satisfied by a CORP rule leaking onto a non-HTML path.
+if ((hdrs.match(/Cross-Origin-Resource-Policy: same-site/g) || []).length !== 4) fail("_headers CORP same-site must stay HTML-scoped (4 rules)");
+if (!/^\/offline\n  Cross-Origin-Resource-Policy: same-site\n  Cache-Control: public, max-age=0, s-maxage=900, stale-if-error=86400$/m.test(hdrs)) fail("_headers /offline HTML contract (CORP + cache) missing");
 const smap = readCode("src/pages/sitemap-[lang].xml.ts");
 if (!/EDITORIAL_DATE = "\d{4}-\d{2}-\d{2}"/.test(smap) || !smap.includes("lm(e.endsWith")) fail("sitemap editorial lastmod missing");
 // Lastmod honesty 2026-12-23: no snapshot-day fallback for assets/cities,
