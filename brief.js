@@ -3,7 +3,11 @@
 // below its one-year high. No editorial text is invented here — the web layer renders
 // these facts with dictionary templates in each language. One build walks the catalogue's
 // daily history once; server.js caches the result for 30 minutes.
-const HEADLINE = ["GOLD", "SILVER", "PLAT", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
+// The catalog sym is "PLATINUM" (catalog.js), never "PLAT": the headline
+// filter below keys on bySym, so "PLAT" silently dropped platinum from
+// both the daily and weekly brief levels (same defect fixed in
+// web/src/pages/[lang]/news.astro as 0445; this list was missed).
+const HEADLINE = ["GOLD", "SILVER", "PLATINUM", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
 // A price is a finite number or a numeric string (the DB's numeric type
 // can arrive either way) — never a boolean (true priced as a fabricated
 // -99% move), never NaN/Infinity, never an empty string coerced to 0.
@@ -171,3 +175,4 @@ async function buildWeeklyBriefOnce({ getOverview, dailyHistory, catalog, bySym 
 
 export const buildBrief = singleFlight(buildBriefOnce);
 export const buildWeeklyBrief = singleFlight(buildWeeklyBriefOnce);
+
