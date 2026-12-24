@@ -187,7 +187,7 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
 const site = absLangUrl(lang, "");
 const pageType = legal === "about" ? "AboutPage" : legal === "contact" ? "ContactPage" : "WebPage";
 const jsonld = [
-  { "@context": "https://schema.org", "@type": pageType, name: pageTitle, description: paras[0] ?? title, inLanguage: lang, url: `${site}/${lang}/${legal}/`, isPartOf: { "@type": "WebSite", name: SITE_NAME, url: site + "/" }, ...(["about", "methodology", "privacy", "terms", "cookies"].includes(legal) ? { dateModified: "2026-12-17" } : {}) },
+  { "@context": "https://schema.org", "@type": pageType, name: pageTitle, description: paras[0] ?? title, inLanguage: lang, url: `${site}/${lang}/${legal}/`, isPartOf: { "@type": "WebSite", name: SITE_NAME, url: site + "/" }, ...(["about", "methodology", "privacy", "terms", "cookies"].includes(legal) ? { dateModified: legal === "methodology" ? "2026-12-24" : "2026-12-17" } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: pageTitle, item: `${site}/${lang}/${legal}/` }] },
 ];
 ---
@@ -223,6 +223,24 @@ const jsonld = [
           <p>Quotable facts about the service itself: we track {ASSETS.length} assets (metals, energy, agriculture, cryptocurrencies, stocks and indices) and 166 currencies against the US dollar, across {COUNTRIES.length} countries and {ALL_LANGS.length} languages, with a dated local-price layer where documented. These counts are computed from the site catalogue when this page is generated, not fixed marketing numbers.</p>
           <p>What must not be attributed to us: prices are indicative and may be delayed; arithmetically derived local figures are labelled estimates, not a shop price or a selling offer; and nothing here is investment advice. If the figure you quote is an estimate, or dated older than the global price, say so explicitly, as the page itself does.</p>
           <p>Ready-made tools: a <a href="/en/widget/">free price widget</a> for your site (the source link under it is optional), a <a href="/en/developers/">developer API</a> with a free tier for developers and newsrooms, and the <a href="/en/methodology/">methodology page</a> explaining how every figure is computed and labelled. For data requests, corrections or comment: <a href="mailto:support@radarprice.org">support@radarprice.org</a> — name the asset, the country and your deadline if you have one. There is no press mailing list at present; this page is the reference, and its counts update with the catalogue.</p>
+          </>
+        )}
+      </section>
+    )}
+    {legal === "methodology" && (lang === "en" || lang === "ar") && (
+      <section class="card prose" id="local-gap-series">
+        <h2>{lang === "ar" ? "سلسلة رادار الأسعار لفجوة السعر المحلي وعلاوات السبائك" : "Radar Price Local-Gap and Bar-Premium Series"}</h2>
+        {lang === "ar" ? (
+          <>
+          <p>هذه سلسلة بياناتنا الأصلية المسماة: لكل دولة مدروسة، علاوة السبيكة فوق قيمة المعدن بحسب الحجم، وخصم إعادة الشراء والذهب المستعمل، والمصنعية والضرائب، وسعر جرام عيار 24 في السوق المحلي المرصود مع تاريخه — وكل قيمة موسومة بأساسها ودرجة ثقتها وتاريخ التحقق منها. الفجوة المحلية هي فارق السعر المرصود عن القيمة العالمية لمحتوى الجرام الخالص في اليوم نفسه، وتُحسب وتُعرض بتاريخيها على صفحة ذهب الدولة نفسها، مثل <a href="/ar/sa/gold/">سعر الذهب في السعودية</a> و<a href="/ar/eg/gold/">سعر الذهب في مصر</a>، لأنها تتغير بتحرك السعر العالمي حتى لو ثبت المحلي.</p>
+          <p>التنزيل: <a href="/data/local-gap.csv" download>ملف CSV واحد لكل الدول والأحجام</a> بأعمدة country وverified_at وconfidence وbasis وsize_g وbar_premium_pct وخصومات إعادة الشراء والمستعمل والمصنعية والضرائب وسعر اللوحة المحلية وتاريخها وعدد المصادر وإصدار السلسلة. الصفوف منخفضة الثقة موسومة research-note وهي ملاحظات بحث لا تُقتبس كقيم مدروسة. لا ترخيص بيانات مفتوحة ممنوح بهذا التنزيل؛ الاستخدام التجاري وإعادة التوزيع يخضعان لشروط الموقع حتى قرار مالك صريح.</p>
+          <p>سطر استشهاد مقترح: «رادار الأسعار، سلسلة فجوة السعر المحلي وعلاوات السبائك، إصدار 2026-12-24، جدول الدولة والحجم، متاح على radarprice.org/ar/methodology/#local-gap-series، وتم الوصول إليه في [التاريخ]». اذكر دائمًا تاريخ التحقق ودرجة الثقة مع أي رقم تقتبسه، ولا تقدّم قيمة مؤرخة على أنها سعر اليوم.</p>
+          </>
+        ) : (
+          <>
+          <p>This is our named original data series: for every researched country, the bar premium over metal value by size, buyback and used-gold discounts, making charge and taxes, and the observed local 24-karat gram price with its date — every value labelled with its basis, confidence and verification date. The local gap is the observed price's difference from the global value of the gram's pure content on the same day; it is computed and shown with both dates on the country's own gold page, such as <a href="/en/sa/gold/">gold price in Saudi Arabia</a> and <a href="/en/eg/gold/">gold price in Egypt</a>, because it moves with the global price even when the local price stands still.</p>
+          <p>Download: <a href="/data/local-gap.csv" download>one CSV for all countries and sizes</a> with country, verified_at, confidence, basis, size_g, bar_premium_pct, buyback and used discounts, making charge, taxes, the local board price and its date, source count and series version. Low-confidence rows are marked research-note and must not be quoted as researched values. No open-data licence is granted by this download; commercial use and redistribution remain under the site terms pending an explicit owner decision.</p>
+          <p>Suggested citation: “Radar Price, Local-Gap and Bar-Premium Series, version 2026-12-24, country/size table, available at radarprice.org/en/methodology/#local-gap-series, accessed [date]”. Always quote the verification date and confidence with any figure, and never present a dated value as today's price.</p>
           </>
         )}
       </section>

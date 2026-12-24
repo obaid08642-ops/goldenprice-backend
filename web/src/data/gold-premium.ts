@@ -23,3 +23,5 @@ const byCc: Record<string, GoldPremium> = {};
 for (const [p, d] of Object.entries(files)) byCc[p.match(/gold-premium\/(\w\w)\.json$/)![1]] = d;
 export const goldPremiumFor = (cc: string): GoldPremium | null => byCc[cc.toUpperCase()] ?? null;
 export const GOLD_PREMIUM_COUNTRIES = Object.keys(byCc).sort();
+/** Every observed local board record, for the dated local-gap series. */
+export const GOLD_PREMIUM_ALL: Record<string, GoldPremium> = byCc;
