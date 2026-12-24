@@ -38,7 +38,7 @@ check("exactly the three JSON-LD nodes carry inLanguage",
   (src.match(/inLanguage: pageLocale/g) || []).length === 3);
 // The locales pageLocale can emit for the affected languages are
 // valid BCP 47; the old stacked forms are not.
-for (const tag of ["zh-EG", "zh-Hant-HK", "zh-Hant-TW", "sr-RS", "no-NO", "zh", "zh-tw"]) {
+for (const tag of ["zh-EG", "zh-Hant-HK", "zh-Hant-TW", "sr-Latn-RS", "nb-NO", "zh", "zh-tw"]) {
   let ok = true;
   try { Intl.getCanonicalLocales(tag); } catch { ok = false; }
   check(`emitted locale ${tag} is valid BCP 47`, ok);

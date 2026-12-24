@@ -56,8 +56,11 @@ const path = pathProp ?? url(lang, country.code, slug);
 // invalid BCP 47, Intl throws, engines drop the alternate). Normalise at
 // this single emission point to zh-Hant-<CC> (see regionLocale in
 // data/languages.ts) so <html lang>, og:locale and the hreflang cluster
-// all carry the valid tag whichever family built the list.
-const normAlternates = alternates.map((a) => ({ ...a, hreflang: a.hreflang.replace(/^zh-tw-([A-Z]{2})$/, "zh-Hant-$1") }));
+// all carry the valid tag whichever family built the list. Same point
+// also normalises sr-<CC> -> sr-Latn-<CC> (Latin-script content; bare
+// sr implies Cyrillic) and no-<CC> -> nb-<CC> (Bokmål, not the
+// macrolanguage), matching regionLocale and the og:locale derivation.
+const normAlternates = alternates.map((a) => ({ ...a, hreflang: a.hreflang.replace(/^zh-tw-([A-Z]{2})$/, "zh-Hant-$1").replace(/^sr-([A-Z]{2})$/, "sr-Latn-$1").replace(/^no-([A-Z]{2})$/, "nb-$1") }));
 const selfAlt = normAlternates.find((a) => a.href === path && a.hreflang !== "x-default");
 const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
 // og:locale is language_TERRITORY (lowercase primary subtag, uppercase
