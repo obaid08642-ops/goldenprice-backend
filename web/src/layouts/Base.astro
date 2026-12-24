@@ -16,7 +16,7 @@ import { hasCoins } from "../data/coins";
 import { hasCityPage, hasCities } from "../data/cities";
 import { cstr } from "../data/city-strings";
 import { assetName } from "../lib/render";
-import { AD_LOADER_JS, AD_SLOTS, adsSupported, cointrafficHtml, hilltopTrialHtml, infolinksHtml, monetagHtml } from "../lib/ads";
+import { AD_LOADER_JS, AD_SLOTS, adsSupported, cointrafficHtml, hilltopTrialHtml, infolinksHtml } from "../lib/ads";
 
 interface Props {
   lang: Lang; country: Country; slug: string; title: string; description: string;
@@ -344,7 +344,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       every page (hit beacon below + live price poll on asset/country
       pages), so preconnect (DNS+TCP+TLS) instead of dns-prefetch only.
       crossorigin matches the anonymous CORS fetches (credentials omitted);
-      without it the warmed socket would not be reused. */}{!noAds && adsSupported(lang) && <link rel="dns-prefetch" href="https://bauval.org" />}{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, nap5k (deferred ~20s) excluded. The host is already in the CSP report-only allowlist and ads.ts; if the network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. The second ad host is deliberately NOT prefetched from the template: check-ads bans bundled-loader host strings in templates (manual zones only, via lib/ads.ts). */}{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
+      without it the warmed socket would not be reused. */}{!noAds && adsSupported(lang) && <link rel="dns-prefetch" href="https://bauval.org" />}{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, notification host excluded. The host is already in the CSP report-only allowlist and ads.ts; if the network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. The second ad host is deliberately NOT prefetched from the template: check-ads bans bundled-loader host strings in templates (manual zones only, via lib/ads.ts). */}{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
       Load it async (preload + swap to stylesheet from the processed hub
       script below, display=optional already in the css2 URL); text paints
       immediately in the fallback stack and swaps when Readex/Inter
@@ -961,7 +961,6 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   {!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider", lang)} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush", lang)} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("vast", lang)} />}
-  {!noAds && <Fragment set:html={monetagHtml("inPagePush")} />}
   {/* RUM 404 fix 2026-12-20: the manual Cloudflare Web Analytics beacon
       POSTed to /cdn-cgi/rum and got 404 on both hosts (PageSpeed console
       error, Best Practices 96; verified live POST 404 apex+world). The

@@ -144,7 +144,7 @@ if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR 
     { console.error("GEO OVERLAY .geo must be position:static in-flow, never covering content"); fail++; }
   if (!geoRule.includes("display:flex") || !geoRule.includes("visibility:hidden") || !geoRule.includes("height:68px") || !geoRule.includes("overflow:hidden") || geoRule.includes("display:none"))
     { console.error("GEO RESERVE .geo must reserve exact height from first paint (display:flex + visibility:hidden + height:68px + overflow:hidden, never display:none)"); fail++; }
-  if (!css.includes("@media(max-width:900px){.geo{height:118px}}") || !css.includes(".geo.show{visibility:visible}") || !css.includes(".geo.info{visibility:visible}") || !css.includes(".geo.off{visibility:hidden}") || !css.includes(".geo.gone{display:none}") || css.includes(".geo.off{display:none}"))
+  if (!css.includes("@media(max-width:900px){.geo{height:112px;padding:8px 12px;gap:8px;font-size:13px}}") || !css.includes(".geo.show{visibility:visible}") || !css.includes(".geo.info{visibility:visible;background:transparent;box-shadow:none") || !css.includes(".geo.off{visibility:hidden}") || !css.includes(".geo.gone{display:none}") || css.includes(".geo.off{display:none}"))
     { console.error("GEO RESERVE mobile exact height / .show / .info / non-collapsing .off / user-only .gone rules missing"); fail++; }
   {
     const assetPage = readFileSync(new URL("../src/components/AssetPage.astro", import.meta.url), "utf8");

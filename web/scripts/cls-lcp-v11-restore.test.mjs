@@ -15,7 +15,7 @@ for (const s of [":lang(ka){font-family:\"Noto Sans Georgian\"", ":lang(he){font
   ":lang(th){font-family:\"Noto Sans Thai\"", ":lang(zh-tw){font-family:\"Noto Sans TC\"",
   ":lang(bal),:lang(ckb),:lang(fa),:lang(ps),:lang(sd),:lang(ur)",
   "@media (prefers-contrast:more)", ".geo.off{visibility:hidden}", ".geo.info button{display:none}",
-  "max-width:860px;height:68px;overflow:hidden", "@media(max-width:900px){.geo{height:118px}}",
+  "max-width:860px;height:68px;overflow:hidden", "@media(max-width:900px){.geo{height:112px;padding:8px 12px;gap:8px;font-size:13px}}",
   ".tk a.tk-i{display:inline-flex;align-items:center;gap:6px"]) ok(css.includes(s), `restored: ${s.slice(0, 48)}`);
 ok(!css.includes(".geo.off{display:none}"), "geo collapse-after-paint returned");
 if (fail) { console.error(`cls-lcp-v11-restore: ${fail} FAIL`); process.exit(1); }

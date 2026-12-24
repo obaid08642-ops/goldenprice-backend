@@ -23,7 +23,7 @@ ok(!css.includes(".geo.off{display:none}"), ".geo.off must not collapse the rese
 ok(css.includes(".geo.gone{display:none}"), ".geo.gone (user dismiss) missing");
 ok(css.includes(".geo.info{visibility:visible}"), ".geo.info fill rule missing");
 ok(/\.geo\{[^}]*height:68px/.test(css), ".geo desktop exact height 68px missing");
-ok(css.includes("@media(max-width:900px){.geo{height:118px}}"), ".geo mobile exact height 118px missing");
+ok(css.includes("@media(max-width:900px){.geo{height:112px}}"), ".geo mobile exact height 112px missing");
 ok(/\.geo\{[^}]*position:static/.test(css), ".geo must stay position:static");
 ok(!/\.geo\{[^}]*position:(fixed|absolute)/.test(css), ".geo must never overlay");
 ok(!live.includes('classList.add("off")'), "live.ts must never collapse the geo reserve");
@@ -211,5 +211,8 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
      "partner empty reserve must collapse only below the viewport");
 }
 
+
+// 2026-12-24 owner device: info state must not render as a big golden box
+ok(css.includes(".geo.info{visibility:visible;background:transparent;box-shadow:none"), ".geo.info golden box returned");
 if (fail) { console.error(`cls-geo-contain: ${fail} failure(s)`); process.exit(1); }
 console.log("cls-geo-contain OK");

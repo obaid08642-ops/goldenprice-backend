@@ -627,7 +627,6 @@ if (existsSync(new URL("src/layouts/Base.astro", root))) {
       '{!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider", lang)} />}',
       '{!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush", lang)} />}',
       '{!noAds && <Fragment set:html={hilltopTrialHtml("vast", lang)} />}',
-      '{!noAds && <Fragment set:html={monetagHtml("inPagePush")} />}',
       "{!noAds && adsSupported(lang)"])
     if (!base.includes(marker)) bad(`Base.astro lost noAds gate ${marker}`);
 }
@@ -669,37 +668,31 @@ if (css.includes(".m{max-width:1240px"))
 if (!ads.includes("function goFloat(){if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n;"))
   bad("hilltop floating mutual exclusion lost (goFloat must check __rpFloat+__rpHtFloat before firing)");
 
-// Monetag contract (owner zone 2026-12-12): In-Page Push 12479643
-// (nap5k.com) ONLY. Push Notifications are NOT installed — a second
-// push service worker would conflict with our price-alert push, so
-// /sw.js must stay free of any Monetag worker and no push zone/host
-// may appear in the loader, Base, or CSP. MultiTag/OnClick/Vignette/
-// Direct Link stay banned. Caps before load, shared
-// __rpFloat/__rpHtFloat anti-stack flags with HilltopAds (exactly
-// one floating format per pageview), kill switch MONETAG_ENABLED,
-// non-slot registry entry, CSP host nap5k.com only.
-if (!/export const MONETAG_ENABLED = true;/.test(ads))
-  bad("MONETAG_ENABLED is not true (owner activation 2026-12-12)");
-for (const marker of ['MONETAG_INPAGE_ZONE = "12479643"',
-    "https://nap5k.com/tag.min.js",
-    "monetagHtml", "__rpMonetagInPage",
-    "st.count>=3", "240*60000",
-    'window.__rpFloat="monetag-inpage"',
-    // CLS 2026-12-20: in-page push waits for first interaction or 45s —
-    // the old 20s timer landed inside the CLS session window / PSI trace.
-    "setTimeout(arm,45000)", '"scroll","pointerdown","keydown"', 
-    "if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n"])
-  if (!ads.includes(marker)) bad(`monetag loader lost ${marker}`);
+const baseText0 = existsSync(new URL("src/layouts/Base.astro", root)) ? read("src/layouts/Base.astro") : "";
+// Monetag notification format CANCELLED 2026-12-24 by owner order:
+// stacked deceptive cards covered the header on device; caps gate
+// loader injection only, the zone script stacks cards itself, so no
+// one-card/bottom control exists. Enforce: kill switches false, no
+// loader fragment in Base, no zone host in ads/Base/CSP, empty
+// registry sizes. Ownership meta tag may stay (verification only).
+if (!/export const MONETAG_ENABLED = false;/.test(ads))
+  bad("MONETAG_ENABLED must stay false (notification format cancelled 2026-12-24)");
+if (!/export const MONETAG_INPAGE_ENABLED = false;/.test(ads))
+  bad("MONETAG_INPAGE_ENABLED must stay false (notification format cancelled)");
+if (!ads.includes('export const monetagHtml = (_format: MonetagFormat): string => "";'))
+  bad("monetagHtml loader must stay empty (notification format cancelled)");
 const monetag = entries.find((e) => e.name === "monetag");
 if (monetag && monetag.enabled !== "MONETAG_ENABLED")
   bad("monetag kill switch must be MONETAG_ENABLED");
 if (monetag && monetag.slots.trim() !== "")
-  bad("monetag is non-slot (in-page push only); slots must stay empty");
-if (monetag && (!monetag.sizes.includes("inpagepush") ||
-    monetag.sizes.includes("push" + "notifications")))
-  bad("monetag registry must be inpagepush only (push notifications not installed)");
-if (!headers.includes("https://nap5k.com"))
-  bad("CSP missing Monetag host https://nap5k.com");
+  bad("monetag slots must stay empty");
+if (monetag && monetag.sizes.trim() !== "")
+  bad("monetag registry sizes must stay empty (format cancelled)");
+for (const [where, text] of [["ads.ts", ads], ["Base.astro", baseText0], ["_headers", headers]])
+  if (text.includes("nap5k.com"))
+    bad(`monetag zone host back in ${where} (format cancelled 2026-12-24)`);
+if (baseText0.includes("monetagHtml"))
+  bad("Base.astro regained monetag loader fragment (format cancelled)");
 // Forbidden push format: zone/host/worker must not reappear anywhere
 // in the loader, layout, CSP, or our service worker. The forbidden
 // literals are assembled so this guard file itself stays clean.
@@ -769,7 +762,7 @@ if (css.includes("@media(max-width:380px)"))
   // foreign injection at body/#main level.
   if (css.includes(".geo.off{display:none}"))
     bad(".geo.off collapses the reserve again (matched-country CLS 0.132)");
-  for (const marker of [".geo.gone{display:none}", ".geo.info{visibility:visible}", "height:68px", "height:118px"])
+  for (const marker of [".geo.gone{display:none}", ".geo.info{visibility:visible}", "height:68px", "height:112px"])
     if (!css.includes(marker)) bad(`global.css lost geo no-collapse rule ${marker}`);
   {
     const live = read("src/scripts/live.ts");
