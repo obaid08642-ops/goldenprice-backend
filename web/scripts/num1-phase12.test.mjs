@@ -36,13 +36,14 @@ for (const pin of [
   "لا ننسب الحركة إلى سبب خبري",
   "فجوة السوق المحلية الموثقة",
   "الشراء من التاجر نحو", "البيع للتاجر نحو",
-  "إغلاق سابق مستنتج",
   "/ar/methodology/#local-gap-series",
   "المصدر: قاعدة بيانات رادار الأسعار",
 ])
   check(`asset pins ${pin}`, asset.includes(pin));
 check("pocket gated ar+GOLD+asset view",
   asset.includes('view === "asset" && arLang && a.sym === "GOLD"'));
+check("no derived previous close (changePct semantics undocumented)",
+  !asset.includes("prevClose") && !asset.includes("إغلاق سابق"));
 check("pocket sell uses researched used discount, labelled",
   asset.includes("usedGoldDiscountPct?.typical") && asset.includes("خصم ذهب مستعمل موثق"));
 
