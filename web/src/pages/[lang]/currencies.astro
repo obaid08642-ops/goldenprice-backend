@@ -68,6 +68,20 @@ if (lang === "en" || arC) {
       : `How was this number calculated? Every rate here is stored against one US dollar, and any conversion between two other currencies passes through the dollar arithmetically: the ${local}-per-euro rate, for example, is (${local} per dollar) divided by (euros per dollar)${crossEurLocal != null ? `, that is ${fmt(lang, localRate)} ÷ ${fmt(lang, eurRate)} = ${fmt(lang, crossEurLocal)} ${local} per euro today` : ""}. That is why there are no "secret" rates between currencies: any pair can be derived from the same dollar table, and the converter above does exactly that. Mind the quoting direction: "1 USD = ${fmt(lang, localRate)} ${local}" does not mean one ${local} is worth that number of dollars, but its reciprocal — the commonest mistake when reading currency boards. Source: Radar Price database.`);
   }
 }
+// Direct-answer block (citation pass 2026-12-24): the quotable summary
+// under the H1, computed from this board's own rates — coverage, the
+// dollar and the three most-asked crosses (EUR/GBP/JPY) expressed in
+// the page's local currency through USD, and the reciprocal — instead
+// of leaving every figure inside the card grid. EN/AR inline like
+// currParas above; other languages keep the board unchanged (no
+// invented translation). Each cross is gated on both legs existing
+// (0815: no rate, no figure, never parity). Marked up as WebPage
+// speakable below, pointing at exactly this visible paragraph.
+const crossOf = (code: string) => { const r = rateOf(code); return r != null && localRate != null ? localRate / r : null; };
+const eurCross = crossOf("EUR"), gbpCross = crossOf("GBP"), jpyCross = crossOf("JPY");
+const answerText: string | null = (lang === "en" || arC) && localRate != null ? (arC
+  ? `تغطي هذه اللوحة ${fmt(lang, rows.length, 0)} عملة مقابل الدولار الأمريكي بأسعار مرجعية. اليوم: 1 دولار = ${fmt(lang, localRate)} ${local}${eurCross != null && local !== "EUR" ? `، و1 يورو = ${fmt(lang, eurCross)} ${local}` : ""}${gbpCross != null && local !== "GBP" ? `، و1 جنيه إسترليني = ${fmt(lang, gbpCross)} ${local}` : ""}${jpyCross != null && local !== "JPY" ? `، و100 ين ياباني = ${fmt(lang, jpyCross * 100)} ${local}` : ""}، وبالمقابل 1 ${local} = ${fmt(lang, 1 / localRate)} دولار. كل تحويل بين عملتين هنا يمر عبر الدولار حسابيًا من جدول الأسعار نفسه، فلا توجد أسعار منفصلة لكل زوج. هذه أسعار مرجعية (نقطة الوسط بين الشراء والبيع)، لا أسعار تعامل من بنك أو مكتب صرافة. المصدر: قاعدة بيانات رادار الأسعار.`
+  : `This board covers ${fmt(lang, rows.length, 0)} currencies against the US dollar at reference rates. Today: 1 USD = ${fmt(lang, localRate)} ${local}${eurCross != null && local !== "EUR" ? `, 1 EUR = ${fmt(lang, eurCross)} ${local}` : ""}${gbpCross != null && local !== "GBP" ? `, 1 GBP = ${fmt(lang, gbpCross)} ${local}` : ""}${jpyCross != null && local !== "JPY" ? ` and 100 JPY = ${fmt(lang, jpyCross * 100)} ${local}` : ""}, and in reverse 1 ${local} = ${fmt(lang, 1 / localRate)} USD. Every conversion between two currencies here passes through the dollar arithmetically from the same rates table, so there are no separate prices per pair. These are reference rates (the mid-point between buying and selling), not dealing rates from a bank or exchange office. Source: Radar Price database.`) : null;
 const currHead = arC ? "قراءتنا للوحة — تحليل رادار الأسعار" : "Reading this board — Radar Price analysis";
 
 // JSON-LD host rule (audit 2026-12-21): structured-data URLs live on the
@@ -101,10 +115,10 @@ const dataDate = isoOf(data.updated);
 // all-language families missing it while every sibling family declares
 // it. Same raw language code as the alternates/hreflang and <html lang>.
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: `${site}/${lang}/currencies/`, ...(dataDate ? { dateModified: dataDate } : {}) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: `${site}/${lang}/currencies/`, ...(dataDate ? { dateModified: dataDate } : {}), publisher: { "@id": "https://radarprice.org/#organization", "@type": "Organization", name: SITE_NAME }, ...(answerText ? { speakable: { "@type": "SpeakableSpecification", cssSelector: ["#direct-answer"] } } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nav_rates"), item: `${site}/${lang}/currencies/` }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "rates_title", { cur: "USD" }), numberOfItems: codes.length, itemListElement: codes.map((code, i) => ({ "@type": "ListItem", position: i + 1, name: `${currencyName(lang, code)} (${code})` })) },
-  { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "rates_title", { cur: "USD" }), description, license: `${site}/${lang}/terms/`, inLanguage: lang, url: `${site}/${lang}/currencies/`, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique"), ...(dataDate ? { dateModified: dataDate } : {}), variableMeasured: rows.slice(0, 12).map((r) => ({ "@type": "PropertyValue", name: `${r.code}/USD`, value: r.rate, unitText: r.code })), distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${api}/api/rates` } },
+  { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "rates_title", { cur: "USD" }), description, license: `${site}/${lang}/terms/`, inLanguage: lang, url: `${site}/${lang}/currencies/`, creator: { "@id": "https://radarprice.org/#organization", "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique"), ...(dataDate ? { dateModified: dataDate } : {}), variableMeasured: rows.slice(0, 12).map((r) => ({ "@type": "PropertyValue", name: `${r.code}/USD`, value: r.rate, unitText: r.code })), distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${api}/api/rates` } },
   { "@context": "https://schema.org", "@type": "ItemList", name: withBoardCount(t(lang, "curr_title", { cur: "USD" })), itemListElement: rows.slice(0, 12).map((r) => ({ "@type": "ExchangeRateSpecification", currency: "USD", currentExchangeRate: { "@type": "UnitPriceSpecification", price: r.rate, priceCurrency: r.code } })) },
 ];
 ---
@@ -115,6 +129,7 @@ const jsonld = [
       <h1>{t(lang, "rates_title", { cur: "USD" })}</h1>
       <p>{description}</p>
       <div class="k">{t(lang, "rates_sub")} · <span class="n">{rows.length}</span></div>
+      {answerText && <><p id="direct-answer">{answerText}</p><p class="k small"><a href={`/${lang}/${country.code.toLowerCase()}/gold/`}>{arC ? "سعر الذهب اليوم" : "Gold price today"}</a> · <a href={`/${lang}/crypto/`}>{arC ? "أسعار العملات الرقمية" : "Crypto prices"}</a> · <a href={`/${lang}/methodology/`}>{arC ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></>}
     </section>
     <AdSlot name="feed2" lang={lang} />
     <section class="card fxconv" id="fx-conv" data-conv-result={t(lang, "conv_result")}>

@@ -7,7 +7,7 @@ import { langsFor, allLangsFor } from "../../../data/countries";
 import { COINS, hasCoins } from "../../../data/coins";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
-import { countryName } from "../../../lib/format";
+import { countryName, pct } from "../../../lib/format";
 import { absLangUrl, bcpOf, regionLocale } from "../../../data/languages";
 export function getStaticPaths() {
   return combos().filter((c) => c.primary && hasCoins(c.country.code)).map((c) => ({ params: { lang: c.lang, country: c.country.code.toLowerCase() }, props: { lang: c.lang, country: c.country } }));
@@ -69,10 +69,31 @@ const coinParas: string[] = ((lang === "en" || arCn) && Number.isFinite(gramVal)
 // zh-tw/sr/no likewise) and stacked two region subtags for zh/zh-tw;
 // the FAQPage node declared no language at all. Pinned in
 // scripts/check-a11y.mjs (locale inLanguage pin).
+// Direct-answer block (citation pass 2026-12-24): the quotable summary
+// AI answers and featured snippets lift — one paragraph, computed from
+// this page's own data (gram value, largest/smallest pure-gold coin and
+// their melt spread, gold's daily/monthly/yearly change and its position
+// in the 52-week range from our database), placed directly under the H1
+// instead of leaving the numbers scattered through the table and the
+// analysis below. EN/AR inline like coinParas above; other languages
+// keep the table/FAQ unchanged (no invented translation). Every figure
+// is gated on the underlying value existing — a missing hi52/lo52 or
+// perf leg omits its clause, never prints a placeholder. Phrasing for
+// the 52-week position and the source line reuses AssetPage's verified
+// wording. Marked up as WebPage speakable below, so the structured data
+// points at exactly this visible paragraph.
+const goldIt = data.items.GOLD;
+const smallCoin = pureCoins[pureCoins.length - 1];
+const pos52 = goldIt?.price != null && goldIt.hi52 != null && goldIt.lo52 != null && goldIt.hi52 > goldIt.lo52
+  ? Math.max(0, Math.min(100, Math.round(((goldIt.price - goldIt.lo52) / (goldIt.hi52 - goldIt.lo52)) * 100))) : null;
+const fromHigh52 = goldIt?.price != null && goldIt.hi52 ? ((goldIt.price - goldIt.hi52) / goldIt.hi52) * 100 : null;
+const answerText: string | null = ((lang === "en" || arCn) && Number.isFinite(gramVal) && pureCoins.length > 1) ? (arCn
+  ? `قيمة جرام الذهب الخالص في ${name} اليوم ${money(gramVal)}، وعلى أساسها قيمة صهر أكبر عملة في هذا الجدول من حيث الذهب الخالص (${pureCoins[0].name}، ${nf(pureCoins[0].pure)} جرام خالص) هي ${money(pureCoins[0].pure * gramVal)}، مقابل ${money(smallCoin.pure * gramVal)} لأصغرها (${smallCoin.name}، ${nf(smallCoin.pure)} جرام خالص) — أي إن أكبرها تساوي ${nf(pureCoins[0].pure / smallCoin.pure, 1)} ضعف أصغرها من حيث المعدن وحده، قبل أي علاوة سكّ أو ندرة.${goldIt?.price != null ? ` عالميًا، الذهب عند ${nf(goldIt.price, 2)} دولارًا للأونصة${goldIt.changePct != null ? `، ${pct(lang, goldIt.changePct)} اليوم` : ""}${goldIt.perf?.d30 != null ? ` و${pct(lang, goldIt.perf.d30)} خلال شهر` : ""}${goldIt.perf?.y1 != null ? ` و${pct(lang, goldIt.perf.y1)} خلال سنة` : ""}${pos52 != null ? `، عند ${nf(pos52, 0)}٪ من نطاق 52 أسبوعًا (${nf(goldIt.lo52!, 2)}–${nf(goldIt.hi52!, 2)} دولارًا)${fromHigh52 != null && fromHigh52 < 0 ? ` وبفارق ${nf(Math.abs(fromHigh52), 1)}٪ عن أعلى سعر في السنة` : ""}` : ""}.` : ""} هذه قيم معدن لا أسعار محلات. المصدر: قاعدة بيانات رادار الأسعار.`
+  : `One gram of pure gold in ${name} is worth ${money(gramVal)} today, which puts the melt value of the largest coin in this table by pure content (${pureCoins[0].name}, ${nf(pureCoins[0].pure)} g pure) at ${money(pureCoins[0].pure * gramVal)}, against ${money(smallCoin.pure * gramVal)} for the smallest (${smallCoin.name}, ${nf(smallCoin.pure)} g pure) — the largest is worth ${nf(pureCoins[0].pure / smallCoin.pure, 1)} times the smallest in metal alone, before any minting or scarcity premium.${goldIt?.price != null ? ` Globally, gold is at $${nf(goldIt.price, 2)} per ounce${goldIt.changePct != null ? `, ${pct(lang, goldIt.changePct)} today` : ""}${goldIt.perf?.d30 != null ? ` and ${pct(lang, goldIt.perf.d30)} over a month` : ""}${goldIt.perf?.y1 != null ? ` and ${pct(lang, goldIt.perf.y1)} over a year` : ""}${pos52 != null ? `, at ${nf(pos52, 0)}% of its 52-week range ($${nf(goldIt.lo52!, 2)}–$${nf(goldIt.hi52!, 2)})${fromHigh52 != null && fromHigh52 < 0 ? ` and ${nf(Math.abs(fromHigh52), 1)}% below the year's highest price` : ""}` : ""}.` : ""} These are metal values, not shop prices. Source: Radar Price database.`) : null;
 const siteRoot = absLangUrl(lang, "");
 const pageUrl = siteRoot + url(lang, country.code, "coins");
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: regionLocale(lang, country.code), url: pageUrl },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: regionLocale(lang, country.code), url: pageUrl, publisher: { "@id": "https://radarprice.org/#organization", "@type": "Organization", name: "Radar Price" }, ...(answerText ? { speakable: { "@type": "SpeakableSpecification", cssSelector: ["#direct-answer"] } } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: title, numberOfItems: coins.length, itemListElement: coins.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name })) },
   { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: regionLocale(lang, country.code), mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
@@ -81,7 +102,7 @@ const jsonld = [
 <Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
-    <section class="card prose"><h1>{t(lang, "coins_title", { country: name })}</h1><p>{description}</p></section>
+    <section class="card prose"><h1>{t(lang, "coins_title", { country: name })}</h1><p>{description}</p>{answerText && <><p id="direct-answer">{answerText}</p><p class="k small"><a href={url(lang, country.code, "gold")}>{arCn ? `سعر الذهب في ${name}` : `Gold price in ${name}`}</a> · <a href={`/${lang}/methodology/`}>{arCn ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></>}</section>
     <AdSlot name="mid" lang={lang} />
     <section class="card"><div class="tbl" tabindex="0" role="region" aria-label={t(lang, "coins_title", { country: name })}><table><thead><tr><th scope="col"><span class="sr-only">{t(lang, "u_coin")}</span></th><th class="n" scope="col">{t(lang, "coin_weight")}</th><th class="n" scope="col">{t(lang, "coin_fine")}</th><th class="n" scope="col">{t(lang, "coin_pure")}</th><th class="n" scope="col">{t(lang, "coin_value")}</th></tr></thead><tbody>
       {coins.map((c) => <tr><th scope="row">{c.name}</th><td class="n">{nf(c.grams)} g</td><td class="n">{nf(c.fine * 1000, 1)}‰</td><td class="n">{nf(c.grams * c.fine)} g</td><td class="n"><b>{money(c.grams * c.fine * gramVal)}</b></td></tr>)}
