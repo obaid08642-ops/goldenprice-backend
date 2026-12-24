@@ -35,7 +35,7 @@ import { b64url as waB64url, fromB64url as waFromB64url, verifyRegistration, ver
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
 import { buildOpenApiSpec } from "./openapi-spec.js";
-import { classifyStatus, priceModel, publicEntry, publicSrc, validatePrice, validTimestamp } from "./data-quality.js";
+import { classifyStatus, priceModel, publicEntry, publicSrc, staleWindowMs, validatePrice, validTimestamp } from "./data-quality.js";
 import { sourceRegistry } from "./data-sources.js";
 import { buildBrief, buildWeeklyBrief } from "./brief.js";
 import { singleFlight } from "./single-flight.js";
@@ -75,6 +75,15 @@ const SLX_PAIR_ADDRESS = (process.env.SLX_PAIR_ADDRESS || "0x7c755e961a8d415c407
 
 // ---------- app ----------
 const app = express();
+// Routing must be case-sensitive: every gate below (security headers,
+// CORS selection, the Origin gate, cache/privacy classification, the
+// admin lockout counter, billing raw-body capture) matches lowercase
+// path prefixes, while Express routing defaulted to case-insensitive —
+// so /API/OVERVIEW reached the same handler past every gate, and
+// /API/ADMIN/HEALTH answered with a shared-cache Cache-Control instead
+// of no-store. All documented paths are lowercase; segment values
+// (/embed/:symbol) are unaffected.
+app.set("case sensitive routing", true);
 // Page-view beacon sends text/plain (simple request, no CORS preflight —
 // application/json beacon failed preflight on every page, PageSpeed 2026-12-16).
 app.use("/api/hit", express.text({ type: "text/plain", limit: "4kb" }));
@@ -1716,6 +1725,15 @@ async function buildOverviewBody() {
     const ag = st?.agg[sym];
     const perf = st ? { d7: pc(st.refs.d7[sym]?.close), d30: pc(st.refs.d30[sym]?.close), d90: pc(st.refs.d90[sym]?.close), ytd: pc(st.refs.ytd[sym]?.close), y1: pc(st.refs.y1[sym]?.close), y5: pc(st.refs.y5[sym]?.close) }
       : { d7: pc(hist[Math.max(0, hist.length - 8)]?.value), d30: pc(hist[0]?.value), d90: null, ytd: null, y1: null, y5: null };
+    // Monthly averages are stamped with the first day of their data
+    // month, so the d7/d30 references land on the current row itself and
+    // perf came out exactly 0 — a fabricated "moved 0.00% in the past
+    // week" on every monthly asset page, not a measurement. y1 likewise
+    // reused the ytd reference row (11 months between two monthly
+    // averages, not a year). Null the horizons a monthly series cannot
+    // honestly state; d90/ytd/y5 keep real, distinct references. The
+    // page templates already skip null perf values.
+    if (BY_SYM[sym]?.monthly) { perf.d7 = null; perf.d30 = null; perf.y1 = null; }
     // Phase 5 (§5.1/§5.2): every overview price carries the standard
     // data model — status taxonomy, delay and exchange status, expected
     // update interval, provider and validation timestamp (data-quality.js).
@@ -2341,10 +2359,11 @@ app.get("/api/oilgas/wti", (req, res) => { const v = get("WTI"); if (!v) return 
 app.get("/api/oilgas/brent", (req, res) => { const v = get("BRENT"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
 app.get("/api/oilgas/gas", (req, res) => { const v = get("NATGAS"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
 
-// Monthly series (World Bank Pink Sheet, FRED monthly) are stamped with the data
-// month, so the 3-day staleness window would flag them ~27 days a month. Give
-// monthly-sourced entries 45 days; everything else keeps 3 days.
-const staleWindowMs = (entry) => /pinksheet|monthly/i.test(entry?.src || "") ? 45 * 24 * 3600 * 1000 : 3 * 24 * 3600 * 1000;
+// Staleness windows live in data-quality.js (staleWindowMs, imported
+// above) — monthly points are stamped with their data month, so their
+// window runs to month-end plus the publication grace; everything else
+// keeps 3 days. No second copy here: the duplicated flat-45-day rule is
+// what flagged every monthly series stale each December.
 
 // ---------- Admin endpoints ----------
 // The raw token check, shared by both gates below: header or body only — a
@@ -3085,6 +3104,23 @@ app.get("/embed/:symbol", async (req, res) => {
   const site = process.env.SITE_URL || "https://radarprice.org";
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${Number(v.price).toLocaleString("en-US", { maximumFractionDigits: 2 })}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
+});
+
+// Final 404: unknown paths are JSON with no-store, never the Express
+// HTML default — and never the public cache header the cache middleware
+// set before routing knew the path does not exist. Registered after the
+// embed routes so it only sees genuinely unmatched paths.
+// eslint-disable-next-line no-unused-vars
+app.use((req, res, next) => {
+  res.status(404).set("Cache-Control", "no-store").json({ error: "not found" });
+});
+// Final error handler for the embed routes above (the earlier one sits
+// before them): API clients always get JSON, never the Express HTML page.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error("unhandled error:", err && err.message ? err.message : err);
+  if (res.headersSent) return;
+  res.status(500).json({ error: "internal error" });
 });
 
 applyHttpTimeouts(app.listen(PORT, () => console.log(`Backend running on :${PORT}`)));

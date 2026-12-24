@@ -2,7 +2,7 @@
 // Run: node --test tests/data-quality.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classifyStatus, delayStatus, exchangeStatus, priceModel, updateIntervalSec, validatePrice, validTimestamp, DATA_STATUSES } from "../data-quality.js";
+import { classifyStatus, delayStatus, exchangeStatus, priceModel, staleWindowMs, updateIntervalSec, validatePrice, validTimestamp, DATA_STATUSES } from "../data-quality.js";
 import { BY_SYM } from "../catalog.js";
 
 const NOW = Date.UTC(2026, 11, 7, 12, 0, 0); // a Monday, midday UTC
@@ -87,4 +87,23 @@ test("update intervals match the server loops", () => {
   assert.equal(updateIntervalSec(tea, "worldbank-pinksheet"), 30 * 24 * 3600);
   assert.equal(updateIntervalSec(btc, "binancews"), 60);
   assert.equal(updateIntervalSec(gold, "yahoo:GC=F"), 300);
+});
+
+test("monthly staleness: grace runs from month-end, not the month stamp", () => {
+  const nov = { price: 1.33, src: "monthly", t: Date.UTC(2026, 10, 1) };
+  // 24 December: November is the newest complete month — not stale.
+  assert.equal(priceModel("TEA", nov, Date.UTC(2026, 11, 24)).stale, false);
+  // 20 January: past month-end (30 Nov) + 45 days — a real missed update.
+  assert.equal(priceModel("TEA", nov, Date.UTC(2027, 0, 20)).stale, true);
+  // Window length: (30 - 1 + 45) days for a 30-day month.
+  assert.equal(staleWindowMs(nov), 74 * 24 * 3600 * 1000);
+  // February (28 days, non-leap) and a 31-day month scale with the month.
+  assert.equal(staleWindowMs({ src: "monthly", t: Date.UTC(2026, 1, 1) }), 72 * 24 * 3600 * 1000);
+  assert.equal(staleWindowMs({ src: "monthly", t: Date.UTC(2026, 0, 1) }), 75 * 24 * 3600 * 1000);
+});
+
+test("monthly staleness: non-monthly window unchanged at 3 days", () => {
+  assert.equal(staleWindowMs({ src: "history", t: NOW }), 3 * 24 * 3600 * 1000);
+  const old = NOW - 4 * 24 * 3600 * 1000;
+  assert.equal(priceModel("GOLD", { price: 2650, src: "history", t: old }, NOW).stale, true);
 });
