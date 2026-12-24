@@ -149,7 +149,17 @@ function checkNode(node, page, ctx) {
     if (node.variableMeasured != null && (!Array.isArray(node.variableMeasured) || !node.variableMeasured.length)) fail(page, "Dataset variableMeasured present but empty");
     if (Array.isArray(node.variableMeasured)) for (const vm of node.variableMeasured) if (typeof vm.value !== "number") fail(page, `Dataset variableMeasured non-numeric value: ${vm.name}`);
     if (node.distribution != null) {
-      if (!node.distribution.contentUrl || !node.distribution.encodingFormat) fail(page, "Dataset distribution missing contentUrl/encodingFormat");
+      // schema.org distribution is a DataDownload or a LIST of them
+      // (#835 methodology Local-Gap Dataset ships the list form, as in
+      // Google's Dataset example). Reading the fields off the array
+      // itself failed the world build on /en/methodology/ although the
+      // entry carried both. Every entry is checked — a bad entry must
+      // not hide behind a good one, and an empty list still fails.
+      const dists = Array.isArray(node.distribution) ? node.distribution : [node.distribution];
+      if (!dists.length) fail(page, "Dataset distribution present but empty");
+      for (const d of dists) {
+        if (!d?.contentUrl || !d?.encodingFormat) fail(page, "Dataset distribution missing contentUrl/encodingFormat");
+      }
     }
   }
   if (t === "DataCatalog") {
