@@ -33,11 +33,23 @@ export function publicEntry(entry) {
 
 export const DATA_STATUSES = ["real-time", "near-real-time", "delayed", "periodic", "indicative", "derived", "estimated", "unavailable"];
 
-// Staleness windows, mirroring server.js's staleWindowMs: monthly series
-// are stale only after 45 days, everything else after 3 days. (The public
-// /status page applies a stricter 15-minute "fresh" display rule; that is
-// a display rule, not the data-status taxonomy.)
-export const staleWindowMs = (entry) => (/pinksheet|monthly/i.test(entry?.src || "") ? 45 * 24 * 3600 * 1000 : 3 * 24 * 3600 * 1000);
+// Staleness windows (single source; server.js imports this): everything
+// else is stale after 3 days. A monthly point is stamped with the FIRST
+// day of its data month, so a flat 45-day window from that stamp flags
+// the newest possible value stale from ~16 December for November data —
+// weeks before a December average can even exist. The 45 days are the
+// publication grace AFTER the data month completes, so the window runs
+// to month-end + 45 days. (The public /status page applies a stricter
+// 15-minute "fresh" display rule; that is a display rule, not the
+// data-status taxonomy.)
+export function staleWindowMs(entry) {
+  if (!/pinksheet|monthly/i.test(entry?.src || "")) return 3 * 24 * 3600 * 1000;
+  const t = Number(entry?.t);
+  if (!Number.isFinite(t) || t <= 0) return 45 * 24 * 3600 * 1000;
+  const d = new Date(t);
+  const daysInMonth = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  return (daysInMonth - 1 + 45) * 24 * 3600 * 1000;
+}
 
 // Expected refresh cadence in seconds, by feed class — the intervals the
 // loops in server.js actually run on (Yahoo catalog/energy 15 min, silver
