@@ -54,6 +54,16 @@ export function GET() {
   }
   const entries = Object.entries(languages);
   const cityOnlyLanguages = entries.filter(([, v]) => v.cityOnly).map(([k]) => k);
+  // Brand root (audit 2026-12-24): sitemap-[lang].xml.ts unshifts the
+  // apex brand root "/" into the main build's sitemap (visibility fix
+  // 2026-12-23), but this mirror counted only per-language entries, so
+  // totalUrls read one short of the sitemap it claims to mirror
+  // (19,809 reported vs 19,810 listed). The root is language-neutral,
+  // so it is counted once at top level — never inside a language total:
+  // sum(languages.*.total) + brandRootUrls === totalUrls on both hosts
+  // (world omits the root; its root canonicalises to the apex).
+  const brandRootUrls = IS_WORLD ? 0 : 1;
+  totalUrls += brandRootUrls;
   const body = {
     host: HOST_BASE[CURRENT_HOST],
     build: IS_WORLD ? "world" : "main",
@@ -72,6 +82,7 @@ export function GET() {
     hostLanguageCount: entries.filter(([, v]) => v.host === CURRENT_HOST).length,
     cityOnlyLanguageCount: cityOnlyLanguages.length,
     cityOnlyLanguages,
+    brandRootUrls,
     totalUrls,
     languages,
   };
