@@ -150,40 +150,21 @@ a{color:inherit;text-decoration:none}
 .sr{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 8px;padding-inline-start:16px;box-shadow:var(--sh)}
 .sr input{flex:1;border:0;background:transparent;font:inherit;color:var(--fg);padding:6px 0;min-width:0}.sr input:focus{outline:none}
 .sr button{background:var(--acc);color:var(--onacc);border:0;border-radius:11px;padding:8px 20px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
-/* Geo suggestion, in normal flow (owner device check 2026-12-22,
-   superseding the fixed overlay + #753 below-header offset): as a
-   fixed card it covered the search box / chart whenever it showed.
-   Static in-flow fixed the covering but cost CLS: display:none ->
-   flex after the trace fetch pushed ticker/search/hero down 142px
-   desktop / 116px mobile (PageSpeed 2026-12-22: ka gold CLS
-   0.112 mobile / 0.081 desktop, apex desktop 0.167; headless probe
-   reproduced the geo insertion as the single shift). Now the bar
-   RESERVES its height from first paint (visibility:hidden, exact
-   min-height: 68px desktop / 118px <=900px, simulated ka/en/ar/de
-   at 1350/412/360 — showing fills the reserve with zero shift) and
-   the parse-time inline script in AssetPage.astro collapses the
-   reserve (.off) as soon as the trace says no suggestion — for
-   pref/dismissed visitors synchronously during parse, before the
-   content below paints — so no permanent empty band remains.
-   Dismissing is a user action (excluded from CLS).
-   CLS 2026-12-23 (apex /en/us/ after #758: mobile CLS 0.134, desktop
-   0.215; world ka/ge/gold 0.005/0.007): the reserve fixed the
-   mismatched-country insertion, but for the matched-country majority
-   (PSI runs from the US, so /en/us/ matches) the trace resolves AFTER
-   ticker/search/hero paint and .off{display:none} collapsed the
-   118px mobile / 68px desktop reserve, shifting everything below up
-   in one shift (headless probe, loc=US delayed 800ms: single shift
-   0.1319 mobile / 0.0467 desktop, sources hero+search+ticker; loc
-   mismatch = 0.0000). A reserve that collapses after paint is the
-   same shift with the sign flipped, so the bar now NEVER collapses
-   except on the user's own dismiss (.gone, input-excluded): exact
-   height (not min-height, so a long suggestion cannot grow it), .off
-   only hides it, and live.ts fills the no-suggestion case with a
-   country/currency info line (.info) inside the same box — no empty
-   band, no shift in either direction, still static in-flow. */
-.geo{display:flex;visibility:hidden;align-items:center;align-content:center;gap:12px;flex-wrap:wrap;background:var(--accbg);border-radius:14px;padding:10px 16px;font-size:14px;position:static;width:100%;max-width:860px;height:68px;overflow:hidden;margin-inline:auto;box-shadow:0 10px 34px rgb(0 0 0/.28)}
-@media(max-width:900px){.geo{height:112px;padding:8px 12px;gap:8px;font-size:13px}}
-.geo.off{visibility:hidden}.geo.show{visibility:visible}.geo.info{visibility:visible;background:transparent;box-shadow:none;color:var(--mut);justify-content:center;text-align:center}.geo.info button{display:none}.geo.gone{display:none}.geo button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}.geo .y{background:var(--ink);color:var(--onink);border:0}
+/* Geo suggestion (owner 2026-12-24): suggestion-only bottom card.
+   History: fixed top overlay covered search/chart (2026-12-22) ->
+   in-flow static with exact-height reserve -> matched-country
+   collapse CLS 0.1319 (2026-12-23) -> info line filled the reserve
+   -> owner device 2026-12-24: the 112px mobile reserve still read
+   as a big empty band under the header. Final form: NO in-flow
+   reserve at all. The card is position:fixed at the BOTTOM (never
+   top, never covering header/search/chart), display:none until
+   live.ts proves IP country != page country with no stored
+   preference, so matched/stored/error visitors see nothing and
+   nothing shifts (out of flow = zero CLS in both directions).
+   Yes navigates + stores pref; No stores geo-dismissed. */
+.geo{display:none;position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;align-items:center;align-content:center;gap:12px;flex-wrap:wrap;background:var(--accbg);border-radius:14px;padding:12px 16px;font-size:14px;width:auto;max-width:560px;margin-inline:auto;box-shadow:0 10px 34px rgb(0 0 0/.28)}
+@media(max-width:900px){.geo{padding:10px 12px;gap:8px;font-size:13px}}
+.geo.show{display:flex}.geo.info{display:none}.geo.off{display:none}.geo.gone{display:none}.geo button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}.geo .y{background:var(--ink);color:var(--onink);border:0}
 
 .top{display:grid;grid-template-columns:1.75fr 1fr;gap:14px}
 .card{background:var(--card);border-radius:var(--r);padding:22px 24px;box-shadow:var(--sh);min-width:0}

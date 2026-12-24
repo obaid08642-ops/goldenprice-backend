@@ -17,18 +17,15 @@ const css = read("src/styles/global.css");
 const live = read("src/scripts/live.ts");
 const ads = read("src/lib/ads.ts");
 
-// Geo: reserve never collapses after paint; exact height; info fill;
-// only the user's dismiss (.gone) removes it; still static in-flow.
-ok(!css.includes(".geo.off{display:none}"), ".geo.off must not collapse the reserve");
-ok(css.includes(".geo.gone{display:none}"), ".geo.gone (user dismiss) missing");
-ok(css.includes(".geo.info{visibility:visible}"), ".geo.info fill rule missing");
-ok(/\.geo\{[^}]*height:68px/.test(css), ".geo desktop exact height 68px missing");
-ok(css.includes("@media(max-width:900px){.geo{height:112px}}"), ".geo mobile exact height 112px missing");
-ok(/\.geo\{[^}]*position:static/.test(css), ".geo must stay position:static");
-ok(!/\.geo\{[^}]*position:(fixed|absolute)/.test(css), ".geo must never overlay");
-ok(!live.includes('classList.add("off")'), "live.ts must never collapse the geo reserve");
-ok(live.includes("const geoInfo"), "live.ts geoInfo reserve fill missing");
-ok(live.includes('classList.add("gone")'), "live.ts user dismiss must use .gone");
+// Geo 2026-12-24: suggestion-only fixed bottom card, no reserve.
+ok(css.includes(".geo.gone{display:none}"), ".geo.gone missing");
+ok(css.includes(".geo.info{display:none}"), ".geo.info must stay hidden (no empty band)");
+ok(css.includes(".geo.show{display:flex}"), ".geo.show missing");
+ok(/\.geo\{[^}]*position:fixed/.test(css) && /\.geo\{[^}]*bottom:/.test(css), ".geo must be fixed bottom");
+ok(!/\.geo\{[^}]*top:/.test(css), ".geo must never be top-anchored");
+ok(!css.includes(".geo{height:112px"), "geo 112px reserve returned");
+ok(live.includes("const geoHide") && !live.includes("geoInfo"), "live.ts geoHide missing / geoInfo returned");
+ok(live.includes('classList.add("gone")'), "live.ts dismiss/hide must use .gone");
 
 // Contain v7: relocation only, pinning stays banned, loader parses.
 for (const banned of ["2147483000", "__rpPinned", "__rpClose", "function pin(n)", "function refix(n)", "function creative(n)"])
@@ -212,7 +209,7 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
 }
 
 
-// 2026-12-24 owner device: info state must not render as a big golden box
-ok(css.includes(".geo.info{visibility:visible;background:transparent;box-shadow:none"), ".geo.info golden box returned");
+// 2026-12-24 owner device: info state must not render at all
+ok(!css.includes(".geo.info{visibility:visible"), ".geo.info visible band returned");
 if (fail) { console.error(`cls-geo-contain: ${fail} failure(s)`); process.exit(1); }
 console.log("cls-geo-contain OK");

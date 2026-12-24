@@ -14,9 +14,8 @@ ok(css.includes("@media(max-width:1023px){.adslot{height:calc(var(--adhm,50px) +
 for (const s of [":lang(ka){font-family:\"Noto Sans Georgian\"", ":lang(he){font-family:\"Noto Sans Hebrew\"",
   ":lang(th){font-family:\"Noto Sans Thai\"", ":lang(zh-tw){font-family:\"Noto Sans TC\"",
   ":lang(bal),:lang(ckb),:lang(fa),:lang(ps),:lang(sd),:lang(ur)",
-  "@media (prefers-contrast:more)", ".geo.off{visibility:hidden}", ".geo.info button{display:none}",
-  "max-width:860px;height:68px;overflow:hidden", "@media(max-width:900px){.geo{height:112px;padding:8px 12px;gap:8px;font-size:13px}}",
+  "@media (prefers-contrast:more)", ".geo.info{display:none}", ".geo.show{display:flex}", ".geo.gone{display:none}",
   ".tk a.tk-i{display:inline-flex;align-items:center;gap:6px"]) ok(css.includes(s), `restored: ${s.slice(0, 48)}`);
-ok(!css.includes(".geo.off{display:none}"), "geo collapse-after-paint returned");
+ok(!css.includes(".geo{height:112px"), "geo empty-band reserve returned");
 if (fail) { console.error(`cls-lcp-v11-restore: ${fail} FAIL`); process.exit(1); }
 console.log("cls-lcp-v11-restore: OK");

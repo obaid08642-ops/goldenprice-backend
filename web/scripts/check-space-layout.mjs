@@ -122,37 +122,26 @@ if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR 
   if (n !== 2 || !base.includes("M318.7 268.7"))
     { console.error(`APPLE MARK regressed: ${n} canonical glyphs, want 2`); fail++; }
 }
-// Owner device check 2026-12-22, three defects pinned:
-// (1) .geo fixed overlay covered search/chart -> in-flow static only,
-//     never fixed/absolute/top/z-index. CLS 2026-12-22: the in-flow
-//     display:none -> flex show pushed ticker/search/hero down
-//     (ka CLS 0.112/0.081), so .geo reserves its exact height from
-//     first paint. CLS 2026-12-23 (#760): collapsing that reserve
-//     after paint (.off display:none) itself shifted matched-country
-//     pages 0.1319 mobile, so .off now only hides (visibility) and
-//     every no-suggestion path fills the same box via geoInfo();
-//     only the user's own dismiss (.gone) removes it.
-// (2) hero prices inherited colour (dark-on-dark in silver/bitcoin)
-//     -> explicit color:var(--fg) on every main price class.
-// (3) /<lang>/<cc>/currencies/ 404ed (real pages: /<lang>/currencies/
-//     and /<lang>/<cc>/rates/) -> hand-authored 301 in _redirects,
-//     kept verbatim by world-redirects like the markets rule.
+// Owner device checks: (1) geo suggestion 2026-12-24 final form:
+// suggestion-only fixed BOTTOM card, no in-flow reserve/info band
+// (112px mobile reserve read as empty band; top overlay covered
+// search/chart 2026-12-22; reserve collapse CLS 2026-12-23).
+// Hidden until mismatch; never top-anchored. (2) hero price colour.
+// (3) currencies 301.
 {
   const css = read("styles/global.css");
   const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
-  if (!geoRule.includes("position:static") || /position:(fixed|absolute)|top:|z-index:/.test(geoRule))
-    { console.error("GEO OVERLAY .geo must be position:static in-flow, never covering content"); fail++; }
-  if (!geoRule.includes("display:flex") || !geoRule.includes("visibility:hidden") || !geoRule.includes("height:68px") || !geoRule.includes("overflow:hidden") || geoRule.includes("display:none"))
-    { console.error("GEO RESERVE .geo must reserve exact height from first paint (display:flex + visibility:hidden + height:68px + overflow:hidden, never display:none)"); fail++; }
-  if (!css.includes("@media(max-width:900px){.geo{height:112px;padding:8px 12px;gap:8px;font-size:13px}}") || !css.includes(".geo.show{visibility:visible}") || !css.includes(".geo.info{visibility:visible;background:transparent;box-shadow:none") || !css.includes(".geo.off{visibility:hidden}") || !css.includes(".geo.gone{display:none}") || css.includes(".geo.off{display:none}"))
-    { console.error("GEO RESERVE mobile exact height / .show / .info / non-collapsing .off / user-only .gone rules missing"); fail++; }
+  if (!geoRule.includes("position:fixed") || !geoRule.includes("bottom:") || /top:/.test(geoRule) || !geoRule.includes("display:none"))
+    { console.error("GEO CARD .geo must be fixed bottom, hidden by default, never top-anchored"); fail++; }
+  if (!css.includes(".geo.show{display:flex}") || !css.includes(".geo.info{display:none}") || !css.includes(".geo.gone{display:none}") || css.includes(".geo{height:112px") || css.includes(".geo.info{visibility:visible"))
+    { console.error("GEO CARD show/info/gone rules or empty-band reserve regressed"); fail++; }
   {
     const assetPage = readFileSync(new URL("../src/components/AssetPage.astro", import.meta.url), "utf8");
-    for (const marker of ['id="geo" data-cc={country.code}', 'geoEl.classList.add("off")', 'm[1] === geoEl.getAttribute("data-cc")'])
-      if (!assetPage.includes(marker)) { console.error(`GEO EARLY-DECISION marker missing in AssetPage.astro: ${marker}`); fail++; }
+    for (const marker of ['id="geo" data-cc={country.code}', "window.__rpGeoTrace"])
+      if (!assetPage.includes(marker)) { console.error(`GEO marker missing in AssetPage.astro: ${marker}`); fail++; }
     const live = readFileSync(new URL("../src/scripts/live.ts", import.meta.url), "utf8");
-    if ((live.match(/geoInfo\(\)/g) || []).length < 3 || !live.includes('classList.add("show", "info")') || !live.includes('classList.add("gone")'))
-      { console.error("GEO RESERVE live.ts must fill the reserve via geoInfo() on stored/no-match/error paths and remove it only on user dismiss (.gone)"); fail++; }
+    if ((live.match(/geoHide\(\)/g) || []).length < 3 || live.includes("geoInfo") || !live.includes('classList.add("gone")'))
+      { console.error("GEO CARD live.ts must hide on stored/no-match/error paths via geoHide()"); fail++; }
   }
   for (const sel of [".p{color:var(--fg);", ".p2{color:var(--fg);", ".big{color:var(--fg);"])
     if (!css.includes(sel)) { console.error(`PRICE COLOUR ${sel} lost explicit color:var(--fg)`); fail++; }

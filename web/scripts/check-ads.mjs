@@ -742,9 +742,8 @@ if (css.includes("@media(max-width:380px)"))
 // controllerchange one-time reload, so a long-lived tab cannot keep an
 // old worker; (c) HTML must not carry stale-while-revalidate (browser
 // served stale page + old loader instantly, refreshed in background);
-// (d) .geo is in-flow static (owner device check 2026-12-22): the
-// fixed overlay covered search/chart even anchored below the header
-// (#753), so it must never be fixed/absolute or carry top/z-index.
+// (d) .geo suggestion card (owner 2026-12-24): fixed BOTTOM only,
+// hidden until country mismatch; never top (covered search/chart).
 {
   const swV = /const V = "pr-v(\d+)"/.exec(swText);
   if (!swV || Number(swV[1]) < 7) bad("sw.js cache version below pr-v7 (old NAV HTML/loader not purged)");
@@ -755,21 +754,15 @@ if (css.includes("@media(max-width:380px)"))
   for (const line of headers.split("\n"))
     if (line.includes("Cache-Control") && line.includes("s-maxage=900") && line.includes("stale-while-revalidate"))
       bad("HTML Cache-Control regained stale-while-revalidate (browser serves stale loader)");
-  // CLS 2026-12-23: the geo reserve must never collapse after paint
-  // (matched-country .off{display:none} measured CLS 0.1319 mobile on
-  // apex /en/us/); exact height + info fill + user-only .gone, and
-  // contain v7 relocation (never positioning) for sized in-flow
-  // foreign injection at body/#main level.
-  if (css.includes(".geo.off{display:none}"))
-    bad(".geo.off collapses the reserve again (matched-country CLS 0.132)");
-  for (const marker of [".geo.gone{display:none}", ".geo.info{visibility:visible}", "height:68px", "height:112px"])
-    if (!css.includes(marker)) bad(`global.css lost geo no-collapse rule ${marker}`);
+  // Geo 2026-12-24: suggestion-only fixed bottom card, no reserve.
+  for (const marker of [".geo.gone{display:none}", ".geo.info{display:none}", ".geo.show{display:flex}"])
+    if (!css.includes(marker)) bad(`global.css lost geo card rule ${marker}`);
+  if (css.includes(".geo{height:112px") || css.includes(".geo.info{visibility:visible"))
+    bad("geo empty-band reserve/info fill returned");
   {
     const live = read("src/scripts/live.ts");
-    if (live.includes('classList.add("off")'))
-      bad("live.ts collapses the geo reserve again (geoInfo fill required)");
-    if (!live.includes("const geoInfo") || !live.includes('classList.add("gone")'))
-      bad("live.ts lost geoInfo reserve fill / user-only .gone dismiss");
+    if (!live.includes("const geoHide") || live.includes("geoInfo"))
+      bad("live.ts lost geoHide / regained geoInfo reserve fill");
   }
   for (const marker of ["function relocate(n)", "function foreign(n)", "function ours(n)"])
     if (!ads.includes(marker)) bad(`loader lost contain v7 relocation ${marker}`);
