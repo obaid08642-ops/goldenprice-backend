@@ -1,0 +1,66 @@
+// BTC/ETH stream watchdog — pure decision logic, testable without sockets
+// (tests/btc-eth-watchdog.test.mjs). server.js owns the socket, timers and
+// the REST fallback legs; this module owns WHEN each of them must act.
+//
+// The defect this fixes (measured live 2026-12-24): the majors froze for
+// 21–26 minutes while every surface still reported stale:false and a
+// 15-second update cadence. Two causes compounded:
+//   1. Stream values were stored as bare prices with no receipt stamp, and
+//      the 15 s publisher re-put the same frozen number forever — put()
+//      stamped t=now() on every republish, so the stored age never grew
+//      and no staleness rule could ever fire. A half-open socket (no
+//      close/error event) was indistinguishable from a live one.
+//   2. The only other path to BTC/ETH was the 3-minute rotation across
+//      four legs, so a REST fallback landed at best every ~12 minutes.
+// Rules below: a stream value is publishable only while it is freshly
+// received; socket silence past the watchdog window forces a reconnect;
+// and a stored major older than 60 s triggers the REST fallback
+// immediately on the next 15 s tick, not on the rotation's turn.
+export const MAJOR_PUBLISH_MS = 15_000; // the advertised cadence — kept, now enforced
+export const STREAM_FRESH_MS = 30_000; // publish only values received within 30 s
+export const STREAM_SILENCE_MS = 45_000; // no message/pong for 45 s => socket is dead, reconnect
+export const MAJOR_STALE_MS = 60_000; // stored major older than 60 s => stale:true + immediate fallback
+export const FALLBACK_MIN_GAP_MS = 30_000; // fallback attempts at most every 30 s while stale
+export const RECONNECT_BASE_MS = 1_000;
+export const RECONNECT_MAX_MS = 30_000;
+
+const finitePos = (v) => typeof v === "number" && Number.isFinite(v) && v > 0;
+
+// A stream entry is { price, at } where `at` is the receipt epoch-ms.
+// Legacy bare-number entries (pre-watchdog shape) are never fresh: their
+// age is unknowable, which is exactly the frozen-price defect.
+export function streamEntryFresh(entry, now = Date.now()) {
+  return !!entry && finitePos(entry.price) && finitePos(entry.at) &&
+    entry.at <= now && now - entry.at <= STREAM_FRESH_MS;
+}
+
+// Socket silence: lastSeen is the last message OR pong receipt; startedAt
+// covers a socket that never produced either (connect hang).
+export function streamSilent(lastSeenAt, startedAt, now = Date.now()) {
+  const ref = finitePos(lastSeenAt) ? lastSeenAt : startedAt;
+  return !finitePos(ref) || now - ref > STREAM_SILENCE_MS;
+}
+
+// Immediate-fallback decision for one major, evaluated on every publish
+// tick: fall back when the stream cannot publish AND the stored value is
+// missing or older than the 60 s stale window. A fresh stream value or a
+// still-young stored value (e.g. just written by the fallback itself)
+// never triggers it.
+export function majorNeedsFallback(stored, streamEntry, now = Date.now()) {
+  if (streamEntryFresh(streamEntry, now)) return false;
+  if (!stored || !finitePos(stored.t)) return true;
+  return now - stored.t > MAJOR_STALE_MS;
+}
+
+// Fallback attempt pacing: single-flight is the caller's job; this only
+// stops a dead-everything outage from hammering the REST legs each tick.
+export function fallbackDue(lastAttemptAt, now = Date.now()) {
+  return !finitePos(lastAttemptAt) || now - lastAttemptAt >= FALLBACK_MIN_GAP_MS;
+}
+
+// Exponential reconnect backoff, capped; attempt counts consecutive
+// failures and resets on the first received message.
+export function reconnectDelayMs(attempt) {
+  const n = Number.isInteger(attempt) && attempt > 0 ? attempt : 0;
+  return Math.min(RECONNECT_MAX_MS, RECONNECT_BASE_MS * 2 ** n);
+}

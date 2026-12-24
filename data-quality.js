@@ -42,7 +42,14 @@ export const DATA_STATUSES = ["real-time", "near-real-time", "delayed", "periodi
 // to month-end + 45 days. (The public /status page applies a stricter
 // 15-minute "fresh" display rule; that is a display rule, not the
 // data-status taxonomy.)
-export function staleWindowMs(entry) {
+// BTC/ETH are advertised on a 15-second cadence, so their honesty window
+// is 60 seconds — the flat 3-day window below reported a 21–26 minute
+// freeze as stale:false / "real-time" (measured live 2026-12-24). The
+// stream source tag only ever carries the two majors, so it implies the
+// same window even where the caller has no symbol at hand.
+export const CRYPTO_MAJOR_STALE_MS = 60_000;
+export function staleWindowMs(entry, sym = null) {
+  if (sym === "BTC" || sym === "ETH" || String(entry?.src || "").startsWith("binancews")) return CRYPTO_MAJOR_STALE_MS;
   if (!/pinksheet|monthly/i.test(entry?.src || "")) return 3 * 24 * 3600 * 1000;
   const t = Number(entry?.t);
   if (!Number.isFinite(t) || t <= 0) return 45 * 24 * 3600 * 1000;
@@ -59,7 +66,7 @@ export function updateIntervalSec(c, src = "") {
   src = String(src || ""); // a non-string src from a poisoned entry crashed priceModel
   if (!c) return null;
   if (c.monthly || /pinksheet/i.test(src)) return 30 * 24 * 3600;
-  if (src.startsWith("binancews")) return 60;
+  if (src.startsWith("binancews") || c.sym === "BTC" || c.sym === "ETH") return 15; // streamed majors publish every 15 s
   if (c.kind === "crypto") return 300;
   if (c.sym === "SILVER") return 300;
   if (c.sym === "GOLD") return 300;
@@ -95,7 +102,7 @@ export function classifyStatus(entry, c, now = Date.now()) {
   if (src.startsWith("history")) return "delayed";
   if (src.startsWith("rates-cross")) return "derived";
   if (src.startsWith("estimate")) return "estimated";
-  if (!validStamp(entry.t, now) || now - Number(entry.t) > staleWindowMs(entry)) return "delayed";
+  if (!validStamp(entry.t, now) || now - Number(entry.t) > staleWindowMs(entry, c?.sym)) return "delayed";
   if (src.startsWith("binancews")) return "real-time";
   return "near-real-time";
 }
@@ -154,7 +161,7 @@ export function priceModel(sym, entry, now = Date.now()) {
     dataStatus: status,
     delayStatus: delayStatus(status),
     exchangeStatus: exchangeStatus(entry, c, now),
-    stale: !validStamp(entry?.t, now) || now - Number(entry.t) > staleWindowMs(entry),
+    stale: !validStamp(entry?.t, now) || now - Number(entry.t) > staleWindowMs(entry, sym),
   };
 }
 
