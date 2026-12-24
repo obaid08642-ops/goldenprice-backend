@@ -99,5 +99,42 @@ class TestBounds(unittest.TestCase):
         rp = RadarPrice(opener=lambda req, timeout=None: DripResp(chunks, 0))
         self.assertEqual(rp.plans(), {"ok": True, "n": 42})
 
+class TestErrorContractAndRedirects(unittest.TestCase):
+    def test_network_error_raises_radarprice_error(self):
+        def opener(req, timeout=None):
+            raise urllib.error.URLError("dns failed")
+        with self.assertRaises(RadarPriceError) as cm:
+            RadarPrice(opener=opener).plans()
+        self.assertEqual(cm.exception.status, 0)
+
+    def test_non_json_200_raises_radarprice_error(self):
+        rp = RadarPrice(opener=lambda req, timeout=None: FakeResp(b"<html>wake</html>"))
+        with self.assertRaises(RadarPriceError) as cm:
+            rp.plans()
+        self.assertEqual(cm.exception.status, 0)
+
+    def _redirect(self, old, new):
+        import urllib.request
+        from radarprice import _KeySafeRedirectHandler
+        handler = _KeySafeRedirectHandler()
+        req = urllib.request.Request(old, headers={"x-api-key": "k1", "Accept": "application/json"})
+        return handler.redirect_request(req, None, 302, "Found", {}, new)
+
+    def test_cross_origin_redirect_strips_api_key(self):
+        new = self._redirect("https://radarprice.org/v1/price/GOLD",
+                             "https://other.example/v1/price/GOLD")
+        self.assertNotIn("x-api-key", {k.lower() for k in new.headers})
+        self.assertIn("accept", {k.lower() for k in new.headers})
+
+    def test_same_origin_redirect_keeps_api_key(self):
+        new = self._redirect("https://radarprice.org/v1/price/GOLD",
+                             "https://radarprice.org/v1/price/SILVER")
+        self.assertEqual({k.lower(): v for k, v in new.headers.items()}["x-api-key"], "k1")
+
+    def test_https_downgrade_redirect_refused(self):
+        with self.assertRaises(urllib.error.HTTPError):
+            self._redirect("https://radarprice.org/v1/plans",
+                           "http://radarprice.org/v1/plans")
+
 if __name__ == "__main__":
     unittest.main()
