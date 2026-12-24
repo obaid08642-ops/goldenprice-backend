@@ -50,6 +50,13 @@ export const NEWS_MAX_ITEMS_PER_FEED = 100;
 export const NEWS_MAX_TITLE_CHARS = 300;
 export const NEWS_MAX_LINK_CHARS = 2048;
 const NEWS_MAX_FUTURE_MS = 48 * 60 * 60 * 1000; // clock-skew allowance
+// Headlines are news, not an archive: the sparse industry feeds carry
+// years-old items (live /api/news served a 2018 item in its top 30 on
+// 2026-12-24), and with no age bound they fill the market-news list
+// whenever recent items are few. A dated item older than 180 days is
+// dropped; undated/far-future items keep the existing null-date
+// treatment (sorted last, never pinned to the top).
+export const NEWS_MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
 
 // Linear block scan: the old /<item[\s\S]*?<\/item>/ match rescanned the
 // tail for every unclosed <item, so 280 KB of them blocked the event loop
@@ -140,10 +147,12 @@ export function parseFeed(xml, source, now = Date.now()) {
     const dateRaw = fieldText(b, "pubDate") || fieldText(b, "published") || fieldText(b, "updated") || fieldText(b, "dc:date");
     const date = new Date(dateRaw.trim());
     const t = date.getTime();
+    const nowMs = Number.isFinite(now) ? now : Date.now();
+    if (!Number.isNaN(t) && t < nowMs - NEWS_MAX_AGE_MS) continue;
     seenLinks.add(link);
     items.push({
       title, url: link, source,
-      date: Number.isNaN(t) || t > now + NEWS_MAX_FUTURE_MS ? null : date.toISOString(),
+      date: Number.isNaN(t) || t > nowMs + NEWS_MAX_FUTURE_MS ? null : date.toISOString(),
     });
   }
   return items;
