@@ -2,7 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
-import { combos, url, SITE_NAME } from "../../../lib/paths";
+import { combos, url, SITE_NAME, sourceDbName } from "../../../lib/paths";
 import { langsFor, allLangsFor } from "../../../data/countries";
 import { costsFor, hasCosts } from "../../../data/costs";
 import MandiTable from "../../../components/MandiTable.astro";
@@ -124,10 +124,19 @@ const costsMeasured = [...(c.fuel ? FUEL_KEYS.filter(([k]) => (c.fuel as any)[k]
 // Dataset description: the composed (non-full) description already ends
 // with costs_note, so appending it again duplicated the sentence in the
 // JSON-LD of every non-full costs page; only the full template, whose
-// costs_desc carries no note, gets it appended.
+// costs_desc carries no note, gets it appended. It must also meet
+// check-schema's 50-char Dataset standard: without the duplicate, the
+// shortest composed descriptions fall under it (zh one-section pages:
+// /zh/au/costs/ 49, /zh/ca//nz//sg/ 48, /zh/us/ 47 — Chinese is compact),
+// which blocked the apex publish. Lengthen only a short Dataset
+// description, with this page's own source line and update date (the
+// cities-page precedent), never by repeating costs_note.
+const datasetDescBase = fullCosts ? `${description} ${t(lang, "costs_note")}` : description;
+const datasetDescription = datasetDescBase.length >= 50 ? datasetDescBase
+  : `${datasetDescBase} ${t(lang, "costs_source", { src: sourceDbName(lang) })}${costsModified ? ` · ${t(lang, "costs_asof", { date: costsModified })}` : ""}`;
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: regionLocale(lang, country.code), url: pageUrl, ...(costsModified ? { dateModified: costsModified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: pageUrl }] },
-  { "@context": "https://schema.org", "@type": "Dataset", name: title, description: fullCosts ? `${description} ${t(lang, "costs_note")}` : description, license: `${siteRoot}/${lang}/terms/`, inLanguage: regionLocale(lang, country.code), url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"),
+  { "@context": "https://schema.org", "@type": "Dataset", name: title, description: datasetDescription, license: `${siteRoot}/${lang}/terms/`, inLanguage: regionLocale(lang, country.code), url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"),
   ...(costsModified ? { dateModified: costsModified } : {}), ...(c.fuel ? { isBasedOn: c.fuel.url } : {}),
   // An empty variableMeasured array is an invalid empty value — omit the
   // property entirely when this country has no petrol/electricity figure.
