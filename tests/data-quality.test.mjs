@@ -85,7 +85,7 @@ test("timestamps: future and pre-1990 timestamps are invalid", () => {
 
 test("update intervals match the server loops", () => {
   assert.equal(updateIntervalSec(tea, "worldbank-pinksheet"), 30 * 24 * 3600);
-  assert.equal(updateIntervalSec(btc, "binancews"), 60);
+  assert.equal(updateIntervalSec(btc, "binancews"), 15); // streamed majors publish every 15 s
   assert.equal(updateIntervalSec(gold, "yahoo:GC=F"), 300);
 });
 

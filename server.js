@@ -37,6 +37,7 @@ import { CATALOG, BY_SYM } from "./catalog.js";
 import { buildOpenApiSpec } from "./openapi-spec.js";
 import { classifyStatus, priceModel, publicEntry, publicSrc, staleWindowMs, validatePrice, validTimestamp } from "./data-quality.js";
 import { sourceRegistry } from "./data-sources.js";
+import { MAJOR_PUBLISH_MS, fallbackDue, majorNeedsFallback, reconnectDelayMs, streamEntryFresh, streamSilent } from "./crypto-watchdog.js";
 import { buildBrief, buildWeeklyBrief } from "./brief.js";
 import { singleFlight } from "./single-flight.js";
 import { getNews } from "./news.js";
@@ -331,7 +332,7 @@ function todayISO() {
 }
 
 // put: updates cache.prices and appends daily history (max 30 days)
-function put(symbol, price, unit = "usd", src = "unknown", force = false) {
+function put(symbol, price, unit = "usd", src = "unknown", force = false, atMs = null) {
   try {
     if (!isValidNumber(price)) return;
     const num = Number(price);
@@ -345,14 +346,15 @@ function put(symbol, price, unit = "usd", src = "unknown", force = false) {
       return;
     }
     const prevStored = cache.prices[symbol];
-    cache.prices[symbol] = { price: num, unit, src, t: now() };
+    const stamp = Number.isFinite(atMs) && atMs > 0 && atMs <= now() ? atMs : now();
+    cache.prices[symbol] = { price: num, unit, src, t: stamp };
     // Flat-line detection (data-integrity): remember when each symbol's value
     // last actually changed. put() is the single write gate, so every feed —
     // scrapes, Yahoo, rotations — is tracked here, and the record persists in
     // cache.json so a process restart cannot reset the clock on a frozen feed.
     if (!prevStored || prevStored.price !== num) {
       cache.lastChange = cache.lastChange || {};
-      cache.lastChange[symbol] = { price: num, since: now() };
+      cache.lastChange[symbol] = { price: num, since: stamp };
     }
     // history: append one entry per day (if latest entry date !== today)
     cache.history = cache.history || {};
@@ -671,39 +673,103 @@ async function fromScrapeSite(site, metal) {
   return await genericScrape(url);
 }
 
-// ---------- crypto WS (unchanged) ----------
-const wsPrices = new Map();
+// ---------- crypto WS + watchdog ----------
+// Stream entries carry their receipt stamp ({ price, at }): the previous
+// bare-price map let the 15 s publisher re-put a frozen number with a
+// fresh t forever, so a silently dead (half-open) socket froze BTC/ETH
+// for 21–26 minutes while stale stayed false (measured live 2026-12-24).
+// Now: publish only freshly received values, ping + silence watchdog
+// force-reconnects a dead socket with backoff, and a stored major older
+// than 60 s triggers the REST fallback on the next tick instead of
+// waiting for the ~12-minute rotation to come back around.
+const wsPrices = new Map(); // "BTCUSDT" -> { price, at }
+let wsSocket = null, wsLastSeenAt = 0, wsStartedAt = 0, wsAttempt = 0, wsReconnectTimer = null;
+function scheduleWsReconnect(symbols) {
+  if (wsReconnectTimer) return;
+  const delay = reconnectDelayMs(wsAttempt++);
+  wsReconnectTimer = setTimeout(() => { wsReconnectTimer = null; startBinanceWS(symbols); }, delay);
+  wsReconnectTimer.unref?.();
+}
 function startBinanceWS(symbols = ["btcusdt", "ethusdt"]) {
   try {
     // @miniTicker carries the same close price (c) as @ticker at roughly
     // half the bytes, pushed every second around the clock.
     const streams = symbols.map((s) => `${s}@miniTicker`).join("/");
     const ws = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${streams}`);
+    wsSocket = ws;
+    wsStartedAt = now();
+    wsLastSeenAt = 0;
+    ws.on("open", () => { wsLastSeenAt = now(); });
+    ws.on("pong", () => { wsLastSeenAt = now(); });
     ws.on("message", (buf) => {
+      wsLastSeenAt = now();
+      wsAttempt = 0; // a live message proves the socket; reset backoff
       try {
         const j = JSON.parse(buf.toString());
         const d = j?.data;
-        if (d?.s && d?.c) wsPrices.set(d.s, Number(d.c));
+        const price = Number(d?.c);
+        if (d?.s && Number.isFinite(price) && price > 0) wsPrices.set(d.s, { price, at: wsLastSeenAt });
       } catch {}
     });
-    ws.on("close", () => setTimeout(() => startBinanceWS(symbols), 3000));
-    ws.on("error", () => ws.close());
+    ws.on("close", () => { if (wsSocket === ws) { wsSocket = null; scheduleWsReconnect(symbols); } });
+    ws.on("error", () => { try { ws.terminate(); } catch {} });
   } catch (err) {
     console.error("WS error:", err.message || err);
+    scheduleWsReconnect(symbols);
   }
 }
 startBinanceWS();
-// The Binance ticker stream already pushes BTC/ETH continuously; until now
-// those values only reached cache.prices when the 210 s rotation happened to
-// pick the binancews source. Publish the streamed values every 15 s instead
-// — no extra upstream calls (the socket is already open), DB ticks stay
-// throttled by TICK_MIN_GAP_MS inside recordPrice, and saveCache debounces.
-setInterval(() => {
-  const btc = wsPrices.get("BTCUSDT");
-  const eth = wsPrices.get("ETHUSDT");
-  if (btc) put("BTC", btc, "usd", "binancews");
-  if (eth) put("ETH", eth, "usd", "binancews");
-}, 15 * 1000);
+// Keepalive ping: a half-open socket answers neither messages nor pongs,
+// which is what the silence watchdog below detects.
+setInterval(() => { try { if (wsSocket?.readyState === WebSocket.OPEN) wsSocket.ping(); } catch {} }, 20 * 1000).unref?.();
+
+// Immediate REST fallback for the majors (existing rotation legs, reused
+// out of turn): single-flight, paced, alternating legs per attempt so one
+// dead leg cannot block recovery. Returns true when a price was written.
+let majorsFallbackInflight = null, majorsFallbackLastAt = 0, majorsFallbackLeg = 0;
+function fetchMajorsFallback() {
+  if (majorsFallbackInflight) return majorsFallbackInflight;
+  majorsFallbackLastAt = now();
+  const leg = majorsFallbackLeg++ % 2;
+  majorsFallbackInflight = (async () => {
+    try {
+      if (leg === 0) {
+        const j = await fromCoinGecko("bitcoin,ethereum");
+        let wrote = false;
+        if (j.BITCOIN) { put("BTC", j.BITCOIN, "usd", "coingecko"); wrote = true; }
+        if (j.ETHEREUM) { put("ETH", j.ETHEREUM, "usd", "coingecko"); wrote = true; }
+        return wrote;
+      }
+      const cc = await fromCoinCapBatch(["bitcoin", "ethereum"]);
+      let wrote = false;
+      if (cc.bitcoin) { put("BTC", cc.bitcoin, "usd", "coincap"); wrote = true; }
+      if (cc.ethereum) { put("ETH", cc.ethereum, "usd", "coincap"); wrote = true; }
+      return wrote;
+    } catch { return false; }
+    finally { majorsFallbackInflight = null; }
+  })();
+  return majorsFallbackInflight;
+}
+
+// Publish the streamed majors every 15 s — the advertised cadence. Only
+// freshly received values are published (with their receipt stamp); a
+// silent socket is terminated for reconnect, and a major whose stored
+// value ages past 60 s falls back to REST on this same tick.
+function publishMajors() {
+  const t = now();
+  if (wsSocket && streamSilent(wsLastSeenAt, wsStartedAt, t)) {
+    console.warn("crypto stream silent — terminating socket for reconnect");
+    try { wsSocket.terminate(); } catch {}
+  }
+  let needFallback = false;
+  for (const [sym, pair] of [["BTC", "BTCUSDT"], ["ETH", "ETHUSDT"]]) {
+    const entry = wsPrices.get(pair);
+    if (streamEntryFresh(entry, t)) put(sym, entry.price, "usd", "binancews", false, entry.at);
+    else if (majorNeedsFallback(cache.prices[sym], entry, t)) needFallback = true;
+  }
+  if (needFallback && fallbackDue(majorsFallbackLastAt, t)) fetchMajorsFallback().catch(() => {});
+}
+setInterval(publishMajors, MAJOR_PUBLISH_MS);
 
 // ---------- rotation helper ----------
 function pickRotate(group) {
@@ -769,10 +835,17 @@ async function updateCrypto() {
   if (!src) return;
   try {
     if (src.startsWith("binancews:")) {
-      const btc = wsPrices.get("BTCUSDT");
-      const eth = wsPrices.get("ETHUSDT");
-      if (btc) put("BTC", btc, "usd", "binancews");
-      if (eth) put("ETH", eth, "usd", "binancews");
+      // Fresh stream values only — a stale entry must not be republished
+      // with a new stamp; if a major is past the 60 s window, the REST
+      // fallback runs now instead of waiting for its rotation turn.
+      const t = now();
+      let needFallback = false;
+      for (const [sym, pair] of [["BTC", "BTCUSDT"], ["ETH", "ETHUSDT"]]) {
+        const entry = wsPrices.get(pair);
+        if (streamEntryFresh(entry, t)) put(sym, entry.price, "usd", "binancews", false, entry.at);
+        else if (majorNeedsFallback(cache.prices[sym], entry, t)) needFallback = true;
+      }
+      if (needFallback) await fetchMajorsFallback();
     } else if (src.startsWith("coingecko:")) {
       const ids = src.split(":")[1]; // expecting comma-separated ids
       const j = await fromCoinGecko(ids);
@@ -1309,7 +1382,7 @@ app.get("/api/freshness", (req, res) => {
     const m = priceModel(sym, v, now);
     return {
       symbol: sym, src: publicSrc(v.src), ageSec: v.t ? Math.round((now - v.t) / 1000) : null,
-      stale: v.t ? now - v.t > staleWindowMs(v) : true,
+      stale: v.t ? now - v.t > staleWindowMs(v, sym) : true,
       status: m.dataStatus, delayStatus: m.delayStatus, exchangeStatus: m.exchangeStatus, updateIntervalSec: m.updateIntervalSec,
     };
   }).sort((a, b) => a.symbol.localeCompare(b.symbol));
@@ -1376,12 +1449,12 @@ app.get("/api/crypto", (req, res) => {
   const out = {};
   for (const s of list) {
     const v = get(s);
-    out[s] = v ? publicEntry(v) : { error: "Not found" };
+    out[s] = v ? { ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, s) } : { error: "Not found" };
   }
   res.json(out);
 });
-app.get("/api/crypto/bitcoin", (req, res) => { const v = get("BTC"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
-app.get("/api/crypto/ethereum", (req, res) => { const v = get("ETH"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
+app.get("/api/crypto/bitcoin", (req, res) => { const v = get("BTC"); if (!v) return res.status(404).json({ error: "Not found" }); res.json({ ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, "BTC") }); });
+app.get("/api/crypto/ethereum", (req, res) => { const v = get("ETH"); if (!v) return res.status(404).json({ error: "Not found" }); res.json({ ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, "ETH") }); });
 app.get("/api/crypto/silverx", (req, res) => { const v = get("SLX"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
 
 app.get("/api/fx", (req, res) => {
@@ -1740,7 +1813,7 @@ async function buildOverviewBody() {
     const model = priceModel(sym, cur || (closes.length ? { price, src: "history", t: null } : null));
     items[sym] = {
       price, unit: cur?.unit || (BY_SYM[sym]?.index ? "points" : "usd"), src: cur ? publicSrc(cur.src) : (closes.length ? "history" : null), t: cur?.t || null,
-      stale: cur ? Date.now() - cur.t > staleWindowMs(cur) : true,
+      stale: cur ? Date.now() - cur.t > staleWindowMs(cur, sym) : true,
       status: model.dataStatus, delayStatus: model.delayStatus, exchangeStatus: model.exchangeStatus,
       updateIntervalSec: model.updateIntervalSec, provider: model.provider, validated: model.validatedTimestamp,
       changePct: comparable ? pc(prevRow.value) : null,
@@ -2336,7 +2409,7 @@ app.get("/api/metals", (req, res) => {
   const out = {};
   for (const m of list) {
     const v = get(m);
-    out[m] = v ? { ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v) } : { error: "Not found" };
+    out[m] = v ? { ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, m) } : { error: "Not found" };
   }
   res.json(out);
 });
