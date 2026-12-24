@@ -26,6 +26,7 @@ import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
 import { PARTNER_REGISTRY, PAGE_TYPES, defaultPartnerConfig, sanitizePartnerConfig, publicPartnerConfig } from "./partners.js";
 import { ingestLocalHistory } from "./local-history.js";
+import { localGapGlobalInput } from "./local-gap-snapshots.js";
 import { mountTelegram, buildBriefTexts, buildVideoCaption, sendChannelVideo } from "./telegram.js";
 import { mountCard, mountBriefCard } from "./card.js";
 import { mountEmbedBadges, defaultBadgeConfig, sanitizeBadgeConfig } from "./embed-badge.js";
@@ -3171,9 +3172,27 @@ initDb().then((on) => {
   // gold boards) into Postgres beside the global series. First run is the
   // backfill; every later boot appends only changed rows (idempotent).
   // Fail-safe by design — ingestLocalHistory never throws into serving.
-  if (on) ingestLocalHistory(dbSql).catch(() => {});
+  if (on) captureLocalHistory();
 }).catch((e) => console.error("DB init failed", e.message || e));
-setInterval(() => { ingestLocalHistory(dbSql).catch(() => {}); }, 24 * 60 * 60 * 1000);
+// Local-gap series capture rides the same ingest: the global leg is the
+// live GOLD cache entry + the in-memory FX basket, freshness-guarded by
+// localGapGlobalInput. At boot the feeds may not have landed yet, so a
+// not-ready leg retries every 10 minutes (bounded) instead of losing
+// the UTC day; the daily interval re-arms it. Idempotent per day in
+// the table itself, so boot + retry + daily overlaps are no-ops.
+let localGapRetryTimer = null;
+function captureLocalHistory(attempt = 0) {
+  if (!dbSql) return;
+  const localGap = localGapGlobalInput({ gold: get("GOLD"), rates: RATES });
+  ingestLocalHistory(dbSql, { localGap }).catch(() => {});
+  if (localGapRetryTimer) { clearTimeout(localGapRetryTimer); localGapRetryTimer = null; }
+  if (!localGap && attempt < 36) {
+    console.log("local-gap capture waiting for fresh GOLD/FX legs, retry in 10m");
+    localGapRetryTimer = setTimeout(() => captureLocalHistory(attempt + 1), 10 * 60 * 1000);
+    localGapRetryTimer.unref?.();
+  }
+}
+setInterval(() => { captureLocalHistory(); }, 24 * 60 * 60 * 1000);
 setInterval(() => pruneTicks().catch(() => {}), 6 * 60 * 60 * 1000);
 // Flush batched database writes on shutdown so a deploy/restart does not
 // lose the current cadence window of ticks/hits (bounded wait, then exit).

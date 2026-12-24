@@ -9,7 +9,7 @@ import {
   LOCAL_GAP_SERIES_VERSION, TROY_OZ_G, TOLA_G,
   parseSnapshotDate, premiumsBySize, boardLeg, globalLeg,
   buildSnapshotRow, collectSnapshotRows, insertSnapshotRows,
-  ingestLocalGapSnapshots, localGapSeries,
+  ingestLocalGapSnapshots, localGapSeries, localGapGlobalInput,
 } from "../local-gap-snapshots.js";
 
 const DAY = "2026-12-24";
@@ -208,4 +208,30 @@ test("one failing chunk does not block the chunks after it", async () => {
   const many = Array.from({ length: 201 }, () => row);
   assert.equal(await insertSnapshotRows(flaky, many), 1);
   assert.equal(calls, 2);
+});
+
+test("server wiring input: fresh GOLD + FX basket builds the global leg, anything else fails closed", () => {
+  const now = Date.parse("2026-12-24T17:00:00Z");
+  const rates = { updated: now - 3600000, rates: { EGP: 50, EUR: 0.86, SAR: 3.75, junk: "x", USD: 1 } };
+  for (let i = 0; i < 60; i++) rates.rates["A" + String.fromCharCode(65 + (i % 26)) + String.fromCharCode(65 + Math.floor(i / 26))] = 2;
+  const gold = { price: 4500, unit: "usd", t: now - 60000 };
+  const input = localGapGlobalInput({ gold, rates, now });
+  assert.equal(input.goldUsdPerOz, 4500);
+  assert.equal(input.globalDate, "2026-12-24");
+  assert.equal(input.fxDate, "2026-12-24");
+  assert.equal(input.fxPerUsd.EGP, 50);
+  assert.equal(input.fxPerUsd.junk, undefined, "poison FX values dropped, never coerced");
+  // Fail-closed legs: capture retries later and writes nothing.
+  assert.equal(localGapGlobalInput({ gold: null, rates, now }), null);
+  assert.equal(localGapGlobalInput({ gold: { ...gold, unit: "egp" }, rates, now }), null);
+  assert.equal(localGapGlobalInput({ gold: { ...gold, price: 145 }, rates, now }), null, "per-gram figure rejected by flagship bounds");
+  assert.equal(localGapGlobalInput({ gold: { ...gold, price: true }, rates, now }), null);
+  assert.equal(localGapGlobalInput({ gold: { ...gold, t: now - 49 * 3600000 }, rates, now }), null, "stale GOLD leg");
+  assert.equal(localGapGlobalInput({ gold: { ...gold, t: now + 3600000 }, rates, now }), null, "future GOLD stamp");
+  assert.equal(localGapGlobalInput({ gold, rates: { ...rates, updated: now - 49 * 3600000 }, now }), null, "stale FX basket");
+  assert.equal(localGapGlobalInput({ gold, rates: { updated: now, rates: { EGP: 50 } }, now }), null, "thin basket is not a basket");
+  assert.equal(localGapGlobalInput({ gold, rates: null, now }), null);
+  // Yesterday's honest leg keeps yesterday's date, never dressed as today.
+  const yday = localGapGlobalInput({ gold: { ...gold, t: Date.parse("2026-12-23T23:00:00Z") }, rates, now });
+  assert.equal(yday.globalDate, "2026-12-23");
 });

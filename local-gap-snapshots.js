@@ -46,9 +46,10 @@
 // live global leg ({ goldUsdPerOz, globalDate, fxPerUsd, fxDate }) from
 // the caller, because the FX basket lives in server memory (RATES), not
 // the database. local-history.js ingestLocalHistory(sql, { localGap })
-// forwards it; the server.js one-liner that passes RATES + the live GOLD
-// price lands separately (server.js is in the #834 audit lane). Until
-// then this module is inert: no global inputs, no rows — in particular
+// forwards it; server.js builds it with localGapGlobalInput below from
+// the live GOLD cache entry + RATES and retries after boot until both
+// legs are fresh, so a restart before the feeds land does not lose the
+// day. Without fresh global inputs nothing is written — in particular
 // it never writes premium-only rows for board countries on a day the
 // global leg was missing, which would burn that day's unique slot and
 // lose the gap. Countries with no board at all still snapshot their
@@ -216,6 +217,32 @@ export function buildSnapshotRow({ country, retail, board, global, snapshotDate,
     basis: confidence === null ? "board-only" : confidence === "low" ? "research-note" : "researched",
     verifiedAt: verifiedAt && verifiedAt <= snapshotDate ? verifiedAt : null,
     sourcesCount: hasRetail && Array.isArray(retail.sources) ? Math.min(retail.sources.length, 1000) : 0,
+  };
+}
+
+// Build the global leg from server memory: the GOLD cache entry
+// ({ price, unit, t }) and the FX basket ({ rates, updated }). Pure and
+// fail-closed — returns null (capture retries later, writes nothing)
+// unless both legs are real numbers inside flagship bounds, stamped no
+// more than maxAgeMs ago and not from the future. Dates are the UTC
+// days the legs themselves belong to, never dressed as capture day.
+export const LOCAL_GAP_MAX_LEG_AGE_MS = 48 * 60 * 60 * 1000;
+export function localGapGlobalInput({ gold, rates, now = Date.now(), maxAgeMs = LOCAL_GAP_MAX_LEG_AGE_MS } = {}) {
+  if (!Number.isFinite(now) || now <= 0) return null;
+  const fresh = (t) => Number.isFinite(t) && t > 0 && t <= now + 5 * 60 * 1000 && now - t <= maxAgeMs;
+  const goldUsdPerOz = gold && gold.unit === "usd" ? num(gold.price, 500, 20000) : null;
+  if (goldUsdPerOz === null || !fresh(gold.t)) return null;
+  if (!rates || typeof rates.rates !== "object" || rates.rates === null || !fresh(rates.updated)) return null;
+  const fxPerUsd = {};
+  for (const [cur, v] of Object.entries(rates.rates)) {
+    if (/^[A-Z]{3}$/.test(cur) && num(v, Number.MIN_VALUE, 1e9) !== null && v > 0) fxPerUsd[cur] = v;
+  }
+  if (!fxPerUsd.EGP || !fxPerUsd.EUR || Object.keys(fxPerUsd).length < 50) return null;
+  return {
+    goldUsdPerOz,
+    globalDate: utcDayOf(Math.min(gold.t, now)),
+    fxPerUsd,
+    fxDate: utcDayOf(Math.min(rates.updated, now)),
   };
 }
 
