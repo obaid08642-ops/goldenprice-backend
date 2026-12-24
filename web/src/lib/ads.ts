@@ -873,10 +873,17 @@ export const ROLLERADS_ENABLED = false;
 export const HILLTOP_TRIAL_ENABLED = true;
 
 /** Monetag master kill switch (zones + loaders at file end). */
-export const MONETAG_ENABLED = true;
-export const MONETAG_INPAGE_ENABLED = true;
-export const MONETAG_INPAGE_ZONE = "12479643";
-export const MONETAG_INPAGE_SRC = "https://nap5k.com/tag.min.js";
+// DISABLED 2026-12-24 by owner order: stacked notification cards
+// covered the header on device (two at once: fake device-cleaner
+// warning + download link). Our caps only gate loader injection
+// once/page; the zone script itself renders multiple stacked cards
+// per load, so no cap/position control exists on our side, and the
+// deceptive creatives harm trust/E-E-A-T/AdSense reapply. Format
+// cancelled entirely; check-ads enforces false + no loader/CSP host.
+export const MONETAG_ENABLED = false;
+export const MONETAG_INPAGE_ENABLED = false;
+export const MONETAG_INPAGE_ZONE = "";
+export const MONETAG_INPAGE_SRC = "";
 
 export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "adsense", enabled: true, configured: true,
@@ -910,7 +917,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   // Push Notifications are NOT installed (service-worker conflict
   // with our price-alert push). Non-slot, weight 0.
   { name: "monetag", enabled: MONETAG_ENABLED, configured: true,
-    slots: [], sizes: ["inpagepush"], weight: 0 },
+    slots: [], sizes: [], weight: 0 },
   // Mondiad + RollerAds (owner verification 2026-12-13): verification
   // only, no zone codes yet — disabled/unconfigured, weight 0.
   { name: "mondiad", enabled: false, configured: false,
@@ -1065,7 +1072,7 @@ export const hilltopTrialHtml = (name: HilltopTrialName, lang?: string | null): 
 };
 
 // Monetag — owner zone created 2026-12-12 (code text):
-// In-Page Push zone 12479643 (nap5k.com/tag.min.js, owner snippet)
+// In-Page Push zone (owner snippet, cancelled 2026-12-24)
 // ONLY. Push Notifications are NOT installed: a second push
 // subscription/service worker would conflict with our price-alert
 // push in /sw.js, which stays untouched. MultiTag, OnClick
@@ -1087,8 +1094,6 @@ export const hilltopTrialHtml = (name: HilltopTrialName, lang?: string | null): 
 export type MonetagFormat = "inPagePush";
 
 /** Page-level Monetag loader markup (Base.astro, before </body>). */
-export const monetagHtml = (format: MonetagFormat): string => {
-  if (!MONETAG_ENABLED || format !== "inPagePush") return "";
-  if (!MONETAG_INPAGE_ENABLED) return "";
-  return `<script>(function(){if(window.Capacitor||window.__rpMonetagInPage)return;window.__rpMonetagInPage=1;try{var k="rp-monetag-inpage";var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=3)return;if(Date.now()-st.last<240*60000)return;function go(){if(document.hidden){document.addEventListener("visibilitychange",function h(){if(!document.hidden){document.removeEventListener("visibilitychange",h);go()}});return}if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat="monetag-inpage";st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}var s=document.createElement("script");s.dataset.zone="${MONETAG_INPAGE_ZONE}";s.src="${MONETAG_INPAGE_SRC}";(document.documentElement||document.body).appendChild(s)}var armed=false;function arm(){if(armed)return;armed=true;go()}["scroll","pointerdown","keydown"].forEach(function(ev){window.addEventListener(ev,arm,{once:true,passive:true})});setTimeout(arm,45000)}catch(e){}})();</script>`;
-};
+export const monetagHtml = (_format: MonetagFormat): string => "";
+// Notification format cancelled 2026-12-24 (see kill switch above);
+// loader intentionally empty so no zone script can ever load.
