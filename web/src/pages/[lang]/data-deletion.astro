@@ -35,7 +35,7 @@ const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!
 const site = absLangUrl(lang, "");
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: d.title, description: d.intro, inLanguage: lang, url: `${site}/${lang}/data-deletion/`, isPartOf: { "@type": "WebSite", name: SITE_NAME, url: site + "/" } },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: d.title, item: `${site}/${lang}/data-deletion/` }] },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/${country.code.toLowerCase()}/` }, { "@type": "ListItem", position: 2, name: d.title, item: `${site}/${lang}/data-deletion/` }] },
 ];
 
 // Editorial batch 5: deep original piece, EN/AR (this route is en/ar only).

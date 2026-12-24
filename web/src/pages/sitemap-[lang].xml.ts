@@ -3,7 +3,7 @@ import { COUNTRIES, langsFor, allLangsFor } from "../data/countries";
 import { CURRENT_HOST, HOST_BASE, IS_WORLD, LANG_CODES, absLangUrl, hostOf, regionLocale } from "../data/languages";
 import { getData } from "../lib/api";
 import { url, pageExists } from "../lib/paths";
-import { COMPARISONS } from "../data/comparisons";
+import { COMPARISONS, CHECKED } from "../data/comparisons";
 import { CITY_COUNTRIES, cityList, cityLangs, cityDate } from "../data/cities";
 import { costsFor } from "../data/costs";
 import { SITEMAP_CHUNKS, sitemapChunkIds, sitemapLastmodDay } from "../lib/sitemap-chunks";
@@ -126,7 +126,7 @@ export async function GET({ params }: { params: { lang: string } }) {
   // (its dateModified is the data snapshot), so it takes dataDay.
   const EDITORIAL_DATE = "2026-12-17";
   const extra = [`/${lang}/developers/`, `/${lang}/my-gold/`, ...["about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology"].map((p) => `/${lang}/${p}/`), ...cmpExtra, ...delExtra, ...svcExtra, ...ptnExtra];
-  if (ownHost) for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(e.endsWith("/status/") ? dataDay : /\/(about|terms|privacy|disclaimer|cookies|contact|methodology)\/$/.test(e) ? EDITORIAL_DATE : "")}</url>`); // developers/my-gold/widget/partners/compare/data-deletion copy is not the 2026-12-17 editorial revision; omit rather than misdate
+  if (ownHost) for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(e.endsWith("/status/") ? dataDay : /^\/(en|ar)\/compare\//.test(e) ? CHECKED : /\/(about|terms|privacy|disclaimer|cookies|contact|methodology)\/$/.test(e) ? EDITORIAL_DATE : "")}</url>`); // developers/my-gold/widget/partners/data-deletion copy is not the 2026-12-17 editorial revision; omit rather than misdate. Compare pages carry their own verified CHECKED date (the dateModified printed on them), so they are dated by it, never by the build
   return out;
   };
   const all = LANG_CODES.flatMap((l) => entriesFor(l));

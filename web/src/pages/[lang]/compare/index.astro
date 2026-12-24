@@ -41,7 +41,7 @@ const cmpParas: string[] = arCmp ? [
 // still name the apex, matching their canonical/hreflang cluster.
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: ui.hubTitle, description: ui.hubIntro, inLanguage: lang, url: absLangUrl(lang, `/${lang}/compare/`), dateModified: CHECKED },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: ui.hubTitle, item: absLangUrl(lang, `/${lang}/compare/`) }] },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/${(langHomeCountry(lang)?.code ?? "US").toLowerCase()}/`) }, { "@type": "ListItem", position: 2, name: ui.hubTitle, item: absLangUrl(lang, `/${lang}/compare/`) }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: ui.hubTitle, numberOfItems: COMPARISONS.length, itemListElement: COMPARISONS.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[lang].title, url: absLangUrl(lang, `/${lang}/compare/radar-price-vs-${c.slug}/`) })) },
 ];
 const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
