@@ -3,7 +3,7 @@
  * Plugin Name:       Radar Price — Live Price Widget
  * Plugin URI:        https://radarprice.org/en/widget/
  * Description:       Embed a free live price box (gold, silver, crypto, currencies and more) with a shortcode or widget. Arabic RTL friendly. No API key, no account.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Author:            Radar Price
  * Author URI:        https://radarprice.org
  * License:           GPLv2 or later
@@ -13,16 +13,25 @@
  * Requires PHP:      7.4
  *
  * External service disclosure: the widget renders an iframe served by
- * radarprice.org (https://radarprice.org/embed/{SYMBOL}). No data about
- * your site or visitors is sent by this plugin beyond the symbol chosen;
- * the visitor's browser loads the iframe directly. See readme.txt.
- * Credit link: OFF by default; site owner may opt in under
- * Settings → Radar Price Widget (WordPress.org Guideline 10).
+ * radarprice.org (https://radarprice.org/embed/{SYMBOL}). This plugin
+ * itself sends nothing and sets no cookies; the visitor's browser loads
+ * the iframe directly from radarprice.org, which therefore sees the
+ * visitor's IP address and browser user-agent (the iframe carries
+ * referrerpolicy="no-referrer", so the page URL is not sent). See
+ * readme.txt for the full disclosure and privacy links.
+ * Credit link: OFF by default. Site owner may opt in site-wide under
+ * Settings → Radar Price Widget, or per embed with credit="1" in the
+ * shortcode / the widget checkbox (WordPress.org Guideline 10). The
+ * small "Powered by Radar Price" line inside the card itself is part
+ * of the free embed and is disclosed in readme.txt.
+ * Licence scope: GPLv2-or-later covers this plugin's CODE only. The
+ * prices/data shown remain under the Radar Price site terms; no
+ * open-data or redistribution licence is granted by this plugin.
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'RPW_VERSION', '0.1.0' );
+define( 'RPW_VERSION', '0.2.0' );
 define( 'RPW_EMBED_BASE', 'https://radarprice.org/embed/' );
 
 /** Symbols offered in the UI. Any symbol the embed service knows also works
@@ -76,11 +85,24 @@ function rpw_render( $symbol = 'GOLD', $width = 300, $height = 118, $credit = nu
 	return $html . '</div>';
 }
 
-/** [radar_price symbol="GOLD" width="300" height="118"] */
+/** Parse an explicit credit attribute: "1"/"yes"/"true" on, "0"/"no"/"false"
+ *  off, anything else (including absent) = null = use the site setting. */
+function rpw_parse_credit( $value ) {
+	if ( ! is_scalar( $value ) ) { return null; }
+	$value = strtolower( trim( (string) $value ) );
+	if ( in_array( $value, array( '1', 'yes', 'true' ), true ) ) { return true; }
+	if ( in_array( $value, array( '0', 'no', 'false' ), true ) ) { return false; }
+	return null;
+}
+
+/** [radar_price symbol="GOLD" width="300" height="118" credit="1"]
+ *  credit is optional and explicit: omit it to follow the site setting
+ *  (default off), credit="1" shows the credit link for this embed only,
+ *  credit="0" hides it even if the site setting is on. */
 function rpw_shortcode( $atts ) {
 	$atts = shortcode_atts(
-		array( 'symbol' => 'GOLD', 'width' => 300, 'height' => 118 ), $atts, 'radar_price' );
-	return rpw_render( $atts['symbol'], $atts['width'], $atts['height'] );
+		array( 'symbol' => 'GOLD', 'width' => 300, 'height' => 118, 'credit' => '' ), $atts, 'radar_price' );
+	return rpw_render( $atts['symbol'], $atts['width'], $atts['height'], rpw_parse_credit( $atts['credit'] ) );
 }
 add_shortcode( 'radar_price', 'rpw_shortcode' );
 
@@ -96,7 +118,8 @@ class RPW_Widget extends WP_Widget {
 		$symbol = $instance['symbol'] ?? 'GOLD';
 		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( $title ) { echo $args['before_title'] . esc_html( $title ) . $args['after_title']; } // phpcs:ignore
-		echo rpw_render( $symbol ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in rpw_render
+		$credit = array_key_exists( 'credit', $instance ) ? (bool) $instance['credit'] : null;
+		echo rpw_render( $symbol, 300, 118, $credit ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in rpw_render
 		echo $args['after_widget']; // phpcs:ignore
 	}
 	public function form( $instance ) {
@@ -117,6 +140,11 @@ class RPW_Widget extends WP_Widget {
 				<option value="<?php echo esc_attr( $sym ); ?>" <?php selected( $symbol, $sym ); ?>><?php echo esc_html( $name ); ?></option>
 			<?php endforeach; ?>
 		</select></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'credit' ) ); ?>">
+			<input id="<?php echo esc_attr( $this->get_field_id( 'credit' ) ); ?>"
+				name="<?php echo esc_attr( $this->get_field_name( 'credit' ) ); ?>" type="checkbox" value="1"
+				<?php checked( ! empty( $instance['credit'] ) ); ?>>
+			<?php esc_html_e( 'Show a small "Prices by Radar Price" credit link under this widget (optional, off by default)', 'radar-price-widget' ); ?></label></p>
 		<?php
 	}
 	public function update( $new, $old ) {
@@ -125,6 +153,7 @@ class RPW_Widget extends WP_Widget {
 		return array(
 			'title'  => sanitize_text_field( is_scalar( $title ) ? (string) $title : '' ),
 			'symbol' => rpw_sanitize_symbol( $new['symbol'] ?? 'GOLD' ),
+			'credit' => ! empty( $new['credit'] ) ? 1 : 0,
 		);
 	}
 }
@@ -145,7 +174,7 @@ function rpw_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) { return; }
 	?>
 	<div class="wrap"><h1><?php esc_html_e( 'Radar Price Widget', 'radar-price-widget' ); ?></h1>
-	<p><?php esc_html_e( 'Use the shortcode [radar_price symbol="GOLD"] or the "Radar Price — Live Price" widget. Symbols: GOLD, SILVER, BTC, EURUSD and more — full builder:', 'radar-price-widget' ); ?>
+	<p><?php esc_html_e( 'Use the shortcode [radar_price symbol="GOLD"] or the "Radar Price — Live Price" widget. Add credit="1" to a shortcode to show the credit link for that embed only (credit="0" hides it). Symbols: GOLD, SILVER, BTC, EURUSD and more — full builder:', 'radar-price-widget' ); ?>
 	<a href="https://radarprice.org/en/widget/">radarprice.org/en/widget</a></p>
 	<form method="post" action="options.php">
 		<?php settings_fields( 'rpw' ); ?>

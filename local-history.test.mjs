@@ -16,6 +16,10 @@ mkdirSync(path.join(data, "costs-extra"), { recursive: true });
 mkdirSync(path.join(data, "gold-premium"), { recursive: true });
 copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "local-history.js"),
   path.join(root, "local-history.js"));
+// local-history.js imports the local-gap snapshot capture; the fixture
+// tree needs it beside the copy or the import fails before any test runs.
+copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "local-gap-snapshots.js"),
+  path.join(root, "local-gap-snapshots.js"));
 const w = (rel, obj) => writeFileSync(path.join(data, rel), JSON.stringify(obj));
 w("costs.json", { fuel: { AT: { cur: "EUR", date: "2026-11-30", petrol95: 1.531, diesel: 1.901, src: "EU Weekly Oil Bulletin" } } });
 w("costs-manual.json", { QA: { fuel: { cur: "QAR", date: "2026-12-01", petrol95: 2.1, diesel: 2.05, lpg: null, src: "QatarEnergy", url: "https://example.qa", quote: "diesel QR2.05, Super QR2.10" } } });
