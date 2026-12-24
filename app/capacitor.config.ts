@@ -18,7 +18,10 @@ const config: CapacitorConfig = {
   appId: "com.radarprice.app",
   appName: "Radar Price",
   webDir: "www",
-  server: { url: "https://radarprice.org", cleartext: false },
+  // errorPath is what actually displays app/www/index.html when the live
+  // site cannot load; without it the bundled offline page is unreachable
+  // and the WebView shows its own network error instead.
+  server: { url: "https://radarprice.org", cleartext: false, errorPath: "index.html" },
   backgroundColor: "#12131c",
   plugins: {
     SplashScreen: { launchShowDuration: 400, backgroundColor: "#12131c", showSpinner: false },
