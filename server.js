@@ -13,7 +13,7 @@
 // METALS_DEV_KEY1, METALS_DEV_KEY2, METALS_DEV_API_KEY (fallback),
 // SLX_BSC_TOKEN, SLX_PAIR_ADDRESS
 //
-// Dependencies: express, node-fetch, cheerio, ws, cors, fs, path
+// Dependencies: express, node-fetch, cheerio, ws, fs, path
 // package.json should include those.
 
 import express from "express";
@@ -22,7 +22,6 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import * as cheerio from "cheerio";
-import cors from "cors";
 import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
 import { PARTNER_REGISTRY, PAGE_TYPES, defaultPartnerConfig, sanitizePartnerConfig, publicPartnerConfig } from "./partners.js";
@@ -104,10 +103,37 @@ app.set("case sensitive routing", true);
 // per-IP rate limits on each endpoint instead.
 const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "https://world.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com", "https://api.radarprice.org"]);
 if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.replace(/\/$/, ""));
-const CORS_METHODS = ["GET", "POST", "OPTIONS"], CORS_HEADERS = ["Content-Type", "x-admin-token", "x-api-key"];
-const openCors = cors({ origin: "*", methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
-const ownCors = cors({ origin: (o, cb) => cb(null, !o || OUR_ORIGINS.has(o)), methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
-const pickCors = (req, res, next) => (req.path.startsWith("/v1/") || req.path === "/mcp" || req.path.startsWith("/embed") || req.path === "/widget.js" ? openCors : ownCors)(req, res, next);
+// Explicit CORS, not the cors package: its origin callback answering
+// false for a foreign origin fell through to the router, so a real
+// preflight (Origin + Access-Control-Request-Method) to every
+// own-origins path (/openapi.json, /csp-report, /api/health, unknown
+// paths) answered 404 {"error":"not found"} instead of a preflight
+// answer (live, 2026-12-24), and every surface advertised
+// x-admin-token in Allow-Headers. Here: open surfaces (/v1, /mcp,
+// /embed, /widget.js and the public /openapi.json spec) answer ACAO *;
+// own-origins surfaces echo only our origins; a foreign preflight gets
+// a bare 204 with no ACAO (the browser blocks it — the correct shape,
+// no route existence leaked); x-admin-token is advertised only on
+// /api/admin/* preflights from our own origins; Max-Age lets browsers
+// cache the preflight instead of paying one per keyed request.
+const pickCors = (req, res, next) => {
+  const p = req.path || "";
+  const origin = req.headers.origin;
+  const open = p.startsWith("/v1/") || p === "/v1" || req.path === "/mcp" || p.startsWith("/embed") || p === "/widget.js" || p === "/openapi.json";
+  const allowed = open || !origin || OUR_ORIGINS.has(origin);
+  if (origin && !open) res.vary("Origin");
+  if (origin && allowed) res.set("Access-Control-Allow-Origin", open ? "*" : origin);
+  const preflight = req.method === "OPTIONS" && origin && req.headers["access-control-request-method"];
+  if (!preflight) return next();
+  if (allowed) {
+    res.set({
+      "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+      "Access-Control-Allow-Headers": p.startsWith("/api/admin/") ? "Content-Type,x-admin-token" : "Content-Type,x-api-key",
+      "Access-Control-Max-Age": "86400",
+    });
+  }
+  return res.status(204).end();
+};
 app.use(pickCors);
 app.options("*", pickCors);
 // Page-view beacon sends text/plain (simple request, no CORS preflight —

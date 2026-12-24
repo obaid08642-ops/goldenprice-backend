@@ -339,7 +339,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   {/* Mondiad ownership verification (owner screenshot 2026-12-13). Verification only. */}
   <meta name="mnd-ver" content="eddcsbkaiclaylvputt0g" />
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" /><link rel="search" type="application/opensearchdescription+xml" title={SITE_NAME} href="/opensearch.xml" />
   {/* Speed audit 2026-12-17: api.radarprice.org is a required origin on
       every page (hit beacon below + live price poll on asset/country
       pages), so preconnect (DNS+TCP+TLS) instead of dns-prefetch only.
@@ -367,7 +367,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       country homes, exactly what <html lang> and the self hreflang carry.
       The Organization sibling gets none: inLanguage is not an Organization
       property. Guard: scripts/check-links.mjs (WebSite inLanguage pin). */}
-  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/", logo: orgSite + "/logo.png", sameAs: [...ORG_SAME_AS], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], inLanguage: htmlLang, url: orgSite + "/" }]).replace(/</g, "\\u003c")} />}
+  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/", logo: orgSite + "/logo.png", sameAs: [...ORG_SAME_AS], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], inLanguage: htmlLang, url: orgSite + "/", potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: orgSite + `/${lang}/${country.code.toLowerCase()}/?q={search_term_string}` }, "query-input": "required name=search_term_string" } }]).replace(/</g, "\\u003c")} />}
   {normJsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, "\\u003c")} />)}
   {/* Live-browser audit fixes 2026-12-17 (lane A). CSS lives here because
       this lane owns Base/AdSlot/ads only, not styles/global.css; selectors

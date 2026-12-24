@@ -960,7 +960,16 @@ if (ed4 && view === "asset") {
   }
 }
 
-const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasTier: gasTierCountries(), lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, h1: view === "asset" ? title : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
+// Source-name privacy (audit 2026-12-24): retail.sources/notes name the
+// local shops/authorities sampled (names + URLs) and were serialized
+// verbatim into data-boot on every asset/country page — a public surface.
+// Owner rule: no source name anywhere public or hidden; shown source is
+// the Radar Price database. Client render.ts reads only
+// retail.sources.length (the "n local sources checked on d" note), so
+// boot carries length-preserving empty stubs and drops notes entirely.
+// Server-rendered prose above already used the real count/date.
+const bootRetail = retail ? { ...retail, notes: undefined, sources: (retail.sources ?? []).map(() => ({})) } : retail;
+const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasTier: gasTierCountries(), lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, h1: view === "asset" ? title : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), updatedTpl: t(lang, "updated", { t: "{t}" }), a1Tpl: view === "asset" && a1Key !== "a1_local" ? withCadence(dedupeSentences(t(lang, a1Key, { a: aName, country: cn, p: "{p}", cur: country.cur, u: uName }))) : undefined, conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---
@@ -1002,9 +1011,13 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
       } catch (e) { /* storage/fetch unavailable: live.ts falls back to its own fetch and collapses the reserve on failure */ }
     </script>
     <div class="tk" id="ticker" set:html={renderTicker(c)} />
-    <form class="sr" id="search" role="search">
+    {/* Internal-search no-JS (2026-12-24): real GET form to this country home,
+      which live.ts resolves from ?q= with the same matcher as submit.
+      Without JS the submit still lands on the country home (asset list)
+      instead of reloading the current page with the term dropped. */}
+    <form class="sr" id="search" role="search" method="get" action={url(lang, country.code)}>
       <span aria-hidden="true">🔍</span>
-      <input id="q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder={kwSearch ?? kwRot[0] ?? t(lang, "search_ph", { country: cn, a: aName })} data-kwrot={kwRot.length > 1 ? JSON.stringify(kwRot) : undefined} aria-label={t(lang, "search_btn")} />
+      <input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder={kwSearch ?? kwRot[0] ?? t(lang, "search_ph", { country: cn, a: aName })} data-kwrot={kwRot.length > 1 ? JSON.stringify(kwRot) : undefined} aria-label={t(lang, "search_btn")} />
       <button type="submit">{t(lang, "search_btn")}</button>
     </form>
     {view !== "asset" && <h1 class="sr-only">{title}</h1>}
