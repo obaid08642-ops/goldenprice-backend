@@ -150,7 +150,7 @@ for (const marker of [
   "dest(pickLang(guess), guess.code)",
   "go(dest(pickLang(c), c.code))",
   'fetch("/cdn-cgi/trace"',
-  "ctl.abort(); }, 250)",
+  "ctl.abort(); }, 1200)",
 ])
   if (!rootSrc.includes(marker)) fail(`index.astro root prefetch/redirect marker missing: ${marker}`);
 if (/prerender\s*:/.test(rootSrc) || rootSrc.includes('"prerender"'))
