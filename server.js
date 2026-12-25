@@ -52,6 +52,7 @@ import { sql as dbSql, dbHealth, flushDbBatches, DB_WINDOW_MS } from "./db.js";
 import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js";
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
+import { sendFcmPush, fcmConfigured, radarPushUrl } from "./fcm-push.js";
 import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
 import { SlidingWindowLimiter, AdminFailTracker, applyHttpTimeouts } from "./server-hardening.js";
 import { readResponseBodyCapped, discardResponseBody } from "./api-limits.js";
@@ -3097,6 +3098,41 @@ app.post("/api/push/register", async (req, res) => {
       ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`;
     res.json({ ok: true });
   } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+
+// ---- native push sending (FCM HTTP v1): admin broadcast to the app
+// tokens registered above. Fail-closed until the owner sets
+// FCM_SERVICE_ACCOUNT_JSON (docs/app-mobile-ar.md); dead tokens FCM
+// reports UNREGISTERED are deleted so the table cannot rot. Counts
+// only in the response — tokens never leave the server. ----
+app.post("/api/admin/push/send", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (!fcmConfigured()) return res.status(503).json({ ok: false, error: "fcm-not-configured" });
+  const b = req.body || {};
+  const title = clean(b.title, 120), body = clean(b.body, 500);
+  const url = radarPushUrl(typeof b.url === "string" ? b.url : "");
+  if (!title || !body || !url) return res.status(400).json({ ok: false, error: "title, body and a radarprice.org https url are required" });
+  const platform = ["ios", "android"].includes(b.platform) ? b.platform : "";
+  const lang = clean(b.lang, 5), cc = clean(b.cc, 2).toUpperCase();
+  let rows;
+  try {
+    rows = await dbSql`SELECT token, platform, lang, cc FROM push_tokens ORDER BY updated_at DESC LIMIT 500`;
+  } catch { return res.status(500).json({ ok: false, error: "failed" }); }
+  const targets = rows.filter((r) =>
+    (!platform || r.platform === platform) && (!lang || r.lang === lang) && (!cc || r.cc === cc));
+  let sent = 0, failed = 0, pruned = 0;
+  for (const r of targets) {
+    const out = await sendFcmPush({ token: r.token, title, body, url });
+    if (out.ok) sent++;
+    else {
+      failed++;
+      if (out.invalidToken) {
+        try { await dbSql`DELETE FROM push_tokens WHERE token = ${r.token}`; pruned++; } catch {}
+      }
+    }
+  }
+  res.json({ ok: true, targeted: targets.length, sent, failed, pruned });
 });
 
 // ---- web push alerts: browsers subscribe via PushManager (the service worker
