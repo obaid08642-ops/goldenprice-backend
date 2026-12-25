@@ -54,3 +54,12 @@ crons = ["* * * * *"]
 #   { pattern = "api.radarprice.org/api/overview", zone_name = "radarprice.org" },
 # ]
 # /v1/* read routes join cutover only after slice-2 owner steps (README).
+
+# Slice 5 jobs: ALL OFF. Enabling is an owner step per README-AR.md:
+# TELEGRAM_PARALLEL_ENABLED="1" + secrets TELEGRAM_BOT_TOKEN /
+# TELEGRAM_CHANNEL_ID; VIDEO_PARALLEL_ENABLED="1" + VIDEO_KV / VIDEO_R2
+# bindings; ALERTS_PARALLEL_ENABLED="1" + FCM_SERVICE_ACCOUNT_JSON secret.
+# Payments have no enable flag: billing routes always answer 501 here.
+TELEGRAM_PARALLEL_ENABLED = "0"
+VIDEO_PARALLEL_ENABLED = "0"
+ALERTS_PARALLEL_ENABLED = "0"

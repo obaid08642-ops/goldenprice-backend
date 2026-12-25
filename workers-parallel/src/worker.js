@@ -22,6 +22,10 @@ import { scheduledFeed } from "./fetch-sweep.js";
 import { handleV1 } from "./v1-gateway.js";
 import { WriteBuffer } from "./write-batch.js";
 import { transportFromEnv, writeConfigStatus } from "./write-transport.js";
+import { scheduledTelegram } from "./jobs/telegram.mjs";
+import { isBillingPath, billingRefusal } from "./jobs/payments.mjs";
+import { scheduledVideo, videoConfigStatus } from "./jobs/video.mjs";
+import { dispatchAlerts } from "./jobs/alerts.mjs";
 
 // Durable Object class bound as COORDINATOR in wrangler.toml. The export
 // name must match class_name exactly; the DO is reachable only via its
@@ -101,6 +105,8 @@ export async function handle(request, env, deps = {}) {
     return json(200, {
       ok: true, layer: "workers-parallel", symbols: SYMBOLS.size, routes: ROUTES.length,
       write: { ...writeConfigStatus(env || {}), buffered: writeBuffer.size },
+      jobs: { telegram: (env||{}).TELEGRAM_PARALLEL_ENABLED === "1", video: videoConfigStatus(env || {}),
+        alerts: (env||{}).ALERTS_PARALLEL_ENABLED === "1", payments: "refused-501" },
       ts: Date.now(),
     });
   }
@@ -109,6 +115,7 @@ export async function handle(request, env, deps = {}) {
   if ((url.pathname === "/v1" || url.pathname.startsWith("/v1/")) && url.pathname !== "/v1/plans") {
     return handleV1(request, env, deps);
   }
+  if (isBillingPath(url.pathname)) return billingRefusal();
   if (DENY.test(url.pathname)) return json(501, { error: "not served by parallel read layer" });
   const matched = matchRoute(url.pathname);
   if (!matched) return json(404, { error: "not found" });
@@ -207,7 +214,13 @@ export async function scheduled(env, deps = {}) {
   } catch (e) {
     write = { status: "config-error", error: String(e.message || e), statementsUpperBound: 0 };
   }
-  return { warmed: WARM_PATHS, feed, write };
+  // Slice 5 jobs: all OFF by default (env-gated), failure never breaks cron.
+  const jobs = {};
+  for (const [name, fn] of [["telegram", scheduledTelegram], ["video", scheduledVideo], ["alerts", dispatchAlerts]]) {
+    try { jobs[name] = await fn(env || {}, (deps.jobsDeps || {})[name] || {}); }
+    catch (e) { jobs[name] = { status: "error", error: String(e.message || e) }; }
+  }
+  return { warmed: WARM_PATHS, feed, write, jobs };
 }
 
 export default {
