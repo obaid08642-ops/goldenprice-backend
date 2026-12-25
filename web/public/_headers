@@ -162,6 +162,11 @@
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 /.well-known/security.txt
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/apis.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 # Root /security.txt is a 200 rewrite to /.well-known/security.txt
 # (_redirects), and _headers matches the REQUEST path, so without this
 # rule the root copy shipped max-age=0, must-revalidate (measured live

@@ -17,6 +17,23 @@ and date — that is the price-setter's identity, not our upstream.
 - Admin UI: `public/admin.html` (served at `/admin.html`; nothing else
   in the repo is served statically).
 
+## Public surfaces (discovery)
+Radar Price covers 157 assets and 166 currencies, presented in local
+currency for 215 countries in 97 languages, with verified local fuel
+prices (official source and effective date per country).
+
+- Website: https://radarprice.org
+- Developer docs: https://radarprice.org/en/developers/
+- OpenAPI specification: https://api.radarprice.org/openapi.json
+  (same generated document at https://radarprice.org/openapi.json)
+- APIs.json: https://radarprice.org/apis.json
+- API catalog (RFC 9727): https://radarprice.org/.well-known/api-catalog
+- Embeddable widgets: https://radarprice.org/en/widget/
+
+Prices are indicative and may be delayed. Data-use and redistribution
+terms are confirmed in writing per use case; no open-data or
+commercial licence is granted by a free API key alone.
+
 ## Deploy
 1) Create a web service connected to this repo.
 2) Build command: (none) — dependencies install from `package.json`.
