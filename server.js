@@ -50,9 +50,10 @@ import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
 import { isOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "./cadence.js";
 import { sql as dbSql, dbHealth, flushDbBatches, DB_WINDOW_MS } from "./db.js";
 import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, setPushPrefs, pushPrefsState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
 import { sendFcmPush, fcmConfigured, radarPushUrl } from "./fcm-push.js";
+import { normalizePrefs, canSend, NOTIF_TYPES } from "./notification-prefs.js";
 import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
 import { SlidingWindowLimiter, AdminFailTracker, applyHttpTimeouts } from "./server-hardening.js";
 import { readResponseBodyCapped, discardResponseBody } from "./api-limits.js";
@@ -3086,17 +3087,46 @@ async function sendMail(to, subject, text) {
   return r.ok;
 }
 // ---- app push tokens: the bundled store apps register their FCM/APNs token here;
-// sending is done from the admin side once the owner adds the platform keys. ----
+// sending is done from the admin side once the owner adds the platform keys.
+// Registration carries the device's notification-settings choice (prefs);
+// a register call without prefs never overwrites a stored choice, and a
+// token with no stored choice receives nothing (notification-prefs.js). ----
+const prefsOf = (raw, legacyWebSubscription = false) =>
+  normalizePrefs(raw, { legacyWebSubscription, validSyms: new Set(Object.keys(BY_SYM)) });
 app.post("/api/push/register", async (req, res) => {
   if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
   if (limited(clientIp(req), "push", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
   const b = req.body || {};
   const token = clean(b.token, 512), platform = clean(b.platform, 10);
   if (token.length < 20 || !["ios", "android"].includes(platform)) return res.status(400).json({ ok: false, error: "invalid token" });
+  const prefs = b.prefs && typeof b.prefs === "object" ? JSON.stringify(prefsOf(b.prefs)) : null;
   try {
-    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()})
-      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`;
+    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc, prefs) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()}, ${prefs}::jsonb)
+      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, prefs = COALESCE(EXCLUDED.prefs, push_tokens.prefs), updated_at = now()`;
     res.json({ ok: true });
+  } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+
+// ---- notification settings: the settings screen saves the device's
+// choice here, addressed by native token (app) or subscription hash
+// (web) — the same handles the register/alert endpoints already use.
+// Saving is the only way a device becomes reachable for daily/news;
+// disabling here stops every sender, including admin broadcasts. ----
+app.post("/api/push/preferences", async (req, res) => {
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (limited(clientIp(req), "pushprefs", 30, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+  const b = req.body || {};
+  if (!b.prefs || typeof b.prefs !== "object" || Array.isArray(b.prefs)) return res.status(400).json({ ok: false, error: "invalid prefs" });
+  const prefs = prefsOf(b.prefs);
+  try {
+    const token = clean(b.token, 512), sub = clean(b.sub, 64);
+    if (token.length >= 20) {
+      const rows = await dbSql`UPDATE push_tokens SET prefs = ${JSON.stringify(prefs)}::jsonb, updated_at = now() WHERE token = ${token} RETURNING 1`;
+      if (!rows.length) return res.status(404).json({ ok: false, error: "unknown token" });
+    } else if (/^[a-f0-9]{64}$/.test(sub)) {
+      if (!(await setPushPrefs(sub, prefs))) return res.status(404).json({ ok: false, error: "unknown subscription" });
+    } else return res.status(400).json({ ok: false, error: "token or sub required" });
+    res.json({ ok: true, prefs });
   } catch { res.status(500).json({ ok: false, error: "failed" }); }
 });
 
@@ -3115,12 +3145,19 @@ app.post("/api/admin/push/send", async (req, res) => {
   if (!title || !body || !url) return res.status(400).json({ ok: false, error: "title, body and a radarprice.org https url are required" });
   const platform = ["ios", "android"].includes(b.platform) ? b.platform : "";
   const lang = clean(b.lang, 5), cc = clean(b.cc, 2).toUpperCase();
+  // Broadcasts are "news" unless the admin names another settings type;
+  // a device receives one only if its owner enabled that type in the
+  // notification settings and is outside their quiet hours. Legacy
+  // tokens with no stored choice are never targeted (no auto spam).
+  const type = NOTIF_TYPES.includes(b.type) ? b.type : "news";
   let rows;
   try {
-    rows = await dbSql`SELECT token, platform, lang, cc FROM push_tokens ORDER BY updated_at DESC LIMIT 500`;
+    rows = await dbSql`SELECT token, platform, lang, cc, prefs FROM push_tokens ORDER BY updated_at DESC LIMIT 500`;
   } catch { return res.status(500).json({ ok: false, error: "failed" }); }
-  const targets = rows.filter((r) =>
+  const eligible = rows.filter((r) =>
     (!platform || r.platform === platform) && (!lang || r.lang === lang) && (!cc || r.cc === cc));
+  const targets = eligible.filter((r) => canSend(r.prefs, type));
+  const skippedPrefs = eligible.length - targets.length;
   let sent = 0, failed = 0, pruned = 0;
   for (const r of targets) {
     const out = await sendFcmPush({ token: r.token, title, body, url });
@@ -3132,7 +3169,7 @@ app.post("/api/admin/push/send", async (req, res) => {
       }
     }
   }
-  res.json({ ok: true, targeted: targets.length, sent, failed, pruned });
+  res.json({ ok: true, type, targeted: targets.length, skippedPrefs, sent, failed, pruned });
 });
 
 // ---- web push alerts: browsers subscribe via PushManager (the service worker
@@ -3183,7 +3220,7 @@ app.get("/api/push/alerts", async (req, res) => {
   if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
   const sub = clean(req.query.sub, 64);
   if (!/^[a-f0-9]{64}$/.test(sub)) return res.status(400).json({ ok: false, error: "invalid sub" });
-  try { res.json({ ok: true, alerts: await listPushAlerts(sub), digest: !!(await pushDigestState(sub)) }); } catch { res.status(500).json({ ok: false, error: "failed" }); }
+  try { const st = await pushPrefsState(sub); res.json({ ok: true, alerts: await listPushAlerts(sub), digest: !!st?.digest, prefs: st?.prefs ? prefsOf(st.prefs, true) : null }); } catch { res.status(500).json({ ok: false, error: "failed" }); }
 });
 app.post("/api/push/digest", async (req, res) => {
   const b = req.body || {};
@@ -3215,6 +3252,11 @@ async function checkPushAlerts() {
   if (!pushReady || !dbSql) return; // dark until the owner sets the VAPID keys
   let list; try { list = await activePushAlerts(); } catch { return; }
   for (const a of list) {
+    // Settings gate: master off / alerts type off / quiet hours defer the
+    // alert (never mark it fired) — it sends on a later pass once the
+    // device allows it again, still one-shot. Legacy subscriptions keep
+    // alerts on: creating the alert was the explicit choice.
+    if (!canSend(a.prefs, "alerts", { legacyWebSubscription: true })) continue;
     const p = cache.prices[a.sym]?.price;
     if (p == null || !((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target))) continue;
     if ((pushAttempts.get(a.id) || 0) >= 10) continue;
@@ -3275,10 +3317,17 @@ async function checkPushDigests() {
   const site = process.env.SITE_URL || "https://radarprice.org";
   const todayKey = new Date().toISOString().slice(0, 10);
   for (const s of subs) {
+    // Settings gate: master off / daily type off / quiet hours defer the
+    // digest without marking it sent, so it still lands today once the
+    // device allows it. The legacy digest flag already filtered `subs`;
+    // prefs add the master/quiet choice on top.
+    if (s.prefs && !canSend(s.prefs, "daily")) continue;
     const akey = `${s.endpoint}:${todayKey}`;
     if ((digestAttempts.get(akey) || 0) >= 10) continue;
-    let syms = [];
-    try { syms = (await pushAlertSyms(s.endpoint)).map((r) => r.sym); } catch {}
+    // Favorite assets from the settings screen come first, then the
+    // symbols this device follows via alerts, then the day's movers.
+    let syms = prefsOf(s.prefs, true).favorites.filter((sym) => BY_SYM[sym]);
+    if (!syms.length) { try { syms = (await pushAlertSyms(s.endpoint)).map((r) => r.sym); } catch {} }
     const use = syms.length ? syms : movers;
     const parts = use.map((sym) => {
       const it = items[sym];

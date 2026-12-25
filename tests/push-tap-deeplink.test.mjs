@@ -16,6 +16,7 @@ const is = (name, got, want) => { if (JSON.stringify(got) === JSON.stringify(wan
 const calls = { listeners: {} };
 globalThis.__pushStub = {
   requestPermissions: async () => ({ receive: "granted" }),
+  checkPermissions: async () => ({ receive: "granted" }),
   addListener: (ev, cb) => { (calls.listeners[ev] ||= []).push(cb); },
   register: async () => {},
 };
@@ -24,6 +25,9 @@ globalThis.window = {
   location: { href: "https://radarprice.org/ar/eg/" },
 };
 globalThis.fetch = async () => ({ ok: true });
+// No stored settings choice: init must stay silent (no prompt/register)
+// yet still attach the tap listener this test exercises.
+globalThis.localStorage = { getItem: () => null, setItem: () => {} };
 
 const { initPush } = await import("../web/src/scripts/push.ts");
 await initPush("https://api.radarprice.org", "ar", "EG");

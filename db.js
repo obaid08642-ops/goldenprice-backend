@@ -243,6 +243,14 @@ export async function initDb() {
   await sql`ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS digest BOOLEAN NOT NULL DEFAULT false`;
   await sql`ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS last_digest_date DATE`;
   await sql`ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS sub_hash TEXT`;
+  // Notification settings (2026-12-25): the device's explicit choice —
+  // master on/off, types (alerts/daily/news), quiet hours + tz offset and
+  // favorite symbols — as one JSONB contract (notification-prefs.js).
+  // NULL means "never chose": senders must treat a legacy native token as
+  // OFF (it was registered by an auto-prompt) and a legacy web
+  // subscription as alerts-only (it exists via an explicit alert action).
+  await sql`ALTER TABLE push_tokens ADD COLUMN IF NOT EXISTS prefs JSONB`;
+  await sql`ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS prefs JSONB`;
   await sql`CREATE INDEX IF NOT EXISTS push_subscriptions_sub ON push_subscriptions (sub_hash)`;
   const unhashed = await sql`SELECT endpoint FROM push_subscriptions WHERE sub_hash IS NULL`;
   for (const r of unhashed) await sql`UPDATE push_subscriptions SET sub_hash = ${crypto.createHash("sha256").update(String(r.endpoint)).digest("hex")} WHERE endpoint = ${r.endpoint}`;
@@ -458,11 +466,16 @@ export async function cancelAlert(token) { if (!sql) return 0; const n = (await 
 // keeps the visitor-facing "amount CUR" text for the notification body. sub_hash is
 // sha256(endpoint) — the only handle the client needs for list/delete, so the raw
 // endpoint never travels in a URL.
-const pushAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, s.endpoint, s.p256dh, s.auth, s.cc FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'` });
-const digestCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT endpoint, p256dh, auth, lang, cc FROM push_subscriptions WHERE digest AND (last_digest_date IS NULL OR last_digest_date < (now() AT TIME ZONE 'UTC')::date)` });
+const pushAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, s.endpoint, s.p256dh, s.auth, s.cc, s.prefs FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'` });
+const digestCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT endpoint, p256dh, auth, lang, cc, prefs FROM push_subscriptions WHERE digest AND (last_digest_date IS NULL OR last_digest_date < (now() AT TIME ZONE 'UTC')::date)` });
 const pushSymsCache = new KeyedCadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs });
 export async function savePushSubscription(s) { if (!sql) return false; const subHash = crypto.createHash("sha256").update(String(s.endpoint)).digest("hex"); await sql`INSERT INTO push_subscriptions (endpoint, p256dh, auth, lang, cc, sub_hash) VALUES (${s.endpoint}, ${s.p256dh}, ${s.auth}, ${s.lang}, ${s.cc}, ${subHash}) ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, lang = EXCLUDED.lang, cc = EXCLUDED.cc, sub_hash = EXCLUDED.sub_hash, updated_at = now()`; pushAlertsCache.invalidate(); digestCache.invalidate(); return true; }
-export async function setPushDigest(subHash, on) { if (!sql) return 0; const n = (await sql`UPDATE push_subscriptions SET digest = ${!!on} WHERE sub_hash = ${subHash} RETURNING 1`).length; if (n) digestCache.invalidate(); return n; }
+export async function setPushDigest(subHash, on) { if (!sql) return 0; const n = (await sql`UPDATE push_subscriptions SET digest = ${!!on}, prefs = CASE WHEN prefs IS NULL THEN prefs ELSE jsonb_set(prefs, '{types,daily}', ${JSON.stringify(!!on)}::jsonb, true) END WHERE sub_hash = ${subHash} RETURNING 1`).length; if (n) digestCache.invalidate(); return n; }
+// Notification settings write (settings screen): stores the normalized
+// prefs contract and keeps the legacy digest flag in sync (daily type),
+// so the digest sender's SQL gate and the prefs gate can never disagree.
+export async function setPushPrefs(subHash, prefs) { if (!sql) return 0; const daily = !!(prefs?.enabled && prefs?.types?.daily); const n = (await sql`UPDATE push_subscriptions SET prefs = ${JSON.stringify(prefs)}::jsonb, digest = ${daily}, updated_at = now() WHERE sub_hash = ${subHash} RETURNING 1`).length; if (n) { digestCache.invalidate(); pushAlertsCache.invalidate(); } return n; }
+export async function pushPrefsState(subHash) { if (!sql) return null; const r = await sql`SELECT prefs, digest FROM push_subscriptions WHERE sub_hash = ${subHash}`; return r.length ? r[0] : null; }
 export async function pushDigestState(subHash) { if (!sql) return null; const r = await sql`SELECT digest FROM push_subscriptions WHERE sub_hash = ${subHash}`; return r.length ? !!r[0].digest : null; }
 export async function digestSubscribers() { if (!sql) return []; return digestCache.get(); }
 export async function pushAlertSyms(endpoint) { if (!sql) return []; return pushSymsCache.get(endpoint, async () => sql`SELECT DISTINCT sym FROM push_alerts WHERE endpoint = ${endpoint} AND created_at > now() - interval '90 days' ORDER BY sym LIMIT 8`); } // active or fired — the symbols this device follows

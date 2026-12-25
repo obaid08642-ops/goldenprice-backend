@@ -1,0 +1,107 @@
+# Cloud build for the store apps (owner order 2026-12-25).
+#
+# Why Codemagic: this environment is Linux with no JDK/Android SDK and
+# no macOS/Xcode, so neither an AAB nor an IPA can be built or signed
+# here. Codemagic provides Linux (Android) and Mac mini (iOS) builders
+# and managed signing/publishing. The free tier for individuals has
+# included 500 Mac mini M2 minutes/month (checked 2026-12-25 against
+# published pricing summaries; verify on codemagic.io/pricing before
+# relying on it).
+#
+# NO SECRETS LIVE IN THIS FILE. The owner connects the repo in
+# Codemagic, uploads the Android keystore and the App Store Connect
+# API key in Codemagic's own UI, and sets the secure environment
+# variables named below there — never in chat, never in the repo.
+# Exact owner steps: docs/app-mobile-ar.md section 7.
+#
+# Status: template, not yet run. The first owner-triggered build is
+# the verification; expect to fix version pins/signing names to match
+# the accounts as created. Native projects are generated (cap add),
+# then app/scripts/apply-native-config.mjs applies App Links /
+# entitlements / FCM wiring, exactly like a local build.
+workflows:
+  android-release:
+    name: Radar Price Android (AAB)
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      # Owner uploads the upload keystore in Codemagic and names the
+      # reference "radarprice_upload" (Team settings > Code signing
+      # identities > Android keystores), or renames it here to match.
+      android_signing:
+        - radarprice_upload
+      vars:
+        PACKAGE_NAME: "com.radarprice.app"
+      # Secure vars the owner sets in Codemagic (not here):
+      #   GOOGLE_SERVICES_JSON_BASE64  base64 of google-services.json
+      #   GCLOUD_SERVICE_ACCOUNT_CREDENTIALS  Play publishing (optional)
+    scripts:
+      - name: Install app dependencies
+        script: cd app && npm install
+      - name: Generate Android project and apply native config
+        script: |
+          cd app
+          npx cap add android
+          if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > android/app/google-services.json
+          fi
+          npm run apply-native
+          npx cap sync android
+      - name: Build signed AAB
+        script: |
+          cd app/android
+          ./gradlew bundleRelease
+    artifacts:
+      - app/android/app/build/outputs/**/*.aab
+      - app/android/app/build/outputs/**/mapping.txt
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true
+
+  ios-release:
+    name: Radar Price iOS (IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      # Owner creates this integration in Codemagic from an App Store
+      # Connect API key (Users and Access > Integrations) and names it
+      # "radarprice_asc", or renames it here to match.
+      app_store_connect: radarprice_asc
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.radarprice.app
+      vars:
+        XCODE_WORKSPACE: "app/ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+      # Secure vars the owner sets in Codemagic (not here):
+      #   GOOGLE_SERVICE_INFO_PLIST_BASE64  base64 of GoogleService-Info.plist
+    scripts:
+      - name: Install app dependencies
+        script: cd app && npm install
+      - name: Generate iOS project and apply native config
+        script: |
+          cd app
+          npx cap add ios
+          if [ -n "$GOOGLE_SERVICE_INFO_PLIST_BASE64" ]; then
+            echo "$GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > ios/App/App/GoogleService-Info.plist
+          fi
+          npm run apply-native
+          npx cap sync ios
+          cd ios/App && pod install
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa \
+            --workspace "$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

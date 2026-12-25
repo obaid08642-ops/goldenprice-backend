@@ -3,7 +3,10 @@
 // upper) instead of prompting for permission and posting payloads the
 // server always 400s, and repeated init/registration events must not
 // stack listeners or duplicate POSTs against the 10/hour rate limit.
-// Normal Capacitor ios/android flow must pass through unchanged.
+// 2026-12-25 settings contract: initPush must NEVER prompt or register
+// on its own (no auto spam); it silently re-registers only when the
+// stored settings choice is enabled and permission already stands.
+// The prompt belongs to enablePush() from the settings screen.
 import { register } from "node:module";
 register("data:text/javascript," + encodeURIComponent(`
 export async function resolve(spec, ctx, next) {
@@ -19,32 +22,37 @@ const ok = (name, cond) => { if (cond) pass++; else { fail++; console.log(`FAIL 
 const TOKEN = "t".repeat(64);
 let seq = 0;
 // Fresh module per scenario (module-level dedupe state), shared stub object.
-async function scenario({ platform = "ios", native = true, perm = "granted", registerThrows = false, fetchImpl } = {}) {
+const PREFS = { enabled: true, types: { alerts: true, daily: false, news: false }, quiet: { enabled: false, start: "22:00", end: "07:00" }, tzOffsetMinutes: 180, favorites: ["GOLD"] };
+async function scenario({ platform = "ios", native = true, perm = "granted", registerThrows = false, fetchImpl, prefs = PREFS } = {}) {
   const calls = { perm: 0, register: 0, listeners: {}, fetches: [] };
   globalThis.__pushStub = globalThis.__pushStub || {};
   Object.assign(globalThis.__pushStub, {
     requestPermissions: async () => { calls.perm++; return { receive: perm }; },
+    checkPermissions: async () => ({ receive: perm }),
     addListener: (ev, cb) => { (calls.listeners[ev] ||= []).push(cb); },
     register: async () => { calls.register++; if (registerThrows) throw new Error("nope"); },
   });
   globalThis.window = { Capacitor: { isNativePlatform: () => native, getPlatform: () => platform } };
+  const store = new Map(prefs ? [["rp_notif_prefs", JSON.stringify(prefs)]] : []);
+  globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
   globalThis.fetch = fetchImpl || (async (url, opts) => { calls.fetches.push([url, JSON.parse(opts.body)]); return { ok: true }; });
-  const { initPush } = await import(`../web/src/scripts/push.ts?case=${++seq}`);
+  const { initPush, enablePush } = await import(`../web/src/scripts/push.ts?case=${++seq}`);
   const fire = (ev, arg) => (calls.listeners[ev] || []).forEach((cb) => cb(arg));
   const settle = () => new Promise((r) => setTimeout(r, 10));
-  return { calls, initPush, fire, settle };
+  return { calls, initPush, enablePush, fire, settle };
 }
 
-// normal ios flow unchanged: prompt, listener, register, one POST, exact body
+// enabled choice + granted permission: silent register, NO prompt,
+// listener, one POST carrying the prefs, exact body
 {
   const s = await scenario();
   await s.initPush("https://api.radarprice.org", "ar", "eg");
-  is("perm once", s.calls.perm, 1);
+  is("init never prompts", s.calls.perm, 0);
   is("register once", s.calls.register, 1);
   ok("listener before register", (s.calls.listeners.registration || []).length === 1);
   s.fire("registration", { value: TOKEN });
   await s.settle();
-  is("one POST exact", s.calls.fetches, [["https://api.radarprice.org/api/push/register", { token: TOKEN, platform: "ios", lang: "ar", cc: "EG" }]]);
+  is("one POST exact", s.calls.fetches, [["https://api.radarprice.org/api/push/register", { token: TOKEN, platform: "ios", lang: "ar", cc: "EG", prefs: PREFS }]]);
   // same token event again: no duplicate POST
   s.fire("registration", { value: TOKEN });
   await s.settle();
@@ -55,7 +63,7 @@ async function scenario({ platform = "ios", native = true, perm = "granted", reg
   is("rotated token posted", s.calls.fetches.length, 2);
   // repeated init after success: no second prompt/listener/register
   await s.initPush("https://api.radarprice.org", "ar", "eg");
-  is("re-init no prompt", s.calls.perm, 1);
+  is("re-init no prompt", s.calls.perm, 0);
   is("re-init no listener stack", (s.calls.listeners.registration || []).length, 1);
   is("re-init no register", s.calls.register, 1);
 }
@@ -64,7 +72,7 @@ async function scenario({ platform = "ios", native = true, perm = "granted", reg
 {
   const s = await scenario({ platform: "android" });
   await Promise.all([s.initPush("https://api.radarprice.org/", "en", "US"), s.initPush("https://api.radarprice.org/", "en", "US")]);
-  is("concurrent perm once", s.calls.perm, 1);
+  is("concurrent no prompt", s.calls.perm, 0);
   is("concurrent listener once", (s.calls.listeners.registration || []).length, 1);
   s.fire("registration", { value: TOKEN });
   await s.settle();
@@ -115,14 +123,26 @@ for (const api of ["", "not a url", "javascript:alert(1)", "//evil.example", nul
   is("non-string lang/cc empty", [s2.calls.fetches[0][1].lang, s2.calls.fetches[0][1].cc], ["", ""]);
 }
 
-// permission denied: no listener/register; a later retry may prompt again
+// permission denied: init stays silent (no prompt, no register) but the
+// tap listener is attached; only enablePush() may prompt, from settings
 {
   const s = await scenario({ perm: "denied" });
   await s.initPush("https://api.radarprice.org", "ar", "EG");
   is("denied no register", s.calls.register, 0);
-  is("denied no listener", (s.calls.listeners.registration || []).length, 0);
+  is("denied init no prompt", s.calls.perm, 0);
+  is("denied tap listener attached", (s.calls.listeners.pushNotificationActionPerformed || []).length, 1);
+  const state = await s.enablePush("https://api.radarprice.org", "ar", "EG", PREFS);
+  is("enablePush prompts once", s.calls.perm, 1);
+  is("enablePush denied state", state, "denied");
+  is("enablePush denied no register", s.calls.register, 0);
+}
+
+// no stored choice / master off: init never prompts or registers
+for (const prefs of [null, { ...PREFS, enabled: false }]) {
+  const s = await scenario({ prefs });
   await s.initPush("https://api.radarprice.org", "ar", "EG");
-  is("denied retry prompts", s.calls.perm, 2);
+  is(`choice ${prefs ? "off" : "absent"} no prompt`, s.calls.perm, 0);
+  is(`choice ${prefs ? "off" : "absent"} no register`, s.calls.register, 0);
 }
 
 // register() throws: retry possible without stacking listeners

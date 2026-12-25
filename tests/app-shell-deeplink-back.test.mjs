@@ -21,6 +21,15 @@ globalThis.window = {
   history: { back: () => { calls.backs++; } },
 };
 
+// Document stub for the app-feel layer: gesture lock + navigation skeleton.
+const docListeners = {};
+const skel = { hidden: true };
+globalThis.document = {
+  addEventListener: (ev, cb) => { (docListeners[ev] ||= []).push(cb); },
+  getElementById: (id) => (id === "rp-skel-nav" ? skel : null),
+};
+window.location.pathname = "/ar/eg/gold/";
+
 const { initAppShell, radarTarget } = await import("../web/src/scripts/app-shell.ts");
 initAppShell();
 initAppShell(); // idempotent: second call must not stack listeners
@@ -64,6 +73,26 @@ is("malformed backButton exits, never throws", [calls.backs, calls.exits], [1, 2
 is("radarTarget apex", radarTarget("https://radarprice.org/en/us/bitcoin/"), "https://radarprice.org/en/us/bitcoin/");
 is("radarTarget foreign", radarTarget("https://example.com/"), null);
 is("radarTarget non-string", radarTarget(7), null);
+
+// Zoom lock: iOS gesture events are swallowed inside the app.
+let prevented = 0;
+for (const ev of ["gesturestart", "gesturechange", "gestureend"]) {
+  is(`${ev} listener once`, (docListeners[ev] || []).length, 1);
+  (docListeners[ev] || []).forEach((cb) => cb({ preventDefault: () => { prevented++; } }));
+}
+is("gestures prevented", prevented, 3);
+
+// Navigation skeleton: internal link tap shows it, hash jump does not.
+const click = (href) => (docListeners.click || []).forEach((cb) => cb({
+  target: { closest: () => ({ href, target: "", hasAttribute: () => false }) },
+}));
+click("https://radarprice.org/ar/eg/silver/");
+is("skeleton shows on internal navigation", skel.hidden, false);
+skel.hidden = true;
+click("https://radarprice.org/ar/eg/gold/#chart");
+is("skeleton hidden on hash jump", skel.hidden, true);
+click("https://evil.example/");
+is("skeleton hidden on foreign link", skel.hidden, true);
 
 console.log(`app-shell-deeplink-back ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);

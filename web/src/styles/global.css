@@ -568,6 +568,32 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 #rp-splash .rp-wm-ar{display:block;font-size:20px;font-weight:600;color:#3d4a68}
 #rp-splash .rp-radar{width:118px;height:118px;margin-top:20px;display:block}
 
+/* App-feel layer (owner order 2026-12-25), html.rp-app ONLY — the public
+   website is untouched and keeps full zoom/accessibility:
+   - fixed size: no text auto-inflation, pan-only touch (pinch zoom is
+     also locked by the app-only viewport rewrite in Base.astro and the
+     gesture guards in app-shell.ts), no rubber-band overscroll showing
+     the WebView behind the page, no tap-highlight/callout flashes;
+   - inputs at 16px so iOS never auto-zooms on focus;
+   - the page background paints the app colour immediately, hiding the
+     WebView white flash between documents. */
+html.rp-app{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y;overscroll-behavior:none;background:#12131c}
+html.rp-app body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html.rp-app input,html.rp-app select,html.rp-app textarea{font-size:16px}
+html.rp-app .hd,html.rp-app .ft,html.rp-app button,html.rp-app a{-webkit-user-select:none;user-select:none}
+/* Skeleton loading (Facebook-style shimmer) for slow first paint and
+   in-app navigation. Shapes only, no text, aria-hidden in markup;
+   reduced-motion gets a static shape. */
+#rp-skel-nav{display:none}
+html.rp-app #rp-skel-nav:not([hidden]){display:block;position:fixed;inset:0;z-index:1999;background:var(--bg);padding:84px 16px 16px}
+html.rp-app #rp-splash.rp-slow .rp-sphere,html.rp-app #rp-splash.rp-slow .rp-radar{display:none}
+.rp-skel{width:min(92vw,560px);margin:24px auto 0;display:grid;gap:12px}
+.rp-sk{border-radius:12px;background:linear-gradient(100deg,rgba(20,29,51,.10) 40%,rgba(20,29,51,.20) 50%,rgba(20,29,51,.10) 60%);background-size:200% 100%;animation:rp-shimmer 1.4s ease-in-out infinite}
+.rp-sk-hero{height:150px}.rp-sk-line{height:18px}.rp-sk-line.w70{width:70%}.rp-sk-line.w50{width:50%}
+.rp-sk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rp-sk-tile{height:92px}
+@keyframes rp-shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.rp-sk{animation:none}}
+
 /* all-currencies page (/{lang}/currencies/): search box + card grid of every rate the feed carries */
 .fxq{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
 .fxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
