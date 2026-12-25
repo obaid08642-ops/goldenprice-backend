@@ -15,7 +15,14 @@
 //     page from the sitemap carries no noindex;
 //   - ka sitemap count is the small remainder (Georgia + cities +
 //     global + editorial, ~222), and sitemap-langs.json agrees with
-//     the sitemap it mirrors (ka total and grand total);
+//     the sitemap it mirrors (ka total and grand total). Grand total
+//     counts PAGE <loc>s in the urlset chunk children only: the
+//     sitemap.xml index's own <loc>s are the chunk files themselves
+//     (/sitemap-1.xml … /sitemap-4.xml), not pages — counting them
+//     made totalUrls read exactly SITEMAP_CHUNKS short on both hosts
+//     (world 2026-12-25: 7,673 reported vs 7,677 raw <loc>s). The
+//     index is pinned separately below, exactly, so nothing is
+//     excluded from the census — it is classified, not dropped;
 //   - English city pages are still listed on world (en untouched).
 // With the flag OFF the expectations invert for the world build (the
 // cluster is back in the sitemap), so flipping the one flag and
@@ -53,17 +60,41 @@ for (const [rel, needle, what] of pins)
   if (!readSrc(rel).includes(needle)) fail(`${rel}: ${what} pin missing (${needle})`);
 
 // --- sitemap census ---
+// Page <loc>s live in the urlset chunk children; sitemap.xml is the
+// sitemapindex whose <loc>s name those chunk files. Classify by root
+// element (and pin the filename to match), never by silently skipping
+// a file: an index-shaped file under any other name, a urlset named
+// sitemap.xml, or an unrecognised sitemap*.xml all fail.
 const locs = [];
+const indexLocs = [];
 let xhtmlKaBad = 0;
 for (const e of fs.readdirSync(DIST, { withFileTypes: true })) {
   if (!e.isFile() || !/^sitemap.*\.xml$/.test(e.name)) continue;
   const xml = fs.readFileSync(path.join(DIST, e.name), "utf8");
+  const isIndex = /<sitemapindex[\s>]/.test(xml);
+  const isUrlset = /<urlset[\s>]/.test(xml);
+  if (isIndex === isUrlset) { fail(`${e.name}: expected exactly one of <sitemapindex>/<urlset> root`); continue; }
+  if (isIndex && e.name !== "sitemap.xml") fail(`${e.name}: sitemapindex root outside sitemap.xml`);
+  if (isUrlset && e.name === "sitemap.xml") fail("sitemap.xml: urlset root where the sitemapindex belongs");
   for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    try { locs.push(new URL(m[1]).pathname); } catch { fail(`unparseable sitemap loc: ${m[1]}`); }
+    try { (isIndex ? indexLocs : locs).push(new URL(m[1]).pathname); } catch { fail(`unparseable sitemap loc: ${m[1]}`); }
   }
   for (const m of xml.matchAll(/hreflang="ka-([A-Z]{2})"/g)) if (m[1] !== "GE") xhtmlKaBad++;
 }
-if (!locs.length) fail("no sitemap <loc>s found — census not exercised");
+if (!locs.length) fail("no sitemap page <loc>s found — census not exercised");
+// The index must name exactly the chunk children SITEMAP_CHUNKS
+// declares (src/lib/sitemap-chunks.ts), in order, and each named chunk
+// file must exist in dist — so classifying index <loc>s out of the
+// page count cannot hide a missing/extra/renamed chunk.
+const chunksM = readSrc("src/lib/sitemap-chunks.ts").match(/export const SITEMAP_CHUNKS = (\d+);/);
+if (!chunksM) fail("SITEMAP_CHUNKS not found in src/lib/sitemap-chunks.ts");
+else {
+  const expectedIndex = Array.from({ length: Number(chunksM[1]) }, (_, i) => `/sitemap-${i + 1}.xml`);
+  if (JSON.stringify(indexLocs) !== JSON.stringify(expectedIndex))
+    fail(`sitemap.xml index <loc>s ${JSON.stringify(indexLocs)} != expected chunk files ${JSON.stringify(expectedIndex)}`);
+  for (const p of expectedIndex)
+    if (!fs.existsSync(path.join(DIST, p))) fail(`sitemap chunk ${p} named by index but missing from dist`);
+}
 const isKaBadLoc = (u) => { const m = u.match(/^\/ka\/([a-z]{2})\/(.*)$/); return !!m && m[1] !== "ge" && m[2] !== "cities/" && !m[2].startsWith("cities/"); };
 const kaLocs = locs.filter((u) => u.startsWith("/ka/"));
 const kaBadLocs = locs.filter(isKaBadLoc);
@@ -131,12 +162,12 @@ if (!fs.existsSync(langsFile)) fail("sitemap-langs.json missing from dist");
 else {
   const langs = JSON.parse(fs.readFileSync(langsFile, "utf8"));
   if (langs.totalUrls !== locs.length)
-    fail(`sitemap-langs totalUrls ${langs.totalUrls} != sitemap <loc> count ${locs.length}`);
+    fail(`sitemap-langs totalUrls ${langs.totalUrls} != sitemap page <loc> count ${locs.length} (urlset chunks only; ${indexLocs.length} index chunk-file <loc>s classified separately)`);
   const kaTotal = langs.languages?.ka?.total;
   if (kaTotal !== kaLocs.length)
     fail(`sitemap-langs ka total ${kaTotal} != ka sitemap <loc> count ${kaLocs.length}`);
 }
 
-console.log(`check-ka-staged-noindex: flag ${FLAG ? "ON" : "OFF"}, ${world ? "world" : "main"} build, ${locs.length} sitemap URLs, ka ${kaLocs.length} (bad country ${kaBadLocs.length}, cities ${kaCityLocs.length}), en cities ${enCityLocs.length}, bad hreflang html ${htmlKaBad} / sitemap ${xhtmlKaBad}`);
+console.log(`check-ka-staged-noindex: flag ${FLAG ? "ON" : "OFF"}, ${world ? "world" : "main"} build, ${locs.length} sitemap page URLs (+${indexLocs.length} index chunk files), ka ${kaLocs.length} (bad country ${kaBadLocs.length}, cities ${kaCityLocs.length}), en cities ${enCityLocs.length}, bad hreflang html ${htmlKaBad} / sitemap ${xhtmlKaBad}`);
 if (errs.length) { console.log("FAIL\n" + errs.join("\n")); process.exit(1); }
 console.log("OK");
