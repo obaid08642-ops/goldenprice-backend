@@ -79,5 +79,36 @@ export function initAppShell(): void {
     App.getLaunchUrl?.()
       .then((launch) => openTarget(launch?.url))
       .catch(() => { /* launch URL is best-effort; never break boot */ });
+
+    // Fixed-size app feel (owner order 2026-12-25): the app-only
+    // viewport rewrite in Base.astro locks pinch zoom on Android;
+    // iOS WebView still fires gesture events, so swallow them here.
+    // Double-tap zoom is already off via touch-action in global.css.
+    // The public website never loads this chunk, so web zoom and its
+    // accessibility stay exactly as they were.
+    for (const ev of ["gesturestart", "gesturechange", "gestureend"]) {
+      document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    }
+
+    // Navigation skeleton: cover the WebView white flash the moment an
+    // in-app link is tapped. Same-host page links only — hash jumps,
+    // downloads, new-tab and modified clicks keep native behaviour.
+    // The next document replaces this overlay with its own splash; a
+    // safety timer hides it if navigation never happens (e.g. the tap
+    // was cancelled by another handler).
+    document.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== "_self") return;
+      if (a.hasAttribute("download")) return;
+      let dest: URL;
+      try { dest = new URL(a.href, window.location.href); } catch { return; }
+      if (dest.hostname !== "radarprice.org" && dest.hostname !== "world.radarprice.org") return;
+      if (dest.pathname === window.location.pathname && dest.hash) return; // in-page jump
+      const skel = document.getElementById("rp-skel-nav");
+      if (!skel) return;
+      skel.hidden = false;
+      setTimeout(() => { skel.hidden = true; }, 8000);
+    }, true);
   } catch { /* app-shell extras are optional; never break the page */ }
 }

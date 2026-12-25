@@ -1,0 +1,206 @@
+// Notification settings screen (my-gold page, #notifications): system
+// permission, master on/off, types (favorite price alerts / daily digest
+// / news), favorite assets (the watchlist, localStorage rp_watch) and
+// quiet hours. The choice is stored on-device (rp_notif_prefs) and
+// synced to the server (native token register payload, or
+// POST /api/push/preferences for a web subscription) so every sender
+// honors it. Nothing here prompts or subscribes on page load: the
+// system permission is requested only when the user turns the master
+// switch on. Labels come from the existing dictionaries (push_*,
+// alerts_*, wl_*, nw_*) rendered by my-gold.astro; the few labels with
+// no dictionary key (quiet hours, on/off status) are en/ar documented
+// strings from the template, English fallback elsewhere — no invented
+// translations in the other 95 dictionaries.
+import { readNotifPrefs, saveNotifPrefs, pushPermissionState, enablePush, syncPushPrefs, type NotifPrefs } from "./push";
+
+const sec = document.getElementById("notifications") as HTMLElement | null;
+if (sec) {
+  const api = sec.dataset.api || "";
+  const lang = sec.dataset.lang || "en";
+  const cc = sec.dataset.cc || "";
+  const txt = (name: string, fb: string) => (sec.dataset as Record<string, string>)[name] || fb;
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | null;
+  const master = $("nt-master"), tAlerts = $("nt-alerts"), tDaily = $("nt-daily"), tNews = $("nt-news");
+  const qOn = $("nt-quiet-on"), qStart = $("nt-quiet-start"), qEnd = $("nt-quiet-end");
+  const status = document.getElementById("nt-status");
+  const favList = document.getElementById("nt-favs");
+  const isNative = !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
+
+  const watchlist = (): string[] => {
+    try { const v = JSON.parse(localStorage.getItem("rp_watch") || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch { return []; }
+  };
+  const defaultPrefs = (): NotifPrefs => ({
+    enabled: false,
+    types: { alerts: true, daily: false, news: false },
+    quiet: { enabled: false, start: "22:00", end: "07:00" },
+    tzOffsetMinutes: -new Date().getTimezoneOffset(),
+    favorites: watchlist(),
+  });
+  let prefs: NotifPrefs = readNotifPrefs() || defaultPrefs();
+  prefs.favorites = watchlist(); // watchlist is the favorite-assets source of truth
+  prefs.tzOffsetMinutes = -new Date().getTimezoneOffset();
+
+  const setStatus = (msg: string, ok = true) => {
+    if (!status) return;
+    status.textContent = msg;
+    status.className = ok ? "k" : "k dn";
+  };
+
+  const render = () => {
+    if (master) master.checked = prefs.enabled;
+    if (tAlerts) tAlerts.checked = prefs.types.alerts;
+    if (tDaily) tDaily.checked = prefs.types.daily;
+    if (tNews) tNews.checked = prefs.types.news;
+    if (qOn) qOn.checked = prefs.quiet.enabled;
+    if (qStart) qStart.value = prefs.quiet.start;
+    if (qEnd) qEnd.value = prefs.quiet.end;
+    const typeBoxes = [tAlerts, tDaily, tNews, qOn, qStart, qEnd];
+    for (const b of typeBoxes) if (b) b.disabled = !prefs.enabled;
+    if (favList) {
+      const favs = watchlist();
+      favList.innerHTML = favs.length
+        ? favs.map((s) => `<li><span>${s.replace(/[<>&"]/g, "")}</span> <button type="button" class="btn ghost" data-nt-fav="${s.replace(/[<>&"]/g, "")}" aria-label="${txt("wlRemove", "Remove")}: ${s.replace(/[<>&"]/g, "")}">×</button></li>`).join("")
+        : `<li>${txt("wlEmpty", "")}</li>`;
+    }
+  };
+
+  const sha256Hex = async (text: string) => {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  };
+  const vapidBytes = (s: string) => {
+    const pad = "=".repeat((4 - (s.length % 4)) % 4);
+    const raw = atob((s + pad).replace(/-/g, "+").replace(/_/g, "/"));
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  };
+
+  // Web subscription handle (hash only leaves the device, as elsewhere).
+  let subHash = "";
+  const webSub = async (create: boolean): Promise<string> => {
+    if (subHash) return subHash;
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "";
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub && create) {
+      const r = await fetch(`${api}/api/push/key`);
+      if (r.status !== 200) return ""; // VAPID not configured: feature dark
+      const j = await r.json();
+      if (!j.key) return "";
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidBytes(j.key) });
+      await fetch(`${api}/api/push/subscribe`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subscription: sub.toJSON(), lang, cc }),
+      }).catch(() => {});
+    }
+    if (sub) subHash = await sha256Hex(sub.endpoint);
+    return subHash;
+  };
+
+  const postWebPrefs = async (): Promise<boolean> => {
+    const sub = await webSub(false);
+    if (!sub) return false;
+    try {
+      const r = await fetch(`${api}/api/push/preferences`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sub, prefs }),
+      });
+      return r.ok;
+    } catch { return false; }
+  };
+
+  let syncTimer: ReturnType<typeof setTimeout> | undefined;
+  const sync = (immediate = false) => {
+    saveNotifPrefs(prefs);
+    render();
+    const run = async () => {
+      if (isNative) await syncPushPrefs(api, lang, cc, prefs);
+      else await postWebPrefs();
+    };
+    if (immediate) { void run(); return; }
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => void run(), 600);
+  };
+
+  const refreshPermission = async () => {
+    const state = await pushPermissionState();
+    if (state === "granted") setStatus(txt("statusOn", ""));
+    else if (state === "denied") setStatus(txt("pushDenied", ""), false);
+    else if (state === "unsupported") setStatus(txt("pushUnsupported", ""), false);
+    else setStatus(txt("pushNote", ""));
+    return state;
+  };
+
+  master?.addEventListener("change", async () => {
+    if (master.checked) {
+      prefs = { ...prefs, enabled: true, favorites: watchlist(), tzOffsetMinutes: -new Date().getTimezoneOffset() };
+      saveNotifPrefs(prefs);
+      if (isNative) {
+        const state = await enablePush(api, lang, cc, prefs);
+        if (state !== "granted") {
+          prefs = { ...prefs, enabled: false };
+          saveNotifPrefs(prefs);
+          render();
+          await refreshPermission();
+          return;
+        }
+      } else {
+        // Web: explicit click is the only prompt moment.
+        if (!("Notification" in window)) { prefs = { ...prefs, enabled: false }; render(); await refreshPermission(); return; }
+        const perm = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+        if (perm !== "granted" || !(await webSub(true))) {
+          prefs = { ...prefs, enabled: false };
+          saveNotifPrefs(prefs);
+          render();
+          await refreshPermission();
+          return;
+        }
+        await postWebPrefs();
+      }
+      render();
+      await refreshPermission();
+    } else {
+      prefs = { ...prefs, enabled: false };
+      sync(true); // server-side off + native unregister
+      setStatus(txt("statusOff", ""));
+    }
+  });
+
+  const bindType = (box: HTMLInputElement | null, key: "alerts" | "daily" | "news") =>
+    box?.addEventListener("change", () => { prefs = { ...prefs, types: { ...prefs.types, [key]: box.checked } }; sync(); });
+  bindType(tAlerts, "alerts");
+  bindType(tDaily, "daily");
+  bindType(tNews, "news");
+  qOn?.addEventListener("change", () => { prefs = { ...prefs, quiet: { ...prefs.quiet, enabled: qOn.checked } }; sync(); });
+  qStart?.addEventListener("change", () => { if (qStart.value) { prefs = { ...prefs, quiet: { ...prefs.quiet, start: qStart.value } }; sync(); } });
+  qEnd?.addEventListener("change", () => { if (qEnd.value) { prefs = { ...prefs, quiet: { ...prefs.quiet, end: qEnd.value } }; sync(); } });
+
+  favList?.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest("[data-nt-fav]") as HTMLElement | null;
+    if (!b) return;
+    const sym = b.dataset.ntFav || "";
+    const next = watchlist().filter((s) => s !== sym);
+    try { localStorage.setItem("rp_watch", JSON.stringify(next)); } catch { /* private mode */ }
+    prefs = { ...prefs, favorites: next };
+    sync();
+  });
+
+  render();
+  void (async () => {
+    // Adopt the server-stored choice when this device has a web
+    // subscription but no local prefs (e.g. storage was cleared).
+    if (!isNative && !readNotifPrefs()) {
+      const sub = await webSub(false).catch(() => "");
+      if (sub) {
+        try {
+          const r = await fetch(`${api}/api/push/alerts?sub=${sub}`);
+          const j = await r.json();
+          if (j?.prefs) { prefs = { ...j.prefs, favorites: watchlist() }; saveNotifPrefs(prefs); render(); }
+          else if (j?.digest) { prefs = { ...prefs, enabled: true, types: { ...prefs.types, daily: true } }; render(); }
+        } catch { /* local defaults stand */ }
+      }
+    }
+    await refreshPermission();
+  })();
+}

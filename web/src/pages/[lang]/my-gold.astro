@@ -78,6 +78,7 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
       <h1>{t(lang, "mg_nav")}</h1>
       <p>{t(lang, "mg_tag")}</p>
       <p class="k">{t(lang, "mg_privacy")}</p>
+      <p class="k"><a href="#notifications">{t(lang, "alerts_title")}</a> · <a href="#notifications">{t(lang, "push_btn")}</a></p>
     </section>
     <AdSlot name="mid" lang={lang} />
 
@@ -128,6 +129,37 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
       <p class="k" id="mg-empty">{t(lang, "mg_empty")}</p>
       <div class="stack" id="mg-list"></div>
     </section>
+    {/* Notification settings screen (2026-12-25): system permission,
+        master on/off, types (favorite price alerts / daily digest /
+        news), favorite assets (watchlist) and quiet hours. Labels use
+        existing dictionary keys (alerts_*, push_*, wl_*, nw_*); quiet
+        hours and on/off status have no dictionary key, so they are
+        en/ar documented strings with English fallback — the skip-link
+        pattern — never invented translations in 95 dictionaries.
+        Logic: scripts/notifications.ts; nothing prompts on load. */}
+    <section class="card" id="notifications" data-api={API} data-lang={lang} data-cc={country.code}
+      data-push-denied={t(lang, "push_denied")} data-push-unsupported={t(lang, "push_unsupported")}
+      data-push-note={t(lang, "push_note")} data-wl-empty={t(lang, "wl_empty")} data-wl-remove={t(lang, "wl_remove")}
+      data-status-on={lang === "ar" ? "الإشعارات مفعّلة على هذا الجهاز." : "Notifications are on for this device."}
+      data-status-off={lang === "ar" ? "الإشعارات متوقفة على هذا الجهاز." : "Notifications are off for this device."}>
+      <h2>{t(lang, "alerts_title")}</h2>
+      <p class="k">{t(lang, "alerts_desc")}</p>
+      <p class="k" id="nt-status" role="status"></p>
+      <form class="form" id="nt-form">
+        <label class="chk"><input type="checkbox" id="nt-master" /> <span>{t(lang, "push_btn")}</span></label>
+        <label class="chk"><input type="checkbox" id="nt-alerts" /> <span>{t(lang, "alerts_title")} · {t(lang, "wl_title")}</span></label>
+        <label class="chk"><input type="checkbox" id="nt-daily" /> <span>{t(lang, "push_digest")}</span></label>
+        <p class="k">{t(lang, "push_digest_note")}</p>
+        <label class="chk"><input type="checkbox" id="nt-news" /> <span>{t(lang, "nw_title")}</span></label>
+        <label class="chk"><input type="checkbox" id="nt-quiet-on" /> <span>{lang === "ar" ? "ساعات الهدوء" : "Quiet hours"}</span></label>
+        <span class="mg-wrow">
+          <label><span>{lang === "ar" ? "من" : "From"}</span> <input type="time" id="nt-quiet-start" value="22:00" /></label>
+          <label><span>{lang === "ar" ? "إلى" : "To"}</span> <input type="time" id="nt-quiet-end" value="07:00" /></label>
+        </span>
+      </form>
+      <h3>{t(lang, "wl_title")}</h3>
+      <ul id="nt-favs"></ul>
+    </section>
     <AdSlot name="feed" lang={lang} />
     {mgParas.length > 0 && (
       <section class="card prose" id="analysis"><h2>{mgHead}</h2>
@@ -138,7 +170,7 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
     </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
-  <script>import "../../scripts/mygold.ts";</script>
+  <script>import "../../scripts/mygold.ts"; import "../../scripts/notifications.ts";</script>
   <style>
     .mg-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     .mg-row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }

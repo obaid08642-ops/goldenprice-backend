@@ -1,101 +1,223 @@
-// Push registration for the bundled store apps. Inert in a normal browser:
-// it activates only inside Capacitor (window.Capacitor present), asks the
-// system permission, and posts the device token to the backend so alerts can
-// be delivered as notifications once the owner adds the FCM/APNs keys.
+// Push registration for the bundled store apps + the notification
+// settings contract. Inert in a normal browser: it activates only inside
+// Capacitor (window.Capacitor present).
+//
+// NO AUTO SPAM (2026-12-25): initPush never asks the system permission
+// and never registers a token on its own. The old flow prompted on page
+// load and registered every device, so admin broadcasts could reach
+// people who never chose notifications. Now the permission prompt only
+// happens from enablePush(), called by the settings screen after the
+// user turns notifications on; initPush only re-registers (silently,
+// permission already granted) when the stored choice is enabled, and
+// always attaches the tap listener so a notification tap still opens
+// the alert's asset page. The stored choice (localStorage
+// rp_notif_prefs) rides in the register payload, so the server can
+// honor master/type/quiet-hours choices for every send.
 //
 // The client mirrors the server contract (POST /api/push/register: token
-// 20..512 chars, platform ios|android only, lang <=5, cc <=2 upper) BEFORE
-// prompting: asking permission on a platform the server always 400s, or
-// posting a token it always rejects, burns the user's one system prompt
-// and the endpoint's 10/hour rate limit for nothing. Init is idempotent —
-// repeated calls share one flow and never stack listeners — and the same
-// token payload is posted once, so registration-event repeats cannot
-// duplicate POSTs. A denied prompt, a failed register() or a failed POST
-// leaves the door open for a later retry instead of wedging the session.
+// 20..512 chars, platform ios|android only, lang <=5, cc <=2 upper)
+// BEFORE prompting: asking permission on a platform the server always
+// 400s burns the user's one system prompt. Init is idempotent —
+// repeated calls share one flow and never stack listeners — and the
+// same token payload is posted once, so registration-event repeats
+// cannot duplicate POSTs. A denied prompt, a failed register() or a
+// failed POST leaves the door open for a later retry.
+export type NotifPrefs = {
+  enabled: boolean;
+  types: { alerts: boolean; daily: boolean; news: boolean };
+  quiet: { enabled: boolean; start: string; end: string };
+  tzOffsetMinutes: number;
+  favorites: string[];
+};
+
+export const PREFS_KEY = "rp_notif_prefs";
+
+export function readNotifPrefs(): NotifPrefs | null {
+  try {
+    const raw = localStorage.getItem(PREFS_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (!p || typeof p !== "object" || typeof p.enabled !== "boolean") return null;
+    return p as NotifPrefs;
+  } catch { return null; }
+}
+
+export function saveNotifPrefs(prefs: NotifPrefs): void {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* private mode */ }
+}
+
 let flow: Promise<void> | null = null; // in-flight or completed init
 let listening = false;
 let sentKey = ""; // last payload the server accepted (2xx)
 let pendingKey = ""; // payload whose POST is currently in flight
-let ctx: { url: string; platform: string; lang: string; cc: string } | null = null;
+let ctx: { url: string; platform: string; lang: string; cc: string; prefs: NotifPrefs | null } | null = null;
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
+type CapWindow = { Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string } };
+
+function nativePlatform(): string {
+  try {
+    const cap = (window as unknown as CapWindow).Capacitor;
+    if (!cap?.isNativePlatform?.()) return "";
+    const platform = cap.getPlatform?.() || "";
+    return platform === "ios" || platform === "android" ? platform : "";
+  } catch { return ""; }
+}
+
+function setCtx(api: string, lang: string, cc: string, prefs: NotifPrefs | null): boolean {
+  const platform = nativePlatform();
+  if (!platform) return false;
+  let base: URL;
+  try { base = new URL(api); } catch { return false; }
+  if (base.protocol !== "https:" && base.protocol !== "http:") return false;
+  ctx = {
+    url: `${base.href.replace(/\/+$/, "")}/api/push/register`,
+    platform,
+    lang: clean(lang, 5),
+    cc: clean(cc, 2).toUpperCase(),
+    prefs,
+  };
+  return true;
+}
+
+async function attachListeners(PushNotifications: any): Promise<void> {
+  // Listener BEFORE register(): the registration event can fire while
+  // register() is still resolving, and a listener attached afterwards
+  // never sees that token. Attached once per session; it reads the
+  // latest ctx, so retries never stack a second listener.
+  if (!listening) {
+    listening = true;
+    PushNotifications.addListener("registration", (t: any) => {
+      const token = typeof t?.value === "string" ? t.value.trim() : "";
+      if (!ctx || token.length < 20 || token.length > 512) return; // reject, never post a truncated token
+      const body = { token, platform: ctx.platform, lang: ctx.lang, cc: ctx.cc, prefs: ctx.prefs };
+      const key = JSON.stringify(body);
+      // sentKey alone cannot stop a registration-event repeat that
+      // arrives while the first POST is still in flight: it is only
+      // set on a 2xx response. pendingKey closes that window, and a
+      // failed POST clears flow so a later initPush() retries instead
+      // of returning the completed flow for the rest of the session.
+      if (key === sentKey || key === pendingKey) return;
+      pendingKey = key;
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000); // 0300: hung register POST never settled
+      fetch(ctx.url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: ctl.signal,
+        body: key,
+      }).then((r) => {
+        if (r.ok) sentKey = key;
+        else if (sentKey !== key) flow = null; // later init may retry
+      }).catch(() => {
+        if (sentKey !== key) flow = null; // later init may retry
+      }).finally(() => {
+        clearTimeout(tm);
+        if (pendingKey === key) pendingKey = "";
+      });
+    });
+    PushNotifications.addListener("registrationError", () => { flow = null; }); // next init may retry
+    // Notification tap -> the alert's asset page. Without this listener
+    // a tap only foregrounds the shell on whatever page was last open,
+    // losing the price the alert was about (the web-push worker already
+    // deep-links its clicks; native push must match). The payload URL
+    // is never trusted blindly: exact Radar Price hosts over https
+    // only, same allow-list as web/public/sw.js notificationclick.
+    PushNotifications.addListener("pushNotificationActionPerformed", (action: any) => {
+      const raw = (action as { notification?: { data?: { url?: unknown } } } | null)?.notification?.data?.url;
+      if (typeof raw !== "string" || !raw) return;
+      let target: URL;
+      try { target = new URL(raw); } catch { return; }
+      if (target.protocol !== "https:") return;
+      if (target.hostname !== "radarprice.org" && target.hostname !== "world.radarprice.org") return;
+      if (window.location.href !== target.href) window.location.href = target.href;
+    });
+  }
+}
+
+async function loadPlugin(): Promise<any | null> {
+  try {
+    const { PushNotifications } = await import("@capacitor/push-notifications");
+    return PushNotifications;
+  } catch { return null; }
+}
+
+// Silent boot path: no prompt, no registration unless the user already
+// enabled notifications in settings and the system permission stands.
 export function initPush(api: string, lang: string, cc: string): Promise<void> {
   if (flow) return flow;
   flow = (async () => {
     try {
-      const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string } }).Capacitor;
-      if (!cap?.isNativePlatform?.()) { flow = null; return; }
-      const platform = cap.getPlatform?.() || "";
-      if (platform !== "ios" && platform !== "android") { flow = null; return; }
-      let base: URL;
-      try { base = new URL(api); } catch { flow = null; return; }
-      if (base.protocol !== "https:" && base.protocol !== "http:") { flow = null; return; }
-      ctx = {
-        url: `${base.href.replace(/\/+$/, "")}/api/push/register`,
-        platform,
-        lang: clean(lang, 5),
-        cc: clean(cc, 2).toUpperCase(),
-      };
-      const { PushNotifications } = await import("@capacitor/push-notifications");
-      const perm = await PushNotifications.requestPermissions();
-      if (perm.receive !== "granted") { flow = null; return; } // retry may prompt again
-      // Listener BEFORE register(): the registration event can fire while
-      // register() is still resolving, and a listener attached afterwards
-      // never sees that token — the device silently never registers.
-      // Attached once per session; it reads the latest ctx, so a retry
-      // after a failed register() never stacks a second listener.
-      if (!listening) {
-        listening = true;
-        PushNotifications.addListener("registration", (t) => {
-          const token = typeof t?.value === "string" ? t.value.trim() : "";
-          if (!ctx || token.length < 20 || token.length > 512) return; // reject, never post a truncated token
-          const body = { token, platform: ctx.platform, lang: ctx.lang, cc: ctx.cc };
-          const key = JSON.stringify(body);
-          // sentKey alone cannot stop a registration-event repeat that
-          // arrives while the first POST is still in flight: it is only
-          // set on a 2xx response. pendingKey closes that window, and a
-          // failed POST clears flow so a later initPush() retries instead
-          // of returning the completed flow for the rest of the session.
-          if (key === sentKey || key === pendingKey) return;
-          pendingKey = key;
-          const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000); // 0300: hung register POST never settled
-          fetch(ctx.url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: ctl.signal,
-            body: key,
-          }).then((r) => {
-            if (r.ok) sentKey = key;
-            else if (sentKey !== key) flow = null; // later init may retry
-          }).catch(() => {
-            if (sentKey !== key) flow = null; // later init may retry
-          }).finally(() => {
-            clearTimeout(tm);
-            if (pendingKey === key) pendingKey = "";
-          });
-        });
-        PushNotifications.addListener("registrationError", () => { flow = null; }); // next init may retry
-        // Notification tap -> the alert's asset page. Without this listener
-        // a tap only foregrounds the shell on whatever page was last open,
-        // losing the price the alert was about (the web-push worker already
-        // deep-links its clicks; native push must match). The payload URL
-        // is never trusted blindly: exact Radar Price hosts over https
-        // only, same allow-list as web/public/sw.js notificationclick.
-        // Anything else (missing, relative, foreign host, http) is ignored
-        // and the app simply stays where it is.
-        PushNotifications.addListener("pushNotificationActionPerformed", (action) => {
-          const raw = (action as { notification?: { data?: { url?: unknown } } } | null)?.notification?.data?.url;
-          if (typeof raw !== "string" || !raw) return;
-          let target: URL;
-          try { target = new URL(raw); } catch { return; }
-          if (target.protocol !== "https:") return;
-          if (target.hostname !== "radarprice.org" && target.hostname !== "world.radarprice.org") return;
-          if (window.location.href !== target.href) window.location.href = target.href;
-        });
-      }
+      const prefs = readNotifPrefs();
+      if (!setCtx(api, lang, cc, prefs)) { flow = null; return; }
+      const PushNotifications = await loadPlugin();
+      if (!PushNotifications) { flow = null; return; }
+      await attachListeners(PushNotifications);
+      if (!prefs?.enabled) return; // never chose / turned off: stay silent
+      const perm = typeof PushNotifications.checkPermissions === "function"
+        ? await PushNotifications.checkPermissions()
+        : { receive: "prompt" };
+      if (perm.receive !== "granted") return; // settings screen re-asks explicitly
       await PushNotifications.register();
     } catch { flow = null; /* push is optional; never break the app for it */ }
   })();
   return flow;
+}
+
+// System permission as the settings screen shows it. Native: the plugin
+// state (granted/denied/prompt). Web: Notification.permission. Anything
+// else: "unsupported".
+export async function pushPermissionState(): Promise<string> {
+  if (nativePlatform()) {
+    const PushNotifications = await loadPlugin();
+    if (PushNotifications && typeof PushNotifications.checkPermissions === "function") {
+      try { return (await PushNotifications.checkPermissions()).receive || "prompt"; } catch { return "prompt"; }
+    }
+    return "prompt";
+  }
+  try {
+    if ("Notification" in window) return Notification.permission === "default" ? "prompt" : Notification.permission;
+  } catch { /* fall through */ }
+  return "unsupported";
+}
+
+// Explicit opt-in from the settings screen: this is the ONLY place the
+// system prompt is requested. Returns the resulting permission state.
+export async function enablePush(api: string, lang: string, cc: string, prefs: NotifPrefs): Promise<string> {
+  saveNotifPrefs(prefs);
+  if (!nativePlatform()) return pushPermissionState(); // web flow lives in notifications.ts
+  if (!setCtx(api, lang, cc, prefs)) return "unsupported";
+  const PushNotifications = await loadPlugin();
+  if (!PushNotifications) return "unsupported";
+  await attachListeners(PushNotifications);
+  const perm = await PushNotifications.requestPermissions();
+  if (perm.receive !== "granted") { flow = null; return perm.receive || "denied"; }
+  flow = Promise.resolve();
+  await PushNotifications.register();
+  return "granted";
+}
+
+// Push a settings change (types/quiet/favorites/master off) to the
+// server through a silent re-register carrying the new prefs. Turning
+// the master off also unregisters the device after the disabled choice
+// is posted, so nothing can arrive even if a sender misbehaves.
+export async function syncPushPrefs(api: string, lang: string, cc: string, prefs: NotifPrefs): Promise<void> {
+  saveNotifPrefs(prefs);
+  if (!nativePlatform() || !setCtx(api, lang, cc, prefs)) return;
+  const PushNotifications = await loadPlugin();
+  if (!PushNotifications) return;
+  await attachListeners(PushNotifications);
+  const perm = typeof PushNotifications.checkPermissions === "function"
+    ? await PushNotifications.checkPermissions()
+    : { receive: "prompt" };
+  if (perm.receive !== "granted") return; // nothing registered to update
+  sentKey = ""; // prefs changed: the payload differs, force the POST
+  await PushNotifications.register();
+  // Give the registration POST a bounded window to land before
+  // unregistering on master-off; the server-side disabled prefs are
+  // the real gate, unregister is belt and braces.
+  for (let i = 0; i < 50 && pendingKey; i++) await new Promise((r) => setTimeout(r, 100));
+  if (!prefs.enabled && typeof PushNotifications.unregister === "function") {
+    try { await PushNotifications.unregister(); } catch { /* server prefs already off */ }
+  }
 }

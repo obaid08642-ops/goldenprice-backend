@@ -344,7 +344,19 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       (same window.Capacitor detection as the GA/AdSense gates above) so the
       loading-splash overlay below can display. Web visitors never get the
       class and never see the overlay. */}
-  <script is:inline>if (window.Capacitor) document.documentElement.classList.add("rp-app");</script>
+  <script is:inline>
+    // App-only viewport lock (owner order 2026-12-25): inside the
+    // Capacitor shell the layout must feel like a native app — fixed
+    // size, no pinch/double-tap zoom drifting the page. This rewrites
+    // the viewport meta ONLY when window.Capacitor exists; the public
+    // website keeps the accessible viewport above untouched, so web
+    // visitors can still zoom (WCAG resize/reflow stays intact there).
+    if (window.Capacitor) {
+      document.documentElement.classList.add("rp-app");
+      var vp = document.querySelector('meta[name="viewport"]');
+      if (vp) vp.setAttribute("content", "width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover");
+    }
+  </script>
   {/* Search-engine verification — the owner's real codes (sent 2026-11-29). Google is also verified via the Cloudflare DNS TXT record carrying the same token. Baidu/Naver metas are added only if the owner registers there. */}
   <meta name="google-site-verification" content="DX9CzusdB3z5W-ZqIhYq6GMlzpkJQQD668kngYyVcz0" />
   <meta name="msvalidate.01" content="AE7F547D2F1B5ADD74B09F3E0B22CEC5" />
@@ -483,6 +495,26 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     <canvas id="rp-sphere" class="rp-sphere" width="216" height="216" aria-hidden="true"></canvas>
     <div class="rp-wm"><span class="rp-wm-en" dir="ltr">Radar Price</span><span class="rp-wm-ar">رادار الأسعار</span></div>
     <canvas id="rp-radar" class="rp-radar" width="118" height="118" aria-hidden="true"></canvas>
+    {/* Skeleton layer: revealed only if the first live paint is slow
+        (>1.2 s, script below) so a slow network shows a Facebook-style
+        shimmering page shape instead of a frozen logo or a white
+        WebView. Fast loads never see it. */}
+    <div class="rp-skel" id="rp-skel-boot" aria-hidden="true" hidden>
+      <div class="rp-sk rp-sk-hero"></div><div class="rp-sk rp-sk-line w70"></div>
+      <div class="rp-sk rp-sk-line"></div><div class="rp-sk rp-sk-line w50"></div>
+      <div class="rp-sk-row"><div class="rp-sk rp-sk-tile"></div><div class="rp-sk rp-sk-tile"></div><div class="rp-sk rp-sk-tile"></div></div>
+    </div>
+  </div>
+  {/* Navigation skeleton: app-shell.ts shows this the moment an
+      in-app link is tapped, covering the WebView's white flash while
+      the next remote page loads; the next document's splash takes
+      over from there. App-only (CSS keys off html.rp-app). */}
+  <div id="rp-skel-nav" aria-hidden="true" hidden>
+    <div class="rp-skel">
+      <div class="rp-sk rp-sk-hero"></div><div class="rp-sk rp-sk-line w70"></div>
+      <div class="rp-sk rp-sk-line"></div><div class="rp-sk rp-sk-line w50"></div>
+      <div class="rp-sk-row"><div class="rp-sk rp-sk-tile"></div><div class="rp-sk rp-sk-tile"></div><div class="rp-sk rp-sk-tile"></div></div>
+    </div>
   </div>
   <script is:inline>
     (function () {
@@ -498,6 +530,13 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       window.addEventListener("rp:boot", hide);
       window.addEventListener("load", function () { setTimeout(hide, 350); });
       setTimeout(hide, 3500);
+      // Slow first paint: swap the frozen logo for the skeleton shape.
+      setTimeout(function () {
+        if (done) return;
+        var sk = document.getElementById("rp-skel-boot");
+        if (sk) sk.hidden = false;
+        el.classList.add("rp-slow");
+      }, 1200);
     })();
   </script>
   <script>
