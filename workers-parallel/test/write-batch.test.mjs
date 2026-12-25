@@ -273,7 +273,7 @@ test("single-statement SQL: ledger + ticks + latest in one statement", async () 
   const stmt = buildBatchStatement(batch);
   assert.equal(stmt.statementCount, 1);
   assert.equal((stmt.sql.match(/;/g) || []).length, 0); // one statement, no separators
-  for (const frag of ["write_batches", "price_ticks", "latest_prices", "ON CONFLICT (batch_key) DO NOTHING", "unnest"]) {
+  for (const frag of ["ingest_batches", "price_ticks", "latest_prices", "ON CONFLICT (idempotency_key) DO NOTHING", "unnest"]) {
     assert.ok(stmt.sql.includes(frag), frag);
   }
   assert.deepEqual(stmt.params[1], ["BTC", "ETH"]);
