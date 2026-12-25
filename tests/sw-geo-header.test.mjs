@@ -16,8 +16,9 @@
 // 2) .geo was position:fixed;top:8px;z-index:80 over the sticky header
 //    (z-index:20) — by design it covered the header whenever shown.
 //    #753 anchored it below the header, but a later owner device check
-//    (2026-12-22) found the fixed card then covered search/chart, so
-//    .geo is now in-flow static and covers nothing.
+//    (2026-12-22) found the fixed card then covered search/chart.
+//    Owner 2026-12-24 (#851): suggestion-only card, hidden by default,
+//    fixed to the bottom, never top-anchored.
 import { readFileSync } from "node:fs";
 import assert from "node:assert";
 
@@ -67,13 +68,17 @@ for (const line of htmlRules) {
 }
 console.log("ok HTML has no stale-while-revalidate, s-maxage retained");
 
-// 2) .geo is in-flow static: pushes content down, covers nothing.
+// 2) .geo suggestion card (owner 2026-12-24, #851): hidden by default,
+//    fixed to the BOTTOM only. The 2026-12-22 defect was a TOP anchor
+//    covering header/search/chart; bottom + display:none covers nothing
+//    until a country mismatch shows it.
 const geoRule = /\.geo\{([^}]*)\}/.exec(css)[1];
-assert.ok(geoRule.includes("position:static"),
-  ".geo must be position:static in-flow");
-assert.ok(!/position:(fixed|absolute)|top:|z-index:/.test(geoRule),
-  ".geo regained overlay geometry covering page content");
-console.log("ok .geo in-flow static, covers nothing");
+assert.ok(geoRule.includes("display:none") && geoRule.includes("position:fixed")
+  && geoRule.includes("bottom:"),
+  ".geo must be a hidden-by-default fixed bottom card");
+assert.ok(!/(^|;)top:/.test(geoRule),
+  ".geo regained a top anchor covering header/search/chart");
+console.log("ok .geo fixed bottom card, hidden by default, no top anchor");
 
 // 3) Hero prices carry explicit colour (dark-on-dark on device
 //    2026-12-22 when inherited); /<lang>/<cc>/currencies/ 301s to
