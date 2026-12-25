@@ -43,8 +43,8 @@ is("digitsFor big", digitsFor(100000), 0);
 
 // corrupt digits never throw; fall back to adaptive / clamped
 const safe=(f)=>{try{return f()}catch(e){return `THROW:${e.constructor.name}`}};
-is("fmt digits NaN", safe(()=>fmt("en", 1.5, NaN)), "1.50");
-is("fmt digits Infinity", safe(()=>fmt("en", 1.5, Infinity)), "1.50");
+is("fmt digits NaN", safe(()=>fmt("en", 1.5, NaN)), "1.5000"); // adaptive fallback: [1,10) is 4dp since the FX-precision fix
+is("fmt digits Infinity", safe(()=>fmt("en", 1.5, Infinity)), "1.5000");
 is("fmt digits negative", safe(()=>fmt("en", 1.5, -3)), "2");
 is("fmt digits huge", safe(()=>fmt("en", 1.5, 101)), "1.50000000000000000000");
 is("fmt digits fractional", safe(()=>fmt("en", 1.567, 2.9)), "1.57");

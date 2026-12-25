@@ -4,9 +4,15 @@ const loc = (l: Lang) => `${bcpOf(l)}-u-nu-latn`; // keep Latin digits in every 
 // below 1 rendered tiny-but-real rates as "0.0000" (1 IRR ≈ 0.0000238 USD),
 // which reads as zero. Below 0.0001 keep ~4 significant digits instead,
 // capped at 10 decimals so dust values stay readable.
+// FX pairs near 1 (audit 2026-12-25): the old `v >= 1 -> 2` cut precision
+// exactly at parity — USD/CHF 0.8641 kept 4 decimals while EUR/USD 1.06781
+// printed "1.07" and GBP/USD "1.28", hiding the pip digits every FX quote
+// is read by. [1, 10) now keeps the same 4 decimals as just below 1, so
+// precision is continuous across parity. >= 10 is untouched (2 decimals:
+// USD/EGP, gold per gram/ounce in local currency), as is >= 100000 (0).
 export function digitsFor(v: number) {
   if (v >= 100000) return 0;
-  if (v >= 1) return 2;
+  if (v >= 10) return 2;
   if (v >= 0.0001 || v === 0) return 4;
   return Math.min(10, Math.ceil(-Math.log10(v)) + 3);
 }

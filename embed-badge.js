@@ -142,7 +142,7 @@ const L = {
     board: "Local board price", estimate: "Estimate (local factor)",
     converted: "Converted from the global price",
     benchmark: "Global benchmark reference — not the local pump price",
-    localPrice: "Local price", asOf: (d) => `as of ${d}`, source: (s) => `Source: ${s}`,
+    localPrice: "Local price", asOf: (d) => `as of ${d}`, asOfTime: (d) => `as of ${d} UTC`, source: (s) => `Source: ${s}`,
     derived: (k, from) => `${k}K derived from the ${from}K board price`,
     perGram: "per gram", powered: "Prices by Radar Price",
   },
@@ -151,7 +151,7 @@ const L = {
     board: "سعر السوق المحلي", estimate: "تقدير (معامل محلي)",
     converted: "محوّل من السعر العالمي",
     benchmark: "مرجع عالمي (جملة) — ليس سعر المحطة المحلي",
-    localPrice: "السعر المحلي", asOf: (d) => `بتاريخ ${d}`, source: (s) => `المصدر: ${s}`,
+    localPrice: "السعر المحلي", asOf: (d) => `بتاريخ ${d}`, asOfTime: (d) => `بتاريخ ${d} UTC`, source: (s) => `المصدر: ${s}`,
     derived: (k, from) => `عيار ${k} مشتق من سعر عيار ${from} بالسوق`,
     perGram: "للجرام", powered: "الأسعار من رادار الأسعار",
   },
@@ -167,6 +167,15 @@ export const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&am
 // badge price, and NaN/Infinity changePct rendered literally.
 const posNum = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
 const chgOf = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+// As-of timestamp from an existing epoch-ms field (overview item.t,
+// the live cache stamp) — never render time, never invented: a
+// missing/non-finite/non-positive/future stamp yields null and the
+// card simply carries no time line. Returns ISO + display forms.
+export function asOfOf(t, now = Date.now()) {
+  if (typeof t !== "number" || !Number.isFinite(t) || t <= 0 || t > now) return null;
+  const iso = new Date(t).toISOString();
+  return { iso, text: iso.slice(0, 16).replace("T", " ") };
+}
 
 // Country asset page the attribution links to (card.js pageUrl rule:
 // tail assets have one global page per language, no country segment).
@@ -198,7 +207,7 @@ export function buildBadgePayload(req, deps) {
     return { status: 400, error: "spot needs a priced asset (not index/forex)" };
   const rates = deps.rates || {};
   const href = badgeHref({ site: deps.site, lang, cc, asset });
-  const base = { variant, cc, cur, lang, href, powered: t.powered, changePct: null };
+  const base = { variant, cc, cur, lang, href, powered: t.powered, changePct: null, asOf: null };
 
   if (variant === "gold-gram") {
     const karat = [24, 22, 21, 18].includes(Number(req.karat)) ? Number(req.karat) : 24;
@@ -221,6 +230,7 @@ export function buildBadgePayload(req, deps) {
         const value = (perGram / rates[board.cur]) * rates[cur] * (karat / fromK);
         if (Number.isFinite(value) && value > 0) {
           return { ...base, title, karat, basis: "board", derived: fromK !== karat,
+            asOf: typeof board.date === "string" && board.date ? { date: board.date.slice(0, 32) } : null,
             value, valueText: `${fmtNum(value)} ${cur}`,
             note: [t.board, fromK !== karat ? t.derived(karat, fromK) : null, board.src ? t.source(board.src) : null, board.date ? t.asOf(board.date) : null]
               .filter(Boolean).join(" · ") };
@@ -243,12 +253,15 @@ export function buildBadgePayload(req, deps) {
       // falls back to the honestly-labelled converted price.
       if (Number.isFinite(value) && value > 0) {
         return { ...base, title, karat, basis: "factor-estimate", value,
+            asOf: typeof f?.date === "string" && f.date ? { date: f.date.slice(0, 32) } : asOfOf(deps.item?.t),
+            changePct: chgOf(deps.item?.changePct),
           valueText: `${fmtNum(value)} ${cur}`,
           note: [t.estimate, typeof f?.date === "string" && f.date ? t.asOf(f.date.slice(0, 32)) : null].filter(Boolean).join(" · ") };
       }
     }
     return { ...base, title, karat, basis: "converted", value: converted,
       valueText: `${fmtNum(converted)} ${cur}`, note: t.converted,
+      asOf: asOfOf(deps.item?.t),
       changePct: chgOf(deps.item?.changePct) };
   }
 
@@ -259,6 +272,7 @@ export function buildBadgePayload(req, deps) {
       const value = (row.petrol95 / rates[row.cur]) * rates[cur]; // per litre
       if (Number.isFinite(value) && value > 0) {
         return { ...base, title, basis: "local-fuel", value,
+          asOf: typeof row.date === "string" && row.date ? { date: row.date.slice(0, 32) } : null,
           valueText: `${fmtNum(value)} ${cur}`,
           note: [t.localPrice, row.src ? t.source(row.src) : null, row.date ? t.asOf(row.date) : null]
             .filter(Boolean).join(" · ") };
@@ -269,7 +283,9 @@ export function buildBadgePayload(req, deps) {
     const value = (spot / 3.785411784) * rates[cur]; // per litre, converted
     if (!Number.isFinite(value) || value <= 0) return { status: 503, error: "price temporarily unavailable" };
     return { ...base, title, basis: "benchmark", value,
-      valueText: `${fmtNum(value)} ${cur}`, note: t.benchmark };
+      valueText: `${fmtNum(value)} ${cur}`, note: t.benchmark,
+      asOf: asOfOf(deps.item?.t),
+      changePct: chgOf(deps.item?.changePct) };
   }
 
   // spot: global price in the country's currency, default catalog unit.
@@ -292,25 +308,30 @@ export function buildBadgePayload(req, deps) {
     basis: bench ? "benchmark" : "converted", value,
     valueText: `${fmtNum(value)} ${cur}`,
     note: bench ? t.benchmark : t.converted,
+    asOf: asOfOf(deps.item?.t),
     changePct: chgOf(deps.item?.changePct) };
 }
 
 // ---------- render (same dark box as the legacy card) ----------
 export function renderBadgeHtml(p) {
   const dir = p.lang === "ar" ? ' dir="rtl"' : "";
+  const t = L[p.lang] || L.en;
+  const asOf = p.asOf?.iso
+    ? `<div class="sub"><time datetime="${esc(p.asOf.iso)}">${esc(t.asOfTime(p.asOf.text))}</time></div>` : "";
   const chg = chgOf(p.changePct) != null
     ? ` <small class="${p.changePct >= 0 ? "up" : "dn"}">${p.changePct >= 0 ? "▲" : "▼"} ${Math.abs(p.changePct).toFixed(2)}%</small>` : "";
-  return `<!doctype html><html lang="${p.lang}"${dir}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.title)}</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(p.title)}</div><div class="p">${esc(p.valueText)}${chg}</div><div class="sub">${esc(p.note)}</div><a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.powered)}</a></div></body></html>`;
+  return `<!doctype html><html lang="${p.lang}"${dir}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.title)}</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(p.title)}</div><div class="p">${esc(p.valueText)}${chg}</div><div class="sub">${esc(p.note)}</div>${asOf}<a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.powered)}</a></div></body></html>`;
 }
 export function renderBadgeSvg(p) {
   const dir = p.lang === "ar" ? ' direction="rtl"' : "";
+  const note = p.asOf?.iso ? `${p.note} · ${(L[p.lang] || L.en).asOfTime(p.asOf.text)}` : p.note;
   const anchor = p.lang === "ar" ? "end" : "start";
   const x = p.lang === "ar" ? BADGE_W - 14 : 14;
   const chg = chgOf(p.changePct) != null
     ? `<tspan fill="${p.changePct >= 0 ? "#3fb97f" : "#e5604f"}" font-size="13"> ${p.changePct >= 0 ? "▲" : "▼"} ${Math.abs(p.changePct).toFixed(2)}%</tspan>` : "";
   // Attribution text is inside the image itself; the snippet wraps the
   // <img> in the visible backlink anchor (buildSnippet).
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${BADGE_W}" height="${BADGE_H}" viewBox="0 0 ${BADGE_W} ${BADGE_H}" role="img" aria-label="${esc(p.title)}: ${esc(p.valueText)}"><rect width="${BADGE_W}" height="${BADGE_H}" rx="12" fill="#0f1420"/><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" fill="#eef2f7"${dir} text-anchor="${anchor}"><text x="${x}" y="30" font-size="12" opacity=".75">${esc(p.title)}</text><text x="${x}" y="66" font-size="28" font-weight="700">${esc(p.valueText)}${chg}</text><text x="${x}" y="88" font-size="12" opacity=".8">${esc(p.note)}</text><text x="${x}" y="106" font-size="11" fill="#8ab4ff">${esc(p.powered)}</text></g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${BADGE_W}" height="${BADGE_H}" viewBox="0 0 ${BADGE_W} ${BADGE_H}" role="img" aria-label="${esc(p.title)}: ${esc(p.valueText)}"><rect width="${BADGE_W}" height="${BADGE_H}" rx="12" fill="#0f1420"/><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" fill="#eef2f7"${dir} text-anchor="${anchor}"><text x="${x}" y="30" font-size="12" opacity=".75">${esc(p.title)}</text><text x="${x}" y="66" font-size="28" font-weight="700">${esc(p.valueText)}${chg}</text><text x="${x}" y="88" font-size="12" opacity=".8">${esc(note)}</text><text x="${x}" y="106" font-size="11" fill="#8ab4ff">${esc(p.powered)}</text></g></svg>`;
 }
 
 // ---------- snippet generation ----------
