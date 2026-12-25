@@ -26,6 +26,12 @@ ok(!/\.geo\{[^}]*top:/.test(css), ".geo must never be top-anchored");
 ok(!css.includes(".geo{height:112px"), "geo 112px reserve returned");
 ok(live.includes("const geoHide") && !live.includes("geoInfo"), "live.ts geoHide missing / geoInfo returned");
 ok(live.includes('classList.add("gone")'), "live.ts dismiss/hide must use .gone");
+// Owner 2026-12-25: X close button = full refusal (same handler as No).
+const assetPage = read("src/components/AssetPage.astro");
+ok(assetPage.includes('id="geo-x"') && assetPage.includes('aria-label={t(lang, "dismiss")}'), "geo X button / translated aria-label missing");
+ok(live.includes("const geoDismiss") && live.includes('$("geo-no")!.onclick = geoDismiss') && live.includes("geoX.onclick = geoDismiss"), "geo X must share the No refusal handler");
+ok(live.includes('localStorage.setItem("geo-dismissed", "1")'), "geo dismissal must persist");
+ok(/\.geo \.geo-x\{[^}]*min-width:48px[^}]*min-height:48px/.test(css), "geo X touch target must be >=48px");
 
 // Contain v7: relocation only, pinning stays banned, loader parses.
 for (const banned of ["2147483000", "__rpPinned", "__rpClose", "function pin(n)", "function refix(n)", "function creative(n)"])
