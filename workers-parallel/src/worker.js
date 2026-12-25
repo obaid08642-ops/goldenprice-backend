@@ -4,12 +4,13 @@
 // public read surface of the current backend (Render) byte-for-byte, serving
 // from the Cloudflare Cache API with per-route TTLs taken from the origin's
 // own Cache-Control contract, and falling back to the origin on a miss.
-// What this is NOT: a replacement backend. It writes nothing, holds no keys,
-// no database, no price sources of its own yet. Authenticated /v1, admin,
-// billing, keys, alerts, push, MCP, telegram, cards and video stay on the
-// current backend (the already-built gateway/ package owns authenticated
-// /v1 at the edge; this slice owns the public read routes and must never
-// double-serve /v1). Merging this directory changes nothing live: there is
+// What this is NOT: a replacement backend yet. Slice 2 adds, all disabled
+// by default: price-source fetch adapters + sweep (src/adapters.js,
+// FEED_SWEEP_ENABLED), batched writes (src/write-batch.js,
+// WRITE_TRANSPORT=off) and the authenticated /v1 READ gateway
+// (src/v1-gateway.js, hashed keys only). Admin, billing, keys, alerts,
+// push, MCP, telegram, cards and video stay on the current backend and
+// are refused here. Merging this directory changes nothing live: there is
 // no production route in wrangler.toml (see README-AR.md cutover plan).
 //
 // Asset-mixup guard: every symbol-bearing route is validated against the
@@ -17,6 +18,14 @@
 // catalog.js) BEFORE any origin fetch or cache lookup, and the cache key
 // contains the validated symbol, so BTC can never be served ETH's body.
 import { SYMBOLS, KIND_OF } from "./catalog-symbols.js";
+import { scheduledFeed } from "./fetch-sweep.js";
+import { handleV1 } from "./v1-gateway.js";
+import { WriteBuffer } from "./write-batch.js";
+import { transportFromEnv, writeConfigStatus } from "./write-transport.js";
+
+// Slice 2 batched writes: isolate-local buffer drained by scheduled().
+// Default WRITE_TRANSPORT=off => flush is a declared no-op.
+export const writeBuffer = new WriteBuffer();
 
 // Route table: path pattern -> { ttlSec (edge), params (allowlisted query) }.
 // TTLs mirror the origin headers observed in server.js (s-maxage values):
@@ -84,7 +93,16 @@ export async function handle(request, env, deps = {}) {
   const origin = (env && env.ORIGIN_URL) || "https://api.radarprice.org";
 
   if (url.pathname === "/__parallel/health") {
-    return json(200, { ok: true, layer: "workers-parallel", symbols: SYMBOLS.size, routes: ROUTES.length, ts: Date.now() });
+    return json(200, {
+      ok: true, layer: "workers-parallel", symbols: SYMBOLS.size, routes: ROUTES.length,
+      write: { ...writeConfigStatus(env || {}), buffered: writeBuffer.size },
+      ts: Date.now(),
+    });
+  }
+  // Authenticated /v1 reads -> slice-2 gateway (money/write refused there).
+  // /v1/plans stays public below (no key, as on the origin today).
+  if ((url.pathname === "/v1" || url.pathname.startsWith("/v1/")) && url.pathname !== "/v1/plans") {
+    return handleV1(request, env, deps);
   }
   if (DENY.test(url.pathname)) return json(501, { error: "not served by parallel read layer" });
   const matched = matchRoute(url.pathname);
@@ -168,6 +186,23 @@ export async function scheduled(env, deps = {}) {
   for (const p of WARM_PATHS) {
     await handle(new Request(new URL(p, "https://parallel.invalid").toString()), { ...env, ORIGIN_URL: origin }, deps);
   }
+  // Slice 2 price-source sweep: no-op unless FEED_SWEEP_ENABLED="1" and
+  // FEED_SLOTS_JSON is configured (src/fetch-sweep.js).
+  const feed = await scheduledFeed(env || {}, deps.feedDeps || {});
+  // Slice 2 batched-write flush: one batch = one DB statement. Off unless
+  // WRITE_TRANSPORT configured; failure reported, never breaks warming.
+  let write;
+  try {
+    const transport = deps.writeTransport !== undefined
+      ? deps.writeTransport : transportFromEnv(env || {}, deps);
+    const buffer = deps.writeBuffer || writeBuffer;
+    write = transport
+      ? await buffer.flush(transport, { sleep: deps.sleep, rng: deps.rng })
+      : { status: "off", buffered: buffer.size, statementsUpperBound: 0 };
+  } catch (e) {
+    write = { status: "config-error", error: String(e.message || e), statementsUpperBound: 0 };
+  }
+  return { warmed: WARM_PATHS, feed, write };
 }
 
 export default {

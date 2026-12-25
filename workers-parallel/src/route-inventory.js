@@ -2,7 +2,8 @@
 // enumerated 2026-12-25) and where each route lives in the parallel design.
 // The simulation (tools/simulate.mjs) fails if any route is unclassified,
 // so a new origin route can never be silently forgotten in the migration.
-// Classes: parallel = this Worker; gateway = gateway/ package (auth /v1);
+// Classes: parallel = this Worker public reads; gateway = this Worker's
+// slice-2 /v1 read gateway (src/v1-gateway.js, hashed-key auth);
 // origin-only = stays on current backend until its own slice; never = must
 // never be edge-cached/proxied through a shared cache.
 export const ROUTE_INVENTORY = [
