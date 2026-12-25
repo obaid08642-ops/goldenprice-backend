@@ -81,7 +81,7 @@ test('buildRollupSql: parameterized window, whitelisted interval, upsert', () =>
   const { sql, params } = buildRollupSql(step);
   assert.match(sql, /INSERT INTO "price_ohlc_5m"/);
   assert.match(sql, /date_bin\('5 minutes'/);
-  assert.match(sql, /ON CONFLICT \("asset_id", "source", "bucket_start"\) DO UPDATE/);
+  assert.match(sql, /ON CONFLICT \("symbol", "src", "bucket_start"\) DO UPDATE/);
   assert.equal(params.length, 2);
   assert.equal(params[1], new Date(NOW).toISOString());
   // Identifier injection is refused, never interpolated.

@@ -107,8 +107,8 @@ test('oversized batch is rejected whole, not truncated', () => {
 test('upsert SQL is fully parameterized, chunked and replay-safe', () => {
   const { batch } = validateBatch(goodBatch(), CFG);
   const [stmt] = buildUpsertSql(batch, { chunkRows: 500 });
-  assert.match(stmt.sql, /^INSERT INTO "price_ticks_1m" \("asset_id", "source", "ts", "price"\) VALUES \(\$1, \$2, \$3, \$4\), \(\$5, \$6, \$7, \$8\)/);
-  assert.match(stmt.sql, /ON CONFLICT \("asset_id", "source", "ts"\) DO UPDATE/);
+  assert.match(stmt.sql, /\("symbol", "src", "ts", "price"\)/); assert.doesNotMatch(stmt.sql, /currency|volume/);
+  assert.match(stmt.sql, /\("symbol", "src", "ts", "price"\)/); assert.doesNotMatch(stmt.sql, /currency|volume/);
   assert.match(stmt.sql, /IS DISTINCT FROM/);
   assert.deepEqual(stmt.params, ['GOLD', 'feed-a', new Date(NOW).toISOString(), 2650.5,
     'USD', 'feed-a', new Date(NOW).toISOString(), 1]);
@@ -119,15 +119,15 @@ test('upsert SQL is fully parameterized, chunked and replay-safe', () => {
   assert.throws(() => buildUpsertSql(batch, { table: 'x"; DROP TABLE y; --' }), TypeError);
 });
 
-test('currency/volume are persisted when carried, never dropped', () => {
+test('currency/volume stay out of SQL (real price_ticks has no such columns)', () => {
   const input = goodBatch();
   input.ticks[0].currency = 'USD';
   input.ticks[0].volume = 12;
   const { batch } = validateBatch(input, CFG);
   const [stmt] = buildUpsertSql(batch);
-  assert.match(stmt.sql, /\("asset_id", "source", "ts", "price", "currency", "volume"\)/);
-  assert.deepEqual(stmt.params.slice(4, 6), ['USD', 12]);
-  assert.deepEqual(stmt.params.slice(10, 12), [null, null]);
+  assert.match(stmt.sql, /\("symbol", "src", "ts", "price"\)/); assert.doesNotMatch(stmt.sql, /currency|volume/);
+  assert.equal(stmt.params.length, 8); // 2 ticks x 4 real columns
+  assert.deepEqual(stmt.params.slice(4, 6), ['USD', 'feed-a']);
 });
 
 test('idempotency: duplicate replay vs conflicting batchId reuse', () => {

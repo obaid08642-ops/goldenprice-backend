@@ -1,26 +1,47 @@
-# Radar Price parallel read layer — NOT routed to production.
+# Radar Price parallel backend — NOT routed to production.
 # Deploying this Worker alone changes nothing live; cutover = adding routes
 # one path-group at a time per README-AR.md, rollback = deleting the route.
+# Shadow runbook with exact names/paths: SHADOW-RUN-AR.md.
 name = "radarprice-parallel-read"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+preview_urls = false
+
+# Exact global coordination (rate limit / writer lock / idempotency).
+# Wired in code (worker.js re-exports Coordinator; /v1 uses it when the
+# binding exists, fail-closed). Creating the namespace happens only on a
+# manual `wrangler deploy` by the owner — merging this file deploys nothing.
+# tag "v1" is immutable once deployed; never edit or reuse it.
+[[durable_objects.bindings]]
+name = "COORDINATOR"
+class_name = "Coordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Coordinator"]
 
 [vars]
 # Current backend origin (internal only; never in client payloads).
+# This is the exact Render origin the site's API host proxies to today.
 ORIGIN_URL = "https://goldenprice-backend.onrender.com"
 # Slice 2 price-source sweep: OFF. Enabling requires FEED_SWEEP_ENABLED="1"
-# plus FEED_SLOTS_JSON and any key bindings as Worker secrets/vars set by
-# the owner (see FETCH-SLICE2-AR.md) — no endpoints or keys live in code.
+# plus FEED_SLOTS_JSON and the per-slot key secrets named by each slot's
+# keyEnv field inside FEED_SLOTS_JSON (owner-set; names live in that JSON,
+# never in code). Optional vars read by the sweep: FEED_IDS_JSON,
+# FEED_RATES_JSON, FEED_MAX_BYTES, FEED_USER_AGENT, FEED_STRATEGY_JSON,
+# FEED_STRATEGY, FEED_TOLERANCE_JSON, FEED_TOLERANCE_PCT,
+# FEED_MAX_ASSETS_PER_SWEEP, FEED_CONCURRENCY.
 FEED_SWEEP_ENABLED = "0"
-# Batched writes (slice 2): OFF by default. Owner step after the write
-# endpoint exists (WRITE-CONTRACT-AR.md): WRITE_TRANSPORT="http" +
-# WRITE_URL var + WRITE_TOKEN secret (wrangler secret put, never in code),
-# or "service-binding" + [[services]] WRITE_SERVICE.
+# Batched writes: OFF by default. Owner step after the write endpoint
+# exists (WRITE-CONTRACT-AR.md): WRITE_TRANSPORT="http" + WRITE_URL var +
+# WRITE_TOKEN secret (wrangler secret put WRITE_TOKEN, never in code),
+# or "service-binding" + [[services]] binding = "WRITE_SERVICE".
 WRITE_TRANSPORT = "off"
-# /v1 gateway (slice 2) non-secret defaults. Secrets via wrangler secret
-# put V1_KEY_PEPPER (optionally V1_ORIGIN_SECRET, V1_KEY_HASHES); key
-# directory = KV binding V1_KEYS at cutover. Until then /v1 fails closed.
+# /v1 gateway non-secret defaults. Secrets (exact names, owner-set via
+# wrangler secret put): V1_KEY_PEPPER (required, else /v1 fails closed),
+# optionally V1_ORIGIN_SECRET and V1_KEY_HASHES; key directory = KV
+# binding V1_KEYS at cutover ([[kv_namespaces]] binding = "V1_KEYS").
 V1_DEFAULT_PER_MIN = "10"
 V1_DEFAULT_DAILY = "200"
 

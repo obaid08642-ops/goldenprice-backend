@@ -1,0 +1,14 @@
+# Read paths the frontend actually requests from the backend
+# (inventoried 2026-12-26 from web/src: live.ts, api.ts, pages).
+# GET-only shadow comparison; write paths are never compared this way.
+/api/overview
+/api/rates
+/api/chart/GOLD?days=7&points=100
+/api/ticks/GOLD?hours=24
+/api/crypto-board
+/api/partners
+/api/news
+/api/status
+/api/embed-badges
+/api/video/latest
+/v1/plans

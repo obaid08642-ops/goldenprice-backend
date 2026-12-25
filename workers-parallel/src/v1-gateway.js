@@ -153,6 +153,44 @@ export function createLimiter() {
 }
 const defaultLimiter = createLimiter();
 
+// Exact global limiter via the COORDINATOR Durable Object when bound.
+// Fail-closed: any DO error denies (429 unavailable) rather than letting
+// requests through uncounted. Without the binding the isolate-local
+// default above is used (shadow/local behaviour unchanged).
+export function createDoLimiter(env) {
+  const stub = () => {
+    const ns = env && env.COORDINATOR;
+    if (!ns || typeof ns.idFromName !== "function") throw new Error("COORDINATOR binding missing");
+    return ns.get(ns.idFromName("global"));
+  };
+  const call = async (path, body) => {
+    const res = await stub().fetch(`https://coordinator.internal${path}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => null);
+    if (!data || data.ok !== true && res.status !== 429) throw new Error(`coordinator ${res.status}`);
+    return data;
+  };
+  return {
+    async check(keyId, limits, nowMs) {
+      try {
+        return await call("/rate-limit/multi", { key: keyId, limits, nowMs });
+      } catch {
+        return { ok: false, reason: "unavailable", retryAfterSec: 60, usedDay: 0, remainingDay: null };
+      }
+    },
+    async peek(keyId, nowMs) {
+      try {
+        return await call("/rate-limit/peek", { key: keyId, nowMs });
+      } catch {
+        return { usedDay: 0, usedMonth: 0 };
+      }
+    },
+  };
+}
+
 async function lookupRecord(env, keyId) {
   if (env && env.V1_KEYS && typeof env.V1_KEYS.get === "function") {
     return (await env.V1_KEYS.get(keyId, "json")) || null;
@@ -174,7 +212,7 @@ export async function handleV1(request, env, deps = {}) {
   const path = url.pathname;
   const fetchFn = deps.fetch || fetch;
   const cache = deps.cache !== undefined ? deps.cache : (typeof caches !== "undefined" ? caches.default : null);
-  const limiter = deps.limiter || defaultLimiter;
+  const limiter = deps.limiter || (env && env.COORDINATOR ? createDoLimiter(env) : defaultLimiter);
   const nowMs = deps.now ? deps.now() : Date.now();
   const origin = (env && env.ORIGIN_URL) || "https://api.radarprice.org";
 

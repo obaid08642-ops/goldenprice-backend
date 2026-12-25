@@ -23,6 +23,11 @@ import { handleV1 } from "./v1-gateway.js";
 import { WriteBuffer } from "./write-batch.js";
 import { transportFromEnv, writeConfigStatus } from "./write-transport.js";
 
+// Durable Object class bound as COORDINATOR in wrangler.toml. The export
+// name must match class_name exactly; the DO is reachable only via its
+// stub, never via a public route.
+export { Coordinator } from "./do/coordinator.mjs";
+
 // Slice 2 batched writes: isolate-local buffer drained by scheduled().
 // Default WRITE_TRANSPORT=off => flush is a declared no-op.
 export const writeBuffer = new WriteBuffer();
