@@ -89,6 +89,20 @@ const ogLocale = (() => {
 // the hreflang cluster altHref() emits below. World-only page families
 // (cities) pass canonicalHost="world" to override their language's host.
 const canonical = canonicalHost ? HOST_BASE[canonicalHost] + path : absLangUrl(lang, path);
+// oEmbed discovery (gap scan 2026-12-24): advertise the provider only on
+// pages the endpoint can actually embed — asset pages (/{lang}/{cc}/{slug}/
+// and tail /{lang}/p/{slug}/, slug in ASSETS) and the gold country home
+// (/{lang}/{cc}/, slug "" and not tail). Advertising it on hubs/legal/
+// compare pages would point consumers at a 404. The endpoint lives on the
+// canonical origin (same host as the canonical link, proxied on both
+// builds), and url= is the canonical page URL itself.
+const oembedSeg = path.split("/").filter(Boolean);
+const oembedEligible =
+  (oembedSeg.length === 3 && (oembedSeg[1] === "p" || /^[a-z]{2}$/.test(oembedSeg[1])) && ASSETS.some((a) => a.slug === oembedSeg[2])) ||
+  (oembedSeg.length === 2 && slug === "" && !tail && oembedSeg[1] === country.code.toLowerCase());
+const oembedHref = oembedEligible
+  ? `${orgSite}/oembed?url=${encodeURIComponent(canonical)}&format=json`
+  : null;
 // 0130: a relative ogImage prop would emit a relative og:image (invalid
 // for crawlers) — same defect class as the 0123/0126 fallbacks. Absolute
 // URLs pass through untouched; the only current caller passes absolute.
@@ -239,6 +253,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <meta name="description" content={metaDesc} />
   <link rel="canonical" href={canonical} />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Radar Price for AI tools (llms.txt)" />
+  {oembedHref && <link rel="alternate" type="application/json+oembed" href={oembedHref} title="Radar Price oEmbed" />}
   <meta name="robots" content={noindex ? "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" : "max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
   {normAlternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={altHref(a.href)} />)}
   <meta property="og:title" content={title} /><meta property="og:description" content={metaDesc} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />

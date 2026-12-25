@@ -29,7 +29,8 @@ import { ingestLocalHistory } from "./local-history.js";
 import { localGapGlobalInput } from "./local-gap-snapshots.js";
 import { mountTelegram, buildBriefTexts, buildVideoCaption, sendChannelVideo } from "./telegram.js";
 import { mountCard, mountBriefCard } from "./card.js";
-import { mountEmbedBadges, defaultBadgeConfig, sanitizeBadgeConfig } from "./embed-badge.js";
+import { mountEmbedBadges, defaultBadgeConfig, sanitizeBadgeConfig, asOfOf } from "./embed-badge.js";
+import { buildOEmbed } from "./oembed.js";
 import { signSession, verifySession, SESSION_COOKIE, SESSION_TTL_SEC } from "./admin-session.js";
 import { b64url as waB64url, fromB64url as waFromB64url, verifyRegistration, verifyAssertion, createChallengeStore } from "./webauthn.js";
 import WebSocket from "ws";
@@ -120,7 +121,7 @@ if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.repla
 const pickCors = (req, res, next) => {
   const p = req.path || "";
   const origin = req.headers.origin;
-  const open = p.startsWith("/v1/") || p === "/v1" || req.path === "/mcp" || p.startsWith("/embed") || p === "/widget.js" || p === "/openapi.json";
+  const open = p.startsWith("/v1/") || p === "/v1" || req.path === "/mcp" || p.startsWith("/embed") || p === "/widget.js" || p === "/oembed" || p === "/openapi.json";
   const allowed = open || !origin || OUR_ORIGINS.has(origin);
   if (origin && !open) res.vary("Origin");
   if (origin && allowed) res.set("Access-Control-Allow-Origin", open ? "*" : origin);
@@ -182,6 +183,22 @@ app.get("/", (req, res) => res.json({
   v1: { plans: "https://api.radarprice.org/v1/plans", auth: "x-api-key header" },
   health: "https://api.radarprice.org/api/health",
 }));
+// robots.txt for the API origin: there are no indexable pages here —
+// every path is a JSON data endpoint, a key-gated surface, or an embed
+// asset — so crawlers are told to stay out entirely, except the public
+// OpenAPI document, which is the one discovery file answer engines and
+// API directories legitimately fetch from this origin (the apex/world
+// ai.txt + openapi.json announce it). Without this handler the origin
+// answered the JSON 404 and Cloudflare's managed robots served only its
+// content-signals preamble with no rules at all (live 2026-12-25), i.e.
+// the whole API was crawlable by default. Disallow is an indexing rule,
+// not access control: direct fetches (embed/widget/oEmbed consumers,
+// keyed clients) are unaffected.
+app.get("/robots.txt", (req, res) => {
+  res.set("Content-Type", "text/plain; charset=utf-8");
+  res.set("Cache-Control", "public, max-age=86400");
+  res.send("User-agent: *\nAllow: /openapi.json\nDisallow: /\n");
+});
 // CSP violation collector (Phase 3 security): browsers POST report-only
 // violations here so enforcement can be decided from evidence, not guesses.
 // Aggregate counts only (directive + blocked host); no URLs, IPs or bodies
@@ -764,9 +781,17 @@ setInterval(() => { try { if (wsSocket?.readyState === WebSocket.OPEN) wsSocket.
 // out of turn): single-flight, paced, alternating legs per attempt so one
 // dead leg cannot block recovery. Returns true when a price was written.
 let majorsFallbackInflight = null, majorsFallbackLastAt = 0, majorsFallbackLeg = 0;
+// Fallback outcomes were silent (catch -> false): live 2026-12-25 the
+// majors aged to 95 s / stale while /api/health said ok:true and nothing
+// anywhere recorded that the REST legs were failing. Count attempts /
+// failures / last success so /api/health can state it (neutral fields
+// only — provider names never leave in a public payload).
+const majorsFallbackStats = { attempts: 0, failures: 0, lastAttemptAt: 0, lastSuccessAt: 0, lastFailureAt: 0 };
 function fetchMajorsFallback() {
   if (majorsFallbackInflight) return majorsFallbackInflight;
   majorsFallbackLastAt = now();
+  majorsFallbackStats.attempts++;
+  majorsFallbackStats.lastAttemptAt = majorsFallbackLastAt;
   const leg = majorsFallbackLeg++ % 2;
   majorsFallbackInflight = (async () => {
     try {
@@ -782,9 +807,15 @@ function fetchMajorsFallback() {
       if (cc.bitcoin) { put("BTC", cc.bitcoin, "usd", "coincap"); wrote = true; }
       if (cc.ethereum) { put("ETH", cc.ethereum, "usd", "coincap"); wrote = true; }
       return wrote;
-    } catch { return false; }
-    finally { majorsFallbackInflight = null; }
-  })();
+    } catch (e) {
+      console.warn(`majors fallback leg ${leg} failed: ${e?.message || e}`);
+      return false;
+    } finally { majorsFallbackInflight = null; }
+  })().then((wrote) => {
+    if (wrote) majorsFallbackStats.lastSuccessAt = now();
+    else { majorsFallbackStats.failures++; majorsFallbackStats.lastFailureAt = now(); }
+    return wrote;
+  });
   return majorsFallbackInflight;
 }
 
@@ -868,6 +899,7 @@ async function updateSilver_originalRotation() {
 
 // crypto update (expanded to top 10)
 async function updateCrypto() {
+  const rotationBefore = { ...cache.prices };
   let src = pickRotate("crypto");
   if (!src) return;
   try {
@@ -914,7 +946,14 @@ async function updateCrypto() {
         if (v) put("SLX", v, "usd", "dexscreener");
       } catch {}
     }
-    cache.lastUpdate.crypto = now();
+    // lastUpdate.crypto is an update stamp, not an attempt stamp: it was
+    // set unconditionally after the catch, so /api/health showed a fresh
+    // crypto clock while BTC/ETH sat stale (live 2026-12-25). Stamp only
+    // when this rotation leg actually wrote a price. (The majors' own
+    // clock is reported separately on /api/health — publishMajors does
+    // not pass through here.)
+    const wroteCrypto = Object.keys(cache.prices).some((sym) => cache.prices[sym] !== rotationBefore[sym]);
+    if (wroteCrypto) cache.lastUpdate.crypto = now();
     saveCache();
   } catch (e) {
     // ignore
@@ -1429,7 +1468,34 @@ app.get("/api/health", (req, res) => {
   // touches/hour and batch-queue depth prove the compute can scale to zero
   // between 15-minute windows. Full detail is on /api/admin/health.
   const db = dbHealth();
-  res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate, egress: egressGuard.status(), crossCheck: lastCrossCheck, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() }, db: { enabled: db.enabled, egressSaver: db.egressSaver, overviewCacheErrors: db.caches?.overview?.errors ?? null, historyCacheErrors: db.caches?.history?.errors ?? null, windowMin: db.windowMin, touchesLastHour: db.touchesLastHour, lastTouchAgeSec: db.lastTouchAgeSec, batchQueued: db.batch.queued, batchOldestAgeSec: db.batch.oldestQueuedAgeSec, lastFlushAgeSec: db.batch.lastFlushAgeSec } });
+  // Liveness vs data honesty: `ok` stays the process-liveness answer
+  // (deploy healthchecks must not restart-loop on an upstream outage),
+  // but it used to be the ONLY signal — ok:true while BTC/ETH were
+  // 95 s old and stale (live 2026-12-25), with lastUpdate.crypto naming
+  // the rotation attempt, not the majors. `data.majors` now carries the
+  // same age/stale/status /api/freshness reports (one priceModel, one
+  // 60 s window), `data.degraded` is the machine-readable data alarm,
+  // and the fallback counters show whether recovery legs are failing.
+  const t = Date.now();
+  const majors = {};
+  for (const sym of ["BTC", "ETH"]) {
+    const v = cache.prices[sym] || null;
+    const m = priceModel(sym, v, t);
+    majors[sym] = { ageSec: v?.t ? Math.round((t - v.t) / 1000) : null, stale: m.stale, status: m.dataStatus, updateIntervalSec: m.updateIntervalSec };
+  }
+  const fb = majorsFallbackStats;
+  const data = {
+    degraded: majors.BTC.stale || majors.ETH.stale,
+    majors,
+    streamLastSeenAgeSec: wsLastSeenAt ? Math.round((t - wsLastSeenAt) / 1000) : null,
+    majorsFallback: {
+      attempts: fb.attempts, failures: fb.failures,
+      lastAttemptAgeSec: fb.lastAttemptAt ? Math.round((t - fb.lastAttemptAt) / 1000) : null,
+      lastSuccessAgeSec: fb.lastSuccessAt ? Math.round((t - fb.lastSuccessAt) / 1000) : null,
+      lastFailureAgeSec: fb.lastFailureAt ? Math.round((t - fb.lastFailureAt) / 1000) : null,
+    },
+  };
+  res.json({ ok: true, ts: t, data, lastUpdate: cache.lastUpdate, egress: egressGuard.status(), crossCheck: lastCrossCheck, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() }, db: { enabled: db.enabled, egressSaver: db.egressSaver, overviewCacheErrors: db.caches?.overview?.errors ?? null, historyCacheErrors: db.caches?.history?.errors ?? null, windowMin: db.windowMin, touchesLastHour: db.touchesLastHour, lastTouchAgeSec: db.lastTouchAgeSec, batchQueued: db.batch.queued, batchOldestAgeSec: db.batch.oldestQueuedAgeSec, lastFlushAgeSec: db.batch.lastFlushAgeSec } });
 });
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
@@ -1516,6 +1582,12 @@ app.get("/api/silver", (req, res) => {
   res.json(publicEntry(v));
 });
 app.get("/api/crypto", (req, res) => {
+  // Same shared-cache window as /api/freshness + /api/overview: the
+  // generic /api header (s-maxage=60/swr=120) let a baked stale:false
+  // for BTC/ETH sit in the CDN for up to 3 minutes while freshness
+  // already said delayed — the exact contradiction #850 removed from
+  // overview, still live here (header verified 2026-12-25).
+  res.set("Cache-Control", "public, max-age=0, s-maxage=10, stale-while-revalidate=30");
   const list = (req.query.list || "BTC,ETH,BNB,ADA,SOL,XRP,DOGE,LTC,DOT,LINK,SLX")
     .split(",")
     .map((s) => s.trim().toUpperCase());
@@ -1526,8 +1598,8 @@ app.get("/api/crypto", (req, res) => {
   }
   res.json(out);
 });
-app.get("/api/crypto/bitcoin", (req, res) => { const v = get("BTC"); if (!v) return res.status(404).json({ error: "Not found" }); res.json({ ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, "BTC") }); });
-app.get("/api/crypto/ethereum", (req, res) => { const v = get("ETH"); if (!v) return res.status(404).json({ error: "Not found" }); res.json({ ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, "ETH") }); });
+app.get("/api/crypto/bitcoin", (req, res) => { res.set("Cache-Control", "public, max-age=0, s-maxage=10, stale-while-revalidate=30"); const v = get("BTC"); if (!v) return res.status(404).json({ error: "Not found" }); res.json({ ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, "BTC") }); });
+app.get("/api/crypto/ethereum", (req, res) => { res.set("Cache-Control", "public, max-age=0, s-maxage=10, stale-while-revalidate=30"); const v = get("ETH"); if (!v) return res.status(404).json({ error: "Not found" }); res.json({ ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, "ETH") }); });
 app.get("/api/crypto/silverx", (req, res) => { const v = get("SLX"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
 
 app.get("/api/fx", (req, res) => {
@@ -2776,9 +2848,19 @@ function statusReport() {
   return EXPECTED.map((sym) => {
     const v = cache.prices[sym];
     if (!v) return { symbol: sym, state: "missing" };
-    const ageH = (t - v.t) / 3600000;
-    const limit = v.src === "manual" ? 48 : 6; // manual entries should be re-checked every 2 days
-    return { symbol: sym, price: v.price, unit: v.unit, src: v.src, ageHours: Number(ageH.toFixed(1)), state: ageH > limit ? "stale" : "ok" };
+    const ageMs = t - v.t;
+    const ageH = ageMs / 3600000;
+    // Class limits, not one flat 6 h: BTC/ETH are publicly stale after
+    // 60 s (staleWindowMs) yet this report — and the freshness monitor
+    // built on it — called them "ok" for 6 hours, so a majors freeze
+    // never alerted; monthly series were the mirror image, "stale"
+    // after 6 h against a public window of month-end + 45 days. Those
+    // classes now use the same staleWindowMs the public surfaces use;
+    // everything else keeps the operational 6 h (manual 48 h: entries
+    // should be re-checked every 2 days).
+    const classWindowMs = (sym === "BTC" || sym === "ETH" || /pinksheet|monthly/i.test(v.src || "")) ? staleWindowMs(v, sym) : null;
+    const limitMs = classWindowMs ?? (v.src === "manual" ? 48 : 6) * 3600000;
+    return { symbol: sym, price: v.price, unit: v.unit, src: v.src, ageHours: Number(ageH.toFixed(1)), ageSec: Math.round(ageMs / 1000), limitSec: Math.round(limitMs / 1000), state: ageMs > limitMs ? "stale" : "ok" };
   });
 }
 app.get("/api/admin/status", async (req, res) => {
@@ -2835,7 +2917,7 @@ function freshnessIncidents() {
   if (lastFxCheck.at && t - lastFxCheck.at < 3 * 3600 * 1000 && lastFxCheck.breaches.length) out.push({ key: "fx-tripwire", text: `[fx-tripwire] accepted FX table deviates >1% from reference — ${lastFxCheck.breaches.join("; ")}` });
   for (const row of rows) {
     if (row.state === "missing") out.push({ key: `missing:${row.symbol}`, text: `${row.symbol}: no price stored at all` });
-    else if (row.state === "stale") out.push({ key: `stale:${row.symbol}`, text: `${row.symbol}: stale ${row.ageHours}h (src ${row.src})` });
+    else if (row.state === "stale") out.push({ key: `stale:${row.symbol}`, text: row.limitSec < 3600 ? `${row.symbol}: stale ${row.ageSec}s (limit ${row.limitSec}s, src ${row.src})` : `${row.symbol}: stale ${row.ageHours}h (src ${row.src})` });
   }
   if (!RATES.updated || t - RATES.updated > 2 * 3600 * 1000) out.push({ key: "rates-basket", text: "FX rate basket stale (>2h) — currency conversion at risk" });
   const byProvider = new Map();
@@ -3281,9 +3363,60 @@ const embedBadges = mountEmbedBadges({ app, limited, clientIp, getOverview: getO
 // A third-party site adds:
 //   <div data-gp-widget="GOLD"></div><script async src="https://<this-backend>/widget.js"></script>
 // and gets a live, self-contained price card (iframe) with a link back to the site.
+// The card is responsive: it never exceeds its container's width
+// (max-width:100%) and keeps the 300x118 aspect ratio while shrinking.
+// Elements added after load (SPA / infinite scroll) are picked up by a
+// MutationObserver, and hosts may also call window.RadarPriceWidget.init()
+// (optionally with a root element) at any time. Initialisation is
+// idempotent: an element that already holds its widget iframe is never
+// given a second one, and re-including this script only re-runs init().
+// Existing embed attributes are unchanged: data-gp-widget (symbol,
+// default GOLD) plus optional data-variant / data-cc / data-lang /
+// data-karat, forwarded to /embed/:symbol exactly as before.
 app.get("/widget.js", (req, res) => {
   res.type("application/javascript").set("Cache-Control", "public, max-age=3600").send(
-    `(function(){var me=document.currentScript;var base=me?new URL(me.src).origin:location.origin;document.querySelectorAll("[data-gp-widget]").forEach(function(el){var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();var q=new URLSearchParams();["variant","cc","lang","karat"].forEach(function(k){var v=el.getAttribute("data-"+k);if(v)q.set(k,v);});var qs=q.toString();var f=document.createElement("iframe");f.src=base+"/embed/"+encodeURIComponent(sym)+(qs?"?"+qs:"");f.width="300";f.height="118";f.style.border="0";f.style.borderRadius="12px";f.loading="lazy";f.title=sym+" price";el.appendChild(f);});})();`);
+    `(function(){
+  if(window.RadarPriceWidget&&window.RadarPriceWidget.__radarPriceWidget){window.RadarPriceWidget.init();return;}
+  var me=document.currentScript;var base=location.origin;
+  try{if(me&&me.src)base=new URL(me.src).origin;}catch(e){}
+  function initOne(el){
+    if(!el||el.nodeType!==1||!el.hasAttribute||!el.hasAttribute("data-gp-widget"))return;
+    if(el.getAttribute("data-gp-widget-init")==="1"&&el.querySelector("iframe[data-gp-widget-frame]"))return;
+    var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();
+    var q=new URLSearchParams();
+    ["variant","cc","lang","karat"].forEach(function(k){var v=el.getAttribute("data-"+k);if(v)q.set(k,v);});
+    var qs=q.toString();
+    var f=document.createElement("iframe");
+    f.src=base+"/embed/"+encodeURIComponent(sym)+(qs?"?"+qs:"");
+    f.width="300";f.height="118";
+    f.setAttribute("data-gp-widget-frame","1");
+    f.style.border="0";f.style.borderRadius="12px";
+    f.style.display="block";f.style.maxWidth="100%";f.style.height="auto";f.style.aspectRatio="300 / 118";
+    f.loading="lazy";f.title=sym+" price";
+    el.setAttribute("data-gp-widget-init","1");
+    el.appendChild(f);
+  }
+  function init(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    if(scope.nodeType===1&&scope.hasAttribute&&scope.hasAttribute("data-gp-widget"))initOne(scope);
+    scope.querySelectorAll("[data-gp-widget]").forEach(initOne);
+  }
+  window.RadarPriceWidget={__radarPriceWidget:true,init:init};
+  init();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){init();});
+  if(typeof MutationObserver!=="undefined"&&document.documentElement){
+    new MutationObserver(function(mutations){
+      mutations.forEach(function(m){
+        if(m.type==="attributes"){initOne(m.target);return;}
+        m.addedNodes.forEach(function(node){
+          if(!node||node.nodeType!==1)return;
+          if(node.hasAttribute&&node.hasAttribute("data-gp-widget"))initOne(node);
+          if(node.querySelectorAll)node.querySelectorAll("[data-gp-widget]").forEach(initOne);
+        });
+      });
+    }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["data-gp-widget"]});
+  }
+})();`);
 });
 // Response contract for /embed/:symbol:
 //   known symbol, live price cached   -> 200, live render
@@ -3301,6 +3434,7 @@ app.get("/embed/:symbol", async (req, res) => {
   if (!meta) return res.status(404).type("html").send("<!doctype html><title>Not found</title><p>Unknown symbol.</p>");
   let v = get(sym);
   let chg = null;
+  let asOf = v ? asOfOf(v.t) : null;
   if (v) {
     const hist = (cache.history && cache.history[sym]) || [];
     const prev = hist.length > 1 ? hist[hist.length - 2].value : null;
@@ -3317,13 +3451,48 @@ app.get("/embed/:symbol", async (req, res) => {
     if (item && item.price != null) {
       v = { price: item.price };
       chg = item.changePct != null ? item.changePct : null;
+      asOf = asOfOf(item.t);
     }
   }
   if (!v) return res.status(503).type("html").send("<!doctype html><title>Price unavailable</title><p>Price temporarily unavailable.</p>");
   const perGram = meta.kind === "precious" ? `<div class="sub">$${(v.price / 31.1035).toFixed(2)} / gram</div>` : "";
+  // Magnitude-aware price format (gap scans 2026-12-24): a flat 2dp
+  // rendered micro-priced assets (PEPE/SHIB ~4e-6) as "$0.00" and FX
+  // pairs near 1 (EUR/USD 1.0678) as "$1.07" (~0.5% grain). Keep 2dp
+  // for ordinary prices, 4dp in [1,100), 6dp in [0.01,1), and 6
+  // significant figures below 0.01 so no live price prints as zero.
+  const fmtPrice = (p) => {
+    const n = Number(p), a = Math.abs(n);
+    if (!Number.isFinite(n)) return "—";
+    if (a !== 0 && a < 0.01) return n.toLocaleString("en-US", { maximumSignificantDigits: 6 });
+    return n.toLocaleString("en-US", { maximumFractionDigits: a >= 100 ? 2 : a >= 1 ? 4 : 6 });
+  };
+  if (!Number.isFinite(chg)) chg = null;
+  const asOfLine = asOf ? `<div class="sub"><time datetime="${asOf.iso}">as of ${asOf.text} UTC</time></div>` : "";
   const site = process.env.SITE_URL || "https://radarprice.org";
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${Number(v.price).toLocaleString("en-US", { maximumFractionDigits: 2 })}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
+  res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${fmtPrice(v.price)}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}${asOfLine}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
+});
+
+// oEmbed provider (oembed.js): consumers (WordPress, Notion, chat
+// unfurlers) turn a Radar Price asset-page URL into the same 300x118
+// iframe card the widget page hands out. Public like /embed (CORS
+// open above, proxied at radarprice.org/oembed by
+// web/functions/oembed.js); discovery <link rel="alternate"
+// type="application/json+oembed"> is a stacked Base.astro follow-up.
+app.get("/oembed", (req, res) => {
+  if (limited(clientIp(req), "oembed", 2000, 3600 * 1000))
+    return res.status(429).set("Cache-Control", "no-store").json({ error: "too many requests" });
+  const out = buildOEmbed({
+    url: typeof req.query.url === "string" ? req.query.url : null,
+    format: typeof req.query.format === "string" ? req.query.format : null,
+    maxwidth: req.query.maxwidth, maxheight: req.query.maxheight,
+    site: process.env.SITE_URL || "https://radarprice.org",
+    catalog: CATALOG, bySym: BY_SYM,
+  });
+  if (out.error)
+    return res.status(out.status).set("Cache-Control", "no-store").json({ error: out.error });
+  return res.set("Cache-Control", "public, max-age=300").json(out.body);
 });
 
 // Final 404: unknown paths are JSON with no-store, never the Express

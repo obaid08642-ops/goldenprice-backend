@@ -93,6 +93,25 @@ export function bodyParseErrorHandler(err, req, res, next) {
   return res.status(status).json({ error: message });
 }
 
+// /v1 (+ /mcp, same requireKey gate) 401 shape (audit 2026-12-25): the
+// bare { error } body carried no machine-readable code, no docs pointer
+// and no WWW-Authenticate challenge, and nothing pinned Cache-Control —
+// a shared cache in front of api.radarprice.org could in principle hold
+// an auth failure and replay it to a keyed caller. The human `error`
+// strings are byte-identical to before (existing clients match on
+// them); `code` is the stable machine field, `docs` the developers
+// page the /mcp discovery answer already names. The challenge scheme
+// is honestly ApiKey with the real header named — not Bearer, which
+// this API has never accepted (x-api-key only, see requireKey).
+export const API_DOCS_URL = "https://radarprice.org/en/developers/";
+export function apiKeyUnauthorized(res, code, error) {
+  res.set({
+    "WWW-Authenticate": 'ApiKey realm="Radar Price API", header="x-api-key"',
+    "Cache-Control": "no-store",
+  });
+  return res.status(401).json({ error, code, docs: API_DOCS_URL });
+}
+
 export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail, sqlImpl = sql }) {
   app.use(bodyParseErrorHandler);
   const env = process.env;
@@ -255,7 +274,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   setInterval(() => { for (const k of dayMem.keys()) if (!keyCache.has(k)) { dayMem.delete(k); monthMem.delete(k); bytesMem.delete(k); } for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) minute.delete(k); for (const [k, v] of ipMinute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) ipMinute.delete(k); }, 3600 * 1000).unref?.(); // housekeeping must not keep the process alive
   async function requireKey(req, res, next) {
     const key = String(req.headers["x-api-key"] || "");
-    if (!/^gp_[0-9a-f]{36}$/.test(key)) return res.status(401).json({ error: "missing or invalid x-api-key" });
+    if (!/^gp_[0-9a-f]{36}$/.test(key)) return apiKeyUnauthorized(res, "missing_or_invalid_api_key", "missing or invalid x-api-key");
     let c = keyCache.get(key) || negCache.get(key);
     if (c) { touchEntry(keyCache, key); touchEntry(negCache, key); }
     // 15-minute key snapshot (database cadence): admin approve/reject/
@@ -314,7 +333,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       return c;
     }
     const row = c.row;
-    if (!row || row.status !== "approved" || (row.expires_at && new Date(row.expires_at) < new Date())) return res.status(401).json({ error: "key not active (pending, expired or disabled)" });
+    if (!row || row.status !== "approved" || (row.expires_at && new Date(row.expires_at) < new Date())) return apiKeyUnauthorized(res, "api_key_not_active", "key not active (pending, expired or disabled)");
     const p = effectiveLimits(row.plan, row.approved_at, creditEffectiveAt);
     // Grandfathered paid keys keep legacy 1-per-request counting until
     // renewal (plans.js) — weighted credits must not downgrade them.

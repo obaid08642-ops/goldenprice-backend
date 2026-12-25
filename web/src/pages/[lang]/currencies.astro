@@ -30,8 +30,15 @@ const local = country.cur;
 // converter dashes), never parity. Same gate as render.ts rateOf (0810).
 const rateOf = (code: string) => { const v = data.rates[code]; return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null; };
 const localRate = rateOf(local);
-// USD is the unit of account of the whole page (H1/intro), so it stays in the
-// ItemList but gets no "1 USD = 1.00 USD" card in the grid.
+// USD is the unit of account of the whole page (H1/intro), so it gets no
+// "1 USD = 1.00 USD" card in the grid. `rows` (codes minus USD) is the
+// ONE array every count on this page derives from — title, description,
+// badge, editorial/answer paragraphs and both ItemLists below
+// (audit 2026-12-25: title/description said rows.length, e.g. 160, while
+// the ItemList enumerated codes incl. USD, 161 — two counts for one
+// board on one page). USD remains in `codes` for the converter selects
+// and the rates JSON, where it is a real selectable leg; it is not an
+// item "against USD" in the list the title counts.
 const rows = codes.filter((x) => x !== "USD").map((code) => ({
   code,
   name: currencyName(lang, code),
@@ -117,9 +124,9 @@ const dataDate = isoOf(data.updated);
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: `${site}/${lang}/currencies/`, ...(dataDate ? { dateModified: dataDate } : {}), publisher: { "@id": "https://radarprice.org/#organization", "@type": "Organization", name: SITE_NAME }, ...(answerText ? { speakable: { "@type": "SpeakableSpecification", cssSelector: ["#direct-answer"] } } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nav_rates"), item: `${site}/${lang}/currencies/` }] },
-  { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "rates_title", { cur: "USD" }), numberOfItems: codes.length, itemListElement: codes.map((code, i) => ({ "@type": "ListItem", position: i + 1, name: `${currencyName(lang, code)} (${code})` })) },
+  { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "rates_title", { cur: "USD" }), numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: `${r.name} (${r.code})` })) },
   { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "rates_title", { cur: "USD" }), description, license: `${site}/${lang}/terms/`, inLanguage: lang, url: `${site}/${lang}/currencies/`, creator: { "@id": "https://radarprice.org/#organization", "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique"), ...(dataDate ? { dateModified: dataDate } : {}), variableMeasured: rows.slice(0, 12).map((r) => ({ "@type": "PropertyValue", name: `${r.code}/USD`, value: r.rate, unitText: r.code })), distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${api}/api/rates` } },
-  { "@context": "https://schema.org", "@type": "ItemList", name: withBoardCount(t(lang, "curr_title", { cur: "USD" })), itemListElement: rows.slice(0, 12).map((r) => ({ "@type": "ExchangeRateSpecification", currency: "USD", currentExchangeRate: { "@type": "UnitPriceSpecification", price: r.rate, priceCurrency: r.code } })) },
+  { "@context": "https://schema.org", "@type": "ItemList", name: withBoardCount(t(lang, "curr_title", { cur: "USD" })), numberOfItems: rows.slice(0, 12).length, itemListElement: rows.slice(0, 12).map((r) => ({ "@type": "ExchangeRateSpecification", currency: "USD", currentExchangeRate: { "@type": "UnitPriceSpecification", price: r.rate, priceCurrency: r.code } })) },
 ];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/currencies/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
@@ -173,10 +180,12 @@ const jsonld = [
     const cur = page.dataset.cur!;
     const loc = `${page.dataset.bcp}-u-nu-latn`;
     // Adaptive precision, mirroring format.ts digitsFor: fixed 4 decimals
-    // rendered tiny real rates (1 IRR in USD) as "0.0000".
-    const digits = (v: number) => (v >= 100000 ? 0 : v >= 1 ? 2 : v >= 0.0001 || v === 0 ? 4 : Math.min(10, Math.ceil(-Math.log10(v)) + 3));
+    // rendered tiny real rates (1 IRR in USD) as "0.0000", and 2 decimals
+    // at/above 1 hid FX pip digits (EUR/USD 1.06781 -> "1.07"); [0.0001, 10)
+    // is uniformly 4 decimals, >= 10 stays 2. Keep in sync with format.ts.
+    const digits = (v: number) => (v >= 100000 ? 0 : v >= 10 ? 2 : v >= 0.0001 || v === 0 ? 4 : Math.min(10, Math.ceil(-Math.log10(v)) + 3));
     const fmtCache = new Map<number, Intl.NumberFormat>(); // 0147: cached per digit-width, not rebuilt per cell per 60s poll
-    const fmt = (v: number) => { const d = digits(Math.abs(v)); let f = fmtCache.get(d); if (!f) { f = new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }); fmtCache.set(d, f); } return f.format(v); };
+    const fmt = (v: number, dOverride?: number) => { const d = dOverride ?? digits(Math.abs(v)); let f = fmtCache.get(d); if (!f) { f = new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }); fmtCache.set(d, f); } return f.format(v); };
     // 0310: poll cells cached once; the 60 s poll re-queried the whole
     // document twice and rewrote every cell even when nothing had moved.
     const usdCells = [...document.querySelectorAll<HTMLElement>("[data-usd]")];
@@ -254,7 +263,7 @@ const jsonld = [
       // still produced a negative/Infinity conversion. Same guard.
       if (!Number.isFinite(rf) || rf <= 0 || !Number.isFinite(rt) || rt <= 0) { outEl.textContent = ""; return; }
       const val = (amt * rt) / rf;
-      outEl.textContent = convTpl.replace("{amount}", fmt(amt)).replace("{from}", fromEl.value).replace("{value}", fmt(val)).replace("{to}", toEl.value);
+      outEl.textContent = convTpl.replace("{amount}", fmt(amt, Number.isInteger(amt) ? 0 : 2)).replace("{from}", fromEl.value).replace("{value}", fmt(val)).replace("{to}", toEl.value);
     }
     [amtEl, fromEl, toEl].forEach((el) => el.addEventListener("input", convert));
     document.getElementById("fxc-swap")!.addEventListener("click", () => { const v = fromEl.value; fromEl.value = toEl.value; toEl.value = v; convert(); });
