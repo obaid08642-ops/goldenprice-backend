@@ -12,6 +12,7 @@
 // A quote is valid only if: symbol echoes exactly the requested symbol
 // (anti-mixup), price is finite > 0, and age <= maxAgeSec for its class.
 import { SYMBOLS, KIND_OF } from "./catalog-symbols.js";
+import { FEED } from "./feed-symbols.js";
 
 // Cadence classes from live /api/freshness (2026-12-25): BTC/ETH 15s,
 // crypto 300s, most 900s, industrial 10,800s, monthly periodic.
@@ -21,6 +22,12 @@ export const CLASS_CADENCE_SEC = {
 };
 export function cadenceOf(sym) {
   if (sym === "BTC" || sym === "ETH") return CLASS_CADENCE_SEC.majors;
+  // Monthly series and manual industrial pages have no live tick: their
+  // cadence is the publication period, not the kind class (a monthly point
+  // would otherwise always read "stale" against a 900s class).
+  const feed = FEED[sym];
+  if (feed?.monthly) return 35 * 86400;
+  if (feed?.manual) return 2 * 86400;
   return CLASS_CADENCE_SEC[KIND_OF.get(sym)] ?? 900;
 }
 // Slot assignment per kind: two independent slots minimum everywhere;
@@ -37,12 +44,21 @@ export function validateQuote(sym, q, nowMs = Date.now()) {
   if (!Number.isFinite(q.price) || q.price <= 0) return { ok: false, reason: "bad-price" };
   const maxAgeMs = cadenceOf(sym) * 2 * 1000; // stale = older than 2 cadences
   if (!Number.isFinite(q.ts) || nowMs - q.ts > maxAgeMs) return { ok: false, reason: "stale" };
+  if (q.ts - nowMs > 5 * 60 * 1000) return { ok: false, reason: "future-ts" };
   return { ok: true };
 }
 
+// Adapter failure codes allowed into attempt records (public-safe: no URLs,
+// hosts, provider names or key material ever ride along in a reason).
+export const REASON_CODES = new Set([
+  "slot-not-configured", "key-missing", "config-invalid", "timeout",
+  "http-429", "http-5xx", "http-4xx", "network-error", "parse-fail",
+  "symbol-mismatch", "out-of-range", "body-too-large", "not-applicable", "rate-missing",
+]);
 const rrState = new Map(); // per-symbol round-robin cursor (isolate-local)
 export async function fetchAsset(sym, { strategy = "alternating", fetchSlot, nowMs = Date.now(), tolerancePct = 0.5 } = {}) {
   if (!SYMBOLS.has(sym)) return { ok: false, symbol: sym, reason: "unknown-symbol", attempts: [] };
+  if (!Number.isFinite(tolerancePct) || tolerancePct < 0) return { ok: false, symbol: sym, reason: "bad-tolerance", attempts: [] };
   const slots = slotsFor(sym);
   const attempts = [];
   const trySlot = async (slot) => {
@@ -52,7 +68,7 @@ export async function fetchAsset(sym, { strategy = "alternating", fetchSlot, now
       attempts.push({ slot, ok: v.ok, reason: v.reason || null });
       return v.ok ? { slot, ...q } : null;
     } catch (e) {
-      attempts.push({ slot, ok: false, reason: "fetch-error" });
+      attempts.push({ slot, ok: false, reason: REASON_CODES.has(e?.code) ? e.code : "fetch-error" });
       return null;
     }
   };
@@ -67,16 +83,30 @@ export async function fetchAsset(sym, { strategy = "alternating", fetchSlot, now
     return { ok: false, symbol: sym, reason: "all-slots-failed", attempts };
   }
 
-  if (strategy === "parallel-race" || strategy === "parallel-quorum") {
+  if (strategy === "parallel-race") {
+    // First VALID answer wins; slower slots are abandoned, not awaited
+    // (their fetches still finish in the background and are discarded).
+    const got = await new Promise((resolve) => {
+      let settled = 0;
+      for (const slot of slots) {
+        trySlot(slot).then((r) => {
+          settled++;
+          if (r) resolve(r);
+          else if (settled === slots.length) resolve(null);
+        });
+      }
+    });
+    if (!got) return { ok: false, symbol: sym, reason: "all-slots-failed", attempts };
+    return { ok: true, symbol: sym, price: got.price, ts: got.ts, sourceSlot: got.slot, strategy, attempts: [...attempts] };
+  }
+
+  if (strategy === "parallel-quorum") {
     const results = (await Promise.all(slots.map(trySlot))).filter(Boolean);
     if (!results.length) return { ok: false, symbol: sym, reason: "all-slots-failed", attempts };
-    if (strategy === "parallel-race") {
-      const got = results[0];
-      return { ok: true, symbol: sym, price: got.price, ts: got.ts, sourceSlot: got.slot, strategy, attempts };
-    }
     if (results.length < 2) return { ok: false, symbol: sym, reason: "quorum-not-met", attempts };
     const prices = results.map((r) => r.price).sort((a, b) => a - b);
-    const median = prices[Math.floor(prices.length / 2)];
+    const mid = Math.floor(prices.length / 2);
+    const median = prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2;
     const spreadPct = ((prices[prices.length - 1] - prices[0]) / median) * 100;
     if (spreadPct > tolerancePct) {
       return { ok: false, symbol: sym, reason: "source-disagreement", spreadPct, attempts };

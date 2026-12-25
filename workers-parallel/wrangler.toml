@@ -9,6 +9,20 @@ workers_dev = true
 [vars]
 # Current backend origin (internal only; never in client payloads).
 ORIGIN_URL = "https://goldenprice-backend.onrender.com"
+# Slice 2 price-source sweep: OFF. Enabling requires FEED_SWEEP_ENABLED="1"
+# plus FEED_SLOTS_JSON and any key bindings as Worker secrets/vars set by
+# the owner (see FETCH-SLICE2-AR.md) — no endpoints or keys live in code.
+FEED_SWEEP_ENABLED = "0"
+# Batched writes (slice 2): OFF by default. Owner step after the write
+# endpoint exists (WRITE-CONTRACT-AR.md): WRITE_TRANSPORT="http" +
+# WRITE_URL var + WRITE_TOKEN secret (wrangler secret put, never in code),
+# or "service-binding" + [[services]] WRITE_SERVICE.
+WRITE_TRANSPORT = "off"
+# /v1 gateway (slice 2) non-secret defaults. Secrets via wrangler secret
+# put V1_KEY_PEPPER (optionally V1_ORIGIN_SECRET, V1_KEY_HASHES); key
+# directory = KV binding V1_KEYS at cutover. Until then /v1 fails closed.
+V1_DEFAULT_PER_MIN = "10"
+V1_DEFAULT_DAILY = "200"
 
 # Warm the three hottest public payloads every minute (one colo runs cron).
 [triggers]
@@ -18,4 +32,4 @@ crons = ["* * * * *"]
 # routes = [
 #   { pattern = "api.radarprice.org/api/overview", zone_name = "radarprice.org" },
 # ]
-# Never route /v1/* here — gateway/ owns authenticated /v1 at the edge.
+# /v1/* read routes join cutover only after slice-2 owner steps (README).
