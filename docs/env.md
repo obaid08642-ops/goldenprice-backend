@@ -25,6 +25,7 @@
 | `CF_KV_NAMESPACE_ID` | video-storage.js | Workers KV namespace (KV mode) |
 | `CF_R2_BUCKET`, `VIDEO_PUBLIC_BASE_URL` | video-storage.js | R2 bucket + public base URL (R2 mode; R2 wins when both modes are set) |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | server.js | Web-push (price alerts); sending stays dark without the key pair |
+| `FCM_SERVICE_ACCOUNT_JSON` | fcm-push.js / server.js | Firebase service-account JSON (raw or base64) for native app push via FCM HTTP v1; sending stays dark (fail-closed) without it — owner steps in `docs/app-mobile-ar.md` |
 | `TELEGRAM_CHANNEL_ID` | server.js | Public Telegram channel @username for the daily-video post/link |
 | `EMBED_BADGES_ENABLED` | server.js | `1`/`0` deploy-time override for embed badges (wins over the kv config) |
 

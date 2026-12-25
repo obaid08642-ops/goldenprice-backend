@@ -1,0 +1,18 @@
+<!-- Radar Price Android App Links — reference copy.
+     Do NOT paste by hand if you can avoid it: `cd app && npm run apply-native`
+     inserts exactly this into the launcher activity of the generated
+     app/android/app/src/main/AndroidManifest.xml (plus the
+     POST_NOTIFICATIONS permission), idempotently.
+     autoVerify makes Android check
+     https://radarprice.org/.well-known/assetlinks.json and
+     https://world.radarprice.org/.well-known/assetlinks.json against the
+     app signing certificate; links then open in the app with no chooser.
+     Verification stays off until the owner puts the real SHA-256
+     fingerprint in assetlinks.json (docs/app-mobile-ar.md). -->
+<intent-filter android:autoVerify="true">
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+    <data android:scheme="https" android:host="radarprice.org" />
+    <data android:scheme="https" android:host="world.radarprice.org" />
+</intent-filter>

@@ -191,3 +191,16 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /3619259.txt
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# App Links / Universal Links verification files (mobile app): Android
+# and iOS fetch these to prove radarprice.org + world.radarprice.org
+# belong to com.radarprice.app. Both must answer application/json —
+# the AASA file has no extension, so without this rule it would ship
+# as octet-stream and iOS verification can reject it. One-hour cache:
+# fingerprint/Team ID fills propagate the same day.
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

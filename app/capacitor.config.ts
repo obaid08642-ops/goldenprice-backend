@@ -21,7 +21,19 @@ const config: CapacitorConfig = {
   // errorPath is what actually displays app/www/index.html when the live
   // site cannot load; without it the bundled offline page is unreachable
   // and the WebView shows its own network error instead.
-  server: { url: "https://radarprice.org", cleartext: false, errorPath: "index.html" },
+  // allowNavigation: both Radar hosts stay inside the shell (country/
+  // language pages live on world.radarprice.org); any other host a page
+  // links to opens in the system browser instead of trapping the user
+  // in a chromeless WebView. Deep links themselves are routed by the
+  // Android autoVerify intent filters / iOS associated domains
+  // (app/scripts/apply-native-config.mjs) and handled in
+  // web/src/scripts/app-shell.ts.
+  server: {
+    url: "https://radarprice.org",
+    cleartext: false,
+    errorPath: "index.html",
+    allowNavigation: ["radarprice.org", "world.radarprice.org"],
+  },
   backgroundColor: "#12131c",
   plugins: {
     SplashScreen: { launchShowDuration: 400, backgroundColor: "#12131c", showSpinner: false },

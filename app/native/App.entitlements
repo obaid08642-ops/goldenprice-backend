@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Radar Price iOS Universal Links — reference copy.
+     `cd app && npm run apply-native` writes this file to
+     app/ios/App/App/App.entitlements and points CODE_SIGN_ENTITLEMENTS
+     at it. iOS verifies it against
+     https://radarprice.org/.well-known/apple-app-site-association
+     (and the world host); the owner must replace
+     REPLACE_WITH_APPLE_TEAM_ID there with the real Apple Team ID
+     (docs/app-mobile-ar.md) or Universal Links stay off. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:radarprice.org</string>
+		<string>applinks:world.radarprice.org</string>
+	</array>
+</dict>
+</plist>

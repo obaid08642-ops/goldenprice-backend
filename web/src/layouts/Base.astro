@@ -496,6 +496,9 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <script>
     // Splash animation chunk: fetched only inside the Capacitor app.
     if ((window as any).Capacitor) import("../scripts/splash.ts");
+    // App-shell chunk (Android back button + App Links/Universal Links
+    // opening in-app): same Capacitor-only gate, never fetched on web.
+    if ((window as any).Capacitor) import("../scripts/app-shell.ts").then((m) => m.initAppShell()).catch(() => {});
     // Geo card needs no early fill: hidden until mismatch proven (2026-12-24).
   </script>
   <header class="hd"><div class="hd-in">
