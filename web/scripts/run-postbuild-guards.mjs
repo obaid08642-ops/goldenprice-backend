@@ -71,6 +71,12 @@ const PARALLEL_GUARDS = [
   // ka staged-noindex census (2026-12-25): noindex/sitemap/hreflang
   // consistency for the ka non-Georgia cluster, both builds.
   "check-ka-staged-noindex.mjs",
+  // Synthetic sitemap-count contract for the ka census above (index
+  // chunk <loc>s vs page <loc>s); self-contained, builds its own
+  // synthetic dist. Wired here because the closure below counts every
+  // check-*.mjs on disk — unwired, it blocked the 2026-12-25 world
+  // publish build from main 115b532c.
+  "check-ka-staged-noindex.test.mjs",
   // Source-level guards wired into the publish gate 2026-12-21 (above).
   "check-seo.mjs",
   "check-wiring.mjs",
