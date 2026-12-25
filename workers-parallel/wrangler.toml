@@ -1,0 +1,21 @@
+# Radar Price parallel read layer — NOT routed to production.
+# Deploying this Worker alone changes nothing live; cutover = adding routes
+# one path-group at a time per README-AR.md, rollback = deleting the route.
+name = "radarprice-parallel-read"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Current backend origin (internal only; never in client payloads).
+ORIGIN_URL = "https://goldenprice-backend.onrender.com"
+
+# Warm the three hottest public payloads every minute (one colo runs cron).
+[triggers]
+crons = ["* * * * *"]
+
+# Production routes are added ONLY at cutover, one group at a time, e.g.:
+# routes = [
+#   { pattern = "api.radarprice.org/api/overview", zone_name = "radarprice.org" },
+# ]
+# Never route /v1/* here — gateway/ owns authenticated /v1 at the edge.

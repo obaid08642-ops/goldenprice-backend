@@ -1,0 +1,180 @@
+// Radar Price — PARALLEL Cloudflare Workers read layer (slice 1, 2026-12-25).
+//
+// What this is: a separate, deployable-but-NOT-routed Worker that mirrors the
+// public read surface of the current backend (Render) byte-for-byte, serving
+// from the Cloudflare Cache API with per-route TTLs taken from the origin's
+// own Cache-Control contract, and falling back to the origin on a miss.
+// What this is NOT: a replacement backend. It writes nothing, holds no keys,
+// no database, no price sources of its own yet. Authenticated /v1, admin,
+// billing, keys, alerts, push, MCP, telegram, cards and video stay on the
+// current backend (the already-built gateway/ package owns authenticated
+// /v1 at the edge; this slice owns the public read routes and must never
+// double-serve /v1). Merging this directory changes nothing live: there is
+// no production route in wrangler.toml (see README-AR.md cutover plan).
+//
+// Asset-mixup guard: every symbol-bearing route is validated against the
+// exact 157-symbol catalog (src/catalog-symbols.js, generated from
+// catalog.js) BEFORE any origin fetch or cache lookup, and the cache key
+// contains the validated symbol, so BTC can never be served ETH's body.
+import { SYMBOLS, KIND_OF } from "./catalog-symbols.js";
+
+// Route table: path pattern -> { ttlSec (edge), params (allowlisted query) }.
+// TTLs mirror the origin headers observed in server.js (s-maxage values):
+// overview/crypto-board 10-30s, generic /api 60s, rates 300s, history 300s.
+export const ROUTES = [
+  { re: /^\/api\/overview$/, ttl: 10, params: ["lite", "since"] },
+  { re: /^\/api\/crypto-board$/, ttl: 30, params: [] },
+  { re: /^\/api\/crypto(?:\/bitcoin|\/ethereum|\/silverx)?$/, ttl: 10, params: [] },
+  { re: /^\/api\/(?:gold|silver|metals|energy|fx|symbols|freshness|forecasts|brief|news|status|cache)$/, ttl: 60, params: [] },
+  { re: /^\/api\/rates$/, ttl: 300, params: [] },
+  { re: /^\/api\/oilgas\/(?:brent|wti|gas)$/, ttl: 60, params: [] },
+  { re: /^\/api\/metals\/([a-z]+)$/, ttl: 60, params: [], metal: true },
+  { re: /^\/api\/(?:history|chart|ticks|change)\/([A-Za-z0-9]+)$/, ttl: 300, params: ["range", "days", "limit"], symbol: true },
+  { re: /^\/openapi\.json$/, ttl: 3600, params: [] },
+  { re: /^\/v1\/plans$/, ttl: 300, params: [] },
+];
+const METALS = { gold: "GOLD", silver: "SILVER", platinum: "PLATINUM", palladium: "PALLADIUM", copper: "COPPER" };
+// Fail-closed: anything stateful/authenticated is explicitly refused here so
+// a future route mistake can never silently proxy it through a shared cache.
+const DENY = /^\/(?:api\/(?:admin|billing|keys|alerts|push|contact|hit|partners\/click)|mcp|api\/telegram)(?:\/|$)/;
+
+export function matchRoute(pathname) {
+  for (const r of ROUTES) {
+    const m = r.re.exec(pathname);
+    if (m) return { route: r, capture: m[1] || null };
+  }
+  return null;
+}
+
+export function validateSymbol(route, capture) {
+  if (route.symbol) {
+    const sym = String(capture || "").toUpperCase();
+    return SYMBOLS.has(sym) ? sym : null;
+  }
+  if (route.metal) {
+    const sym = METALS[String(capture || "").toLowerCase()];
+    return sym && KIND_OF.has(sym) ? sym : null;
+  }
+  return "";
+}
+
+// Normalized cache key: allowlisted params only, sorted; tracking params and
+// cache-busters can never fragment or poison the shared entry.
+export function cacheKeyUrl(url, route, sym) {
+  const u = new URL(url.origin + url.pathname);
+  for (const p of [...route.params].sort()) {
+    const v = url.searchParams.get(p);
+    if (v !== null) u.searchParams.set(p, v);
+  }
+  if (sym) u.searchParams.set("__sym", sym);
+  return u.toString();
+}
+
+function json(status, body, extra = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra },
+  });
+}
+
+export async function handle(request, env, deps = {}) {
+  const url = new URL(request.url);
+  const fetchFn = deps.fetch || fetch;
+  const cache = deps.cache !== undefined ? deps.cache : (typeof caches !== "undefined" ? caches.default : null);
+  const origin = (env && env.ORIGIN_URL) || "https://api.radarprice.org";
+
+  if (url.pathname === "/__parallel/health") {
+    return json(200, { ok: true, layer: "workers-parallel", symbols: SYMBOLS.size, routes: ROUTES.length, ts: Date.now() });
+  }
+  if (DENY.test(url.pathname)) return json(501, { error: "not served by parallel read layer" });
+  const matched = matchRoute(url.pathname);
+  if (!matched) return json(404, { error: "not found" });
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return json(405, { error: "method not allowed" }, { allow: "GET, HEAD" });
+  }
+  const sym = validateSymbol(matched.route, matched.capture);
+  if (sym === null) return json(404, { error: "unknown symbol" });
+
+  // A request carrying credentials must never read or write the shared cache.
+  const credentialed = request.headers.has("authorization") || request.headers.has("x-api-key") || request.headers.has("cookie");
+  const key = cacheKeyUrl(url, matched.route, sym);
+  const cacheReq = new Request(key, { method: "GET" });
+
+  if (cache && !credentialed) {
+    const hit = await cache.match(cacheReq);
+    if (hit) {
+      const h = new Headers(hit.headers);
+      h.set("x-parallel-cache", "HIT");
+      return new Response(request.method === "HEAD" ? null : hit.body, { status: hit.status, headers: h });
+    }
+  }
+
+  const originUrl = new URL(url.pathname, origin);
+  for (const p of matched.route.params) {
+    const v = url.searchParams.get(p);
+    if (v !== null) originUrl.searchParams.set(p, v);
+  }
+  let upstream;
+  try {
+    upstream = await fetchFn(originUrl.toString(), {
+      method: "GET",
+      headers: { accept: "application/json", "x-parallel-layer": "1" },
+      cf: { cacheTtl: matched.route.ttl, cacheEverything: true },
+    });
+  } catch {
+    if (cache && !credentialed) {
+      const stale = await cache.match(cacheReq, { ignoreMethod: true });
+      if (stale) {
+        const h = new Headers(stale.headers);
+        h.set("x-parallel-cache", "STALE-IF-ERROR");
+        return new Response(stale.body, { status: stale.status, headers: h });
+      }
+    }
+    return json(502, { error: "origin unreachable" });
+  }
+
+  const body = await upstream.arrayBuffer();
+  const headers = new Headers();
+  for (const name of ["content-type", "etag", "last-modified"]) {
+    const v = upstream.headers.get(name);
+    if (v) headers.set(name, v);
+  }
+  // Never widen freshness beyond the origin's own s-maxage.
+  const cc = upstream.headers.get("cache-control") || "";
+  const sMax = /s-maxage=(\d+)/.exec(cc);
+  const ttl = Math.min(matched.route.ttl, sMax ? Number(sMax[1]) : matched.route.ttl);
+  const cacheable = upstream.status === 200 && !credentialed && !/no-store|private/.test(cc);
+  headers.set("cache-control", cacheable ? `public, max-age=0, s-maxage=${ttl}, stale-while-revalidate=${ttl * 3}` : "no-store");
+  headers.set("x-parallel-cache", "MISS");
+  if (sym) headers.set("x-parallel-symbol", sym);
+
+  const response = new Response(body, { status: upstream.status, headers });
+  if (cache && cacheable) {
+    const stored = new Response(body, { status: 200, headers: { ...Object.fromEntries(headers), "cache-control": `public, max-age=${ttl}` } });
+    if (deps.waitUntil) deps.waitUntil(cache.put(cacheReq, stored));
+    else await cache.put(cacheReq, stored);
+  }
+  return request.method === "HEAD" ? new Response(null, { status: response.status, headers }) : response;
+}
+
+// Cron warm-up (every minute in wrangler.toml): keeps the three hottest
+// public payloads resident per colo so first-hit latency after TTL expiry
+// is paid by cron, not by a visitor. 3 fetches/min = 129,600 origin
+// fetches/month worst case if every colo ran it; in practice cron runs in
+// one colo, so ~4,320/month per payload — see tools/load-model.mjs.
+export const WARM_PATHS = ["/api/overview", "/api/rates", "/api/symbols"];
+export async function scheduled(env, deps = {}) {
+  const origin = (env && env.ORIGIN_URL) || "https://api.radarprice.org";
+  for (const p of WARM_PATHS) {
+    await handle(new Request(new URL(p, "https://parallel.invalid").toString()), { ...env, ORIGIN_URL: origin }, deps);
+  }
+}
+
+export default {
+  fetch(request, env, ctx) {
+    return handle(request, env, { waitUntil: ctx && ctx.waitUntil ? ctx.waitUntil.bind(ctx) : null });
+  },
+  scheduled(_event, env, ctx) {
+    ctx.waitUntil(scheduled(env));
+  },
+};
