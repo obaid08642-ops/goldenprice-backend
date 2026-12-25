@@ -49,13 +49,19 @@ function makeWeb(root) {
 
 // Synthetic world dist: ka remainder in range (Georgia + 46 cities +
 // global/editorial filler), 46 en cities, index naming 4 chunks.
-function makeDist(root, { totalDelta = 0, indexLocs = [1, 2, 3, 4], dropChunk = 0 } = {}) {
+// apex:true builds the main/apex shape instead: no ka pages at all
+// and (unless omitKa is false) no ka entry in sitemap-langs.json,
+// because ka is published only on world.
+function makeDist(root, { totalDelta = 0, indexLocs = [1, 2, 3, 4], dropChunk = 0, apex = false, omitKa = apex, kaLoc = false } = {}) {
   const dist = path.join(root, "dist");
   fs.mkdirSync(dist, { recursive: true });
-  const host = "https://world.radarprice.org";
-  const ka = ["/ka/ge/gold/", "/ka/p/", "/ka/crypto/"];
-  for (let i = 0; i < 46; i++) ka.push(`/ka/eg/cities/city-${i}/`);
-  for (let i = 0; i < 120; i++) ka.push(`/ka/ge/asset-${i}/`);
+  const host = apex ? "https://radarprice.org" : "https://world.radarprice.org";
+  const ka = apex ? [] : ["/ka/ge/gold/", "/ka/p/", "/ka/crypto/"];
+  if (!apex) {
+    for (let i = 0; i < 46; i++) ka.push(`/ka/eg/cities/city-${i}/`);
+    for (let i = 0; i < 120; i++) ka.push(`/ka/ge/asset-${i}/`);
+  }
+  if (kaLoc) ka.push("/ka/p/"); // not /ka/ge/gold/: that loc is the guard's world-build marker
   const en = [];
   for (let i = 0; i < 46; i++) en.push(`/en/eg/cities/city-${i}/`);
   const pages = [...ka, ...en];
@@ -69,17 +75,19 @@ function makeDist(root, { totalDelta = 0, indexLocs = [1, 2, 3, 4], dropChunk = 
   fs.writeFileSync(path.join(dist, "sitemap.xml"),
     `<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexLocs.map((n) => `<sitemap><loc>${host}/sitemap-${n}.xml</loc></sitemap>`).join("")}</sitemapindex>`);
   fs.writeFileSync(path.join(dist, "sitemap-langs.json"),
-    JSON.stringify({ totalUrls: pages.length + totalDelta, languages: { ka: { total: ka.length } } }));
+    JSON.stringify({ totalUrls: pages.length + totalDelta, languages: omitKa ? {} : { ka: { total: ka.length } } }));
   const page = (url, html) => {
     const f = path.join(dist, url, "index.html");
     fs.mkdirSync(path.dirname(f), { recursive: true });
     fs.writeFileSync(f, html);
   };
-  page("/ka/eg/gold/", `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${host}/ka/eg/gold/">`);
-  page("/ka/ge/gold/", "<html></html>");
-  page("/ka/p/", "<html></html>");
-  page("/ka/crypto/", "<html></html>");
-  page(ka[3], "<html></html>"); // first ka city loc
+  if (!apex) {
+    page("/ka/eg/gold/", `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${host}/ka/eg/gold/">`);
+    page("/ka/ge/gold/", "<html></html>");
+    page("/ka/p/", "<html></html>");
+    page("/ka/crypto/", "<html></html>");
+    page(ka[3], "<html></html>"); // first ka city loc
+  }
   return dist;
 }
 
@@ -120,6 +128,20 @@ check("index naming an extra chunk fails",
 const missingChunkFile = run({ dropChunk: 4 });
 check("chunk named by index but missing from dist fails",
   missingChunkFile.status === 1 && missingChunkFile.out.includes("missing from dist"), missingChunkFile.out);
+
+// Apex/main build: ka unpublished, so sitemap-langs omits ka and the
+// sitemap has no ka <loc>s — absence must read as exactly 0.
+const apexPos = run({ apex: true });
+check("apex build with ka absent from sitemap-langs passes as ka total 0",
+  apexPos.status === 0 && apexPos.out.includes("main build") && apexPos.out.includes("ka 0"), apexPos.out);
+
+const apexKaLoc = run({ apex: true, kaLoc: true });
+check("apex ka <loc> with ka absent from sitemap-langs still fails (0 != 1)",
+  apexKaLoc.status === 1 && apexKaLoc.out.includes("ka total 0"), apexKaLoc.out);
+
+const worldOmitKa = run({ omitKa: true });
+check("world build with ka absent from sitemap-langs still fails (no weakening)",
+  worldOmitKa.status === 1 && worldOmitKa.out.includes("ka total undefined"), worldOmitKa.out);
 
 if (fails) {
   console.error(`check-ka-staged-noindex.test: ${fails} FAIL`);
