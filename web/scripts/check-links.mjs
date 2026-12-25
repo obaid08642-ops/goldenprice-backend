@@ -78,7 +78,15 @@ try {
 }
 
 // Pages Functions / proxied API surfaces — not static files.
-const DYNAMIC = [/^\/api(\/|$)/, /^\/v1(\/|$)/, /^\/embed(\/|$)/, /^\/mcp$/, /^\/widget\.js$/];
+// /oembed is exact-only: web/functions/oembed.js serves precisely that
+// pathname and 404s anything else. The oEmbed discovery link Base.astro
+// emits on every page (<link rel="alternate" type="application/json+oembed"
+// href="${orgSite}/oembed?url=…">) is scanned here as an alternate href,
+// and hrefs are reduced to their pathname before this test, so the query
+// needs no allowance — /oembed/<anything> stays a broken link. Without
+// this entry the 2026-12-25 world publish failed this gate with 11,465
+// broken links, every one of them the /oembed discovery target.
+const DYNAMIC = [/^\/api(\/|$)/, /^\/v1(\/|$)/, /^\/embed(\/|$)/, /^\/mcp$/, /^\/widget\.js$/, /^\/oembed$/];
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
