@@ -1,5 +1,6 @@
 // Number-one plan phases 1-2 contract (2026-12-24), expanded slice 2.
-// Arabic quotable pockets — gold SA/EG/AE/KW, silver SA/EG, USD/EGP —
+// Arabic quotable pockets — gold SA/EG/AE/KW/QA/OM/BH/JO, silver
+// SA/EG/AE, USD/EGP —
 // carry one quotable capsule + a dated why-it-moved block computed from
 // page data / documented in-repo data only, with no claimed news cause;
 // the named Local-Gap and Bar-Premium Series lives on the methodology
@@ -34,6 +35,19 @@ const retailAE = read("src/data/retail/AE.json");
 const retailKW = read("src/data/retail/KW.json");
 const retailSA = read("src/data/retail/SA.json");
 const retailEG = read("src/data/retail/EG.json");
+const boardQA = read("src/data/gold-premium/QA.json");
+const boardOM = read("src/data/gold-premium/OM.json");
+const boardBH = read("src/data/gold-premium/BH.json");
+const boardJO = read("src/data/gold-premium/JO.json");
+const retailQA = read("src/data/retail/QA.json");
+const retailOM = read("src/data/retail/OM.json");
+const retailBH = read("src/data/retail/BH.json");
+const retailJO = read("src/data/retail/JO.json");
+const kwQA = read("src/data/keywords/ar-qa.json");
+const kwOM = read("src/data/keywords/ar-om.json");
+const kwBH = read("src/data/keywords/ar-bh.json");
+const kwJO = read("src/data/keywords/ar-jo.json");
+const kwAE = read("src/data/keywords/ar-ae.json");
 
 let fails = 0;
 const check = (name, ok) => {
@@ -42,8 +56,12 @@ const check = (name, ok) => {
 };
 
 for (const pin of [
-  'const GOLD_POCKETS = ["SA", "EG", "AE", "KW"]',
-  'const SILVER_POCKETS = ["SA", "EG"]',
+  'const GOLD_POCKETS = ["SA", "EG", "AE", "KW", "QA", "OM", "BH", "JO"]',
+  'const SILVER_POCKETS = ["SA", "EG", "AE"]',
+  "سعر شراء السوق المحلي المرصود",
+  "فارق بيع/شراء موثق بتاريخه",
+  "بحثنا المحلي لعلاوات سبائك الفضة",
+  "منخفض الثقة حتى الآن، فلا نشتق منه رقم تعامل",
   'a.slug === "usd-egp" && country.code === "EG"',
   'id="pocket-capsule"', 'id="why-moved"', 'id="direct-answer"',
   "كبسولة قابلة للاقتباس", "لماذا تحرك سعر الذهب",
@@ -84,6 +102,21 @@ check("SA/EG retail medium with silver 100g+1000g premiums",
   retailSA.includes('"confidence": "medium"') && retailEG.includes('"confidence": "medium"') &&
   retailSA.includes('"100g"') && retailSA.includes('"1000g"') &&
   retailEG.includes('"100g"') && retailEG.includes('"1000g"'));
+// Evidence the 2026-12-25 pockets rest on: dated 2026-12-10 boards for
+// QA/OM/BH/JO, JO association buy-back board, low-confidence retail for
+// all four (dealer figures must stay omitted), harvested Arabic phrases
+// naming each market, AE silver phrases + low-confidence AE retail.
+check("QA/OM/BH/JO gold boards dated 2026-12-10",
+  [boardQA, boardOM, boardBH, boardJO].every((b) => b.includes('"date": "2026-12-10"')));
+check("JO board publishes buy-back grams (buyGrams)",
+  boardJO.includes('"buyGrams"') && asset.includes("gp?.buyGrams"));
+check("QA/OM/BH/JO retail low-confidence (no dealer figures claimed)",
+  [retailQA, retailOM, retailBH, retailJO].every((r) => r.includes('"confidence": "low"')));
+check("harvested Arabic gold phrases name QA/OM/BH/JO markets",
+  kwQA.includes("سعر الذهب في قطر") && kwOM.includes("سعر الذهب في عمان") &&
+  kwBH.includes("سعر الذهب في البحرين") && kwJO.includes("سعر الذهب في الاردن"));
+check("AE silver phrases harvested + AE retail low-confidence",
+  kwAE.includes("سعر الفضة في الامارات") && retailAE.includes('"confidence": "low"'));
 check("EG float disclosure dated 2024-03-06 in-repo",
   disclosures.includes('"date": "2024-03-06"'));
 
