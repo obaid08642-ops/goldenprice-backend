@@ -73,6 +73,11 @@ const PARALLEL_GUARDS = [
   "check-wiring.mjs",
   "check-csp-inline.mjs",
   "check-spec-ar.mjs",
+  // Source-level guards wired 2026-12-25: 404 i18n extraction (was the
+  // unwired 404-i18n.test.mjs, renamed so the closure below counts it)
+  // and costs meta-description lengthening. No dist reads.
+  "check-404-i18n.mjs",
+  "check-costs-meta.mjs",
 ];
 
 // Guard-wiring closure: every scripts/check-*.mjs must be accounted for

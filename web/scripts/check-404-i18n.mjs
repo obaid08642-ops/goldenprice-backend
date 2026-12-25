@@ -1,4 +1,4 @@
-// 404-i18n.test.mjs — audit 2026-12-24: the 404 shell copy existed only
+// check-404-i18n.mjs — audit 2026-12-24: the 404 shell copy existed only
 // in ar/en, so the other 95 languages rendered an English page under
 // their own URL (and he, an RTL language, got no dir=rtl at all).
 // Pins: copy is build-time extracted from EXISTING dictionary keys for

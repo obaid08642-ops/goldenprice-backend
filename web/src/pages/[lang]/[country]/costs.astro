@@ -131,10 +131,18 @@ const costsMeasured = [...(c.fuel ? FUEL_KEYS.filter(([k]) => (c.fuel as any)[k]
 // which blocked the apex publish. Lengthen only a short Dataset
 // description, with this page's own source line and update date (the
 // cities-page precedent), never by repeating costs_note.
+// Meta/WebPage description (audit 2026-12-25): #821 lengthened only the
+// Dataset description, so the shortest composed costs pages (zh
+// one-section: 47-49 chars) still shipped a meta description and WebPage
+// node under the same 50-char standard. Lengthen only a short meta
+// description, with this page's own source line, never by repeating
+// costs_note; the visible intro keeps the original description.
+const metaDescription = description.length >= 50 ? description
+  : `${description} ${t(lang, "costs_source", { src: sourceDbName(lang) })}`;
 const datasetDescBase = fullCosts ? `${description} ${t(lang, "costs_note")}` : description;
 const datasetDescription = datasetDescBase.length >= 50 ? datasetDescBase
   : `${datasetDescBase} ${t(lang, "costs_source", { src: sourceDbName(lang) })}${costsModified ? ` · ${t(lang, "costs_asof", { date: costsModified })}` : ""}`;
-const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: regionLocale(lang, country.code), url: pageUrl, ...(costsModified ? { dateModified: costsModified } : {}) },
+const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description: metaDescription, inLanguage: regionLocale(lang, country.code), url: pageUrl, ...(costsModified ? { dateModified: costsModified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "Dataset", name: title, description: datasetDescription, license: `${siteRoot}/${lang}/terms/`, inLanguage: regionLocale(lang, country.code), url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"),
   ...(costsModified ? { dateModified: costsModified } : {}), ...(c.fuel ? { isBasedOn: c.fuel.url } : {}),
@@ -143,7 +151,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
   ...(costsMeasured.length ? { variableMeasured: costsMeasured } : {}), distribution: { "@type": "DataDownload", encodingFormat: "text/html", contentUrl: pageUrl } },
   { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: regionLocale(lang, country.code), mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
-<Base lang={lang} country={country} slug="costs" title={title} description={description} alternates={alternates} jsonld={jsonld}>
+<Base lang={lang} country={country} slug="costs" title={title} description={metaDescription} alternates={alternates} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{title}</h1><p>{description}</p></section>

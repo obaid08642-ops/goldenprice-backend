@@ -746,7 +746,7 @@ if (page) {
     const rt = data?.rates[to] ?? parseFloat(toEl.selectedOptions[0]?.dataset.rate || "");
     if (!rf || !rt) return;
     const v = (amt / rf) * rt;
-    out.textContent = boot.ui.conv_result.replace("{amount}", fmt(boot.lang, amt)).replace("{from}", from).replace("{value}", fmt(boot.lang, v)).replace("{to}", to);
+    out.textContent = boot.ui.conv_result.replace("{amount}", fmt(boot.lang, amt, Number.isInteger(amt) ? 0 : 2)).replace("{from}", from).replace("{value}", fmt(boot.lang, v)).replace("{to}", to);
   }
   // ---- making-charge calculator (المصنعية) on gold country pages ----
   // The card is server-rendered once and never re-rendered by paint(), so
