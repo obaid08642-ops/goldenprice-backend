@@ -8,7 +8,7 @@ import { iconTag } from "../lib/icons";
 import { t, kwOf, legalOf } from "../i18n/ui";
 import { switcherCountryName, switcherCurrencyName } from "../lib/short-names";
 import { countryName } from "../lib/format";
-import { url, assetHref, SITE_NAME, brandName, pageExists, switcherHref, langHomeCountry } from "../lib/paths";
+import { url, assetHref, SITE_NAME, brandName, pageExists, switcherHref, langHomeCountry, isStagedNoindexPath, isStagedNoindexAlternate } from "../lib/paths";
 import { getData } from "../lib/api";
 import { APP_LINKS, ORG_SAME_AS, SOCIAL_LINKS } from "../data/app";
 import { hasCosts } from "../data/costs";
@@ -60,8 +60,15 @@ const path = pathProp ?? url(lang, country.code, slug);
 // also normalises sr-<CC> -> sr-Latn-<CC> (Latin-script content; bare
 // sr implies Cyrillic) and no-<CC> -> nb-<CC> (Bokmål, not the
 // macrolanguage), matching regionLocale and the og:locale derivation.
-const normAlternates = alternates.map((a) => ({ ...a, hreflang: a.hreflang.replace(/^zh-tw-([A-Z]{2})$/, "zh-Hant-$1").replace(/^sr-([A-Z]{2})$/, "sr-Latn-$1").replace(/^no-([A-Z]{2})$/, "nb-$1") }));
-const selfAlt = normAlternates.find((a) => a.href === path && a.hreflang !== "x-default");
+const allNormAlternates = alternates.map((a) => ({ ...a, hreflang: a.hreflang.replace(/^zh-tw-([A-Z]{2})$/, "zh-Hant-$1").replace(/^sr-([A-Z]{2})$/, "sr-Latn-$1").replace(/^no-([A-Z]{2})$/, "nb-$1") }));
+// ka staged-noindex (lib/paths.ts): no page advertises a ka alternate
+// for a non-Georgia country while the flag is on — the cluster simply
+// has no Georgian member outside Georgia (ka-GE stays in Georgia's
+// cluster, bare-ka global/editorial alternates stay). selfAlt still
+// reads the UNfiltered list so <html lang>/og:locale/inLanguage keep
+// the page's own ka-<CC> locale on the noindex pages themselves.
+const normAlternates = allNormAlternates.filter((a) => !isStagedNoindexAlternate(a.hreflang, a.href));
+const selfAlt = allNormAlternates.find((a) => a.href === path && a.hreflang !== "x-default");
 const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
 // og:locale is language_TERRITORY (lowercase primary subtag, uppercase
 // ISO territory) — it cannot be htmlLang with its first hyphen swapped:
@@ -254,7 +261,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <link rel="canonical" href={canonical} />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Radar Price for AI tools (llms.txt)" />
   {oembedHref && <link rel="alternate" type="application/json+oembed" href={oembedHref} title="Radar Price oEmbed" />}
-  <meta name="robots" content={noindex ? "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" : "max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
+  <meta name="robots" content={noindex || isStagedNoindexPath(path) ? "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" : "max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
   {normAlternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={altHref(a.href)} />)}
   <meta property="og:title" content={title} /><meta property="og:description" content={metaDesc} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:locale" content={ogLocale} /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={metaDesc} />
