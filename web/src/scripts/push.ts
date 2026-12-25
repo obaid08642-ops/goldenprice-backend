@@ -76,6 +76,23 @@ export function initPush(api: string, lang: string, cc: string): Promise<void> {
           });
         });
         PushNotifications.addListener("registrationError", () => { flow = null; }); // next init may retry
+        // Notification tap -> the alert's asset page. Without this listener
+        // a tap only foregrounds the shell on whatever page was last open,
+        // losing the price the alert was about (the web-push worker already
+        // deep-links its clicks; native push must match). The payload URL
+        // is never trusted blindly: exact Radar Price hosts over https
+        // only, same allow-list as web/public/sw.js notificationclick.
+        // Anything else (missing, relative, foreign host, http) is ignored
+        // and the app simply stays where it is.
+        PushNotifications.addListener("pushNotificationActionPerformed", (action) => {
+          const raw = (action as { notification?: { data?: { url?: unknown } } } | null)?.notification?.data?.url;
+          if (typeof raw !== "string" || !raw) return;
+          let target: URL;
+          try { target = new URL(raw); } catch { return; }
+          if (target.protocol !== "https:") return;
+          if (target.hostname !== "radarprice.org" && target.hostname !== "world.radarprice.org") return;
+          if (window.location.href !== target.href) window.location.href = target.href;
+        });
       }
       await PushNotifications.register();
     } catch { flow = null; /* push is optional; never break the app for it */ }
