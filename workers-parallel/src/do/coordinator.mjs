@@ -259,6 +259,74 @@ export class Coordinator {
     });
   }
 
+  // Atomic multi-window limit mirroring the /v1 gateway semantics
+  // (minute sliding log + UTC day + UTC month counters) in ONE mutex
+  // critical section and ONE storage write: either every window debits
+  // or none does — three separate checkRateLimit calls could debit
+  // partially. Return shape matches v1-gateway createLimiter().check.
+  async checkRateLimitMulti({ key, limits, nowMs } = {}) {
+    validateKey(key);
+    if (!limits || typeof limits !== "object" || Array.isArray(limits)) {
+      throw new ValidationError("limits must be an object");
+    }
+    for (const name of ["perMin", "daily", "monthly"]) {
+      const v = limits[name];
+      if (v !== null && v !== undefined) validateInt(v, `limits.${name}`, 1, MAX_LIMIT * 1000);
+    }
+    if (nowMs !== undefined && (!Number.isFinite(nowMs) || nowMs < 0)) {
+      throw new ValidationError("nowMs must be a finite non-negative number");
+    }
+    return this._withMutex(async () => {
+      const now = nowMs ?? this._now();
+      const d = new Date(now).toISOString().slice(0, 10);
+      const ym = d.slice(0, 7);
+      const sKey = storageKey(RL_PREFIX, `multi:${key}`);
+      const stored = await this._get(sKey);
+      let s = { minute: [], day: { date: d, n: 0 }, month: { ym, n: 0 } };
+      if (stored !== undefined) {
+        if (!stored || stored.v !== 1 || !Array.isArray(stored.minute)
+            || !stored.day || !stored.month
+            || !Number.isFinite(stored.day.n) || !Number.isFinite(stored.month.n)) {
+          throw new FailClosedError("rate-limit state is corrupt");
+        }
+        s = { minute: stored.minute, day: stored.day, month: stored.month };
+      }
+      if (s.day.date !== d) s.day = { date: d, n: 0 };
+      if (s.month.ym !== ym) s.month = { ym, n: 0 };
+      s.minute = s.minute.filter((t) => Number.isFinite(t) && now - t < 60000);
+      const retryAfterSec = s.minute.length
+        ? Math.max(1, Math.ceil((s.minute[0] + 60000 - now) / 1000)) : 60;
+      const remainingDay = limits.daily ? limits.daily - s.day.n : null;
+      if (limits.perMin && s.minute.length + 1 > limits.perMin)
+        return { ok: false, reason: "minute", retryAfterSec, usedDay: s.day.n, remainingDay };
+      if (limits.daily && s.day.n + 1 > limits.daily)
+        return { ok: false, reason: "day", retryAfterSec: 3600, usedDay: s.day.n, remainingDay: 0 };
+      if (limits.monthly && s.month.n + 1 > limits.monthly)
+        return { ok: false, reason: "month", retryAfterSec: 3600, usedDay: s.day.n, remainingDay };
+      s.minute.push(now); s.day.n += 1; s.month.n += 1;
+      await this._put(sKey, { v: 1, ...s }); // throws -> denied, uncounted
+      await this._scheduleAlarm(now + 60000);
+      return {
+        ok: true, usedDay: s.day.n, usedMonth: s.month.n,
+        remainingDay: limits.daily ? limits.daily - s.day.n : null,
+      };
+    });
+  }
+
+  async peekRateLimitMulti({ key, nowMs } = {}) {
+    validateKey(key);
+    const now = nowMs ?? this._now();
+    const d = new Date(now).toISOString().slice(0, 10);
+    const stored = await this._get(storageKey(RL_PREFIX, `multi:${key}`));
+    if (!stored || stored.v !== 1 || !stored.day || stored.day.date !== d) {
+      return { usedDay: 0, usedMonth: 0 };
+    }
+    return {
+      usedDay: stored.day.n,
+      usedMonth: stored.month && stored.month.ym === d.slice(0, 7) ? stored.month.n : 0,
+    };
+  }
+
   // ---------------------------------------------------------------------
   // 2. Single-writer lock (lease) with FIFO waiting
   // ---------------------------------------------------------------------
@@ -593,6 +661,14 @@ export class Coordinator {
         case "/rate-limit": {
           const r = await this.checkRateLimit(body);
           return json({ ok: true, ...r }, r.allowed ? 200 : 429);
+        }
+        case "/rate-limit/multi": {
+          const r = await this.checkRateLimitMulti(body);
+          return json({ ok: true, ...r }, r.ok ? 200 : 429);
+        }
+        case "/rate-limit/peek": {
+          const r = await this.peekRateLimitMulti(body);
+          return json({ ok: true, ...r }, 200);
         }
         case "/lock/acquire": {
           const r = await this.acquireLock(body);

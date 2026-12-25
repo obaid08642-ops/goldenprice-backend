@@ -35,9 +35,24 @@
 الهدف: نفس **أسماء** المتغيرات التي تقرأها نسخة Workers الموازية كما هي في
 الكود المدمج — لا تعيد تسمية أي متغير، ولا تخترع اسمًا جديدًا.
 
-1. اعرف الأسماء المطلوبة من الكود نفسه (من مجلد النسخة الموازية):
-   ابحث عن `env.` في ملفاتها، واجمع قائمة الأسماء. أي اسم لا تعرف قيمته أو
-   مصدره: توقّف واسأل قبل النشر — قيمة مخترعة تعني ظلًّا يكذب.
+1. الأسماء المطلوبة مجرودة من الكود فعليًا (2026-12-26، 24 اسمًا) — لا
+   تبحث ولا تخترع:
+   - **أسرار** (`wrangler secret put`): `V1_KEY_PEPPER` (إلزامي لـ/v1)،
+     `V1_ORIGIN_SECRET` و`V1_KEY_HASHES` (اختيارية)، `WRITE_TOKEN`
+     (عند تفعيل الكتابة HTTP)، `FEED_SLOTS_JSON` (عند تفعيل السحب؛
+     وأسماء مفاتيح المصادر هي قيم `keyEnv` داخل هذا الـJSON نفسه،
+     تُضبط كلٌّ منها سرًّا بنفس الاسم المكتوب فيه).
+   - **vars غير سرية** (مضبوطة أصلًا في wrangler.toml أو اختيارية):
+     `ORIGIN_URL`، `FEED_SWEEP_ENABLED`، `WRITE_TRANSPORT`،
+     `V1_DEFAULT_PER_MIN`، `V1_DEFAULT_DAILY`، واختياريًا `WRITE_URL`،
+     `FEED_IDS_JSON`، `FEED_RATES_JSON`، `FEED_MAX_BYTES`،
+     `FEED_USER_AGENT`، `FEED_STRATEGY_JSON`، `FEED_STRATEGY`،
+     `FEED_TOLERANCE_JSON`، `FEED_TOLERANCE_PCT`،
+     `FEED_MAX_ASSETS_PER_SWEEP`، `FEED_CONCURRENCY`.
+   - **bindings لا أسرار**: `COORDINATOR` (Durable Object، مضبوط في
+     wrangler.toml)، ولاحقًا `V1_KEYS` (KV) و`WRITE_SERVICE` (service).
+   أي اسم لا تعرف قيمته أو مصدره: توقّف واسأل قبل النشر — قيمة مخترعة
+   تعني ظلًّا يكذب.
 2. فرّق بين نوعين:
    - **سرّي** (مفاتيح API، توكنات، كلمات سر): يُدخَل بأداة الأسرار فقط (الخطوة 3)،
      ولا يُكتب في `wrangler.toml` ولا في أي ملف.
@@ -50,7 +65,7 @@
    الأمر نفسه حتى لا تبقى في سجل الطرفية):
 
    ```bash
-   wrangler secret put <SECRET_NAME>
+   wrangler secret put V1_KEY_PEPPER   # مثال؛ كرّر لكل سرّ من القائمة أعلاه
    ```
 
    القيم تُؤخذ من مصدرها الأصلي (إعدادات Render الحالية / مزوّد الخدمة) مباشرة
@@ -80,7 +95,8 @@
    wrangler deploy
    ```
 
-   الناتج المتوقع: عنوان من شكل `https://<worker-name>.<account>.workers.dev`.
+   الناتج المتوقع: `https://radarprice-parallel-read.<account>.workers.dev`
+   حيث `<account>` هو نطاق حسابك الفرعي على workers.dev كما يطبعه النشر.
    هذا العنوان هو «الظل» في كل أوامر المقارنة التالية. لا تربطه بأي DNS.
 3. تحقق فورًا أن الإنتاج لم يتغير: افتح الموقع الإنتاجي كما تفعل عادة
    (صفحة رئيسية + صفحة سعر) وتأكد أنه يعمل كالمعتاد. نشر الظل لا يجب أن يغيّر
@@ -114,16 +130,18 @@
 
 ```bash
 node tools/shadow/compare.mjs \
-  --origin https://<render-origin> \
-  --shadow https://<worker-name>.<account>.workers.dev \
-  --paths-file <paths.txt> \
+  --origin https://goldenprice-backend.onrender.com \
+  --shadow https://radarprice-parallel-read.<account>.workers.dev \
+  --paths-file tools/shadow/paths.txt \
   --ignore '**.updatedAt' \
   --ignore '$.meta.requestId' \
   --tolerance-path '$.price=0.01'
 ```
 
-- `<render-origin>`: عنوان أصل Render الحالي كما هو مستخدم فعلًا (بلا مسار
-  إضافي وبلا بيانات اعتماد داخل العنوان — الأداة ترفضها).
+- الأصل هو `https://goldenprice-backend.onrender.com` كما في
+  `ORIGIN_URL` بـwrangler.toml (المضيف العام للموقع هو
+  `api.radarprice.org` ويوكّل إليه). و`tools/shadow/paths.txt` فيه
+  مسارات القراءة الفعلية التي يطلبها الفرونت من الباكند.
 - إن احتاج أي طرف هيدر مصادقة: عيّن القيمة في متغير بيئة في جلستك، ومرّر
   **اسم المتغير فقط**:
 

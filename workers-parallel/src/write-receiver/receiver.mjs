@@ -248,11 +248,14 @@ export function buildIdempotencySql(batch, { table = 'ingest_batches', receivedA
  * nothing from the payload is ever interpolated into SQL text.
  * The `WHERE ... IS DISTINCT FROM` guard makes replays true no-ops
  * (no useless row updates / WAL / dead tuples).
- * Assumes unique key (asset_id, source, ts) on the target table.
+ * Target is the real price_ticks(symbol, ts, price, src); assumes the
+ * unique index price_ticks_symbol_ts_uidx (see write-sql SCHEMA_SQL).
+ * currency/volume stay in validation+fingerprint only — the real table
+ * has no such columns, so they are never written.
  * tsFormat: 'iso' for timestamptz columns, 'epochMs' for bigint columns.
  */
 export function buildUpsertSql(batch, {
-  table = 'price_ticks_1m',
+  table = 'price_ticks',
   chunkRows = RECEIVER_DEFAULTS.chunkRows,
   tsFormat = 'iso',
 } = {}) {
@@ -262,13 +265,8 @@ export function buildUpsertSql(batch, {
   }
   if (tsFormat !== 'iso' && tsFormat !== 'epochMs') throw new RangeError("tsFormat must be 'iso' or 'epochMs'");
 
-  // Optional fields are persisted iff the batch carries them (column must
-  // then exist); they are never silently dropped.
-  const withCurrency = batch.ticks.some((tick) => tick.currency !== undefined);
-  const withVolume = batch.ticks.some((tick) => tick.volume !== undefined);
-  const columns = ['asset_id', 'source', 'ts', 'price',
-    ...(withCurrency ? ['currency'] : []), ...(withVolume ? ['volume'] : [])];
-  const updateCols = ['price', ...(withCurrency ? ['currency'] : []), ...(withVolume ? ['volume'] : [])];
+  const columns = ['symbol', 'src', 'ts', 'price'];
+  const updateCols = ['price', 'src'];
 
   const statements = [];
   for (let start = 0; start < batch.ticks.length; start += chunkRows) {
@@ -277,14 +275,12 @@ export function buildUpsertSql(batch, {
     const tuples = chunk.map((tick) => {
       const base = params.length;
       params.push(tick.assetId, batch.source, tsFormat === 'iso' ? new Date(tick.ts).toISOString() : tick.ts, tick.price);
-      if (withCurrency) params.push(tick.currency ?? null);
-      if (withVolume) params.push(tick.volume ?? null);
       return `(${columns.map((_, i) => `$${base + i + 1}`).join(', ')})`;
     });
     statements.push({
       sql:
         `INSERT INTO "${t}" (${columns.map((c) => `"${c}"`).join(', ')}) VALUES ${tuples.join(', ')} ` +
-        'ON CONFLICT ("asset_id", "source", "ts") DO UPDATE SET ' +
+        'ON CONFLICT ("symbol", "ts") DO UPDATE SET ' +
         updateCols.map((c) => `"${c}" = EXCLUDED."${c}"`).join(', ') +
         ` WHERE "${t}"."price" IS DISTINCT FROM EXCLUDED."price"`,
       params,
