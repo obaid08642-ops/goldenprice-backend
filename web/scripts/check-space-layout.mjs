@@ -131,6 +131,8 @@ if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR 
 {
   const css = read("styles/global.css");
   const geoRule = (/\.geo\{([^}]*)\}/.exec(css) || [])[1] || "";
+  if (!geoRule.includes("max-width:420px") || !geoRule.includes("padding:8px 12px"))
+    { console.error("GEO CARD must stay slim (owner 2026-12-25): max-width 420px, padding 8px 12px"); fail++; }
   if (!geoRule.includes("position:fixed") || !geoRule.includes("bottom:") || /top:/.test(geoRule) || !geoRule.includes("display:none"))
     { console.error("GEO CARD .geo must be fixed bottom, hidden by default, never top-anchored"); fail++; }
   if (!css.includes(".geo.show{display:flex}") || !css.includes(".geo.info{display:none}") || !css.includes(".geo.gone{display:none}") || css.includes(".geo{height:112px") || css.includes(".geo.info{visibility:visible"))
