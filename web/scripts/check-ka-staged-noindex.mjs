@@ -15,7 +15,11 @@
 //     page from the sitemap carries no noindex;
 //   - ka sitemap count is the small remainder (Georgia + cities +
 //     global + editorial, ~222), and sitemap-langs.json agrees with
-//     the sitemap it mirrors (ka total and grand total). Grand total
+//     the sitemap it mirrors (ka total and grand total). ka is
+//     published only on world, so the apex/main build's
+//     sitemap-langs.json omits ka entirely: that absence reads as
+//     exactly 0 there (and still fails if ka <loc>s exist). On the
+//     world build a missing ka entry stays a failure. Grand total
 //     counts PAGE <loc>s in the urlset chunk children only: the
 //     sitemap.xml index's own <loc>s are the chunk files themselves
 //     (/sitemap-1.xml … /sitemap-4.xml), not pages — counting them
@@ -163,7 +167,9 @@ else {
   const langs = JSON.parse(fs.readFileSync(langsFile, "utf8"));
   if (langs.totalUrls !== locs.length)
     fail(`sitemap-langs totalUrls ${langs.totalUrls} != sitemap page <loc> count ${locs.length} (urlset chunks only; ${indexLocs.length} index chunk-file <loc>s classified separately)`);
-  const kaTotal = langs.languages?.ka?.total;
+  // ka absent from sitemap-langs means 0 only on the apex/main build
+  // (ka unpublished there); on world it must be present and exact.
+  const kaTotal = langs.languages?.ka?.total ?? (world ? undefined : 0);
   if (kaTotal !== kaLocs.length)
     fail(`sitemap-langs ka total ${kaTotal} != ka sitemap <loc> count ${kaLocs.length}`);
 }
