@@ -156,7 +156,11 @@ if (page) {
         else if (cur && (cur.slug === "gold" || !tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
       }
       $("geo-yes")!.onclick = () => { try { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); } catch { /* storage blocked: cookie + navigation must still happen (0134) */ } try { document.cookie = "pref=" + encodeURIComponent(targetHref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} location.href = targetHref; }; // 0126: pref-cookie mirror restored (staged copy had dropped the main-line mirror; root-function gate depends on it)
-      $("geo-no")!.onclick = () => { try { localStorage.setItem("geo-dismissed", "1"); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show", "info"); $("geo")!.classList.add("gone"); };
+      // Owner 2026-12-25: the X is a full refusal, identical to No —
+      // hide now and persist geo-dismissed so it never reappears.
+      const geoDismiss = () => { try { localStorage.setItem("geo-dismissed", "1"); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show", "info"); $("geo")!.classList.add("gone"); };
+      $("geo-no")!.onclick = geoDismiss;
+      const geoX = $("geo-x"); if (geoX) geoX.onclick = geoDismiss;
     } catch { /* not on Cloudflare (local dev): no suggestion, card stays hidden */ geoHide(); }
   })();
 

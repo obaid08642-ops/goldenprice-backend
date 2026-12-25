@@ -976,7 +976,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
   <main class="m" id="main" tabindex="-1" data-boot={boot}>
     {/* Geo suggestion card: hidden (info) until live.ts proves IP country != page country; fixed bottom, no in-flow reserve (owner 2026-12-24). */}
-    <div class="geo show info" id="geo" data-cc={country.code}><span id="geo-text" role="status">{cn} · {country.cur}</span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button></div>
+    <div class="geo show info" id="geo" data-cc={country.code}><span id="geo-text" role="status">{cn} · {country.cur}</span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button><button class="geo-x" id="geo-x" type="button" aria-label={t(lang, "dismiss")}>×</button></div>
     <script is:inline>
       // Start the geo-suggestion country lookup during parse so the
       // bottom card can appear promptly on mismatch; guarded by the
