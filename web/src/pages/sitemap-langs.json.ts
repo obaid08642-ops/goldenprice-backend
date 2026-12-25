@@ -11,7 +11,7 @@
 import { CORE, TAIL } from "../data/assets";
 import { COUNTRIES, langsFor } from "../data/countries";
 import { CURRENT_HOST, HOST_BASE, IS_WORLD, LANG_CODES, hostOf } from "../data/languages";
-import { pageExists } from "../lib/paths";
+import { pageExists, isStagedNoindex } from "../lib/paths";
 import { COMPARISONS } from "../data/comparisons";
 import { CITY_COUNTRIES, cityList, cityLangs } from "../data/cities";
 import { SITEMAP_CHUNKS } from "../lib/sitemap-chunks";
@@ -28,6 +28,10 @@ export function GET() {
     let country = 0;
     if (ownHost) for (const c of COUNTRIES) {
       if (!langsFor(c).includes(lang)) continue;
+      // ka staged-noindex mirror: the sitemap drops ka country pages
+      // outside Georgia, so the count drops them too (cities/global/
+      // editorial ka counts are unchanged).
+      if (isStagedNoindex(lang, c.code)) continue;
       country += slugs.filter((x) => pageExists(lang, c, x, slugs)).length;
     }
     let cities = 0;

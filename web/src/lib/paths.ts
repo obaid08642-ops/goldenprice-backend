@@ -13,6 +13,39 @@ export const isPrimary = (lang: Lang, c: Country) => langsFor(c).includes(lang);
 export const combos = () => COUNTRIES.flatMap((c) => LANG_CODES.filter((l) => isPrimary(l, c)).map((l) => ({ lang: l, country: c, primary: isPrimary(l, c) })));
 export const pageExistsIn = (langs: Lang[], lang: Lang, c: Country, slug: string, assetSlugs: string[]) => slug === "costs" ? langs.includes(lang) && hasCosts(c.code) : slug === "coins" ? langs.includes(lang) && hasCoins(c.code) : c.lite && !litePage(slug) && !(slug === "gasoline" && costsFor(c.code)?.fuel?.tiers?.length) ? false : langs.includes(lang) ? (slug === "" || ["gold", "rates", "calculators", "compare"].includes(slug) || assetSlugs.includes(slug)) : LIGHT_PAGES.includes(slug);
 export const pageExists = (lang: Lang, c: Country, slug: string, assetSlugs: string[]) => pageExistsIn(langsFor(c), lang, c, slug, assetSlugs);
+/** ka staged-noindex (owner decision 2026-12-25, staged option): Georgian
+ * is published for every country on world (WORLD_FULL_LANGS), so its
+ * non-Georgia country cluster was ~5,511 of the ~13,240 world sitemap
+ * URLs with no Georgian demand behind it. While this flag is on, ka
+ * country pages outside Georgia stay live for users (200, full content,
+ * self-canonical, crawlable) but leave every indexing surface:
+ * noindex,follow in Base.astro, no sitemap <loc>, no hreflang alternate
+ * (HTML or sitemap xhtml:link), and the language switcher sends a ka
+ * pick on a non-Georgia country page to the Georgia page instead.
+ * ka/GE, ka global/editorial pages and the ka city pages (the decision
+ * document's default: cities stay indexable) are untouched, as is every
+ * other language. Reversal is this one flag: set it false and rebuild —
+ * pages, sitemap entries, alternates and switcher targets all return,
+ * because nothing is deleted or redirected. Guard:
+ * scripts/check-ka-staged-noindex.mjs (wired in run-postbuild-guards). */
+export const KA_STAGED_NOINDEX = true;
+export const isKaStagedCountry = (lang: string, countryCode?: string) =>
+  KA_STAGED_NOINDEX && lang === "ka" && !!countryCode && countryCode.toUpperCase() !== "GE";
+export const isStagedNoindex = (lang: string, countryCode?: string, slug = "") =>
+  isKaStagedCountry(lang, countryCode) && slug !== "cities" && !slug.startsWith("cities/") && !slug.includes("/cities/");
+export const isStagedNoindexPath = (path: string) => {
+  const m = path.match(/^\/ka\/([a-z]{2})\/(.*)$/);
+  return !!m && isStagedNoindex("ka", m[1], m[2].replace(/\/$/, ""));
+};
+export const isStagedNoindexAlternate = (hreflang: string, href: string) => {
+  if (!KA_STAGED_NOINDEX) return false;
+  const h = hreflang.match(/^ka-([A-Z]{2})$/);
+  if (h) return h[1] !== "GE";
+  let p = href;
+  try { p = new URL(href).pathname; } catch { /* relative href: use as-is */ }
+  const m = p.match(/^\/ka\/([a-z]{2})\//);
+  return !!m && m[1] !== "ge";
+};
 /** A language's home country in the combined (both-hosts) catalogue: the first
  * country whose own first language it is, else any country publishing it.
  * Three homes are pinned explicitly (owner decision 2026-12-05, first shipped
@@ -39,6 +72,11 @@ export const langHomeCountry = (l: Lang): Country | undefined => { const ov = HO
 export const switcherHref = (l: Lang, country: Country, slug: string, assetSlugs: string[], tail = false, tailSlug = ""): string => {
   let path: string;
   if (tail) path = tailSlug ? `/${l}/p/${tailSlug}/` : `/${l}/p/`;
+  // ka staged-noindex: picking Georgian on a non-Georgia country page
+  // lands on the same page for Georgia (its indexable home), never on
+  // the noindex ka page for this country. Direct links to that page
+  // still work; city pages are exempt (they stay indexable).
+  else if (isStagedNoindex(l, country.code, slug)) { const h = langHomeCountry(l); path = h && pageExistsIn(allLangsFor(h), l, h, slug, assetSlugs) ? url(l, h.code, slug) : h ? url(l, h.code) : `/${l}/p/`; }
   else if (allLangsFor(country).includes(l) && pageExistsIn(allLangsFor(country), l, country, slug, assetSlugs)) path = url(l, country.code, slug);
   else if (allLangsFor(country).includes(l)) path = url(l, country.code);
   else { const h = langHomeCountry(l); path = h ? (pageExistsIn(allLangsFor(h), l, h, slug, assetSlugs) ? url(l, h.code, slug) : url(l, h.code)) : `/${l}/p/`; }

@@ -68,6 +68,9 @@ const PARALLEL_GUARDS = [
   "check-copy-truth.mjs",
   "check-administered.mjs",
   "check-links.mjs",
+  // ka staged-noindex census (2026-12-25): noindex/sitemap/hreflang
+  // consistency for the ka non-Georgia cluster, both builds.
+  "check-ka-staged-noindex.mjs",
   // Source-level guards wired into the publish gate 2026-12-21 (above).
   "check-seo.mjs",
   "check-wiring.mjs",

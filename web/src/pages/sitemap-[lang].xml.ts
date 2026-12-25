@@ -2,7 +2,7 @@ import { ASSETS, CORE, TAIL } from "../data/assets";
 import { COUNTRIES, langsFor, allLangsFor } from "../data/countries";
 import { CURRENT_HOST, HOST_BASE, IS_WORLD, LANG_CODES, absLangUrl, hostOf, regionLocale } from "../data/languages";
 import { getData } from "../lib/api";
-import { url, pageExists } from "../lib/paths";
+import { url, pageExists, isStagedNoindex, isKaStagedCountry } from "../lib/paths";
 import { COMPARISONS, CHECKED } from "../data/comparisons";
 import { CITY_COUNTRIES, cityList, cityLangs, cityDate } from "../data/cities";
 import { costsFor } from "../data/costs";
@@ -89,8 +89,11 @@ export async function GET({ params }: { params: { lang: string } }) {
   const ownHost = hostOf(lang) === CURRENT_HOST;
   for (const c of ownHost ? COUNTRIES : []) {
     if (!langsFor(c).includes(lang)) continue;
+    // ka staged-noindex: ka country pages outside Georgia leave the
+    // sitemap (they stay live + noindex,follow; see lib/paths.ts).
+    if (isStagedNoindex(lang, c.code)) continue;
     for (const s of slugs.filter((x) => pageExists(lang, c, x, slugs))) {
-      const alts = allLangsFor(c).map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, c.code)}" href="${absLangUrl(l, url(l, c.code, s))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${absLangUrl("en", url("en", c.code, s))}"/>`;
+      const alts = allLangsFor(c).filter((l) => !isKaStagedCountry(l, c.code)).map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, c.code)}" href="${absLangUrl(l, url(l, c.code, s))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${absLangUrl("en", url("en", c.code, s))}"/>`;
       out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc>${lm(assetSlugs.has(s) ? assetDay(s) : s === "costs" ? costsDay(c.code) : s === "" ? dataDay : "")}${alts}</url>`);
     }
   }
@@ -102,7 +105,7 @@ export async function GET({ params }: { params: { lang: string } }) {
       if (!cls.includes(lang)) continue;
       const cities = cityList(cc);
       const mod = cityDate(cities.map((x) => x.items)) || ""; // no snapshot fallback: undated city stock omits lastmod (§7.2)
-      const altFor = (p: (l: (typeof cls)[number]) => string) => cls.map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, cc)}" href="${l === "en" ? HOST_BASE.world + p(l) : absLangUrl(l, p(l))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${HOST_BASE.world}${p("en")}"/>`; // x-default = en version of THIS page (city entries pointed at the cities index, contradicting the HTML cluster)
+      const altFor = (p: (l: (typeof cls)[number]) => string) => cls.filter((l) => !isKaStagedCountry(l, cc)).map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, cc)}" href="${l === "en" ? HOST_BASE.world + p(l) : absLangUrl(l, p(l))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${HOST_BASE.world}${p("en")}"/>`; // x-default = en version of THIS page (city entries pointed at the cities index, contradicting the HTML cluster)
       out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, "cities")}</loc>${lm(mod)}${altFor((l) => url(l, cc, "cities"))}</url>`);
       for (const city of cities) out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, `cities/${city.slug}`)}</loc>${lm(mod)}${altFor((l) => url(l, cc, `cities/${city.slug}`))}</url>`);
     }
