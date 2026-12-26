@@ -41,5 +41,30 @@
        server.url), never a bundled snapshot of stale prices. -->
   <a class="retry" href="https://radarprice.org/">حاول مرة أخرى · Try again</a>
 </main>
+<script>
+  // Auto-reconnect (2026-12-26): the shell lands here when the live site
+  // cannot load, but nothing brought the user back when the network
+  // returned — they had to notice and tap retry themselves, and on a
+  // flaky connection the tap often landed before DNS recovered. The
+  // anchor above stays the no-JS path; with JS, an `online` event (and
+  // a slow poll, because some Android WebViews never fire it after a
+  // captive-portal login) reloads the live site once. Guarded so a
+  // still-offline poll can never loop the page.
+  (function () {
+    var going = false;
+    function go() {
+      if (going) return;
+      going = true;
+      window.location.href = "https://radarprice.org/";
+    }
+    window.addEventListener("online", go);
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries += 1;
+      if (navigator.onLine) { clearInterval(timer); go(); }
+      else if (tries >= 40) clearInterval(timer); // ~10 min, then manual only
+    }, 15000);
+  })();
+</script>
 </body>
 </html>
