@@ -51,6 +51,7 @@ let listening = false;
 let sentKey = ""; // last payload the server accepted (2xx)
 let pendingKey = ""; // payload whose POST is currently in flight
 let ctx: { url: string; platform: string; lang: string; cc: string; prefs: NotifPrefs | null } | null = null;
+let lastToken: { token: string; platform: string } | null = null; // last registration token this session (native alerts post it directly)
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -91,6 +92,7 @@ async function attachListeners(PushNotifications: any): Promise<void> {
     PushNotifications.addListener("registration", (t: any) => {
       const token = typeof t?.value === "string" ? t.value.trim() : "";
       if (!ctx || token.length < 20 || token.length > 512) return; // reject, never post a truncated token
+      lastToken = { token, platform: ctx.platform }; // recorded even when the register POST dedupes below
       const body = { token, platform: ctx.platform, lang: ctx.lang, cc: ctx.cc, prefs: ctx.prefs };
       const key = JSON.stringify(body);
       // sentKey alone cannot stop a registration-event repeat that
@@ -220,4 +222,33 @@ export async function syncPushPrefs(api: string, lang: string, cc: string, prefs
   if (!prefs.enabled && typeof PushNotifications.unregister === "function") {
     try { await PushNotifications.unregister(); } catch { /* server prefs already off */ }
   }
+}
+
+// Last native token registered this session, or null. The price-alert
+// bell reads it to address /api/push/native-alerts without re-prompting.
+export function lastNativeToken(): { token: string; platform: string } | null {
+  return lastToken;
+}
+
+// Explicit opt-in from the price-alert bell inside the app: creating an
+// alert is the user's choice, so this enables the alerts type (merging
+// over any stored settings choice — daily/news/quiet/favorites are
+// preserved, never reset), asks the system permission via enablePush,
+// and waits a bounded window for the registration token. Returns null
+// outside the app or when permission is denied, so the bell can show
+// its blocked message instead of saving an alert that cannot arrive.
+export async function nativeAlertToken(api: string, lang: string, cc: string): Promise<{ token: string; platform: string } | null> {
+  if (!nativePlatform()) return null;
+  const existing = readNotifPrefs();
+  const prefs: NotifPrefs = {
+    enabled: true,
+    types: { alerts: true, daily: existing?.types?.daily === true, news: existing?.types?.news === true },
+    quiet: existing?.quiet ?? { enabled: false, start: "22:00", end: "07:00" },
+    tzOffsetMinutes: existing?.tzOffsetMinutes ?? -new Date().getTimezoneOffset(),
+    favorites: existing?.favorites ?? [],
+  };
+  const state = await enablePush(api, lang, cc, prefs);
+  if (state !== "granted") return null;
+  for (let i = 0; i < 100 && !lastToken; i++) await new Promise((r) => setTimeout(r, 100));
+  return lastToken;
 }

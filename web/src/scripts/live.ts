@@ -1214,11 +1214,14 @@ if (page) {
     finally { ps?.done(); alertSending = false; f.removeAttribute("aria-busy"); }
   });
 
-  // ---- web push price alerts: the bell next to the watchlist star. The whole
-  // control stays hidden until the backend reports a VAPID key (the feature
-  // ships dark) and the browser supports PushManager. Targets use the exact
-  // math of the email form above: the visitor types the displayed (local)
-  // price, we store target/factor so the backend compares canonical prices.
+  // ---- push price alerts: the bell next to the watchlist star. On the web
+  // the control stays hidden until the backend reports a VAPID key (the
+  // feature ships dark) and the browser supports PushManager; inside the
+  // Capacitor app the same bell posts the native device token to
+  // /api/push/native-alerts instead (no VAPID, no PushManager). Targets
+  // use the exact math of the email form above: the visitor types the
+  // displayed (local) price, we store target/factor so the backend
+  // compares canonical prices.
   const pushSec = $("push-alert") as HTMLElement | null, bell = $("push-bell") as HTMLButtonElement | null;
   if (pushSec && bell && boot.view === "asset") {
     const pmsg = $("push-msg")!;
@@ -1227,11 +1230,14 @@ if (page) {
     const vapidBytes = (s: string) => { const pad = "=".repeat((4 - (s.length % 4)) % 4); const raw = atob((s + pad).replace(/-/g, "+").replace(/_/g, "/")); const out = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; };
     const sha256Hex = async (text: string) => { const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)); return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join(""); };
     let vapid = "", psub: PushSubscription | null = null, psubHash = "";
+    const isNative = !!(window as any).Capacitor?.isNativePlatform?.();
+    let nativeHash = ""; // sha256 of the native token, once registered
     const renderMine = async () => {
       const box = $("push-mine"), list = $("push-list");
-      if (!box || !list || !psubHash) return;
+      const subHash = isNative ? nativeHash : psubHash;
+      if (!box || !list || !subHash) return;
       try {
-        const j = await readJson(`${boot.api}/api/push/alerts?sub=${psubHash}`);
+        const j = await readJson(`${boot.api}/api/push/${isNative ? "native-alerts" : "alerts"}?sub=${subHash}`);
         if (digestBox && typeof j.digest === "boolean") digestBox.checked = j.digest;
         const rows = (j.alerts || []) as { id: number; sym: string; dir: string; target: number; label?: string }[];
         box.hidden = !rows.length;
@@ -1255,6 +1261,18 @@ if (page) {
     };
     (async () => {
       try {
+        if (isNative) {
+          // App shell: the bell is the native-alert entry point. The daily
+          // digest is a web-push subscription feature, so its row hides.
+          bell.hidden = false;
+          const digestRow = digestBox?.closest(".push-digest") as HTMLElement | null;
+          if (digestRow) digestRow.hidden = true;
+          const { initPush, lastNativeToken } = await import("./push");
+          await initPush(boot.api, boot.lang, boot.cc).catch(() => {});
+          const t = lastNativeToken();
+          if (t) { nativeHash = await sha256Hex(t.token); bell.classList.add("on"); }
+          return;
+        }
         if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
         if (Notification.permission === "denied") return;
         const rs = readSignal();
@@ -1279,7 +1297,7 @@ if (page) {
         const loc = data ? local(ctx(), asset, unit) : null, inp = $("push-target") as HTMLInputElement | null;
         if (inp && loc && !inp.value) inp.value = String(Math.round(loc * 100) / 100);
       } catch { /* leave the target empty */ }
-      if (psubHash) renderMine();
+      if (psubHash || nativeHash) renderMine();
     });
     let pushSending = false; // 0255: double-submit guard (0134 class; a double tap ran ensureSub + duplicate push alerts)
     $("push-form")?.addEventListener("submit", async (e) => {
@@ -1294,18 +1312,35 @@ if (page) {
         // 0305: validate before ensureSub — never spend the browser's
         // one notification-permission prompt on a -5/0/1e999 target.
         if (validTarget(fd.target, 1) == null) throw new Error("bad target");
-        const s = await ensureSub(); if (!s) return; // ensureSub already explained in the msg area
+        const s = isNative ? null : await ensureSub(); if (!isNative && !s) return; // ensureSub already explained in the msg area
         if (!data) await load();
         if (!data) throw new Error("no data");
         const c = ctx(), loc = local(c, asset, unit), usd = data.items[asset.sym]?.price;
         const factor = loc && usd ? loc / usd : hasFxLocal() ? NaN : 1; // 1025: same invented-parity factor as the email form above — a push target typed in local currency was stored canonical when the local figure was missing; NaN rejects via validTarget, index/forex keep definitional 1
         const target = validTarget(fd.target, factor);
         if (target == null) throw new Error("bad target");
-        ps = postSignal();
-        const r = await fetch(`${boot.api}/api/push/alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ endpoint: s.endpoint, keys: s.toJSON().keys, sym: asset.sym, dir: fd.dir, target, label: `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim(), currency: country.cur, lang: boot.lang }) });
-        const j = await r.json();
-        if (!r.ok || !j.ok) throw new Error(j.error || "failed");
-        track("alert_create", { method: "push", asset: asset.sym });
+        const label = `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim();
+        let j: any;
+        if (isNative) {
+          // Creating the alert is the explicit opt-in: nativeAlertToken
+          // enables the alerts type (preserving other settings choices),
+          // asks the system permission, and returns the device token.
+          const { nativeAlertToken } = await import("./push");
+          const t = await nativeAlertToken(boot.api, boot.lang, boot.cc);
+          if (!t) { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushDenied", "Blocked"); return; }
+          ps = postSignal();
+          const r = await fetch(`${boot.api}/api/push/native-alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ token: t.token, platform: t.platform, sym: asset.sym, dir: fd.dir, target, label, currency: country.cur, lang: boot.lang, cc: boot.cc }) });
+          j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+          nativeHash = typeof j.sub === "string" ? j.sub : await sha256Hex(t.token);
+          track("alert_create", { method: "native-push", asset: asset.sym });
+        } else {
+          ps = postSignal();
+          const r = await fetch(`${boot.api}/api/push/alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ endpoint: s!.endpoint, keys: s!.toJSON().keys, sym: asset.sym, dir: fd.dir, target, label, currency: country.cur, lang: boot.lang }) });
+          j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+          track("alert_create", { method: "push", asset: asset.sym });
+        }
         pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
         bell.classList.add("on");
         renderMine();
@@ -1313,6 +1348,7 @@ if (page) {
       finally { ps?.done(); pushSending = false; f.removeAttribute("aria-busy"); }
     });
     digestBox?.addEventListener("change", async () => {
+      if (isNative) return; // digest is web-push only; its row is hidden in the app
       const want = digestBox.checked;
       try {
         const s = await ensureSub(); if (!s) { digestBox.checked = false; return; } // ensureSub already explained in the msg area
@@ -1325,7 +1361,8 @@ if (page) {
     });
     $("push-list")?.addEventListener("click", async (e) => {
       const b = (e.target as HTMLElement).closest("[data-del]") as HTMLElement | null;
-      if (!b || !psubHash) return;
+      const subHash = isNative ? nativeHash : psubHash;
+      if (!b || !subHash) return;
       // 0540: the alert id comes back from the API (renderMine stamps it
       // into data-del; esc() there only neutralises & < " for the
       // attribute) and was interpolated raw into this DELETE path — a
@@ -1339,7 +1376,7 @@ if (page) {
       // empty id would DELETE the collection URL.
       const delId = b.dataset.del || "";
       if (!delId || delId === "." || delId === "..") return;
-      try { await readJson(`${boot.api}/api/push/alerts/${encodeURIComponent(delId)}?sub=${psubHash}`, { method: "DELETE" }); } catch { /* ignore */ }
+      try { await readJson(`${boot.api}/api/push/${isNative ? "native-alerts" : "alerts"}/${encodeURIComponent(delId)}?sub=${subHash}`, { method: "DELETE" }); } catch { /* ignore */ }
       renderMine();
     });
   }

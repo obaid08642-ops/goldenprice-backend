@@ -53,6 +53,7 @@ import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, setPushPrefs, pushPrefsState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
 import { sendFcmPush, fcmConfigured, radarPushUrl } from "./fcm-push.js";
+import { validateNativeAlert, checkNativeAlerts, isTokenHash, MAX_NATIVE_ALERTS_PER_TOKEN } from "./native-price-alerts.js";
 import { normalizePrefs, canSend, NOTIF_TYPES } from "./notification-prefs.js";
 import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
 import { SlidingWindowLimiter, AdminFailTracker, applyHttpTimeouts } from "./server-hardening.js";
@@ -3240,6 +3241,51 @@ app.delete("/api/push/alerts/:id", async (req, res) => {
   if (!/^[a-f0-9]{64}$/.test(sub) || !Number.isInteger(id) || id <= 0) return res.status(400).json({ ok: false, error: "invalid input" });
   try { const n = await deletePushAlert(id, sub); res.json({ ok: true, deleted: n }); } catch { res.status(500).json({ ok: false, error: "failed" }); }
 });
+// ---- native price alerts: the store-app twin of /api/push/alerts above.
+// The bell inside Capacitor posts the device token here instead of a
+// web-push subscription; delivery is FCM (checkNativePriceAlerts below).
+// The token itself never travels in a URL or a list response — list and
+// delete key on its SHA-256, the same handle contract as web push.
+app.post("/api/push/native-alerts", async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true });
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (limited(clientIp(req), "pushnativealerts", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+  const v = validateNativeAlert(b, BY_SYM);
+  if (!v.ok) return res.status(400).json({ ok: false, error: v.error });
+  const a = v.value;
+  try {
+    // Upsert the token first (native_alerts.token is an FK to it). Prefs
+    // are deliberately untouched: an explicit settings choice keeps
+    // winning, and a token with no stored choice is treated at send time
+    // exactly like a legacy web subscription (the alert was explicit).
+    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc) VALUES (${a.token}, ${a.platform}, ${clean(a.lang, 5)}, ${a.cc})
+      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`;
+    const n = await dbSql`SELECT count(*)::int AS n FROM native_alerts WHERE token_hash = ${a.tokenHash} AND fired_at IS NULL`;
+    if ((n[0]?.n || 0) >= MAX_NATIVE_ALERTS_PER_TOKEN) return res.status(400).json({ ok: false, error: "alert limit reached" });
+    await dbSql`INSERT INTO native_alerts (token, token_hash, sym, dir, target, label, currency, lang, cc)
+      VALUES (${a.token}, ${a.tokenHash}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.currency}, ${a.lang}, ${a.cc})`;
+  } catch { return res.status(500).json({ ok: false, error: "failed" }); }
+  res.json({ ok: true, sub: a.tokenHash });
+});
+app.get("/api/push/native-alerts", async (req, res) => {
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  const sub = clean(req.query.sub, 64);
+  if (!isTokenHash(sub)) return res.status(400).json({ ok: false, error: "invalid sub" });
+  try {
+    const alerts = await dbSql`SELECT id, sym, dir, target, label, currency, created_at FROM native_alerts WHERE token_hash = ${sub} AND fired_at IS NULL ORDER BY id DESC LIMIT 20`;
+    res.json({ ok: true, alerts });
+  } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+app.delete("/api/push/native-alerts/:id", async (req, res) => {
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  const sub = clean(req.query.sub, 64), id = Number(req.params.id);
+  if (!isTokenHash(sub) || !Number.isInteger(id) || id <= 0) return res.status(400).json({ ok: false, error: "invalid input" });
+  try {
+    const n = (await dbSql`DELETE FROM native_alerts WHERE id = ${id} AND token_hash = ${sub} RETURNING 1`).length;
+    res.json({ ok: true, deleted: n });
+  } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
 // Deep links mirror the site's own URL rules (paths.ts): tail assets live on
 // /{lang}/p/{slug}/, gold IS the country home, other core assets live under
 // the subscriber's country — the page the alert was created from.
@@ -3279,6 +3325,33 @@ async function checkPushAlerts() {
       else { pushAttempts.set(a.id, (pushAttempts.get(a.id) || 0) + 1); console.error("push alert send error", a.id, e?.statusCode || "", e?.message || e); }
     }
   }
+}
+
+// Native twin of checkPushAlerts: same 5-minute interval, same one-shot
+// semantics, FCM delivery. Fail-closed until FCM is configured (the admin
+// broadcast gate). Prefs gate mirrors web push exactly: an explicit
+// master-off or alerts-off choice blocks, a token with no stored choice
+// still receives the alert its owner explicitly created, quiet hours hold.
+const nativePushAttempts = new Map(); // native alert id -> failed delivery attempts
+async function checkNativePriceAlerts() {
+  if (!fcmConfigured() || !dbSql) return;
+  let rows;
+  try {
+    rows = await dbSql`SELECT a.id, a.token, a.sym, a.dir, a.target, a.label, a.lang, a.cc, t.prefs
+      FROM native_alerts a JOIN push_tokens t ON t.token = a.token
+      WHERE a.fired_at IS NULL AND a.created_at > now() - interval '90 days'`;
+  } catch { return; }
+  await checkNativeAlerts({
+    rows: rows.filter((r) => canSend(r.prefs, "alerts", { legacyWebSubscription: true })),
+    prices: cache.prices,
+    send: (row, p) => sendFcmPush({ token: row.token, ...p }),
+    markFired: (id) => dbSql`UPDATE native_alerts SET fired_at = now() WHERE id = ${id}`,
+    pruneToken: (t) => dbSql`DELETE FROM push_tokens WHERE token = ${t}`,
+    pathFor: pushPath,
+    site: process.env.SITE_URL,
+    nameFor: (s) => BY_SYM[s]?.name,
+    attempts: nativePushAttempts,
+  });
 }
 
 // ---- daily digest (v2): one short morning notification for opted-in
@@ -3387,7 +3460,7 @@ async function checkPriceAlerts() {
     if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
     else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }
-}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkPushDigests().catch(() => {}); telegram.checkBrief().catch(() => {}).then(() => telegram.checkWeekly().catch(() => {})); telegram.checkTgAlerts().catch(() => {}); telegram.checkLocalAlerts().catch(() => {}); }, 5 * 60 * 1000);
+}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkNativePriceAlerts().catch(() => {}); checkPushDigests().catch(() => {}); telegram.checkBrief().catch(() => {}).then(() => telegram.checkWeekly().catch(() => {})); telegram.checkTgAlerts().catch(() => {}); telegram.checkLocalAlerts().catch(() => {}); }, 5 * 60 * 1000);
 
 // ---------- start ----------
 initDb().then((on) => {

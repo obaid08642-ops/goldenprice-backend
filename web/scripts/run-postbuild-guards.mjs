@@ -87,6 +87,9 @@ const PARALLEL_GUARDS = [
   // and costs meta-description lengthening. No dist reads.
   "check-404-i18n.mjs",
   "check-costs-meta.mjs",
+  // Visibility surfaces (2026-12-26): llms.txt staged-noindex/foreign
+  // links, robots sitemap host, manifest scope/package, on dist.
+  "check-visibility-surfaces.mjs",
 ];
 
 // Guard-wiring closure: every scripts/check-*.mjs must be accounted for

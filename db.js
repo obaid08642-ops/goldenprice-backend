@@ -229,6 +229,13 @@ export async function initDb() {
   await sql`CREATE TABLE IF NOT EXISTS push_alerts (id SERIAL PRIMARY KEY, endpoint TEXT NOT NULL, sub_hash TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, currency TEXT, lang TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
   await sql`CREATE INDEX IF NOT EXISTS push_alerts_active ON push_alerts (sym) WHERE active`;
   await sql`CREATE INDEX IF NOT EXISTS push_alerts_sub ON push_alerts (sub_hash) WHERE active`;
+  // Personal price alerts bound to a native app token (native-price-alerts.js
+  // holds the same DDL as one string for its unit test; executed here as
+  // separate statements because the sql tag does not run multi-statements).
+  // CASCADE from push_tokens: pruning a dead token deletes its alerts.
+  await sql`CREATE TABLE IF NOT EXISTS native_alerts (id BIGSERIAL PRIMARY KEY, token TEXT NOT NULL REFERENCES push_tokens(token) ON DELETE CASCADE, token_hash TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL CHECK (dir IN ('above','below')), target DOUBLE PRECISION NOT NULL CHECK (target > 0), label TEXT NOT NULL DEFAULT '', currency TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT 'en', cc TEXT NOT NULL DEFAULT '', fired_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`CREATE INDEX IF NOT EXISTS native_alerts_token_hash_idx ON native_alerts (token_hash)`;
+  await sql`CREATE INDEX IF NOT EXISTS native_alerts_active_idx ON native_alerts (sym) WHERE fired_at IS NULL`;
   await sql`CREATE TABLE IF NOT EXISTS tg_alerts (id SERIAL PRIMARY KEY, chat_id BIGINT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, lang TEXT, cc TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
   await sql`CREATE INDEX IF NOT EXISTS tg_alerts_active ON tg_alerts (sym) WHERE active`;
   await sql`CREATE INDEX IF NOT EXISTS tg_alerts_chat ON tg_alerts (chat_id) WHERE active`;

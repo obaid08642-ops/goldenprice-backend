@@ -28,8 +28,20 @@ check("server.errorPath names the bundled offline page",
 check("bundled offline page exists at the errorPath target",
   existsSync(join(root, "app/www/index.html")));
 const offline = existsSync(join(root, "app/www/index.html")) ? read("app/www/index.html") : "";
+// 2026-12-26: the page gained an auto-reconnect script (online event +
+// bounded poll) on top of the no-JS retry anchor. The pins below keep
+// all three properties: anchor works without JS, JS brings the user
+// back when the network returns, and no stale price is ever bundled.
+// The zoom-lock viewport (maximum-scale, app shell) is pinned too — an
+// older copy of this file without it nearly overwrote main once.
 check("offline page retries the live site without script",
-  offline.includes('href="https://radarprice.org/"') && !/<script\b/i.test(offline));
+  offline.includes('href="https://radarprice.org/"'));
+check("offline page auto-reconnects when the network returns",
+  offline.includes('addEventListener("online", go)') && offline.includes("navigator.onLine"));
+check("offline page bundles no stale prices",
+  !/\d+\s*(USD|EGP|SAR|\$)/.test(offline));
+check("offline page keeps the app zoom-lock viewport",
+  offline.includes("maximum-scale=1"));
 
 if (fails) {
   console.error(`app-offline-errorpath: ${fails} FAIL`);
