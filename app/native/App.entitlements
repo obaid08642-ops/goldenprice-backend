@@ -5,9 +5,8 @@
      app/ios/App/App/App.entitlements and points CODE_SIGN_ENTITLEMENTS
      at it. iOS verifies it against
      https://radarprice.org/.well-known/apple-app-site-association
-     (and the world host); the owner must replace
-     REPLACE_WITH_APPLE_TEAM_ID there with the real Apple Team ID
-     (docs/app-mobile-ar.md) or Universal Links stay off. -->
+     (and the world host), which carries the owner Apple Team ID
+     6AT2W85DBC (docs/app-mobile-ar.md). -->
 <plist version="1.0">
 <dict>
 	<key>com.apple.developer.associated-domains</key>
