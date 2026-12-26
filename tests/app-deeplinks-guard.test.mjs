@@ -26,9 +26,9 @@ check("assetlinks fingerprints empty (owner step) or real SHA-256 format",
 // --- iOS apple-app-site-association ---
 const aasa = JSON.parse(read("web/public/.well-known/apple-app-site-association"));
 const detail = aasa?.applinks?.details?.[0];
-check("AASA appID ends with bundle id, team id owner token or real",
+check("AASA appID is owner Apple Team ID 6AT2W85DBC + bundle id",
   Array.isArray(detail?.appIDs) && detail.appIDs.length === 1
-  && /^(REPLACE_WITH_APPLE_TEAM_ID|[A-Z0-9]{10})\.com\.radarprice\.app$/.test(detail.appIDs[0]));
+  && /^6AT2W85DBC\.com\.radarprice\.app$/.test(detail.appIDs[0]));
 const components = detail?.components || [];
 check("AASA excludes /api/*", components.some((c) => c["/"] === "/api/*" && c.exclude === true));
 check("AASA opens all other paths", components.some((c) => c["/"] === "/*" && !c.exclude));

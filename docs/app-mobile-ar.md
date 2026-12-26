@@ -1,7 +1,8 @@
 # تطبيق Radar Price — الروابط العميقة والإشعارات والبناء (خطوات المالك بالعربية)
 
-الكود جاهز في الريبو. اللي باقي قيم لا يملكها إلا المالك (بصمة توقيع أندرويد،
-Apple Team ID، مفاتيح Firebase/FCM) — لا تُخترع ولا تُكتب في الشات أبدًا.
+الكود جاهز في الريبو. Apple Team ID مثبّت (`6AT2W85DBC`، ليس سرًا).
+اللي باقي قيم لا يملكها إلا المالك (بصمة توقيع أندرويد، مفاتيح
+Firebase/FCM) — لا تُخترع ولا تُكتب في الشات أبدًا.
 كل خطوة تحت مكتوبة بمكانها الدقيق. بعد كل خطوة لازم نشر الموقع
 (apex + world) أو بناء نسخة تطبيق جديدة حسب ما هو مكتوب، وإلا لن تعمل.
 
@@ -27,19 +28,14 @@ Apple Team ID، مفاتيح Firebase/FCM) — لا تُخترع ولا تُكت
    `adb shell pm get-app-links com.radarprice.app` يجب أن يظهر `verified`
    للنطاقين. قبل ذلك تفتح الروابط في المتصفح أو تظهر قائمة اختيار — طبيعي.
 
-## ٢) iOS Universal Links — Apple Team ID (خطوة مالك)
+## ٢) iOS Universal Links — Apple Team ID (مثبّت)
 
 الملف المنشور: `web/public/.well-known/apple-app-site-association` وفيه
-`REPLACE_WITH_APPLE_TEAM_ID.com.radarprice.app` كموضع استبدال واحد واضح.
+`6AT2W85DBC.com.radarprice.app` — Team ID المالك مثبّت 2026-12-26.
 
-1. يحتاج حساب Apple Developer Program (99 دولار/سنة) باسم المالك إن لم يوجد.
-2. افتح developer.apple.com ← **Account ← Membership** وانسخ **Team ID**
-   (10 أحرف/أرقام).
-3. استبدل `REPLACE_WITH_APPLE_TEAM_ID` في الملف أعلاه بالـ Team ID الحقيقي،
-   فيصبح الشكل `XXXXXXXXXX.com.radarprice.app`.
-4. ادمج وانشر الموقع على النطاقين وتحقق من فتح
+1. ادمج وانشر الموقع على النطاقين وتحقق من فتح
    `https://radarprice.org/.well-known/apple-app-site-association`.
-5. في Xcode (قسم ٤): قدرة **Associated Domains** مفعّلة وملف
+2. في Xcode (قسم ٤): قدرة **Associated Domains** مفعّلة وملف
    `App.entitlements` مربوط — سكربت `npm run apply-native` يكتبه ويربطه،
    لكن تأكد بصريًا في Signing & Capabilities أن النطاقين ظاهران:
    `applinks:radarprice.org` و `applinks:world.radarprice.org`.
@@ -162,8 +158,7 @@ npx cap open ios        # Xcode: Product ← Archive
 1. **Apple Developer Program** (إن لم يوجد): من تطبيق Apple Developer على
    آيفون أو developer.apple.com/programs/enroll، حساب فردي، 99 دولارًا/سنة،
    تحقق هوية ودفع ببطاقتك. بعد التفعيل: developer.apple.com ← Account ←
-   Membership وانسخ **Team ID** (10 رموز) — هذا ليس سرًا، يُلصق مكان
-   `REPLACE_WITH_APPLE_TEAM_ID` (قسم ٢).
+   Membership — **Team ID** هو `6AT2W85DBC` ومثبّت أصلًا (قسم ٢).
 2. **App Store Connect API Key** (للبناء/النشر السحابي بدل كلمة السر):
    appstoreconnect.apple.com ← Users and Access ← Integrations ←
    App Store Connect API ← Generate API Key، الاسم مثلًا `Codemagic`،
@@ -189,6 +184,6 @@ npx cap open ios        # Xcode: Product ← Archive
    البناء إلى TestFlight. قبل كل إصدار ارفع `versionCode`/رقم بناء iOS
    عن آخر نسخة منشورة.
 7. لا ترسل لي: كلمة سر Apple ID، ملف `.p8`، keystore أو كلمات سره، أو
-   JSON حساب الخدمة. الذي أحتاجه منك فقط: Team ID (ليس سرًا)، وبصمة
+   JSON حساب الخدمة. الذي أحتاجه منك فقط: بصمة
    SHA-256 من Play (ليست سرًا، قسم ١)، وتأكيد أن الخطوات تمت أو نص أي
    خطأ يظهر في أول بناء سحابي لأصلحه في القالب.
