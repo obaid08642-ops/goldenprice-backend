@@ -2,6 +2,12 @@
 # Deploying this Worker alone changes nothing live; cutover = adding routes
 # one path-group at a time per README-AR.md, rollback = deleting the route.
 # Shadow runbook with exact names/paths: SHADOW-RUN-AR.md.
+# Shadow-wiring (2026-12-26): cron triggers are commented out below —
+# previously the every-minute cron was armed, so a shadow deploy would
+# warm the origin 3x/min and attempt feed/write/job ticks. The
+# COORDINATOR Durable Object binding + migration stay ACTIVE (slice 4;
+# tag "v1" is immutable). Every other binding is a commented template
+# with no real ids. Enabling any piece is an explicit owner step.
 name = "radarprice-parallel-read"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
@@ -38,23 +44,15 @@ FEED_SWEEP_ENABLED = "0"
 # WRITE_TOKEN secret (wrangler secret put WRITE_TOKEN, never in code),
 # or "service-binding" + [[services]] binding = "WRITE_SERVICE".
 WRITE_TRANSPORT = "off"
+# dry-run acknowledges and DROPS batches; it stays refused unless this
+# is "1" (local simulation only — never set it on a deployed Worker).
+ALLOW_DRY_RUN = "0"
 # /v1 gateway non-secret defaults. Secrets (exact names, owner-set via
 # wrangler secret put): V1_KEY_PEPPER (required, else /v1 fails closed),
 # optionally V1_ORIGIN_SECRET and V1_KEY_HASHES; key directory = KV
 # binding V1_KEYS at cutover ([[kv_namespaces]] binding = "V1_KEYS").
 V1_DEFAULT_PER_MIN = "10"
 V1_DEFAULT_DAILY = "200"
-
-# Warm the three hottest public payloads every minute (one colo runs cron).
-[triggers]
-crons = ["* * * * *"]
-
-# Production routes are added ONLY at cutover, one group at a time, e.g.:
-# routes = [
-#   { pattern = "api.radarprice.org/api/overview", zone_name = "radarprice.org" },
-# ]
-# /v1/* read routes join cutover only after slice-2 owner steps (README).
-
 # Slice 5 jobs: ALL OFF. Enabling is an owner step per README-AR.md:
 # TELEGRAM_PARALLEL_ENABLED="1" + secrets TELEGRAM_BOT_TOKEN /
 # TELEGRAM_CHANNEL_ID; VIDEO_PARALLEL_ENABLED="1" + VIDEO_KV / VIDEO_R2
@@ -63,3 +61,32 @@ crons = ["* * * * *"]
 TELEGRAM_PARALLEL_ENABLED = "0"
 VIDEO_PARALLEL_ENABLED = "0"
 ALERTS_PARALLEL_ENABLED = "0"
+
+# Cron: DISABLED. Owner step for shadow warm-up/sweep/flush/job ticks:
+# uncomment (one colo runs cron; the cron-lease DO instance in
+# src/coordinator.js prevents double-runs across colos).
+# [triggers]
+# crons = ["* * * * *"]
+
+# ---- Binding templates (commented; fill ids only at owner step) ----
+# /v1 key directory (hashes only). Create: wrangler kv namespace create V1_KEYS
+# [[kv_namespaces]]
+# binding = "V1_KEYS"
+# id = "<owner-filled-kv-id>"
+#
+# Shadow-compare report archive (optional; tool writes local JSON today).
+# Create: wrangler r2 bucket create radarprice-shadow-reports
+# [[r2_buckets]]
+# binding = "SHADOW_REPORTS"
+# bucket_name = "radarprice-shadow-reports"
+#
+# Write endpoint as a service binding (alternative to WRITE_TRANSPORT=http).
+# [[services]]
+# binding = "WRITE_SERVICE"
+# service = "<owner-filled-write-worker-name>"
+
+# Production routes are added ONLY at cutover, one group at a time, e.g.:
+# routes = [
+#   { pattern = "api.radarprice.org/api/overview", zone_name = "radarprice.org" },
+# ]
+# /v1/* read routes join cutover only after slice-2 owner steps (README).
