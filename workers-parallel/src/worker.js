@@ -26,6 +26,8 @@ import { scheduledTelegram } from "./jobs/telegram.mjs";
 import { isBillingPath, billingRefusal } from "./jobs/payments.mjs";
 import { scheduledVideo, videoConfigStatus } from "./jobs/video.mjs";
 import { dispatchAlerts } from "./jobs/alerts.mjs";
+import { validateEnv, featureReady } from "./env.js";
+import { acquireLease, releaseLease } from "./coordinator.js";
 
 // Durable Object class bound as COORDINATOR in wrangler.toml. The export
 // name must match class_name exactly; the DO is reachable only via its
@@ -101,21 +103,43 @@ export async function handle(request, env, deps = {}) {
   const cache = deps.cache !== undefined ? deps.cache : (typeof caches !== "undefined" ? caches.default : null);
   const origin = (env && env.ORIGIN_URL) || "https://api.radarprice.org";
 
-  if (url.pathname === "/__parallel/health") {
-    return json(200, {
-      ok: true, layer: "workers-parallel", symbols: SYMBOLS.size, routes: ROUTES.length,
+  // Health = process up + safe config summary (never secret values).
+  // Readiness = 503 when any enabled feature is misconfigured, so a
+  // half-configured shadow deploy can never look ready. Neither
+  // endpoint touches the origin or any binding.
+  if (url.pathname === "/__parallel/health" || url.pathname === "/__parallel/ready") {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return json(405, { error: "method not allowed" }, { allow: "GET, HEAD" });
+    }
+    const v = validateEnv(env || {});
+    const body = {
+      ok: v.ok, layer: "workers-parallel", symbols: SYMBOLS.size, routes: ROUTES.length,
+      features: v.features, errors: v.errors, warnings: v.warnings,
       write: { ...writeConfigStatus(env || {}), buffered: writeBuffer.size },
       jobs: { telegram: (env||{}).TELEGRAM_PARALLEL_ENABLED === "1", video: videoConfigStatus(env || {}),
         alerts: (env||{}).ALERTS_PARALLEL_ENABLED === "1", payments: "refused-501" },
       ts: Date.now(),
-    });
+    };
+    const status = url.pathname === "/__parallel/ready" && !v.ok ? 503 : 200;
+    return request.method === "HEAD"
+      ? new Response(null, { status, headers: { "cache-control": "no-store" } })
+      : json(status, body);
+  }
+  if (isBillingPath(url.pathname)) return billingRefusal();
+  // Fail-closed config gate: a broken origin config is a declared 503,
+  // never an uncaught throw (500) per request.
+  const validation = validateEnv(env || {});
+  if (!featureReady(validation, "origin")) {
+    return json(503, { error: "parallel layer misconfigured" });
   }
   // Authenticated /v1 reads -> slice-2 gateway (money/write refused there).
   // /v1/plans stays public below (no key, as on the origin today).
   if ((url.pathname === "/v1" || url.pathname.startsWith("/v1/")) && url.pathname !== "/v1/plans") {
+    // Exact global limiting: the gateway selects its COORDINATOR DO
+    // limiter itself when the binding exists (slice 4), else the
+    // isolate-local limiter; deps.limiter still wins if given.
     return handleV1(request, env, deps);
   }
-  if (isBillingPath(url.pathname)) return billingRefusal();
   if (DENY.test(url.pathname)) return json(501, { error: "not served by parallel read layer" });
   const matched = matchRoute(url.pathname);
   if (!matched) return json(404, { error: "not found" });
@@ -194,23 +218,71 @@ export async function handle(request, env, deps = {}) {
 // one colo, so ~4,320/month per payload — see tools/load-model.mjs.
 export const WARM_PATHS = ["/api/overview", "/api/rates", "/api/symbols"];
 export async function scheduled(env, deps = {}) {
+  const validation = validateEnv(env || {});
+  // Single-runner lease when the coordinator is bound (dedicated
+  // "cron-lease" DO instance, src/coordinator.js); a second colo's
+  // cron tick becomes a declared skip instead of a double sweep/flush.
+  // Unbound = today's isolate-local behaviour. Coordinator failure
+  // fails closed: skip the tick rather than risk a double run.
+  const holder = deps.holder || `cron-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  let lease = null;
+  try { lease = await acquireLease(env || {}, holder, deps.leaseTtlMs || 600_000); }
+  catch { lease = { acquired: false, reason: "coordinator-unreachable" }; }
+  if (lease && !lease.acquired) {
+    return { skipped: "lease-held", warmed: [], feed: null, write: null, jobs: null };
+  }
+  try {
+    return await scheduledInner(env, deps, validation);
+  } finally {
+    if (lease && lease.acquired) { try { await releaseLease(env || {}, lease.token); } catch { /* lease expires */ } }
+  }
+}
+
+async function scheduledInner(env, deps, validation) {
   const origin = (env && env.ORIGIN_URL) || "https://api.radarprice.org";
   for (const p of WARM_PATHS) {
     await handle(new Request(new URL(p, "https://parallel.invalid").toString()), { ...env, ORIGIN_URL: origin }, deps);
   }
   // Slice 2 price-source sweep: no-op unless FEED_SWEEP_ENABLED="1" and
   // FEED_SLOTS_JSON is configured (src/fetch-sweep.js).
-  const feed = await scheduledFeed(env || {}, deps.feedDeps || {});
+  // A feed config/sweep error is reported, never thrown: it must not
+  // block the write flush or the slice-5 jobs below.
+  let feed;
+  if (!featureReady(validation, "feed")) {
+    feed = { enabled: false, reason: "config-error",
+             errors: validation.errors.filter((e) => e.feature === "feed").map((e) => e.code) };
+  } else {
+    try { feed = await scheduledFeed(env || {}, deps.feedDeps || {}); }
+    catch (e) { feed = { enabled: true, reason: "sweep-error", error: String(e.message || e) }; }
+  }
   // Slice 2 batched-write flush: one batch = one DB statement. Off unless
   // WRITE_TRANSPORT configured; failure reported, never breaks warming.
   let write;
   try {
-    const transport = deps.writeTransport !== undefined
-      ? deps.writeTransport : transportFromEnv(env || {}, deps);
-    const buffer = deps.writeBuffer || writeBuffer;
-    write = transport
-      ? await buffer.flush(transport, { sleep: deps.sleep, rng: deps.rng })
-      : { status: "off", buffered: buffer.size, statementsUpperBound: 0 };
+    if (!featureReady(validation, "write")) {
+      // Includes dry-run without ALLOW_DRY_RUN=1: refuse, drop nothing.
+      write = { status: "config-error",
+                errors: validation.errors.filter((e) => e.feature === "write").map((e) => e.code),
+                buffered: (deps.writeBuffer || writeBuffer).size, statementsUpperBound: 0 };
+    } else {
+      const transport = deps.writeTransport !== undefined
+        ? deps.writeTransport : transportFromEnv(env || {}, deps);
+      const buffer = deps.writeBuffer || writeBuffer;
+      // Wire the sweep into the write buffer (previously unwired: feed
+      // results were counted and discarded). Only when a transport is
+      // configured, so an off write path never accumulates stale rows.
+      let enqueued = null;
+      if (transport && feed && Array.isArray(feed.results)) {
+        enqueued = buffer.enqueueMany(
+          feed.results.filter((r) => r.ok)
+            .map((r) => ({ symbol: r.symbol, price: r.price, ts: r.ts, sourceSlot: r.sourceSlot })),
+          deps.nowMs ?? Date.now(),
+        );
+      }
+      write = transport
+        ? { ...(await buffer.flush(transport, { sleep: deps.sleep, rng: deps.rng })), enqueued }
+        : { status: "off", buffered: buffer.size, statementsUpperBound: 0 };
+    }
   } catch (e) {
     write = { status: "config-error", error: String(e.message || e), statementsUpperBound: 0 };
   }
@@ -220,7 +292,9 @@ export async function scheduled(env, deps = {}) {
     try { jobs[name] = await fn(env || {}, (deps.jobsDeps || {})[name] || {}); }
     catch (e) { jobs[name] = { status: "error", error: String(e.message || e) }; }
   }
-  return { warmed: WARM_PATHS, feed, write, jobs };
+  // Feed results can carry prices; the scheduled summary stays counts-only.
+  const { results: _results, ...feedSummary } = feed || {};
+  return { warmed: WARM_PATHS, feed: feedSummary, write, jobs };
 }
 
 export default {
