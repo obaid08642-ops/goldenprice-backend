@@ -30,7 +30,13 @@ ok(live.includes('classList.add("gone")'), "live.ts dismiss/hide must use .gone"
 const assetPage = read("src/components/AssetPage.astro");
 ok(assetPage.includes('id="geo-x"') && assetPage.includes('aria-label={t(lang, "dismiss")}'), "geo X button / translated aria-label missing");
 ok(live.includes("const geoDismiss") && live.includes('$("geo-no")!.onclick = geoDismiss') && live.includes("geoX.onclick = geoDismiss"), "geo X must share the No refusal handler");
-ok(live.includes('localStorage.setItem("geo-dismissed", "1")'), "geo dismissal must persist");
+ok(live.includes('localStorage.setItem("geo-dismissed", JSON.stringify({ cc: boot.cc, loc: found.code }))'), "geo dismissal must be scoped to (page, IP) pair");
+// Owner report 2026-12-26: pref/dismissal must not suppress the IP
+// suggestion from every country forever.
+ok(!live.includes('localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")'), "global pref/dismissal suppression returned");
+ok(live.includes("if (prefCc === found.code)"), "pref must suppress only when saved choice is the IP country");
+ok(live.includes("d.loc === found.code && d.cc === boot.cc"), "dismissal must match the refused (page, IP) pair");
+ok(!assetPage.includes('!localStorage.getItem("geo-dismissed")'), "trace prefetch must not skip returning visitors");
 ok(/\.geo \.geo-x\{[^}]*min-width:48px[^}]*min-height:48px/.test(css), "geo X touch target must be >=48px");
 
 // Contain v7: relocation only, pinning stays banned, loader parses.

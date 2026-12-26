@@ -114,9 +114,16 @@ if (page) {
       // unguarded read then killed the banner outright. Blocked storage
       // means no stored preference — the yes/no handlers already guard
       // their writes, so the suggestion can still show and navigate.
-      let stored = false;
-      try { stored = !!(localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")); } catch { /* blocked: treat as no preference */ }
-      if (stored) { geoHide(); return; }
+      // Owner report 2026-12-26: a stored pref / dismissal suppressed the
+      // card forever from EVERY country, so travelling (or a VPN switch)
+      // never re-offered the IP country. The decision now needs the trace
+      // country first: dismissal is scoped to the (page, IP) pair it was
+      // refused for, and pref only suppresses when the saved explicit
+      // choice IS the IP country. Legacy geo-dismissed="1" carries no
+      // country, so it re-asks once and is overwritten scoped on dismiss.
+      let dismissed = "", prefCc = "";
+      try { dismissed = localStorage.getItem("geo-dismissed") || ""; } catch { /* blocked: no preference */ }
+      try { prefCc = (/^\/[a-z-]+\/([a-z]{2})\//.exec(JSON.parse(localStorage.getItem("pref") || "null")?.path || "")?.[1] || "").toUpperCase(); } catch { /* malformed pref: ignore */ }
       // Same 1.5 s budget as the root router's trace fetch: a stalled trace
       // endpoint must not leave this hanging forever. The prefetched promise
       // cannot be aborted, so it is raced against the budget instead; the
@@ -132,6 +139,8 @@ if (page) {
       const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
       const found = COUNTRIES.find((x) => x.code === loc);
       if (!found || found.code === boot.cc) { geoHide(); return; }
+      if (prefCc === found.code) { geoHide(); return; }
+      try { const d = JSON.parse(dismissed); if (d && d.loc === found.code && d.cc === boot.cc) { geoHide(); return; } } catch { /* legacy "1": re-ask once, scoped below */ }
       const target = { code: found.code, name: countryName(boot.lang, found.code), cur: found.cur, lang: langsFor(found).includes(boot.lang) ? boot.lang : langsFor(found)[0] };
       // 0134: unhide before setting the role=status text (the 0126/0130
       // status-order class — this banner was the last path setting text
@@ -156,9 +165,10 @@ if (page) {
         else if (cur && (cur.slug === "gold" || !tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
       }
       $("geo-yes")!.onclick = () => { try { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); } catch { /* storage blocked: cookie + navigation must still happen (0134) */ } try { document.cookie = "pref=" + encodeURIComponent(targetHref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} location.href = targetHref; }; // 0126: pref-cookie mirror restored (staged copy had dropped the main-line mirror; root-function gate depends on it)
-      // Owner 2026-12-25: the X is a full refusal, identical to No —
-      // hide now and persist geo-dismissed so it never reappears.
-      const geoDismiss = () => { try { localStorage.setItem("geo-dismissed", "1"); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show", "info"); $("geo")!.classList.add("gone"); };
+      // Owner 2026-12-25: the X is a full refusal, identical to No.
+      // Scoped 2026-12-26 to this (page, IP) pair: refused here forever,
+      // but a different IP country is a new question, not a repeat nag.
+      const geoDismiss = () => { try { localStorage.setItem("geo-dismissed", JSON.stringify({ cc: boot.cc, loc: found.code })); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show", "info"); $("geo")!.classList.add("gone"); };
       $("geo-no")!.onclick = geoDismiss;
       const geoX = $("geo-x"); if (geoX) geoX.onclick = geoDismiss;
     } catch { /* not on Cloudflare (local dev): no suggestion, card stays hidden */ geoHide(); }

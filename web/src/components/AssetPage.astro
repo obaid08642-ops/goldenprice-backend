@@ -1001,10 +1001,11 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
       // same localStorage checks live.ts makes (returning visitors
       // with a stored preference fire nothing); live.ts consumes it.
       try {
-        if (!localStorage.getItem("geo-dismissed") && !localStorage.getItem("pref")) {
-          window.__rpGeoTrace = fetch("/cdn-cgi/trace").then(function (r) { return r.text(); });
-          window.__rpGeoTrace.catch(function () {});
-        }
+        // Always prefetch: whether pref/dismissal suppresses the card
+        // depends on the IP country itself (live.ts, 2026-12-26), so the
+        // trace must run even for returning visitors.
+        window.__rpGeoTrace = fetch("/cdn-cgi/trace").then(function (r) { return r.text(); });
+        window.__rpGeoTrace.catch(function () {});
       } catch (e) { /* storage/fetch unavailable: live.ts falls back to its own fetch; card stays hidden on failure */ }
     </script>
     <div class="tk" id="ticker" set:html={renderTicker(c)} />
