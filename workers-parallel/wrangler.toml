@@ -31,6 +31,10 @@ new_sqlite_classes = ["Coordinator"]
 # Current backend origin (internal only; never in client payloads).
 # This is the exact Render origin the site's API host proxies to today.
 ORIGIN_URL = "https://goldenprice-backend.onrender.com"
+# FCM sender (workers-parallel/src/fcm-sender.js): OFF. Enabling is an
+# owner step: FCM_SENDER_ENABLED="1" + FCM_SERVICE_ACCOUNT_JSON secret
+# (wrangler secret put FCM_SERVICE_ACCOUNT_JSON, never in code).
+FCM_SENDER_ENABLED = "0"
 # Slice 2 price-source sweep: OFF. Enabling requires FEED_SWEEP_ENABLED="1"
 # plus FEED_SLOTS_JSON and the per-slot key secrets named by each slot's
 # keyEnv field inside FEED_SLOTS_JSON (owner-set; names live in that JSON,
