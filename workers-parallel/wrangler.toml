@@ -44,6 +44,10 @@ WRITE_TRANSPORT = "off"
 # binding V1_KEYS at cutover ([[kv_namespaces]] binding = "V1_KEYS").
 V1_DEFAULT_PER_MIN = "10"
 V1_DEFAULT_DAILY = "200"
+# FCM sender (workers-parallel/src/fcm-sender.js): OFF. Enabling is an
+# owner step: FCM_SENDER_ENABLED="1" + FCM_SERVICE_ACCOUNT_JSON secret
+# (wrangler secret put FCM_SERVICE_ACCOUNT_JSON, never in code).
+FCM_SENDER_ENABLED = "0"
 
 # Warm the three hottest public payloads every minute (one colo runs cron).
 [triggers]
