@@ -1,5 +1,16 @@
 import { bcpOf, type Lang } from "../data/languages";
-const loc = (l: Lang) => `${bcpOf(l)}-u-nu-latn`; // keep Latin digits in every language (common on price sites)
+// Numeral policy per language (Phase 2 slice C, audit 14 finding 4):
+// Latin digits were forced globally. fa/ur/ps read native Eastern
+// Arabic-Indic digits (arabext) as their market standard; ar keeps Latin
+// by default (Gulf market convention) with Eastern Arabic-Indic (arab)
+// available per country via fmtCountry for EG/MA/DZ/TN/LY/SD, where
+// ٢١ is the everyday reading. Everything else stays Latin.
+const NATIVE_NUMERALS: Record<string, string> = { fa: "arabext", ur: "arabext", ps: "arabext" };
+const AR_EASTERN_COUNTRIES = new Set(["EG", "MA", "DZ", "TN", "LY", "SD"]);
+export const numeralSystem = (l: Lang, country?: string): string =>
+  l === "ar" && country && AR_EASTERN_COUNTRIES.has(country) ? "arab"
+  : Object.hasOwn(NATIVE_NUMERALS, l) ? NATIVE_NUMERALS[l] : "latn";
+const loc = (l: Lang, country?: string) => `${bcpOf(l)}-u-nu-${numeralSystem(l, country)}`;
 // Adaptive precision (audit 2026-12-17, sample defects): a fixed 4 decimals
 // below 1 rendered tiny-but-real rates as "0.0000" (1 IRR ≈ 0.0000238 USD),
 // which reads as zero. Below 0.0001 keep ~4 significant digits instead,
@@ -17,10 +28,10 @@ export function digitsFor(v: number) {
   return Math.min(10, Math.ceil(-Math.log10(v)) + 3);
 }
 const nfCache = new Map<string, Intl.NumberFormat>(); // 0147: fmt/pct run per table cell on every built page; construction is the expensive part
-const nf = (lang: Lang, d: number) => {
-  const k = `${lang}|${d}`;
+const nf = (lang: Lang, d: number, country?: string) => {
+  const k = `${lang}|${country ?? ""}|${d}`;
   let f = nfCache.get(k);
-  if (!f) { f = new Intl.NumberFormat(loc(lang), { minimumFractionDigits: d, maximumFractionDigits: d }); nfCache.set(k, f); }
+  if (!f) { f = new Intl.NumberFormat(loc(lang, country), { minimumFractionDigits: d, maximumFractionDigits: d }); nfCache.set(k, f); }
   return f;
 };
 // A corrupt digits argument (NaN/Infinity/negative/>100) made
@@ -30,21 +41,21 @@ const nf = (lang: Lang, d: number) => {
 // untouched.
 const digitsOf = (v: number, digits?: number) =>
   digits == null || !Number.isFinite(digits) ? digitsFor(Math.abs(v)) : Math.min(20, Math.max(0, Math.floor(digits)));
-export function fmt(lang: Lang, v: number | null | undefined, digits?: number): string {
+export function fmt(lang: Lang, v: number | null | undefined, digits?: number, country?: string): string {
   if (v == null || !Number.isFinite(v)) return "—";
   const d = digitsOf(v, digits);
   // A real value below half of the last shown decimal would render as
   // (signed) zero — the same reads-as-zero defect digitsFor exists to
   // avoid, past its 10-decimal cap. Bound it honestly instead.
-  if (v !== 0 && Math.abs(v) < 0.5 * 10 ** -d) return `${v > 0 ? "<" : ">-"}${nf(lang, d).format(10 ** -d)}`;
-  return nf(lang, d).format(v === 0 ? 0 : v); // -0 must not render "-0.0000"
+  if (v !== 0 && Math.abs(v) < 0.5 * 10 ** -d) return `${v > 0 ? "<" : ">-"}${nf(lang, d, country).format(10 ** -d)}`;
+  return nf(lang, d, country).format(v === 0 ? 0 : v); // -0 must not render "-0.0000"
 }
-export function pct(lang: Lang, v: number | null | undefined): string {
+export function pct(lang: Lang, v: number | null | undefined, country?: string): string {
   if (v == null || !Number.isFinite(v)) return "—"; // 0139: NaN/Infinity rendered "NaN%"/"∞%" — fmt() already guarded, pct() did not
   // A change that rounds to 0.00% carries no sign: "+0.00%"/"−0.00%"
   // claims a direction the displayed figure does not have.
   const sign = Math.abs(v) < 0.005 ? "" : v > 0 ? "+" : "−";
-  return `${sign}${nf(lang, 2).format(Math.abs(v))}%`;
+  return `${sign}${nf(lang, 2, country).format(Math.abs(v))}%`;
 }
 // 0139: DisplayNames.of() THROWS RangeError on a structurally invalid code
 // (it only returns undefined for well-formed-but-unknown ones), so the

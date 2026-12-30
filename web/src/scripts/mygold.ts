@@ -4,6 +4,7 @@
 // All valuation maths is in ../lib/mygold-math.ts (unit-tested); a holding
 // whose price or FX rate is missing renders "unavailable", never a number.
 import { fmt, pct } from "../lib/format";
+import { tpForm } from "../lib/plural";
 import { track } from "./analytics";
 import { METALS, karatToPurity, purityToKarat, summarize, sanitizeHoldings, type Holding, type MetalSym } from "../lib/mygold-math";
 
@@ -110,7 +111,7 @@ if (bootEl) {
     const partial = $("mg-partial");
     if (partial) {
       partial.style.display = s.partial ? "" : "none";
-      if (s.partial) partial.textContent = ui("mg_partial", { n: s.pricedCount, m: holdings.length });
+      if (s.partial) partial.textContent = tpForm(lang, "mg_partial", s.pricedCount, { m: holdings.length }, boot.ui["mg_partial"] ?? "mg_partial");
     }
     const empty = $("mg-empty"); if (empty) empty.style.display = holdings.length === 0 ? "" : "none";
     const list = $("mg-list");

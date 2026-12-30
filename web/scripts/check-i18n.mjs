@@ -83,6 +83,13 @@ function checkLegalParity(code, d, errs) {
   }
 }
 
+// Identical-to-English ratchet (Phase 2 slice C, audit 14 finding 5):
+// most identical strings are proper nouns/units by design, concentrated in
+// small Latin-script languages (ceb/hil/ilo/fil). Ceilings are the measured
+// 2026-12-31 counts (strings >3 chars identical to en, after cleanup
+// ceb 83->81, hil 83->81, ilo 81->79); the count may only go DOWN — any
+// new untranslated string that pushes a language over its ceiling fails.
+const IDENTICAL_CEILING = {"as":12,"bal":32,"ca":47,"ceb":81,"ckb":22,"et":37,"gn":45,"gu":23,"ha":56,"hil":81,"ht":45,"hy":31,"ig":59,"ilo":79,"jv":59,"ka":31,"kk":31,"kn":23,"ku":41,"ky":23,"lo":23,"lt":35,"lv":34,"mad":57,"mg":40,"min":59,"mn":22,"mr":32,"ny":47,"om":40,"or":32,"pa":23,"qu":47,"rw":45,"sd":32,"sl":41,"sn":53,"so":42,"sq":42,"su":57,"te":12,"tg":22,"ti":32,"tk":46,"tt":31,"xh":47,"yo":37,"zu":38,"am":11,"ar":10,"az":41,"bg":29,"bn":11,"cs":38,"da":58,"de":51,"el":36,"es":44,"fa":10,"fi":42,"fil":77,"fr":67,"he":14,"hi":12,"hr":46,"hu":36,"id":57,"it":45,"ja":14,"km":31,"ko":12,"ml":11,"ms":56,"my":31,"ne":12,"nl":70,"no":58,"pl":45,"ps":11,"pt":44,"ro":51,"ru":28,"si":12,"sk":39,"sr":35,"sv":62,"sw":40,"ta":13,"th":34,"tr":41,"uk":28,"ur":10,"uz":45,"vi":47,"zh-tw":17,"zh":16};
 let bad = 0;
 function walk(a, b, path, errs, stat, code) {
   if (typeof a === "string") {
@@ -96,7 +103,7 @@ function walk(a, b, path, errs, stat, code) {
         ((b.match(/[A-Za-z]{3,}/g) || []).length >= 3 ||
          (b.trim().split(/\s+/).length >= 3 && (b.match(/[A-Za-z]{3,}/g) || []).length >= 2)))
       errs.push(`${path}: identical to English sentence (untranslated)`);
-    stat.total++; if (a === b) stat.same++; return;
+    stat.total++; if (a === b) { stat.same++; if (b.length > 3) stat.sameLong = (stat.sameLong ?? 0) + 1; } return;
   }
   if (Array.isArray(a)) {
     if (!Array.isArray(b) || a.length !== b.length) { errs.push(`${path}: array length`); return; }
@@ -114,6 +121,8 @@ for (const code of codes) {
   try { d = JSON.parse(fs.readFileSync(`${DIR}/${code}.json`, "utf8")); } catch (e) { console.log(`${code}: INVALID JSON (${e.message})`); bad++; continue; }
   walk(en, d, "", errs, stat, code);
   checkLegalParity(code, d, errs);
+  if (code !== "en" && IDENTICAL_CEILING[code] != null && (stat.sameLong ?? 0) > IDENTICAL_CEILING[code])
+    errs.push(`${stat.sameLong} strings identical to English exceeds ceiling ${IDENTICAL_CEILING[code]} (ratchet: translate, do not raise)`);
   if (code !== "en" && stat.total && stat.same / stat.total > 0.35) errs.push(`${Math.round((stat.same / stat.total) * 100)}% of strings identical to English (untranslated?)`);
   console.log(errs.length ? `${code}: FAIL (${errs.length})\n  ` + errs.slice(0, 12).join("\n  ") : `${code}: OK`);
   if (errs.length) bad++;

@@ -33,6 +33,7 @@ export const SOCIAL_LINKS = {
 // Wikidata item; nothing invented.
 export const ORG_SAME_AS = [
   SOCIAL_LINKS.telegram,
+  SOCIAL_LINKS.telegramBot,
   SOCIAL_LINKS.whatsapp,
   APP_LINKS.play,
   "https://www.wikidata.org/wiki/Q142381375",
