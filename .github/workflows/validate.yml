@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - name: Translations
         run: cd web && node scripts/check-i18n.mjs $(ls src/i18n/lang | sed 's/.json//' | grep -v '^en$')

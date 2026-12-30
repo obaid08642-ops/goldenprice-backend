@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
       - run: cd web && node scripts/update-retail.mjs && node scripts/check-retail.mjs $(ls src/data/retail | grep -v '^_' | sed 's/.json//')
