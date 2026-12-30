@@ -14,7 +14,7 @@ for (const [lang, fam] of [["ka","Georgian"],["hy","Armenian"],["he","Hebrew"],[
 pin("zh-tw TC", base.includes('"zh-tw": "Noto+Sans+TC"') && !base.includes('"zh-tw": "Noto+Sans+SC"') && css.includes(':lang(zh-tw){font-family:"Noto Sans TC"'));
 pin("arabic script stack", css.includes(':lang(fa)') && css.includes(':lang(ur)'));
 pin("prefers-contrast", css.includes("@media (prefers-contrast:more)"));
-pin("footer nav named", base.includes('<nav aria-label="Footer" lang="en">'));
+pin("footer nav named (localized footer_nav 97/97)", base.includes('<nav aria-label={t(lang, "footer_nav")}>'));
 pin("city th USD", read("src/pages/[lang]/[country]/cities/[city].astro").includes('<span class="sr-only">USD</span>'));
 pin("alert delete context", read("src/scripts/live.ts").includes('aria-label="${esc(ptxt("pushDel", "Delete"))}: ${esc(a.sym)}'));
 pin("chart label title", read("src/components/AssetPage.astro").includes('<div id="chart" role="img" aria-label={title}>') && !read("src/components/AssetPage.astro").includes('aria-label={aName}'));

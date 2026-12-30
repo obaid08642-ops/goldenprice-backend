@@ -17,13 +17,14 @@ import { keywordsFor } from "../data/keywords";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor, phase3For, phase3bFor, cond43For, cond48For } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
 import { kwOf, t } from "../i18n/ui";
+import { arGoldTitleSuffix, arLocalFaq } from "../data/ar-local-terms";
 import { countryName, currencyName, fmt, pct } from "../lib/format";
 import { API, getData } from "../lib/api";
 import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists, gasTierCountries } from "../lib/paths";
-import { absStamp, allCurrencies, assetName, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderMakingCalc, renderBeforeYouBuy, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, sourceDbName, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote, vslotHtml } from "../lib/render";
+import { absStamp, allCurrencies, assetName, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderMakingCalc, renderBeforeYouBuy, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderUniqueFacts, renderTicker, renderHomeCats, renderUsed, renderWeights, sourceDbName, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote, vslotHtml } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -80,7 +81,7 @@ const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, gp, notice, 
 const aName = assetName(lang, a);
 const uName = unitLabel(lang, unit);
 const singlePrice = local(c, a, unit);
-const priceNow = fmt(lang, singlePrice);
+const priceNow = fmt(lang, singlePrice, undefined, country.code);
 // Phase C-3 (copy honesty): the a1 answer must tell the same truth as the
 // Phase B hero. For an administered asset the converted figure is a
 // wholesale benchmark, not the country's price — so the answer either
@@ -141,6 +142,9 @@ if (view === "asset" && !tail && !isIdx) {
   if (a.slug === "gold") {
     const karat21 = `${kwOf(lang, "karat")} 21`;
     if (!title.includes("21")) title += ` | ${karat21}`;
+    // Arabic local vocabulary in the title (جنيه ذهب EG, ليرة ذهب Levant,
+    // مثقال IQ, سبيكة/أونصة Gulf) — same /ar/ route, dialect search intent.
+    if (lang === "ar") title += arGoldTitleSuffix(country.code);
   }
   if (a.slug === "silver" && !title.includes("925"))
     title += ` | ${t(lang, "purity")} 925/999`;
@@ -200,6 +204,17 @@ const dedupeSentences = (text: string): string => {
   }).join(" ");
 };
 description = dedupeSentences(description);
+// Tail meta uniqueness (Phase 2): tail_desc was one generic template for
+// 98 assets x 97 languages with no price/currency/date — the weakest
+// indexation surface. Lead with this page's baked price in the language
+// home currency, today's change and the as-of day, so every tail meta
+// differs by its own numbers inside Base's 160-char cap.
+if (view === "asset" && tail && singlePrice != null) {
+  const itT = data.items[a.sym];
+  const chg = itT?.changePct != null && Number.isFinite(itT.changePct) ? ` (${pct(lang, itT.changePct)})` : "";
+  const day = itT?.t ? new Date(itT.t).toISOString().slice(0, 10) : "";
+  description = `${aName}: ${fmt(lang, singlePrice)} ${isIdx ? t(lang, "u_point") : country.cur} / ${uName}${chg}${day ? ` · ${day}` : ""}. ${description}`;
+}
 const pricedCoreSlugs = CORE.map((x) => x.slug); // every CORE page is generated unconditionally; name kept for call sites
 const primary = tail ? true : isPrimary(lang, country);
 // hreflang: this page in the other indexable languages of the same country, plus x-default.
@@ -217,7 +232,24 @@ const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 // digits keep the conservative text.
 const a3Cadence = t(lang, "a3").replace("30", "20");
 let faq: [string, string][] = [];
-if (view === "asset" && !isIdx && !isFx && !a.nativeCur) {
+if (view === "asset" && (isIdx || isFx || a.nativeCur)) {
+  // Kind FAQ for index/FX/native-currency pages (Phase 2): these kinds
+  // had NO FAQ at all, losing rich-result eligibility and leaving their
+  // template thinner than every other asset family. Answers carry this
+  // page's own numbers; the about_* dictionary text (all 97 languages)
+  // answers what the instrument is.
+  const itF = data.items[a.sym];
+  const numeric = isIdx
+    ? `${aName}: ${fmt(lang, singlePrice)} ${t(lang, "u_point")}${itF?.changePct != null ? ` (${pct(lang, itF.changePct)})` : ""}.`
+    : isFx
+      ? `${aName}: ${fmt(lang, singlePrice)}${singlePrice ? ` · 1/${fmt(lang, 1 / singlePrice, 6)}` : ""}${itF?.changePct != null ? ` (${pct(lang, itF.changePct)})` : ""}. ${t(lang, "rt_faq2_a")}`
+      : `${aName}: ${fmt(lang, itF?.price ?? null)} ${a.nativeCur} · ${fmt(lang, singlePrice)} ${country.cur}${itF?.changePct != null ? ` (${pct(lang, itF.changePct)})` : ""}.`;
+  faq = [
+    [t(lang, "q1", { a: aName, country: cn }), numeric],
+    [t(lang, "about_title", { a: aName }), t(lang, isIdx ? "about_index" : isFx ? "about_forex" : "about_stock", { a: aName, c: a.nativeCur ?? "USD" })],
+    [t(lang, "q3"), a3Cadence],
+  ];
+} else if (view === "asset" && !isIdx && !isFx && !a.nativeCur) {
   faq = [
     [t(lang, "q1", { a: aName, country: cn }), a1For(unit, uName)],
     // Full-review 2026-12-22: a2 (shops add making charges) is a precious-
@@ -291,6 +323,12 @@ if (view === "asset" && faq.length) {
     const seenQ = new Set(faq.map(([q]) => q));
     for (const qa of cand) { if (faq.length >= 5) break; if (!seenQ.has(qa[0])) { faq.push(qa); seenQ.add(qa[0]); } }
   }
+}
+// Arabic local-terms FAQ (Phase 2 slice C): dialect vocabulary answered
+// on the existing ar route; capped by the same dedupe guard below.
+if (lang === "ar" && view === "asset" && faq.length && faq.length < 6) {
+  const local = arLocalFaq(country.code, cn, a.slug);
+  if (local) faq.push(local);
 }
 // Duplicate-FAQ guard: the board/administered/keyword pushes above can
 // repeat a dict question (same wording, second answer) — one entry per
@@ -427,7 +465,7 @@ const bakedStamp = bakedStampMs ? t(lang, "updated", { t: absStamp(bakedStampMs)
 // scripts/inlanguage-assetpage.test.mjs.
 const pageLocale = tail ? lang : primary ? regionLocale(lang, country.code) : bcpOf(lang);
 const jsonld: unknown[] = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: absLangUrl(lang, pagePath), publisher: { "@type": "Organization", "@id": "https://radarprice.org/#organization", name: "Radar Price", url: "https://radarprice.org/", sameAs: [...ORG_SAME_AS] }, ...(view === "asset" ? { significantLink: absLangUrl(lang, `/${lang}/methodology/`) } : {}), ...(dataDate ? { dateModified: dataDate } : {}) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: absLangUrl(lang, pagePath), publisher: { "@type": "Organization", "@id": "https://radarprice.org/#organization", name: "Radar Price", url: "https://radarprice.org/", sameAs: [...ORG_SAME_AS] }, author: { "@type": "Organization", "@id": "https://radarprice.org/#organization", name: "Radar Price", url: "https://radarprice.org/" }, reviewedBy: { "@type": "Organization", "@id": "https://radarprice.org/#organization", name: "Radar Price", url: "https://radarprice.org/" }, ...(view === "asset" ? { significantLink: absLangUrl(lang, `/${lang}/methodology/`), ...(faq.length ? { speakable: { "@type": "SpeakableSpecification", cssSelector: ["#direct-answer"] } } : {}) } : {}), ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: cn, item: absLangUrl(lang, url(lang, country.code)) }, ...(slug ? [{ "@type": "ListItem", position: 2, name: title, item: absLangUrl(lang, pagePath) }] : [])] },
 ];
 if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: pageLocale, mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
@@ -987,11 +1025,37 @@ if (ed4 && view === "asset") {
 // boot carries length-preserving empty stubs and drops notes entirely.
 // Server-rendered prose above already used the real count/date.
 const bootRetail = retail ? { ...retail, notes: undefined, sources: (retail.sources ?? []).map(() => ({})) } : retail;
+// Edge fresh-price placeholders (Phase 2 slice D): the Pages Function
+// rewrites marked hero/answer/FAQ/meta/JSON-LD nodes with the freshest
+// snapshot figure. Market-priced assets only — administered/benchmark
+// lead figures are verified local/board or labelled benchmark values the
+// edge must never silently refresh. Templates reuse the exact a1/boot
+// wording; meta template is the baked description with its baked price
+// tokenised, so no new copy is invented at the edge.
+const edgeA1Tpl = view === "asset" && a.pricing === "market" && a1Key !== "a1_local"
+  ? withCadence(dedupeSentences(t(lang, a1Key, { a: aName, country: cn, p: "{p}", cur: country.cur, u: uName }))) : null;
+const edgeMetaTpl = view === "asset" && a.pricing === "market" && priceNow !== "—" && description.includes(priceNow)
+  ? description.replace(priceNow, "{p}") : null;
+const edgeFresh = (view === "asset" || view === "home") && a.pricing === "market" ? {
+  sym: a.sym,
+  mode: !hasFx(a) ? "raw" : "local",
+  cur: country.cur,
+  native: a.nativeCur ?? null,
+  factor: a.units.find((u) => u.key === unit)?.f ?? 1,
+  lang: bcpOf(lang),
+  tpl: edgeA1Tpl,
+  metaTpl: edgeMetaTpl,
+} : null;
+const edgePAttrs = edgeFresh && edgeA1Tpl ? {
+  "data-edge-price": true, "data-edge-sym": edgeFresh.sym, "data-edge-mode": edgeFresh.mode,
+  "data-edge-cur": edgeFresh.cur, "data-edge-native": edgeFresh.native ?? undefined,
+  "data-edge-factor": edgeFresh.factor, "data-edge-lang": edgeFresh.lang, "data-edge-tpl": edgeA1Tpl,
+} : {};
 const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasTier: gasTierCountries(), lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, h1: view === "asset" ? title : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), updatedTpl: t(lang, "updated", { t: "{t}" }), a1Tpl: view === "asset" && a1Key !== "a1_local" ? withCadence(dedupeSentences(t(lang, a1Key, { a: aName, country: cn, p: "{p}", cur: country.cur, u: uName }))) : undefined, conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---
-<Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
+<Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl} edgeFresh={edgeFresh}>
   <main class="m" id="main" tabindex="-1" data-boot={boot}>
     {/* Geo suggestion card: hidden (info) until live.ts proves IP country != page country; fixed bottom, no in-flow reserve (owner 2026-12-24). */}
     <div class="geo show info" id="geo" data-cc={country.code}><span id="geo-text" role="status">{cn} · {country.cur}</span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button><button class="geo-x" id="geo-x" type="button" aria-label={t(lang, "dismiss")}>×</button></div>
@@ -1130,7 +1194,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
     )}
 
     {view === "asset" && faq.length > 0 && (
-      <section class="card ans"><h2 class="sr-only">{aName} · {cn}</h2><p data-live-a1={a1Key !== "a1_local" ? true : undefined}>{a1For(unit, uName)}</p><div class="k small" set:html={statusChipHtml(lang, it0, data)} />{bakedStamp && <div class="k small">{bakedStamp}</div>}</section>
+      <section class="card ans"><h2 class="sr-only">{kwSearch ?? `${aName} · ${cn}`}</h2><p id={pocket ? undefined : "direct-answer"} data-live-a1={a1Key !== "a1_local" ? true : undefined} {...edgePAttrs}>{a1For(unit, uName)}</p><div class="k small" set:html={statusChipHtml(lang, it0, data)} />{bakedStamp && <div class="k small">{bakedStamp}</div>}</section>
     )}
 
     {pocket && (
@@ -1199,11 +1263,14 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
       </div>
     )}
 
-    {view === "asset" && (() => { const statsHtml = renderStats(c); return (
+    {view === "asset" && (() => { const statsHtml = renderStats(c); const factsHtml = renderUniqueFacts(c); return (
+      <>
       <div class="two">
         {statsHtml && <section class="card" id="stats" set:html={statsHtml} />}
         <section class="card about" set:html={renderContent(c)} />
       </div>
+      {factsHtml && <section class="card" id="unique-facts" set:html={factsHtml} />}
+      </>
     ); })()}
 
     {view === "asset" && <AdSlot name="feed3" lang={lang} />}
@@ -1445,7 +1512,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
     {faq.length > 0 && (
       <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
         {bakedStamp && <p class="k small">{bakedStamp}</p>}
-        {faq.map(([q, ans], i) => <details><summary>{q}</summary><p data-live-a1={view === "asset" && i === 0 && a1Key !== "a1_local" ? true : undefined}>{ans}</p></details>)}
+        {faq.map(([q, ans], i) => <details><summary>{q}</summary><p data-live-a1={view === "asset" && i === 0 && a1Key !== "a1_local" ? true : undefined} {...(i === 0 ? edgePAttrs : {})}>{ans}</p></details>)}
       </section>
     )}
     <AdSlot name="bottom" lang={lang} />

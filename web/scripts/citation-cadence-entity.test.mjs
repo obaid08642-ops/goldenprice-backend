@@ -22,7 +22,7 @@ check("a3 rewrite first 30 -> 20", asset.includes('const a3Cadence = t(lang, "a3
 check("FAQ uses a3Cadence", asset.includes('[t(lang, "q3"), a3Cadence]'));
 check("Dataset description uses a3Cadence", asset.includes("${a3Cadence}`"));
 check("no raw a3 left in AssetPage", !asset.includes('t(lang, "a3")') || asset.split('t(lang, "a3")').length === 2);
-check("org @id apex twice (publisher+creator)", asset.split('"@id": "https://radarprice.org/#organization"').length === 3);
+check("org @id apex x4 (publisher+author+reviewedBy+creator)", asset.split('"@id": "https://radarprice.org/#organization"').length === 5 && asset.includes("publisher:") && asset.includes("author:") && asset.includes("reviewedBy:"));
 check("org url apex, not lang root", !asset.includes('name: "Radar Price", url: absLangUrl(lang, "/")'));
 // Functional: first-30 rewrite on real dictionary shapes.
 const rw = (s) => s.replace("30", "20");
