@@ -96,7 +96,7 @@ function harness() {
     return reply({});
   };
   const routes = [];
-  const app = { use: () => {}, get: (p, ...h) => routes.push({ method: "GET", path: p, h }), post: (p, ...h) => routes.push({ method: "POST", path: p, h }) };
+  const app = { use: () => {}, get: (p, ...h) => routes.push({ method: "GET", path: p, h }), post: (p, ...h) => routes.push({ method: "POST", path: p, h }), delete: (p, ...h) => routes.push({ method: "DELETE", path: p, h }) };
   const mounted = mountClients({ app, okAdmin: () => false, limited: () => false, clientIp: () => "1.1.1.1",
     EMAIL_RE: /^[^@\s]+@[^@\s]+\.[^@\s]+$/, clean: (s, n) => String(s ?? "").trim().slice(0, n),
     getOverview: async () => ({ items: {} }), getRates: () => ({ rates: {} }), BY_SYM: {}, CATALOG: [],

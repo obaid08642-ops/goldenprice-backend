@@ -68,6 +68,7 @@ import { SnapshotPusher, snapshotPushConfig } from "./snapshot-push.js";
 import { mountGateway } from "./gateway/backend/gateway-sync.js";
 import { PLANS } from "./plans.js";
 import { createLogger, createErrorTracker, createAlerter } from "./observability.js";
+import { cleanRows, parseWindow, filterWindow, downsample, summarize, lookupOnDate, toCsv, qualityReport } from "./long-history.js";
 const obsLog = createLogger();
 const errorTracker = createErrorTracker({});
 const opsAlerter = createAlerter({});
@@ -1351,6 +1352,52 @@ app.get("/api/history/:symbol", async (req, res) => {
   res.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600"); res.json({ symbol, source: "cache", history: cached });
 });
 
+// Phase 7 slice D — long history (up to 10y where rows exist), date
+// lookup, CSV. Coverage/gaps stated from actual rows, never the
+// requested window; no interpolation. /api/history/:symbol/long
+// ?years=10|5|1|max or ?from=&to=, &interval=daily|weekly|monthly,
+// &format=json|csv. /api/history/:symbol/on/:date = last close on or
+// before that date, distance stated.
+async function longHistoryRows(symbol) {
+  let rows = null;
+  try { rows = await dailyHistory(symbol, 3653); } catch (e) { console.error("long history db error", e.message || e); }
+  if (!rows || !rows.length) rows = (cache.history && cache.history[symbol]) || [];
+  return cleanRows(rows);
+}
+const knownSymbol = (symbol, rows) => rows.length || BY_SYM[symbol] || (cache.prices && cache.prices[symbol]);
+app.get("/api/history/:symbol/long", async (req, res) => {
+  if (limited(clientIp(req), "history-long", 60, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
+  const symbol = String(req.params.symbol || "").toUpperCase();
+  let win, interval = String(req.query.interval || "daily");
+  try { win = parseWindow(req.query); downsample([], interval); }
+  catch (e) { return res.status(400).set("Cache-Control", "no-store").json({ error: e.message }); }
+  const { rows, invalid, duplicates } = await longHistoryRows(symbol);
+  if (!knownSymbol(symbol, rows)) return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
+  const inWin = filterWindow(rows, win);
+  const coverage = summarize(inWin, { invalid, duplicates });
+  const out = downsample(inWin, interval);
+  res.set("Cache-Control", "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400");
+  if (String(req.query.format || "json") === "csv") {
+    res.set("Content-Type", "text/csv; charset=utf-8");
+    res.set("Content-Disposition", `attachment; filename="radarprice-${symbol}-${win.from}-${win.to}.csv"`);
+    return res.send(toCsv(out, symbol));
+  }
+  if (req.query.format && req.query.format !== "json") return res.status(400).json({ error: "format must be json or csv" });
+  res.json({ symbol, window: win, interval, coverage, history: out });
+});
+app.get("/api/history/:symbol/on/:date", async (req, res) => {
+  if (limited(clientIp(req), "history-on", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
+  const symbol = String(req.params.symbol || "").toUpperCase();
+  const { rows } = await longHistoryRows(symbol);
+  if (!knownSymbol(symbol, rows)) return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
+  let hit;
+  try { hit = lookupOnDate(rows, String(req.params.date || "")); }
+  catch (e) { return res.status(400).set("Cache-Control", "no-store").json({ error: e.message }); }
+  res.set("Cache-Control", "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400");
+  if (!hit) return res.json({ symbol, requestedDate: req.params.date, found: false, firstDay: rows[0]?.date ?? null });
+  res.json({ symbol, found: true, ...hit });
+});
+
 // chart endpoint: /api/chart/:symbol?days=30 (daily points; ?days up to 3650 when DB is on)
 app.get("/api/chart/:symbol", async (req, res) => {
   if (limited(clientIp(req), "chart", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
@@ -2331,9 +2378,9 @@ app.post("/api/admin/partners", async (req, res) => {
   res.json({ ok: true, config, errors });
 });
 
-// ---- Local-price embed badges: owner-managed, ships OFF ----
+// ---- Local-price embed badges: owner-managed, ON by default (Phase 7) ----
 // Same pattern as partners above: config in app_kv
-// ("embed_badges_config"), default { enabled: false }; while off the
+// ("embed_badges_config"), default { enabled: true }; while off the
 // variant params on /embed/:symbol are ignored (legacy USD card),
 // /embed/badge.svg 404s and the widget-page generator stays hidden.
 // Env EMBED_BADGES_ENABLED=1/0, when set, wins over kv (deploy-time
@@ -3095,6 +3142,38 @@ app.get("/api/admin/health", (req, res) => {
     observability: { errorTracking: errorTracker.config, errorStats: errorTracker.stats(), alertWebhook: opsAlerter.enabled, logFormat: process.env.LOG_FORMAT === "json" ? "json" : "text", lastMonitor },
   });
 });
+// Phase 7 slice D — admin data-quality dashboard data: per-symbol
+// history depth/freshness/gaps/flat-candle share with graded reasons.
+app.get("/api/admin/data-quality", async (req, res) => {
+  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  try {
+    let entries = [];
+    if (dbSql) {
+      const agg = await dbSql`SELECT symbol, count(*)::int AS n,
+        to_char(min(day),'YYYY-MM-DD') AS first_day, to_char(max(day),'YYYY-MM-DD') AS last_day,
+        count(*) FILTER (WHERE open = high AND high = low AND low = close)::int AS flat
+        FROM price_daily GROUP BY symbol`;
+      const cov = await historyCoverage().catch(() => new Map());
+      const seen = new Set();
+      for (const r of agg) {
+        seen.add(r.symbol);
+        const holes = cov.get(r.symbol)?.holes || [];
+        entries.push({ symbol: r.symbol, monthly: !!BY_SYM[r.symbol]?.monthly, summary: {
+          points: r.n, firstDay: r.first_day, lastDay: r.last_day,
+          spanYears: Number(((Date.parse(r.last_day) - Date.parse(r.first_day)) / (365.25 * 86400000)).toFixed(2)),
+          gaps: holes.slice(0, 50), gapCount: holes.length,
+          largestGapDays: holes.reduce((m, h) => Math.max(m, h.span), 0),
+          flatShare: r.n ? Number((r.flat / r.n).toFixed(4)) : null, invalid: 0, duplicates: 0,
+          lastAgeDays: Math.max(0, Math.round((Date.now() - Date.parse(r.last_day + "T00:00:00Z")) / 86400000)),
+        } });
+      }
+      for (const c of CATALOG) if (!seen.has(c.sym)) entries.push({ symbol: c.sym, monthly: !!c.monthly, summary: summarize([]) });
+    } else {
+      entries = CATALOG.map((c) => { const { rows, invalid, duplicates } = cleanRows((cache.history && cache.history[c.sym]) || []); return { symbol: c.sym, monthly: !!c.monthly, summary: summarize(rows, { invalid, duplicates }) }; });
+    }
+    res.json({ at: new Date().toISOString(), db: !!dbSql, ...qualityReport(entries) });
+  } catch (e) { console.error("data-quality error", e.message || e); res.status(500).json({ error: "data quality failed" }); }
+});
 app.get("/api/admin/stats", async (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
   try { res.json({ ...(await hitsStats(30)), api: await apiStats(30) }); } catch (e) { console.error("admin stats", e.message || e); res.status(500).json({ error: "stats failed" }); }
@@ -3691,14 +3770,14 @@ app.get("/widget.js", (req, res) => {
     if(el.getAttribute("data-gp-widget-init")==="1"&&el.querySelector("iframe[data-gp-widget-frame]"))return;
     var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();
     var q=new URLSearchParams();
-    ["variant","cc","lang","karat"].forEach(function(k){var v=el.getAttribute("data-"+k);if(v)q.set(k,v);});
+    ["variant","cc","lang","karat","theme","size"].forEach(function(k){var v=el.getAttribute("data-"+k);if(v)q.set(k,v);});
     var qs=q.toString();
     var f=document.createElement("iframe");
     f.src=base+"/embed/"+encodeURIComponent(sym)+(qs?"?"+qs:"");
-    f.width="300";f.height="118";
+    var compact=el.getAttribute("data-size")==="compact";f.width=compact?"240":"300";f.height=compact?"84":"118";
     f.setAttribute("data-gp-widget-frame","1");
     f.style.border="0";f.style.borderRadius="12px";
-    f.style.display="block";f.style.maxWidth="100%";f.style.height="auto";f.style.aspectRatio="300 / 118";
+    f.style.display="block";f.style.maxWidth="100%";f.style.height="auto";f.style.aspectRatio=compact?"240 / 84":"300 / 118";
     f.loading="lazy";f.title=sym+" price";
     el.setAttribute("data-gp-widget-init","1");
     el.appendChild(f);
@@ -3777,8 +3856,10 @@ app.get("/embed/:symbol", async (req, res) => {
   if (!Number.isFinite(chg)) chg = null;
   const asOfLine = asOf ? `<div class="sub"><time datetime="${asOf.iso}">as of ${asOf.text} UTC</time></div>` : "";
   const site = process.env.SITE_URL || "https://radarprice.org";
+  const light = req.query.theme === "light";
+  const compact = req.query.size === "compact";
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${fmtPrice(v.price)}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}${asOfLine}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
+  res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:${light ? "#ffffff" : "#0f1420"};color:${light ? "#14202e" : "#eef2f7"}} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:${compact ? "20px" : "28px"};font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${fmtPrice(v.price)}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}${asOfLine}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
 });
 
 // oEmbed provider (oembed.js): consumers (WordPress, Notion, chat

@@ -1,0 +1,68 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../i18n/load";
+import { COUNTRIES } from "../../data/countries";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
+export function getStaticPaths() {
+  return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: "en" | "ar" };
+const ar = lang === "ar";
+const alternates = [
+  { hreflang: "en", href: `/en/history/` },
+  { hreflang: "ar", href: `/ar/history/` },
+  { hreflang: "x-default", href: `/en/history/` },
+];
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!;
+const api = import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org";
+const t = ar ? {
+  title: "التاريخ الطويل للأسعار — حتى 10 سنوات",
+  desc: "ابحث عن سعر أي أصل في تاريخ محدد، واعرض تغطية التاريخ حتى 10 سنوات حيث توجد بيانات، ونزّل CSV. الفجوات معلنة ولا تُملأ بالتخمين.",
+  sym: "الرمز (مثال GOLD)", date: "التاريخ", lookup: "ابحث عن السعر في التاريخ",
+  years: "السنوات", csv: "تنزيل CSV", coverage: "التغطية الفعلية",
+} : {
+  title: "Long price history — up to 10 years",
+  desc: "Look up any asset's price on a specific date, see actual history coverage up to 10 years where data exists, and download CSV. Gaps are stated, never interpolated.",
+  sym: "Symbol (e.g. GOLD)", date: "Date", lookup: "Look up price on date",
+  years: "Years", csv: "Download CSV", coverage: "Actual coverage",
+};
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/history/`} alternates={alternates} title={`${t.title} – ${SITE_NAME}`} description={t.desc}>
+  <main id="main">
+    <h1>{t.title}</h1>
+    <p>{t.desc}</p>
+    <form id="hist-form">
+      <label>{t.sym} <input name="symbol" value="GOLD" required pattern="[A-Za-z0-9_]+" /></label>
+      <label>{t.date} <input name="date" type="date" required /></label>
+      <label>{t.years}
+        <select name="years"><option>1</option><option>5</option><option selected>10</option></select>
+      </label>
+      <button type="submit">{t.lookup}</button>
+      <a id="hist-csv" href="#" download>{t.csv}</a>
+    </form>
+    <section aria-live="polite"><h2>{t.coverage}</h2><pre id="hist-out"></pre></section>
+  </main>
+  <script define:vars={{ api }}>
+    const form = document.getElementById("hist-form");
+    const out = document.getElementById("hist-out");
+    const csv = document.getElementById("hist-csv");
+    const syncCsv = () => {
+      const d = new FormData(form);
+      csv.href = `${api}/api/history/${encodeURIComponent(String(d.get("symbol") || "GOLD").toUpperCase())}/long?years=${d.get("years")}&format=csv`;
+    };
+    form.addEventListener("input", syncCsv); syncCsv();
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const sym = encodeURIComponent(String(d.get("symbol") || "").toUpperCase());
+      out.textContent = "…";
+      try {
+        const [on, long] = await Promise.all([
+          fetch(`${api}/api/history/${sym}/on/${d.get("date")}`).then((r) => r.json()),
+          fetch(`${api}/api/history/${sym}/long?years=${d.get("years")}&interval=monthly`).then((r) => r.json()),
+        ]);
+        out.textContent = JSON.stringify({ onDate: on, coverage: long.coverage ?? long }, null, 2);
+      } catch { out.textContent = "error"; }
+    });
+  </script>
+</Base>

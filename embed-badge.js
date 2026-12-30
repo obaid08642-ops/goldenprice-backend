@@ -2,7 +2,7 @@
 //
 // Extends the existing USD widget card (server.js GET /embed/:symbol +
 // GET /widget.js, fixed 300x118 dark) with three LOCAL-price badge
-// variants, all behind an owner flag that ships OFF:
+// variants, owner flag, ON by default since Phase 7 (env EMBED_BADGES_ENABLED=0 or admin config disables):
 //
 //   gold-gram  GET /embed/GOLD?variant=gold-gram&cc=EG&lang=ar&karat=21
 //   fuel       GET /embed/GASOLINE?variant=fuel&cc=SA&lang=ar
@@ -67,13 +67,13 @@ const CC_CUR = {"EG": "EGP", "SA": "SAR", "AE": "AED", "KW": "KWD", "QA": "QAR",
 
 // ---------- flag config (partners-style) ----------
 export function defaultBadgeConfig() {
-  return { enabled: false, variants: { "gold-gram": true, fuel: true, spot: true } };
+  return { enabled: true, variants: { "gold-gram": true, fuel: true, spot: true } };
 }
 export function sanitizeBadgeConfig(input) {
   const errors = [];
   const cfg = defaultBadgeConfig();
   if (!input || typeof input !== "object") return { config: cfg, errors: ["config must be an object"] };
-  cfg.enabled = input.enabled === true;
+  cfg.enabled = input.enabled !== false; // Phase 7: on unless explicitly disabled
   // variants must be a plain object: `v in "x"` throws TypeError, so a
   // poisoned kv config crashed every badge route instead of defaulting.
   const variants = input.variants && typeof input.variants === "object" && !Array.isArray(input.variants)

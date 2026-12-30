@@ -3,7 +3,7 @@
  * Plugin Name:       Radar Price — Live Price Widget
  * Plugin URI:        https://radarprice.org/en/widget/
  * Description:       Embed a free live price box (gold, silver, crypto, currencies and more) with a shortcode or widget. Arabic RTL friendly. No API key, no account.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Author:            Radar Price
  * Author URI:        https://radarprice.org
  * License:           GPLv2 or later
@@ -31,7 +31,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'RPW_VERSION', '0.2.0' );
+define( 'RPW_VERSION', '0.3.0' );
 define( 'RPW_EMBED_BASE', 'https://radarprice.org/embed/' );
 
 /** Symbols offered in the UI. Any symbol the embed service knows also works
@@ -59,7 +59,7 @@ function rpw_dimension( $value, $min, $max, $fallback ) {
 }
 
 /** Render the embed. $credit: null = use site setting (default OFF). */
-function rpw_render( $symbol = 'GOLD', $width = 300, $height = 118, $credit = null ) {
+function rpw_render( $symbol = 'GOLD', $width = 300, $height = 118, $credit = null, $theme = 'dark', $size = 'standard' ) {
 	$symbol = rpw_sanitize_symbol( $symbol );
 	$width  = rpw_dimension( $width, 200, 1200, 300 );
 	$height = rpw_dimension( $height, 80, 800, 118 );
@@ -68,10 +68,13 @@ function rpw_render( $symbol = 'GOLD', $width = 300, $height = 118, $credit = nu
 	}
 	$names = rpw_symbols();
 	$label = isset( $names[ $symbol ] ) ? $names[ $symbol ] : $symbol;
+	$theme = ( 'light' === $theme ) ? 'light' : 'dark';
+	$size  = ( 'compact' === $size ) ? 'compact' : 'standard';
+	if ( 'compact' === $size && 300 === (int) $width ) { $width = 240; $height = 84; }
 	$html  = '<div class="rpw-widget">';
 	$html .= sprintf(
 		'<iframe src="%s" width="%d" height="%d" style="border:0;border-radius:12px;max-width:100%%" loading="lazy" referrerpolicy="no-referrer" title="%s"></iframe>',
-		esc_url( RPW_EMBED_BASE . $symbol ), $width, $height,
+		esc_url( RPW_EMBED_BASE . $symbol . '?theme=' . $theme . '&size=' . $size ), $width, $height,
 		/* translators: %s: asset name, e.g. Gold */
 		esc_attr( sprintf( __( '%s live price', 'radar-price-widget' ), $label ) )
 	);
@@ -101,8 +104,8 @@ function rpw_parse_credit( $value ) {
  *  credit="0" hides it even if the site setting is on. */
 function rpw_shortcode( $atts ) {
 	$atts = shortcode_atts(
-		array( 'symbol' => 'GOLD', 'width' => 300, 'height' => 118, 'credit' => '' ), $atts, 'radar_price' );
-	return rpw_render( $atts['symbol'], $atts['width'], $atts['height'], rpw_parse_credit( $atts['credit'] ) );
+		array( 'symbol' => 'GOLD', 'width' => 300, 'height' => 118, 'credit' => '', 'theme' => 'dark', 'size' => 'standard' ), $atts, 'radar_price' );
+	return rpw_render( $atts['symbol'], $atts['width'], $atts['height'], rpw_parse_credit( $atts['credit'] ), $atts['theme'], $atts['size'] );
 }
 add_shortcode( 'radar_price', 'rpw_shortcode' );
 

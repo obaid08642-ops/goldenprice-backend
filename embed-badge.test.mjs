@@ -6,10 +6,10 @@ import {
   buildBadgePayload, renderBadgeHtml, renderBadgeSvg, buildSnippet, mountEmbedBadges,
 } from "./embed-badge.js";
 
-// ---- flag: ships OFF, env wins, per-variant switches ----
-assert.equal(defaultBadgeConfig().enabled, false);
-assert.equal(badgeEnabled(defaultBadgeConfig(), "gold-gram"), false);
-assert.equal(effectiveBadgeConfig(null, {}).enabled, false);
+// ---- flag: ON by default (Phase 7), env wins, per-variant switches ----
+assert.equal(defaultBadgeConfig().enabled, true);
+assert.equal(badgeEnabled(defaultBadgeConfig(), "gold-gram"), true);
+assert.equal(effectiveBadgeConfig(null, {}).enabled, true);
 assert.equal(effectiveBadgeConfig({ enabled: true }, { EMBED_BADGES_ENABLED: "0" }).enabled, false);
 assert.equal(effectiveBadgeConfig(null, { EMBED_BADGES_ENABLED: "1" }).enabled, true);
 {
@@ -140,7 +140,7 @@ const mount = (cfg) => {
 {
   // OFF: handleBadge declines (legacy card renders), badge.svg 404s,
   // public config reports disabled.
-  const { app, api } = mount(defaultBadgeConfig());
+  const { app, api } = mount({ ...defaultBadgeConfig(), enabled: false });
   const req = { query: { variant: "gold-gram", cc: "EG", lang: "ar", karat: "21" }, headers: {} };
   assert.equal(await api.handleBadge(req, fakeRes(), "GOLD"), false);
   const res = fakeRes();

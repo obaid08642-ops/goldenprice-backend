@@ -60,8 +60,9 @@
 <div class="grid" id="cards"></div>
 
 <h3>API clients</h3>
-<div class="bar"><select id="cl-st" class="sel"><option value="pending">pending</option><option value="approved">approved</option><option value="expired">expired</option><option value="awaiting_payment">awaiting payment</option><option value="rejected">rejected</option><option value="disabled">disabled</option><option value="all">all</option></select><button onclick="loadClients()">Load</button></div>
+<div class="bar"><select id="cl-st" class="sel"><option value="all">all</option><option value="pending_verification">pending verification</option><option value="pending">pending</option><option value="approved">approved</option><option value="expired">expired</option><option value="awaiting_payment">awaiting payment</option><option value="rejected">rejected</option><option value="disabled">disabled</option><option value="all">all</option></select><button onclick="loadClients()">Load</button></div>
 <div id="cl-sum" class="muted"></div>
+<div class="bar"><input id="issue-email" placeholder="email for manual key" type="email"><select id="issue-plan" class="sel"><option>free</option><option>starter</option><option>pro</option><option>business</option><option>local</option></select><input id="issue-days" placeholder="days (optional)"><label><input type="checkbox" id="issue-send" checked> email key</label><button onclick="issueKey()">Issue key manually</button></div>
 <div id="clients" class="grid"></div>
 
 <h3>Reports — data freshness</h3>
@@ -241,17 +242,18 @@ async function setManual(symbol, raw, force = false) {
 
 async function loadClients() {
   let j; try { j = await api("/api/admin/clients?status=" + $("#cl-st").value); } catch (e) { log("clients error: " + e.message); return; }
-  const m = j.summary || {}; $("#cl-sum").textContent = `active free: ${m.activeFree} · active paid: ${m.activePaid} · expiring in 7 days: ${m.expiringSoon} · expired: ${m.expired} · pending approval: ${m.pending} · monthly income at list prices: $${m.monthlyListPriceUsd}`;
+  const m = j.summary || {}, b = m.budget || {};
+  $("#cl-sum").textContent = `subscribers active: ${m.totalSubscribers} (free ${m.activeFree} · paid ${m.activePaid}) · by plan ${JSON.stringify(m.byPlan||{})} · by status ${JSON.stringify(m.byStatus||{})} · expiring 7d: ${m.expiringSoon} · income list: $${m.monthlyListPriceUsd} · Cloudflare API budget ${b.apiBudgetDay}/day (site/app reserve ${b.reserveDay}, cap ${b.capDay}) · free keys ${b.activeFree}/${b.freeKeyMaxActive} active, issued today ${b.issuedToday}/${b.freeKeyMaxPerDay}`;
   const c = $("#clients"); c.innerHTML = "";
   for (const k of j.clients) {
     const d = document.createElement("div"); d.className = "card";
     const scopes = (k.scopes && k.scopes.length ? k.scopes : k.requested_scopes || []).join(", ");
     d.innerHTML = `<div class="row"><b>#${esc(k.id)} ${esc(k.email)}</b><span class="badge">${esc(k.status)}</span></div>
       <div class="muted">${esc(k.purpose || "")}</div>
-      <div class="muted">requested: ${esc(k.requested_plan)} · scopes: ${esc(scopes)}</div>
+      <div class="muted">requested: ${esc(k.requested_plan)} · via: ${esc(k.issued_via||'-')} · usage30d: ${k.hits30||0} req / ${k.credits30||0} credits · scopes: ${esc(scopes)}</div>
       <div class="muted">${k.provider ? "paid via " + esc(k.provider) + " · " : ""}${k.expires_at ? "expires " + esc(new Date(k.expires_at).toLocaleDateString()) : ""}</div>
       <div class="row edit"><select data-plan>${Object.keys(j.plans).map((p) => `<option ${p === k.requested_plan ? "selected" : ""}>${esc(p)}</option>`).join("")}</select><input data-days placeholder="days (optional)">
-      <button data-a="approve">Approve</button><button data-a="reject">Reject</button><button data-a="disable">Disable</button></div>`;
+      <button data-a="approve">Approve</button><button data-a="reject">Reject</button><button data-a="suspend">Suspend</button><button data-a="revoke">Revoke</button></div>`;
     d.querySelectorAll("button[data-a]").forEach((b) => b.onclick = async () => {
       const body = { plan: d.querySelector("[data-plan]").value, days: d.querySelector("[data-days]").value, scopes: (k.scopes && k.scopes.length ? k.scopes : k.requested_scopes) || [] };
       try { const r = await api(`/api/admin/clients/${k.id}/${b.dataset.a}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); log(`${b.dataset.a} #${k.id} ok` + (r.key ? " key " + r.key : "")); loadClients(); } catch (e) { log(`${b.dataset.a} error: ` + e.message); }
@@ -261,6 +263,10 @@ async function loadClients() {
   if (!j.clients.length) c.innerHTML = '<div class="muted">nothing here</div>';
 }
 
+async function issueKey() {
+  const body = { email: $("#issue-email").value, plan: $("#issue-plan").value, days: $("#issue-days").value, scopes: [], sendEmail: $("#issue-send").checked };
+  try { const r = await api("/api/admin/clients/issue", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); log(`issued #${r.id} key ${r.key} emailed=${r.emailed}`); loadClients(); } catch (e) { log("issue error: " + e.message); }
+}
 async function refreshAll() {
   try {
     await api("/api/admin/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ what: "all" }) });
