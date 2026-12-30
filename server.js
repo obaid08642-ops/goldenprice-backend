@@ -24,6 +24,7 @@ import { fileURLToPath } from "url";
 import * as cheerio from "cheerio";
 import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
+import { mountPrivacyRights } from "./privacy-rights.js";
 import { PARTNER_REGISTRY, PAGE_TYPES, defaultPartnerConfig, sanitizePartnerConfig, publicPartnerConfig } from "./partners.js";
 import { ingestLocalHistory } from "./local-history.js";
 import { localGapGlobalInput } from "./local-gap-snapshots.js";
@@ -31,7 +32,8 @@ import { mountTelegram, buildBriefTexts, buildVideoCaption, sendChannelVideo } f
 import { mountCard, mountBriefCard } from "./card.js";
 import { mountEmbedBadges, defaultBadgeConfig, sanitizeBadgeConfig, asOfOf } from "./embed-badge.js";
 import { buildOEmbed } from "./oembed.js";
-import { signSession, verifySession, SESSION_COOKIE, SESSION_TTL_SEC } from "./admin-session.js";
+import { signSession, verifySession, verifySessionKind, SESSION_COOKIE, SESSION_TTL_SEC } from "./admin-session.js";
+import { createAuditLog, auditAdminMutations, adminOriginGuard } from "./admin-audit.js";
 import { b64url as waB64url, fromB64url as waFromB64url, verifyRegistration, verifyAssertion, createChallengeStore } from "./webauthn.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
@@ -52,7 +54,8 @@ import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
 import { isOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "./cadence.js";
 import { sql as dbSql, dbHealth, flushDbBatches, DB_WINDOW_MS } from "./db.js";
 import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, setPushPrefs, pushPrefsState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, confirmAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, setPushPrefs, pushPrefsState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential, insertAdminAudit, listAdminAudit } from "./db.js";
+import { mailFrom, optInEmail, newOptInToken } from "./retention.js";
 import webpush from "web-push";
 import { sendFcmPush, fcmConfigured, radarPushUrl, tokenKindFor } from "./fcm-push.js";
 import { classifyTokenKind, isFcmSendable } from "./push-token-kind.js";
@@ -64,6 +67,10 @@ import { readResponseBodyCapped, discardResponseBody } from "./api-limits.js";
 import { SnapshotPusher, snapshotPushConfig } from "./snapshot-push.js";
 import { mountGateway } from "./gateway/backend/gateway-sync.js";
 import { PLANS } from "./plans.js";
+import { createLogger, createErrorTracker, createAlerter } from "./observability.js";
+const obsLog = createLogger();
+const errorTracker = createErrorTracker({});
+const opsAlerter = createAlerter({});
 
 // ---------- paths ----------
 const __filename = fileURLToPath(import.meta.url);
@@ -1452,6 +1459,14 @@ app.use("/api", (req, res, next) => {
   res.on("finish", () => { if (res.statusCode === 401) adminFails.recordFailure(ip); });
   next();
 });
+// Admin audit log + CSRF origin guard (Phase 6). Actor is resolved at
+// finish time from the credential actually presented; bodies never stored.
+const adminAudit = createAuditLog({ persist: (e) => insertAdminAudit(e) });
+app.use(adminOriginGuard({ allowedHosts: [new URL(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com").host] }));
+app.use(auditAdminMutations({
+  log: adminAudit, ipOf: (req) => clientIp(req),
+  actorOf: (req) => adminTokenOk(req) ? "token" : (adminSessionKind(req) ? `${adminSessionKind(req)}-session` : "anon"),
+}));
 // Public OpenAPI document on the API domain (audit 2026-12-17 item 26):
 // api.radarprice.org/openapi.json reaches this backend origin (the gateway
 // Worker covers /v1/* only) and answered 404 while only the site domain
@@ -2708,7 +2723,14 @@ function okAdmin(req) {
 // Mutating admin routes: the same credentials as okAdmin (the token, or the
 // device-session cookie the token minted) — a ?token= is not accepted for
 // POSTs either way.
+// ADMIN_MFA_REQUIRED=1: mutations need a passkey-minted ("mfa") session;
+// the token alone (or a token-minted session) is not enough. Exempt:
+// session mint/logout and passkey registration, so the owner can always
+// enrol/recover — enrol a passkey BEFORE enabling this (docs/ops).
+const ADMIN_MFA_REQUIRED = process.env.ADMIN_MFA_REQUIRED === "1";
+const MFA_EXEMPT = /^\/api\/admin\/(session(\/|$)|webauthn\/(register|login)\/)/;
 function okAdminPost(req) {
+  if (ADMIN_MFA_REQUIRED && !MFA_EXEMPT.test(req.path)) return adminSessionKind(req) === "mfa";
   return adminTokenOk(req) || okAdminSession(req);
 }
 
@@ -2744,25 +2766,42 @@ function adminCookieValue(req) {
   const raw = req.headers.cookie || "";
   for (const part of raw.split(";")) {
     const i = part.indexOf("=");
-    if (i > 0 && part.slice(0, i).trim() === SESSION_COOKIE) return part.slice(i + 1).trim();
+    const name = part.slice(0, i).trim();
+    if (i > 0 && (name === SESSION_COOKIE || name === `__Host-${SESSION_COOKIE}`)) return part.slice(i + 1).trim();
   }
   return "";
 }
 function okAdminSession(req) {
   return verifySession(ADMIN_TOKEN, adminSessionEpoch, adminCookieValue(req), Date.now());
 }
+function adminSessionKind(req) {
+  return verifySessionKind(ADMIN_TOKEN, adminSessionEpoch, adminCookieValue(req), Date.now());
+}
+// Session TTL: default 7 days (was 30), env-shortenable, hard cap 30.
+const ADMIN_SESSION_TTL_SEC = Math.min(
+  Math.max(Math.floor(Number(process.env.ADMIN_SESSION_TTL_DAYS) || 7), 1), 30) * 24 * 3600;
 function sessionCookieHeader(req, value, maxAgeSec) {
   const secure = req.secure || String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim() === "https";
-  return `${SESSION_COOKIE}=${value}; HttpOnly; SameSite=Lax; Path=/api/admin; Max-Age=${maxAgeSec}${maxAgeSec === 0 ? "; Expires=Thu, 01 Jan 1970 00:00:00 GMT" : ""}${secure ? "; Secure" : ""}`;
+  // __Host- prefix (Secure + Path=/ required by spec) on https; plain name
+  // only for local http dev. SameSite=Strict: admin is never cross-site.
+  const name = secure ? `__Host-${SESSION_COOKIE}` : SESSION_COOKIE;
+  const path = secure ? "/" : "/api/admin";
+  return `${name}=${value}; HttpOnly; SameSite=Strict; Path=${path}; Max-Age=${maxAgeSec}${maxAgeSec === 0 ? "; Expires=Thu, 01 Jan 1970 00:00:00 GMT" : ""}${secure ? "; Secure" : ""}`;
 }
 app.post("/api/admin/session", (req, res) => {
   if (!adminTokenOk(req)) return res.status(401).json({ error: "unauthorized" });
-  res.set("Set-Cookie", sessionCookieHeader(req, signSession(ADMIN_TOKEN, adminSessionEpoch, Date.now()), SESSION_TTL_SEC));
-  res.json({ ok: true });
+  res.set("Set-Cookie", sessionCookieHeader(req, signSession(ADMIN_TOKEN, adminSessionEpoch, Date.now(), "token", ADMIN_SESSION_TTL_SEC), ADMIN_SESSION_TTL_SEC));
+  res.json({ ok: true, mfaRequired: ADMIN_MFA_REQUIRED });
 });
 app.get("/api/admin/session", (req, res) => {
   if (adminTokenOk(req) || okAdminSession(req)) return res.json({ ok: true });
   return res.status(401).json({ error: "unauthorized" });
+});
+app.get("/api/admin/audit", async (req, res) => {
+  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  const limit = Math.min(Math.max(Number(req.query.limit) || 100, 1), 1000);
+  const persisted = await listAdminAudit(limit).catch(() => []);
+  res.json({ entries: persisted.length ? persisted : adminAudit.list(limit), stats: adminAudit.stats(), mfaRequired: ADMIN_MFA_REQUIRED });
 });
 app.post("/api/admin/session/logout", (req, res) => {
   res.set("Set-Cookie", sessionCookieHeader(req, "", 0));
@@ -2856,7 +2895,7 @@ app.post("/api/admin/webauthn/login/verify", async (req, res) => {
     // Clone guard: a genuine authenticator's counter only moves forward.
     if ((cred.counter > 0 || signCount > 0) && signCount <= cred.counter) return res.status(401).json({ error: "passkey counter did not advance" });
     await updateWebauthnCounter(cred.id, signCount);
-    res.set("Set-Cookie", sessionCookieHeader(req, signSession(ADMIN_TOKEN, adminSessionEpoch, Date.now()), SESSION_TTL_SEC));
+    res.set("Set-Cookie", sessionCookieHeader(req, signSession(ADMIN_TOKEN, adminSessionEpoch, Date.now(), "mfa", ADMIN_SESSION_TTL_SEC), ADMIN_SESSION_TTL_SEC));
     res.json({ ok: true });
   } catch (e) { res.status(401).json({ error: String(e.message || e) }); }
 });
@@ -2991,7 +3030,8 @@ async function checkFreshnessMonitor() {
   const incidents = freshnessIncidents();
   lastMonitor = { at: Date.now(), incidents: incidents.map((i) => i.text) };
   if (!incidents.length) return;
-  for (const i of incidents) console.error(`[freshness-alert] ${i.text}`);
+  for (const i of incidents) obsLog.error("freshness_alert", { incident: i.key, text: i.text });
+  for (const i of incidents) opsAlerter.alert(`freshness:${i.key}`, i.text).catch(() => {});
   const due = incidents.filter((i) => Date.now() - (alertSentAt.get(i.key) || 0) > ALERT_DEDUPE_MS);
   if (due.length && RESEND_API_KEY && ALERT_EMAIL) {
     const ok = await sendMail(ALERT_EMAIL, `Radar Price data alert: ${due.length} freshness incident(s)`, due.map((i) => `- ${i.text}`).join("\n")).catch(() => false);
@@ -3052,6 +3092,7 @@ app.get("/api/admin/health", (req, res) => {
     snapshotPush: snapshotPusher.status(),
     crossCheck: lastCrossCheck,
     alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() },
+    observability: { errorTracking: errorTracker.config, errorStats: errorTracker.stats(), alertWebhook: opsAlerter.enabled, logFormat: process.env.LOG_FORMAT === "json" ? "json" : "text", lastMonitor },
   });
 });
 app.get("/api/admin/stats", async (req, res) => {
@@ -3090,14 +3131,7 @@ async function checkAlerts() {
   if (key === lastAlertKey && Date.now() - lastAlertAt < 24 * 3600 * 1000) return;
   lastAlertKey = key; lastAlertAt = Date.now();
   const lines = bad.map((x) => `- ${x.symbol}: ${x.state}${x.ageHours ? ` (${x.ageHours}h old, source ${x.src})` : ""}`).join("\n");
-  try {
-    await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      signal: AbortSignal.timeout(10000),
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "Radar Price <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `Radar Price: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
-    });
-  } catch (e) { console.error("alert email failed", e.message || e); }
+  await sendMail(ALERT_EMAIL, `Radar Price: ${bad.length} price(s) need attention`, `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n`).catch((e) => console.error("alert email failed", e.message || e));
 }
 setInterval(() => checkAlerts().catch(() => {}), 60 * 60 * 1000);
 app.post("/api/admin/refresh", (req, res) => {
@@ -3140,9 +3174,16 @@ app.post("/api/contact", async (req, res) => {
   res.json({ ok: true });
 });
 
+let mailGuardLogged = false;
 async function sendMail(to, subject, text) {
   if (!RESEND_API_KEY) return false;
-  const r = await fetch("https://api.resend.com/emails", { method: "POST", signal: AbortSignal.timeout(10000), headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "Radar Price <onboarding@resend.dev>", to: [to], subject, text }) });
+  // Sandbox-sender guard (retention.js): onboarding@resend.dev only
+  // delivers to the account owner; customer mail from it silently
+  // vanished. Refuse loudly until MAIL_FROM is a verified domain
+  // (docs/email-auth-owner.md), or MAIL_ALLOW_SANDBOX=1 for dev.
+  const from = mailFrom(process.env);
+  if (!from) { if (!mailGuardLogged) { mailGuardLogged = true; console.error("mail: MAIL_FROM unset/sandbox — refusing to send (set verified MAIL_FROM, see docs/email-auth-owner.md)"); } return false; }
+  const r = await fetch("https://api.resend.com/emails", { method: "POST", signal: AbortSignal.timeout(10000), headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [to], subject, text }) });
   return r.ok;
 }
 // ---- app push tokens: the bundled store apps register their FCM/APNs token here;
@@ -3485,6 +3526,8 @@ async function checkPushDigests() {
 }
 
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
+// Phase 6: privacy rights (deletion/export requests + admin execution).
+mountPrivacyRights({ app, sql: dbSql, okAdmin, okAdminPost, limited, clientIp, sendMail, clean, EMAIL_RE });
 // Phase 4: edge gateway internal sync endpoints (keys/snapshot/usage),
 // HMAC-signed, env-gated: without GATEWAY_SECRET nothing is mounted
 // (fail closed) and origin behaviour is unchanged. Rates source is
@@ -3506,7 +3549,42 @@ app.post("/api/alerts", async (req, res) => {
   if (!EMAIL_RE.test(email) || !BY_SYM[sym] || !Number.isFinite(target) || target <= 0) return res.status(400).json({ ok: false, error: "invalid input" });
   const token = crypto.randomBytes(16).toString("hex");
   try { if (!(await addAlert({ email, sym, dir, target, label: clean(b.label, 60), lang: clean(b.lang, 8), token }))) return res.status(503).json({ ok: false, error: "storage unavailable" }); } catch { return res.status(500).json({ ok: false, error: "failed" }); }
-  res.json({ ok: true, delivery: RESEND_API_KEY ? "email" : "pending-config" });
+  // Double opt-in: the alert cannot fire until the inbox owner clicks
+  // the confirmation link (db activeAlerts filters confirmed_at).
+  const confirmUrl = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/alerts/confirm?token=${token}`;
+  const m = optInEmail("alerts", confirmUrl, clean(b.lang, 8));
+  if (RESEND_API_KEY) sendMail(email, m.subject, m.text).catch(() => {});
+  res.json({ ok: true, delivery: RESEND_API_KEY ? "confirm-email" : "pending-config" });
+});
+app.get("/api/alerts/confirm", async (req, res) => { const n = await confirmAlert(clean(req.query.token, 64)).catch(() => 0); res.type("text").send(n ? "Alert confirmed. It will fire when your target is crossed." : "Alert not found or already sent."); });
+// Newsletter double opt-in: subscribe -> confirm link -> confirmed;
+// unsubscribe idempotent. Nothing is ever sent before confirmation.
+app.post("/api/newsletter/subscribe", async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true });
+  if (limited(clientIp(req), "newsletter", 5, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+  const email = clean(b.email, 200), lang = clean(b.lang, 8) || "en";
+  if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "invalid email" });
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  const token = newOptInToken();
+  try {
+    await dbSql`INSERT INTO email_subscriptions (email, kind, lang, token) VALUES (${email}, 'newsletter', ${lang}, ${token})
+      ON CONFLICT (email, kind) DO UPDATE SET token = CASE WHEN email_subscriptions.confirmed_at IS NULL THEN EXCLUDED.token ELSE email_subscriptions.token END, unsubscribed_at = NULL`;
+  } catch { return res.status(500).json({ ok: false, error: "failed" }); }
+  const confirmUrl = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/newsletter/confirm?token=${token}`;
+  const m = optInEmail("newsletter", confirmUrl, lang);
+  if (RESEND_API_KEY) sendMail(email, m.subject, m.text).catch(() => {});
+  res.json({ ok: true, delivery: "confirm-email" });
+});
+app.get("/api/newsletter/confirm", async (req, res) => {
+  if (!dbSql) return res.status(503).type("text").send("Unavailable.");
+  const n = (await dbSql`UPDATE email_subscriptions SET confirmed_at = COALESCE(confirmed_at, now()), unsubscribed_at = NULL WHERE token = ${clean(req.query.token, 64)} RETURNING 1`.catch(() => [])).length;
+  res.type("text").send(n ? "Subscription confirmed. Welcome to Radar Price." : "Link not found.");
+});
+app.get("/api/newsletter/unsubscribe", async (req, res) => {
+  if (!dbSql) return res.status(503).type("text").send("Unavailable.");
+  const n = (await dbSql`UPDATE email_subscriptions SET unsubscribed_at = COALESCE(unsubscribed_at, now()) WHERE token = ${clean(req.query.token, 64)} RETURNING 1`.catch(() => [])).length;
+  res.type("text").send(n ? "Unsubscribed. You will not receive the newsletter." : "Link not found.");
 });
 app.get("/api/alerts/cancel", async (req, res) => { const n = await cancelAlert(clean(req.query.token, 64)).catch(() => 0); res.type("text").send(n ? "Alert cancelled." : "Alert not found or already sent."); });
 const alertAttempts = new Map(); // alert id -> failed delivery attempts (in-memory; resets on deploy)
@@ -3578,7 +3656,7 @@ for (const sig of ["SIGTERM", "SIGINT"]) {
 // Final error handler: API clients always get JSON, never the Express HTML page.
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  console.error("unhandled error:", err && err.message ? err.message : err);
+  obsLog.error("unhandled_error", { message: err?.message || String(err), path: req.path }); errorTracker.capture(err, { path: req.path, method: req.method }).catch(() => {});
   if (res.headersSent) return;
   res.status(500).json({ error: "internal error" });
 });
@@ -3736,7 +3814,7 @@ app.use((req, res, next) => {
 // before them): API clients always get JSON, never the Express HTML page.
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  console.error("unhandled error:", err && err.message ? err.message : err);
+  obsLog.error("unhandled_error", { message: err?.message || String(err), path: req.path }); errorTracker.capture(err, { path: req.path, method: req.method }).catch(() => {});
   if (res.headersSent) return;
   res.status(500).json({ error: "internal error" });
 });
