@@ -31,7 +31,7 @@ check("widget page cross-links developers + press + openapi",
 
 const wdata = read("src/data/widget.ts");
 check("copy says optional, widget works the same without it (en+ar)",
-  wdata.includes("untick it and the generated code carries no link") &&
+  wdata.includes("untick it and the generated code carries no external link") &&
   wdata.includes("ويعمل الودجت بالطريقة نفسها تماماً"));
 check("copy no longer claims the text link cannot be removed",
   !wdata.includes("that link is part of the free widget and cannot be removed"));

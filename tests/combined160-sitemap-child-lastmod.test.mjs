@@ -39,7 +39,7 @@ ok("out-of-range omitted, no throw", day(8.64e15 + 1) === "");
 const child = readFileSync(new URL("../web/src/pages/sitemap-[lang].xml.ts", import.meta.url), "utf8");
 ok("child imports helper", child.includes("sitemapLastmodDay } from \"../lib/sitemap-chunks\""));
 ok("child dataDay via helper", child.includes("sitemapLastmodDay(data.updated)"));
-ok("child assetDay via helper", child.includes("sitemapLastmodDay(data.items[a.sym]?.t)"));
+ok("child assetDay via helper", child.includes("sitemapLastmodDay(it.t)"));
 ok("child no local dayOf", !child.includes("dayOf"));
 
 console.log(`combined160 sitemap-child-lastmod: ${passed}/${passed} passed`);

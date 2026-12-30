@@ -144,11 +144,23 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
     }
     // only offer payment methods the server has switched on
     (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(`${boot.api}/v1/plans`, { signal: ctl.signal }); })().then((r) => r.json()).then((j) => { const sel = document.querySelector('select[name="provider"]') as HTMLSelectElement; for (const o of [...sel.options]) if (j.providers && !j.providers[o.value]) o.remove(); if (j.providers && !sel.options.length) { for (const o of [...plan.options]) if (o.value !== "free") o.remove(); } }).catch(() => {});
+    // Checkout return companion: the status token never travels in a
+    // URL (history/logs/referrers), so before redirecting to the payment
+    // provider we stash {id, statusToken} in sessionStorage (this tab
+    // only, gone when it closes) and auto-check on the payment=done
+    // return below — the buyer gets their key with no token in the URL
+    // and no manual re-typing. Storage may throw (private mode): the
+    // manual ID + code form below remains the fallback.
+    const STASH_KEY = "rp-api-checkout";
+    const stashCheckout = (id: any, token: any) => { try { sessionStorage.setItem(STASH_KEY, JSON.stringify({ id: Number(id), statusToken: String(token || "") })); } catch {} };
+    const readStash = () => { try { const v = JSON.parse(sessionStorage.getItem(STASH_KEY) || "null"); return v && Number(v.id) > 0 && /^[A-Za-z0-9_-]{8,128}$/.test(String(v.statusToken || "")) ? v : null; } catch { return null; } };
+    const clearStash = () => { try { sessionStorage.removeItem(STASH_KEY); } catch {} };
     const showStatus = (j: any, id: number, token: string, focus = false) => {
       $("status-box").hidden = false;
       const t = $("status-text"); t.className = "msg" + (j.status === "approved" ? " ok" : "");
       t.textContent = j.status === "approved" ? "Approved. Your API key:" : j.status === "pending" ? `Pending approval. Save your request ID ${id} and status code ${token} to check later.` : j.status === "awaiting_payment" ? "Waiting for the payment confirmation. Check again in a minute." : j.status === "rejected" ? `Rejected. ${j.note || ""}` : `Status: ${j.status}`;
       const out = $("key-out"); out.hidden = !j.key; if (j.key) out.textContent = j.key;
+      if (j.status === "approved") clearStash();
       if (focus) { const h = $("status-box").querySelector<HTMLElement>("h3"); h?.setAttribute("tabindex", "-1"); h?.focus(); }
     };
     const timed = () => { const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000); return { signal: ctl.signal, done: () => clearTimeout(tm) }; };
@@ -177,7 +189,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
         // Checkout URL is backend-supplied: https-only, no userinfo
         // (same rule as the [lang] page, 0405) — a javascript:/data:
         // value must never execute from this trusted page.
-        if (!free) { if (!/^https:\/\/[^/?#@\s\\]+(?:[/?#][^\s\\]*)?$/i.test(String(j.url || ""))) throw new Error("Something went wrong. Please try again."); location.href = j.url; return; }
+        if (!free) { if (!/^https:\/\/[^/?#@\s\\]+(?:[/?#][^\s\\]*)?$/i.test(String(j.url || ""))) throw new Error("Something went wrong. Please try again."); stashCheckout(j.id, j.statusToken); location.href = j.url; return; }
         msg.className = "msg ok"; msg.textContent = "Request received."; showStatus({ status: "pending" }, j.id, j.statusToken, true);
       } catch (err: any) { msg.className = "msg err"; msg.textContent = err?.message || "Something went wrong. Please try again."; }
       finally { ps.done(); requesting = false; }
@@ -185,5 +197,13 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
     $("chk-form").addEventListener("submit", (e) => { e.preventDefault(); const fd = new FormData(e.target as HTMLFormElement); check(String(fd.get("id")), String(fd.get("token")), true); });
     const q = new URLSearchParams(location.search);
     if (q.get("client") && q.get("token")) check(q.get("client")!, q.get("token")!);
+    else {
+      // Payment return (PayPal: ?client=<id>&payment=done; crypto:
+      // ?client=<id>): recover id+token from the pre-redirect stash.
+      // The stash must belong to the returned client when one is named,
+      // so a stale stash from another checkout is never auto-used.
+      const stash = readStash();
+      if (stash && (q.get("payment") === "done" || q.get("client")) && (!q.get("client") || Number(q.get("client")) === stash.id)) check(String(stash.id), stash.statusToken);
+    }
   </script>
 </Base>

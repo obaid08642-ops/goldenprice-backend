@@ -49,7 +49,9 @@ export async function readPaymentJson(response) {
   const buf = await readResponseBodyCapped(response, MAX_PAYMENT_RESPONSE_BYTES);
   return JSON.parse(buf.toString("utf8"));
 }
-const payFetchJson = async (url, opts) => readPaymentJson(await fetch(url, opts));
+// fetchImpl is injected by mountClients (tests stub the provider); the
+// module-level default keeps the real global fetch in production.
+const payFetchJson = async (url, opts, fetchImpl = fetch) => readPaymentJson(await fetchImpl(url, opts));
 
 // Body-parser client errors are not server errors. server.js installs
 // express.json()/urlencoded() before mountClients and its final error
@@ -112,11 +114,48 @@ export function apiKeyUnauthorized(res, code, error) {
   return res.status(401).json({ error, code, docs: API_DOCS_URL });
 }
 
-export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail, sqlImpl = sql }) {
+// Native quote currency of a catalog entry (audit D1): stocks quote in
+// their listing currency (ARAMCO in SAR, CIB in EGP, TOYOTA in JPY...),
+// indices quote in points and forex pairs quote a rate — neither is a
+// currency amount. Everything else is USD per canonical unit. The paid
+// API/MCP used to convert EVERY price from USD, so a 25 SAR stock asked
+// in EGP returned 25 x USD/EGP = 1,200 EGP instead of 25/3.75 x 48 = 320,
+// and an index "converted to EGP" multiplied points by the FX rate.
+export function nativeCurrencyOf(entry) {
+  if (!entry || entry.index || entry.kind === "index" || entry.kind === "forex") return null;
+  return entry.nativeCur || "USD";
+}
+/** Convert one asset price into `cur` from its NATIVE currency.
+ *  Returns { currency, price, rate } (rate = native->cur multiplier), or
+ *  null when no currency was asked for. Throws Error with .status 400 for
+ *  points/rate assets and unknown currencies, 503 when rates are absent
+ *  but needed. Asking for the native currency itself needs no rates. */
+export function convertPriceCurrency(entry, price, cur, rates) {
+  const target = String(cur || "").toUpperCase();
+  if (!target) return null;
+  const native = nativeCurrencyOf(entry);
+  if (!native) {
+    const what = entry?.kind === "forex" ? "an exchange rate" : "points";
+    throw Object.assign(new Error(`${entry?.sym || "asset"} is quoted in ${what}, not a currency, and cannot be currency-converted`), { status: 400 });
+  }
+  if (target === native) return { currency: target, price, rate: 1 };
+  if (!rates) throw Object.assign(new Error("rates not ready"), { status: 503 });
+  try {
+    const cv = convertCurrencyAmount(price, native, target, rates);
+    return { currency: target, price: cv.converted, rate: cv.rate };
+  } catch (e) { throw Object.assign(e, { status: 400 }); }
+}
+
+export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail, sqlImpl = sql, fetchImpl = fetch }) {
   app.use(bodyParseErrorHandler);
+  // Every query in this module goes through `db` (the injected sqlImpl):
+  // production passes nothing and gets db.js's sql, tests pass a fake and
+  // can finally exercise checkout/webhooks/status without a database.
+  const db = sqlImpl;
+  const payJson = (url, opts) => payFetchJson(url, opts, fetchImpl);
   const env = process.env;
   const SITE = env.SITE_URL || "https://radarprice.org", API_PUBLIC = env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com";
-  const need = (res) => (sql ? true : (res.status(503).json({ ok: false, error: "storage unavailable" }), false));
+  const need = (res) => (db ? true : (res.status(503).json({ ok: false, error: "storage unavailable" }), false));
 
   // ---- request a free key (manual approval) ----
   app.post("/api/keys", async (req, res) => {
@@ -131,15 +170,19 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (bad) return res.status(400).json({ ok: false, error: bad });
     const token = crypto.randomBytes(16).toString("hex");
     try {
-      const r = await sql`INSERT INTO api_clients (email, purpose, requested_plan, requested_scopes, scopes, status, status_token) VALUES (${email}, ${clean(b.purpose, 400)}, 'free', ${scopes}, ${scopes}, 'pending', ${token}) RETURNING id`;
+      const r = await db`INSERT INTO api_clients (email, purpose, requested_plan, requested_scopes, scopes, status, status_token) VALUES (${email}, ${clean(b.purpose, 400)}, 'free', ${scopes}, ${scopes}, 'pending', ${token}) RETURNING id`;
       if (env.RESEND_API_KEY && env.ALERT_EMAIL) sendMail(env.ALERT_EMAIL, "New API key request", `${email}\n${clean(b.purpose, 400)}\nscopes: ${scopes.join(", ")}`).catch(() => {});
       res.json({ ok: true, id: r[0].id, statusToken: token });
     } catch { res.status(500).json({ ok: false, error: "failed" }); }
   });
   app.get("/api/keys/status", async (req, res) => {
+    // This route returns the full API key to whoever holds id+token and
+    // had NO limiter (audit H2/M3): token guessing was unbounded. 30 per
+    // 15 min per IP is far above a human checking their request status.
+    if (limited(clientIp(req), "keys-status", 30, 15 * 60 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
     if (!need(res)) return;
     const id = Number(req.query.id), token = clean(req.query.token, 64);
-    const r = id ? await sql`SELECT status, plan, scopes, api_key, expires_at, note FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []) : [];
+    const r = id ? await db`SELECT status, plan, scopes, api_key, expires_at, note FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []) : [];
     if (!r.length) return res.status(404).json({ ok: false, error: "not found" });
     const c = r[0];
     res.set("Cache-Control", "no-store");
@@ -150,15 +193,15 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   const adm = (fn) => async (req, res) => { if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" }); if (!need(res)) return; try { await fn(req, res); } catch (e) { console.error("admin clients error", e.message || e); res.status(500).json({ error: "failed" }); } };
   app.get("/api/admin/clients", adm(async (req, res) => {
     const st = clean(req.query.status, 20);
-    const rows = st && st !== "all" ? await sql`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key FROM api_clients WHERE status = ${st} ORDER BY id DESC LIMIT 200`
-      : await sql`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key FROM api_clients ORDER BY id DESC LIMIT 200`;
+    const rows = st && st !== "all" ? await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key FROM api_clients WHERE status = ${st} ORDER BY id DESC LIMIT 200`
+      : await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key FROM api_clients ORDER BY id DESC LIMIT 200`;
     // overview for the admin: what is active, what is about to expire, expected monthly income (list prices of active paid plans)
-    const act = await sql`SELECT plan, expires_at FROM api_clients WHERE status = 'approved' AND (expires_at IS NULL OR expires_at > now())`;
+    const act = await db`SELECT plan, expires_at FROM api_clients WHERE status = 'approved' AND (expires_at IS NULL OR expires_at > now())`;
     const soon = Date.now() + 7 * 864e5;
     const summary = { activeFree: act.filter((a) => a.plan === "free").length, activePaid: act.filter((a) => a.plan !== "free").length,
       expiringSoon: act.filter((a) => a.plan !== "free" && a.expires_at && new Date(a.expires_at).getTime() < soon).length,
-      expired: (await sql`SELECT count(*)::int AS n FROM api_clients WHERE status = 'expired' OR (status = 'approved' AND expires_at <= now())`)[0].n,
-      pending: (await sql`SELECT count(*)::int AS n FROM api_clients WHERE status = 'pending'`)[0].n,
+      expired: (await db`SELECT count(*)::int AS n FROM api_clients WHERE status = 'expired' OR (status = 'approved' AND expires_at <= now())`)[0].n,
+      pending: (await db`SELECT count(*)::int AS n FROM api_clients WHERE status = 'pending'`)[0].n,
       monthlyListPriceUsd: act.reduce((t, a) => t + (PLANS[a.plan]?.price || 0), 0) };
     res.json({ clients: rows, plans: PLANS, summary });
   }));
@@ -168,20 +211,96 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ error: bad });
     const days = Number(req.body?.days) > 0 ? Number(req.body.days) : null;
-    const r = await sql`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = ${scopes}, approved_at = now(), expires_at = ${days ? sql`now() + (${days}::int * interval '1 day')` : null}, api_key = COALESCE(api_key, ${newKey()}) WHERE id = ${id} RETURNING email, api_key`;
+    const r = await db`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = ${scopes}, approved_at = now(), expires_at = ${days ? db`now() + (${days}::int * interval '1 day')` : null}, api_key = COALESCE(api_key, ${newKey()}) WHERE id = ${id} RETURNING email, api_key`;
     if (!r.length) return res.status(404).json({ error: "not found" });
     keyCache.clear(); negCache.clear();
     if (env.RESEND_API_KEY) sendMail(r[0].email, "Your API key is ready", `Your ${PLANS[plan].name} API key is ready. Open the developer page and check the status of your request, or use this key: ${r[0].api_key}\n`).catch(() => {});
     res.json({ ok: true, key: r[0].api_key });
   }));
-  app.post("/api/admin/clients/:id/reject", adm(async (req, res) => { await sql`UPDATE api_clients SET status = 'rejected', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
-  app.post("/api/admin/clients/:id/disable", adm(async (req, res) => { await sql`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
+  app.post("/api/admin/clients/:id/reject", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'rejected', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
+  app.post("/api/admin/clients/:id/disable", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
 
   // ---- paid plans: checkout + verified webhooks ----
   async function activate(id, plan, until, provider, ref) {
-    const r = await sql`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = requested_scopes, approved_at = now(), expires_at = ${until}, provider = ${provider}, provider_ref = ${ref}, api_key = COALESCE(api_key, ${newKey()}) WHERE id = ${id} RETURNING email, api_key`;
+    const r = await db`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = requested_scopes, approved_at = now(), expires_at = ${until}, provider = ${provider}, provider_ref = ${ref}, api_key = COALESCE(api_key, ${newKey()}) WHERE id = ${id} RETURNING email, api_key`;
     keyCache.clear(); negCache.clear();
     if (r.length && env.RESEND_API_KEY) sendMail(r[0].email, "Your API plan is active", `Thank you. Your ${PLANS[plan].name} plan is active. Open the developer page and check your request status to see your key.\n`).catch(() => {});
+  }
+  // Payment-events ledger (audit H7): idempotency used to be the single
+  // provider_ref column, which remembers only the LAST payment — replaying
+  // an older validly-signed webhook after a renewal extended +30 days
+  // again. Every provider event (capture / refund / chargeback / crypto
+  // finished / refunded) is now claimed exactly once by
+  // UNIQUE(provider, event_ref); a replay, a webhook retry, and the
+  // capture-on-return + webhook pair for the same capture all collide on
+  // the same row and only the first applies. db.js initDb owns the DDL;
+  // the lazy CREATE IF NOT EXISTS below stays as a harmless guard for a
+  // database initDb has not reached yet (or a test double).
+  let ledgerReady = null;
+  const ensureLedger = () => (ledgerReady ??= db`CREATE TABLE IF NOT EXISTS payment_events (
+    id SERIAL PRIMARY KEY, provider TEXT NOT NULL, event_ref TEXT NOT NULL,
+    client_id INT, kind TEXT NOT NULL, amount NUMERIC, currency TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (provider, event_ref))`
+    .then(() => true, (e) => { ledgerReady = null; throw e; }));
+  // Claim one provider event. Returns true only for the first claim.
+  async function claimEvent(provider, eventRef, clientId, kind, amount, currency) {
+    await ensureLedger();
+    const r = await db`INSERT INTO payment_events (provider, event_ref, client_id, kind, amount, currency)
+      VALUES (${provider}, ${eventRef}, ${clientId}, ${kind}, ${amount ?? null}, ${currency ?? null})
+      ON CONFLICT (provider, event_ref) DO NOTHING RETURNING id`;
+    return r.length > 0;
+  }
+  const clientRow = async (id) =>
+    (await db`SELECT id, status, plan, requested_plan, provider, provider_ref, expires_at FROM api_clients WHERE id = ${id}`)[0] || null;
+  // Shared activation path for every "money received" signal (PayPal
+  // capture-on-return, PayPal webhook, NOWPayments finished IPN), so the
+  // state-machine + amount + idempotency checks cannot drift between
+  // entry points. Returns a short outcome string for logging/tests.
+  async function processPayment({ provider, eventRef, id, plan, amount, currency }) {
+    if (!planOf(plan) || plan === "free" || !Number(id) || !eventRef) return "ignored";
+    const row = await clientRow(Number(id));
+    if (!row) return "unknown-client";
+    // State machine: only a checkout awaiting payment (or an approved row
+    // renewing) may be activated. A pending free request, a rejected or a
+    // disabled row must never be resurrected by a payment signal, and the
+    // paid plan must be the plan that was actually requested at checkout.
+    if (row.status !== "awaiting_payment" && row.status !== "approved") return "bad-state";
+    if (row.requested_plan && row.requested_plan !== plan) return "plan-mismatch";
+    if (currency !== "USD" || !(Number(amount) >= PLANS[plan].price)) return "amount-mismatch";
+    if (!(await claimEvent(provider, eventRef, Number(id), "capture", Number(amount), currency))) return "duplicate";
+    const base0 = row.expires_at && new Date(row.expires_at) > new Date() ? new Date(row.expires_at) : new Date();
+    await activate(Number(id), plan, new Date(base0.getTime() + 30 * 864e5), provider, eventRef.replace(/^capture:/, ""));
+    return "activated";
+  }
+  // Refund / chargeback: take back the time the refunded money bought.
+  // A full refund (>= the plan price) disables the key immediately; a
+  // partial refund shortens expiry proportionally (30 days x refund/price)
+  // and disables if that lands in the past. Claimed through the same
+  // ledger, so a replayed refund webhook cannot shorten twice.
+  async function processRefund({ provider, eventRef, id, amount, currency }) {
+    if (!Number(id) || !eventRef) return "ignored";
+    const row = await clientRow(Number(id));
+    if (!row) return "unknown-client";
+    if (!(await claimEvent(provider, eventRef, Number(id), "refund", Number(amount) || null, currency || null))) return "duplicate";
+    const price = PLANS[row.plan]?.price || PLANS[row.requested_plan]?.price || 0;
+    const refunded = Number(amount);
+    const now = Date.now();
+    const curExp = row.expires_at ? new Date(row.expires_at).getTime() : now;
+    let until = curExp;
+    if (price > 0 && Number.isFinite(refunded) && refunded > 0) until = curExp - Math.round(30 * 864e5 * Math.min(1, refunded / price));
+    else until = now; // unknown amount: fail closed, access ends now
+    if (until <= now || (price > 0 && refunded >= price)) {
+      await db`UPDATE api_clients SET status = 'disabled', expires_at = ${new Date(now)}, note = 'payment refunded/chargeback' WHERE id = ${Number(id)}`;
+    } else {
+      await db`UPDATE api_clients SET expires_at = ${new Date(until)}, note = 'partial refund: expiry shortened' WHERE id = ${Number(id)}`;
+    }
+    keyCache.clear(); negCache.clear();
+    return "downgraded";
+  }
+  const paypalBase = () => (env.PAYPAL_ENV === "sandbox" ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com");
+  async function paypalToken() {
+    const tok = await payJson(`${paypalBase()}/v1/oauth2/token`, { method: "POST", signal: paySignal(), headers: { Authorization: "Basic " + Buffer.from(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" });
+    return tok.access_token || null;
   }
   app.post("/api/billing/checkout", async (req, res) => {
     const b = req.body || {};
@@ -197,43 +316,101 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if ((provider === "card" && !ppReady) || (provider === "crypto" && !npReady)) return res.status(503).json({ ok: false, error: "payments are not open yet" });
     const token = crypto.randomBytes(16).toString("hex");
     try {
-      const r = await sql`INSERT INTO api_clients (email, requested_plan, requested_scopes, status, status_token, provider) VALUES (${email}, ${plan}, ${scopes}, 'awaiting_payment', ${token}, ${provider}) RETURNING id`;
+      const r = await db`INSERT INTO api_clients (email, requested_plan, requested_scopes, status, status_token, provider) VALUES (${email}, ${plan}, ${scopes}, 'awaiting_payment', ${token}, ${provider}) RETURNING id`;
       const id = r[0].id;
       let url;
       if (provider === "card") {
-        const base = env.PAYPAL_ENV === "sandbox" ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com";
-        const tok = await payFetchJson(`${base}/v1/oauth2/token`, { method: "POST", signal: paySignal(), headers: { Authorization: "Basic " + Buffer.from(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" });
-        if (!tok.access_token) throw new Error("paypal auth failed");
-        const j = await payFetchJson(`${base}/v2/checkout/orders`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ intent: "CAPTURE", purchase_units: [{ amount: { currency_code: "USD", value: String(PLANS[plan].price) }, custom_id: `${id}:${plan}`, description: `Radar Price API ${PLANS[plan].name} (30 days)` }], application_context: { return_url: `${SITE}/en/developers/?client=${id}&token=${token}`, cancel_url: `${SITE}/en/developers/`, user_action: "PAY_NOW" } }) });
+        const access = await paypalToken();
+        if (!access) throw new Error("paypal auth failed");
+        // return_url is OUR capture endpoint, not the developers page:
+        // Orders v2 with intent CAPTURE only authorises on approval —
+        // the merchant must POST .../capture after the buyer returns, or
+        // no money moves and PAYMENT.CAPTURE.COMPLETED never fires (the
+        // old flow redirected straight to the site and never captured,
+        // audit H7). It also keeps the status token out of the return
+        // URL entirely (browser history / proxy logs / referrers, H2):
+        // the buyer already holds id+token from the checkout response.
+        const j = await payJson(`${paypalBase()}/v2/checkout/orders`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" }, body: JSON.stringify({ intent: "CAPTURE", purchase_units: [{ amount: { currency_code: "USD", value: String(PLANS[plan].price) }, custom_id: `${id}:${plan}`, description: `Radar Price API ${PLANS[plan].name} (30 days)` }], application_context: { return_url: `${API_PUBLIC}/api/billing/paypal/return`, cancel_url: `${SITE}/en/developers/`, user_action: "PAY_NOW" } }) });
         url = (j.links || []).find((l) => l.rel === "approve")?.href;
       } else {
-        const j = await payFetchJson("https://api.nowpayments.io/v1/invoice", { method: "POST", signal: paySignal(), headers: { "x-api-key": env.NOWPAYMENTS_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ price_amount: PLANS[plan].price, price_currency: "usd", order_id: `${id}:${plan}`, order_description: `API ${PLANS[plan].name} (30 days)`, ipn_callback_url: `${API_PUBLIC}/api/billing/nowpayments`, success_url: `${SITE}/en/developers/?client=${id}&token=${token}`, cancel_url: `${SITE}/en/developers/` }) });
+        const j = await payJson("https://api.nowpayments.io/v1/invoice", { method: "POST", signal: paySignal(), headers: { "x-api-key": env.NOWPAYMENTS_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ price_amount: PLANS[plan].price, price_currency: "usd", order_id: `${id}:${plan}`, order_description: `API ${PLANS[plan].name} (30 days)`, ipn_callback_url: `${API_PUBLIC}/api/billing/nowpayments`, success_url: `${SITE}/en/developers/?client=${id}`, cancel_url: `${SITE}/en/developers/` }) });
         url = j?.invoice_url;
       }
       if (!url) throw new Error("no checkout url");
       res.json({ ok: true, url, id, statusToken: token });
     } catch (e) { console.error("checkout error", e.message || e); res.status(502).json({ ok: false, error: "could not start checkout" }); }
   });
+  // PayPal return: the buyer approved the order; capture it now. PayPal
+  // appends ?token=<orderId>&PayerID=... — that token is the ORDER id,
+  // not our status token (which no longer travels in any URL). The
+  // capture response carries custom_id + amount, verified again in
+  // processPayment; PayPal-Request-Id makes a double-click / refresh of
+  // this URL replay the same capture instead of capturing twice, and
+  // the ledger makes capture-return vs webhook order irrelevant.
+  app.get("/api/billing/paypal/return", async (req, res) => {
+    const back = (q) => res.redirect(302, `${SITE}/en/developers/?${q}`);
+    if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET) return back("payment=unavailable");
+    if (!db) return back("payment=unavailable");
+    const orderId = clean(req.query.token, 64);
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(orderId)) return back("payment=invalid");
+    try {
+      const access = await paypalToken();
+      if (!access) return back("payment=error");
+      let order = await payJson(`${paypalBase()}/v2/checkout/orders/${orderId}/capture`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json", "PayPal-Request-Id": `capture-${orderId}` }, body: "{}" });
+      let unit = order?.purchase_units?.[0] || {};
+      let capture = unit.payments?.captures?.[0] || null;
+      if (!capture) {
+        // Already captured (refresh after success, or the webhook beat
+        // us): read the order back and process its capture idempotently.
+        order = await payJson(`${paypalBase()}/v2/checkout/orders/${orderId}`, { method: "GET", signal: paySignal(), headers: { Authorization: `Bearer ${access}` } });
+        unit = order?.purchase_units?.[0] || {};
+        capture = unit.payments?.captures?.[0] || null;
+      }
+      if (!capture || capture.status !== "COMPLETED") return back("payment=pending");
+      const [id, plan] = String(capture.custom_id || unit.custom_id || "").split(":");
+      const outcome = await processPayment({ provider: "paypal", eventRef: `capture:${capture.id}`, id, plan, amount: capture.amount?.value, currency: capture.amount?.currency_code });
+      return back(outcome === "activated" || outcome === "duplicate" ? `client=${Number(id) || ""}&payment=done` : "payment=error");
+    } catch (e) { console.error("paypal capture return", e.message || e); return back("payment=error"); }
+  });
   // PayPal: webhook signature verified through PayPal's verify-webhook-signature API
   app.post("/api/billing/paypal", async (req, res) => {
     if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET || !env.PAYPAL_WEBHOOK_ID) return res.status(503).end();
     if (!need(res)) return;
     try {
-      const base = env.PAYPAL_ENV === "sandbox" ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com";
-      const tok = await payFetchJson(`${base}/v1/oauth2/token`, { method: "POST", signal: paySignal(), headers: { Authorization: "Basic " + Buffer.from(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" });
-      if (!tok.access_token) return res.status(502).end();
-      const v = await payFetchJson(`${base}/v1/notifications/verify-webhook-signature`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ auth_algo: req.headers["paypal-auth-algo"], cert_url: req.headers["paypal-cert-url"], transmission_id: req.headers["paypal-transmission-id"], transmission_sig: req.headers["paypal-transmission-sig"], transmission_time: req.headers["paypal-transmission-time"], webhook_id: env.PAYPAL_WEBHOOK_ID, webhook_event: req.body }) });
+      const access = await paypalToken();
+      if (!access) return res.status(502).end();
+      const v = await payJson(`${paypalBase()}/v1/notifications/verify-webhook-signature`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" }, body: JSON.stringify({ auth_algo: req.headers["paypal-auth-algo"], cert_url: req.headers["paypal-cert-url"], transmission_id: req.headers["paypal-transmission-id"], transmission_sig: req.headers["paypal-transmission-sig"], transmission_time: req.headers["paypal-transmission-time"], webhook_id: env.PAYPAL_WEBHOOK_ID, webhook_event: req.body }) });
       if (v.verification_status !== "SUCCESS") return res.status(401).end();
       const ev = req.body?.event_type, r = req.body?.resource || {};
       if (ev === "PAYMENT.CAPTURE.COMPLETED" && r.status === "COMPLETED") {
-        const [id, plan] = String(r.custom_id || "").split(":"), ref = String(r.id || "");
-        if (!planOf(plan) || !Number(id)) return res.json({ ok: true });
-        const row = (await sql`SELECT provider_ref, expires_at, status FROM api_clients WHERE id = ${Number(id)}`)[0];
-        if (!row || row.provider_ref === ref || row.status === "rejected") return res.json({ ok: true }); // unknown client, capture already counted, or admin-rejected
-        const amt = r.amount || {};
-        if (amt.currency_code !== "USD" || Number(amt.value) < PLANS[plan].price) { console.error("paypal webhook amount mismatch", id, amt.value, amt.currency_code); return res.json({ ok: true }); }
-        const base0 = row.expires_at && new Date(row.expires_at) > new Date() ? new Date(row.expires_at) : new Date();
-        await activate(Number(id), plan, new Date(base0.getTime() + 30 * 864e5), "paypal", ref);
+        const [id, plan] = String(r.custom_id || "").split(":");
+        const outcome = await processPayment({ provider: "paypal", eventRef: `capture:${r.id || ""}`, id, plan, amount: r.amount?.value, currency: r.amount?.currency_code });
+        if (outcome === "amount-mismatch" || outcome === "plan-mismatch") console.error("paypal webhook rejected", outcome, id);
+      } else if (ev === "PAYMENT.CAPTURE.REFUNDED" || ev === "PAYMENT.CAPTURE.REVERSED") {
+        // Refund resource: id is the REFUND id; the original capture id
+        // rides in the "up" link (.../payments/captures/<id>), and
+        // custom_id is present on most refunds. Resolve the client via
+        // custom_id first, else via the ledger row of that capture.
+        const up = (r.links || []).find((l) => l.rel === "up")?.href || "";
+        const captureId = (up.match(/captures\/([A-Za-z0-9_-]+)/) || [])[1] || "";
+        let [id] = String(r.custom_id || "").split(":");
+        if (!Number(id) && captureId) {
+          await ensureLedger();
+          const evRow = (await db`SELECT client_id FROM payment_events WHERE provider = 'paypal' AND event_ref = ${`capture:${captureId}`}`)[0];
+          id = evRow?.client_id;
+        }
+        await processRefund({ provider: "paypal", eventRef: `refund:${r.id || captureId}`, id, amount: r.amount?.value, currency: r.amount?.currency_code });
+      } else if (ev === "CUSTOMER.DISPUTE.RESOLVED" && /BUYER/.test(String(r.dispute_outcome?.outcome_code || ""))) {
+        // Chargeback decided for the buyer: same downgrade as a refund.
+        const tx = (r.disputed_transactions || [])[0] || {};
+        const captureId = String(tx.seller_transaction_id || "");
+        let id = null;
+        if (captureId) {
+          await ensureLedger();
+          const evRow = (await db`SELECT client_id FROM payment_events WHERE provider = 'paypal' AND event_ref = ${`capture:${captureId}`}`)[0];
+          id = evRow?.client_id;
+        }
+        await processRefund({ provider: "paypal", eventRef: `chargeback:${r.dispute_id || captureId}`, id, amount: r.dispute_amount?.value, currency: r.dispute_amount?.currency_code });
       }
       res.json({ ok: true });
     } catch (e) { console.error("paypal webhook", e.message || e); res.status(500).end(); }
@@ -246,12 +423,23 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!need(res)) return;
     try {
       const [id, plan] = String(req.body.order_id || "").split(":"), ref = String(req.body.payment_id || "");
-      if (req.body.payment_status !== "finished" || !planOf(plan) || !Number(id)) return res.json({ ok: true });
-      const row = (await sql`SELECT provider_ref, expires_at, status FROM api_clients WHERE id = ${Number(id)}`)[0];
-      if (!row || row.provider_ref === ref || row.status === "rejected") return res.json({ ok: true }); // unknown client, payment already counted, or admin-rejected
-      if (Number(req.body.price_amount) !== PLANS[plan].price) { console.error("nowpayments ipn amount mismatch", id, req.body.price_amount); return res.json({ ok: true }); }
-      const base = row.expires_at && new Date(row.expires_at) > new Date() ? new Date(row.expires_at) : new Date();
-      await activate(Number(id), plan, new Date(base.getTime() + 30 * 864e5), "crypto", ref);
+      if (!planOf(plan) || !Number(id) || !ref) return res.json({ ok: true });
+      if (req.body.payment_status === "finished") {
+        // price_currency must be the USD we invoiced in — a same-number
+        // amount in another currency is not the plan price.
+        if (String(req.body.price_currency || "").toLowerCase() !== "usd" || Number(req.body.price_amount) !== PLANS[plan].price) {
+          console.error("nowpayments ipn amount mismatch", id, req.body.price_amount, req.body.price_currency);
+          return res.json({ ok: true });
+        }
+        await processPayment({ provider: "crypto", eventRef: `capture:${ref}`, id, plan, amount: req.body.price_amount, currency: "USD" });
+      } else if (req.body.payment_status === "refunded") {
+        // Crypto refund: downgrade exactly like a card refund. The
+        // refunded fiat amount rides in price_amount on the IPN.
+        await processRefund({ provider: "crypto", eventRef: `refund:${ref}`, id, amount: req.body.price_amount, currency: "USD" });
+      }
+      // failed/expired/partially_paid: nothing was activated for this
+      // payment, so nothing to revoke — and an approved row from an
+      // earlier payment must not be touched by a failed renewal attempt.
       res.json({ ok: true });
     } catch (e) { console.error("nowpayments ipn", e.message || e); res.status(500).end(); }
   });
@@ -262,6 +450,11 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   // bandwidth cap on bytes actually sent. Responses are gzipped at origin.
   app.use(["/v1", "/mcp"], gzipJson);
   const keyCache = new Map(), negCache = new Map(), keyFlights = new Map(), minute = new Map(), ipMinute = new Map(), dayMem = new Map(), monthMem = new Map(), bytesMem = new Map();
+  // In-flight credit reservations (charge-on-success below): a request
+  // that passed the cap check holds its cost here until its response
+  // settles, so deferring the charge cannot let a concurrent burst
+  // overshoot the minute/day/month caps.
+  const reservedKey = new Map(), reservedIp = new Map();
   // Hard caps (scale hardening): these maps are keyed by caller-controlled
   // values, so without a bound, spraying unique well-formed keys / source
   // IPs grows process memory until OOM. Negative (unknown-key) entries get
@@ -272,6 +465,19 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   const dropKeyState = (k) => { dayMem.delete(k); monthMem.delete(k); bytesMem.delete(k); minute.delete(k); };
   const creditEffectiveAt = env.PLAN_CREDIT_EFFECTIVE_AT || PLAN_CREDIT_EFFECTIVE_AT;
   setInterval(() => { for (const k of dayMem.keys()) if (!keyCache.has(k)) { dayMem.delete(k); monthMem.delete(k); bytesMem.delete(k); } for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) minute.delete(k); for (const [k, v] of ipMinute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) ipMinute.delete(k); }, 3600 * 1000).unref?.(); // housekeeping must not keep the process alive
+  // Key-snapshot TTLs. A known row is trusted 15 min (database cadence);
+  // a TRUE negative (query succeeded, no row) only 60 s, so a key approved
+  // out-of-band starts working within a minute instead of a quarter hour.
+  // A FAILED query is neither: it is never negative-cached as "unknown
+  // key" (that 401'd valid keys for 15 min during a DB outage, audit H6)
+  // and never re-bases quota counters to zero (that handed every key a
+  // fresh day/month/bandwidth allowance). On failure we serve the stale
+  // cached row with its counters untouched, or 503 when nothing is
+  // cached; retries are throttled so an outage is not a query storm.
+  // Env overrides exist so tests/ops can shorten the windows.
+  const KEY_TTL_MS = Math.max(0, Number(env.API_KEY_TTL_MS) || 15 * 60 * 1000);
+  const NEG_TTL_MS = Math.max(0, Number(env.API_KEY_NEG_TTL_MS) || 60 * 1000);
+  const DB_RETRY_MS = Math.max(0, Number(env.API_KEY_DB_RETRY_MS) || 30 * 1000);
   async function requireKey(req, res, next) {
     const key = String(req.headers["x-api-key"] || "");
     if (!/^gp_[0-9a-f]{36}$/.test(key)) return apiKeyUnauthorized(res, "missing_or_invalid_api_key", "missing or invalid x-api-key");
@@ -284,52 +490,87 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     // (hits + weighted credits + response bytes) is batched in db.js;
     // pendingApiUsage keeps the re-based counters exact. approved_at is
     // part of the snapshot: effectiveLimits needs it for grandfathering.
-    if (!c || Date.now() - c.t > 15 * 60 * 1000) {
+    const nowMs = Date.now();
+    const fresh = c && (c.error || c.retryAt > nowMs
+      ? nowMs < (c.retryAt || 0) // outage throttle window: serve stale / 503 without re-querying
+      : nowMs - c.t <= (c.row ? KEY_TTL_MS : NEG_TTL_MS));
+    if (!fresh) {
       // Pre-auth spray guard: an uncached well-formed key costs a DB
       // SELECT, and the negative cache is bounded (2k), so cycling
       // >2k distinct keys made every request a miss = 1 SELECT each,
       // unauthenticated, against a 5-connection pool. Count uncached
       // misses per IP before touching the DB; cached/stale-known keys
-      // never hit this branch, so legit traffic is unaffected.
-      if (!c && limited(clientIp(req), "v1-key-miss", 600, 60000)) return res.status(429).json({ error: "too many requests" });
+      // never hit this branch, so legit traffic is unaffected. An
+      // error entry is not a known key, so it counts as a miss too.
+      if ((!c || c.error) && limited(clientIp(req), "v1-key-miss", 600, 60000)) return res.status(429).json({ error: "too many requests" });
       // Singleflight: concurrent misses for the same key share one
       // refresh instead of each running the SELECT (+ api_hits sum).
       let flight = keyFlights.get(key);
-      if (!flight) { flight = refreshKey(key).finally(() => keyFlights.delete(key)); keyFlights.set(key, flight); }
+      if (!flight) { flight = refreshKey(key, c).finally(() => keyFlights.delete(key)); keyFlights.set(key, flight); }
       c = await flight;
     }
-    async function refreshKey(key) {
-      const r = sqlImpl ? await sqlImpl`SELECT id, plan, scopes, status, expires_at, approved_at FROM api_clients WHERE api_key = ${key}`.catch(() => []) : [];
-      const row = r[0] || null;
+    if (c.error) {
+      // Storage failed and no stale row exists to serve: honest 503,
+      // never a 401 claiming the key is invalid.
+      res.set({ "Cache-Control": "no-store", "Retry-After": String(Math.max(1, Math.ceil(DB_RETRY_MS / 1000))) });
+      return res.status(503).json({ error: "storage unavailable", code: "storage_unavailable", docs: API_DOCS_URL });
+    }
+    async function refreshKey(key, stale) {
+      const retryAt = Date.now() + DB_RETRY_MS;
+      // Query-failed path, shared by both SELECTs below. With a stale
+      // known row: keep serving it (row, quota bases AND the in-memory
+      // day/month/byte counters all untouched) and retry after the
+      // throttle window. Without one: an error entry that only throttles
+      // retries — it is not a negative answer about the key.
+      const onDbError = (row) => {
+        if (stale?.row && (!row || row.id === stale.row.id)) {
+          const c = { ...stale, row: row || stale.row, retryAt };
+          negCache.delete(key);
+          boundedSet(keyCache, key, c, MAX_CACHED_KEYS, dropKeyState);
+          return c;
+        }
+        // A cached row for a DIFFERENT client (key reassigned) must not
+        // shadow the error entry and keep serving the old client.
+        if (keyCache.delete(key)) dropKeyState(key);
+        const c = { t: Date.now(), row: null, error: true, retryAt, dayBase: 0, monthBase: 0, bytesBase: 0 };
+        boundedSet(negCache, key, c, MAX_NEGATIVE_KEYS);
+        return c;
+      };
+      if (!db) return onDbError(null);
+      let row;
+      try {
+        const r = await db`SELECT id, plan, scopes, status, expires_at, approved_at FROM api_clients WHERE api_key = ${key}`;
+        row = r[0] || null; // query succeeded: absent row is a true negative
+      } catch { return onDbError(null); }
+      if (!row) {
+        // Unknown key: cache the negative answer briefly (60 s) in its
+        // own bounded cache, with no companion counter state.
+        if (keyCache.delete(key)) dropKeyState(key);
+        const c = { t: Date.now(), row: null, dayBase: 0, monthBase: 0, bytesBase: 0 };
+        boundedSet(negCache, key, c, MAX_NEGATIVE_KEYS);
+        return c;
+      }
       // Day/month credit + byte totals are enforced in memory but re-based
       // on the persistent api_hits totals at every refresh, so a restart
-      // can no longer reset them.
-      let dayBase = 0, monthBase = 0, bytesBase = 0;
-      if (row && sqlImpl) {
-        const h = await sqlImpl`SELECT COALESCE(sum(credits) FILTER (WHERE day = CURRENT_DATE), 0)::bigint AS d, COALESCE(sum(credits), 0)::bigint AS m, COALESCE(sum(bytes), 0)::bigint AS b FROM api_hits WHERE client_id = ${row.id} AND day >= date_trunc('month', CURRENT_DATE)::date`.catch(() => []);
-        if (h.length) { dayBase = Number(h[0].d); monthBase = Number(h[0].m); bytesBase = Number(h[0].b); }
-      }
-      if (row) {
-        // Queued-but-unflushed usage is not in api_hits yet: add it back
-        // (credits for the day/month caps, bytes for the bandwidth cap)
-        // or batching would undercount until the next window flush.
-        const today = new Date().toISOString().slice(0, 10);
-        dayBase += pendingApiUsage(row.id, today).credits;
-        const monthPending = pendingApiUsage(row.id, today.slice(0, 8) + "01");
-        monthBase += monthPending.credits;
-        bytesBase += monthPending.bytes;
-      }
+      // can no longer reset them. If that sum fails we must NOT fall back
+      // to zero bases: serve stale counters or 503 (onDbError).
+      let dayBase, monthBase, bytesBase;
+      try {
+        const h = await db`SELECT COALESCE(sum(credits) FILTER (WHERE day = CURRENT_DATE), 0)::bigint AS d, COALESCE(sum(credits), 0)::bigint AS m, COALESCE(sum(bytes), 0)::bigint AS b FROM api_hits WHERE client_id = ${row.id} AND day >= date_trunc('month', CURRENT_DATE)::date`;
+        dayBase = Number(h[0]?.d) || 0; monthBase = Number(h[0]?.m) || 0; bytesBase = Number(h[0]?.b) || 0;
+      } catch { return onDbError(row); }
+      // Queued-but-unflushed usage is not in api_hits yet: add it back
+      // (credits for the day/month caps, bytes for the bandwidth cap)
+      // or batching would undercount until the next window flush.
+      const today = new Date().toISOString().slice(0, 10);
+      dayBase += pendingApiUsage(row.id, today).credits;
+      const monthPending = pendingApiUsage(row.id, today.slice(0, 8) + "01");
+      monthBase += monthPending.credits;
+      bytesBase += monthPending.bytes;
       const c = { t: Date.now(), row, dayBase, monthBase, bytesBase };
-      if (row) {
-        negCache.delete(key);
-        boundedSet(keyCache, key, c, MAX_CACHED_KEYS, dropKeyState);
-        dayMem.set(key, 0); monthMem.set(key, 0); bytesMem.set(key, 0);
-      } else {
-        // Unknown key: cache the negative answer briefly (same 15-min TTL)
-        // in its own bounded cache, with no companion counter state.
-        if (keyCache.delete(key)) dropKeyState(key);
-        boundedSet(negCache, key, c, MAX_NEGATIVE_KEYS);
-      }
+      negCache.delete(key);
+      boundedSet(keyCache, key, c, MAX_CACHED_KEYS, dropKeyState);
+      dayMem.set(key, 0); monthMem.set(key, 0); bytesMem.set(key, 0);
       return c;
     }
     const row = c.row;
@@ -340,13 +581,47 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const cost = p.grandfathered ? 1 : creditCostFor(req.path, req.body);
     const now0 = Date.now(), ip = clientIp(req) || "unknown";
     const m = pruneWindow(minute.get(key), now0), im = pruneWindow(ipMinute.get(ip), now0);
-    const used = { day: (c.dayBase || 0) + (dayMem.get(key) || 0), month: (c.monthBase || 0) + (monthMem.get(key) || 0), monthBytes: (c.bytesBase || 0) + (bytesMem.get(key) || 0) };
-    const verdict = checkCaps({ limits: p, cost, minuteUsed: windowSum(m, now0), ipMinuteUsed: windowSum(im, now0), used });
+    const held = reservedKey.get(key) || 0, heldIp = reservedIp.get(ip) || 0;
+    const used = { day: (c.dayBase || 0) + (dayMem.get(key) || 0) + held, month: (c.monthBase || 0) + (monthMem.get(key) || 0) + held, monthBytes: (c.bytesBase || 0) + (bytesMem.get(key) || 0) };
+    const verdict = checkCaps({ limits: p, cost, minuteUsed: windowSum(m, now0) + held, ipMinuteUsed: windowSum(im, now0) + heldIp, used });
     if (!verdict.ok) { boundedSet(minute, key, m, MAX_CACHED_KEYS); boundedSet(ipMinute, ip, im, MAX_IP_WINDOWS); return res.status(429).json({ error: verdict.error, limitScope: verdict.scope }); }
-    m.push([now0, cost]); boundedSet(minute, key, m, MAX_CACHED_KEYS);
-    im.push([now0, cost]); boundedSet(ipMinute, ip, im, MAX_IP_WINDOWS);
-    dayMem.set(key, (dayMem.get(key) || 0) + cost);
-    monthMem.set(key, (monthMem.get(key) || 0) + cost);
+    // Credits are charged only AFTER the handler succeeds and the scope
+    // check inside it passes (audit M9): requireKey used to debit before
+    // next(), so 403 out-of-scope, 404 unknown symbol, 503 no-price and
+    // MCP tool errors (HTTP 200 JSON-RPC error) all billed the customer.
+    // The cost is reserved now (cap integrity under concurrency) and
+    // settled on response finish: 2xx/304 and no MCP error flag = debit
+    // minute/day/month + recordApiHit; anything else releases the hold.
+    // A client disconnect before finish is not charged (nothing was
+    // delivered). X-Credits-Cost still names the price of a success.
+    reservedKey.set(key, held + cost);
+    reservedIp.set(ip, heldIp + cost);
+    let settled = false;
+    const settle = (delivered) => {
+      if (settled) return;
+      settled = true;
+      const rk = (reservedKey.get(key) || 0) - cost;
+      if (rk > 0) reservedKey.set(key, rk); else reservedKey.delete(key);
+      const ri = (reservedIp.get(ip) || 0) - cost;
+      if (ri > 0) reservedIp.set(ip, ri); else reservedIp.delete(ip);
+      const ok = delivered && !req.apiNoCharge && ((res.statusCode >= 200 && res.statusCode < 300) || res.statusCode === 304);
+      if (!ok) return;
+      const t = Date.now();
+      const mm = pruneWindow(minute.get(key), t); mm.push([t, cost]); boundedSet(minute, key, mm, MAX_CACHED_KEYS);
+      const ii = pruneWindow(ipMinute.get(ip), t); ii.push([t, cost]); boundedSet(ipMinute, ip, ii, MAX_IP_WINDOWS);
+      dayMem.set(key, (dayMem.get(key) || 0) + cost);
+      monthMem.set(key, (monthMem.get(key) || 0) + cost);
+      recordApiHit(row.id, cost).catch(() => {});
+    };
+    if (typeof res.once === "function") {
+      res.once("finish", () => settle(true));
+      res.once("close", () => settle(false));
+    } else {
+      // Non-HTTP response object (unit-test harnesses only; Express
+      // always provides .once): keep the legacy immediate charge.
+      res.statusCode = res.statusCode || 200;
+      settle(true);
+    }
     req.onApiBytes = (n) => { bytesMem.set(key, (bytesMem.get(key) || 0) + n); recordApiBytes(row.id, n).catch(() => {}); };
     const bwCap = p.bandwidthMB ? p.bandwidthMB * 1024 * 1024 : null;
     res.set({ "X-Plan": p.name, "X-Credits-Cost": String(cost),
@@ -355,7 +630,6 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       ...(bwCap ? { "X-Bandwidth-Limit-Month": String(bwCap), "X-Bandwidth-Remaining-Month": String(Math.max(0, bwCap - used.monthBytes)) } : {}),
       "Cache-Control": `private, max-age=${p.freshnessSec}` });
     req.apiClient = { ...row, p, cost, used: used.day + cost, usedMonth: used.month + cost, usedBytesMonth: used.monthBytes };
-    recordApiHit(row.id, cost).catch(() => {});
     next();
   }
   // Shared-snapshot cache: identical queries inside the TTL ride the one
@@ -411,13 +685,18 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     return serveSnapshot(snap, req, res, `price|${sym}|${unit}|${cur}`, priceTtl(req), async () => {
       const body = await getOverview(), v = body.items[sym];
       if (!v || v.price == null) throw { status: 503, error: `no price available for ${sym}` };
-      const out = { symbol: sym, kind: c.kind, updated: body.updated, ...v };
-      if (unit) { const p = priceInUnit(v.price, c, unit); if (p == null) throw { status: 400, error: `${sym} has no unit ${unit}` }; out.pricePerUnit = { unit, price: p, currency: "USD" }; }
-      if (cur && cur !== "USD") {
+      const native = nativeCurrencyOf(c);
+      const out = { symbol: sym, kind: c.kind, updated: body.updated, ...v, currency: native };
+      if (unit) { const p = priceInUnit(v.price, c, unit); if (p == null) throw { status: 400, error: `${sym} has no unit ${unit}` }; out.pricePerUnit = { unit, price: p, currency: native }; }
+      if (cur) {
+        // Convert from the asset's native currency (D1), never blindly
+        // from USD; points/rate assets refuse with 400.
         const r = getRates();
-        if (!r.updated) throw { status: 503, error: "rates not ready" };
-        try { const cv = convertCurrencyAmount(v.price, "USD", cur, r.rates); out.priceInCurrency = { currency: cur, price: cv.converted, rate: cv.rate }; if (out.pricePerUnit) out.pricePerUnit = { unit, price: convertCurrencyAmount(out.pricePerUnit.price, "USD", cur, r.rates).converted, currency: cur }; }
-        catch (e) { throw { status: 400, error: e.message }; }
+        try {
+          const cv = convertPriceCurrency(c, v.price, cur, r.updated ? r.rates : null);
+          out.priceInCurrency = cv;
+          if (out.pricePerUnit) out.pricePerUnit = { unit, price: convertPriceCurrency(c, out.pricePerUnit.price, cur, r.updated ? r.rates : null).price, currency: cur };
+        } catch (e) { throw { status: e.status || 400, error: e.message }; }
       }
       return out;
     });
@@ -466,21 +745,21 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
         gate(sym0);
         const body = await getOverview(), v = body.items[sym0];
         if (!v || v.price == null) throw mcpErr(-32000, `no price available for ${sym0}`);
-        const out = { symbol: sym0, ...v };
+        const native = nativeCurrencyOf(BY_SYM[sym0]);
+        const out = { symbol: sym0, ...v, currency: native };
         if (args.unit) {
           const p = priceInUnit(v.price, BY_SYM[sym0], args.unit);
           if (p == null) throw mcpErr(-32602, `${sym0} has no unit ${args.unit}; its units are ${(BY_SYM[sym0].units || []).map((u) => u.key).join(", ")}`);
-          out.pricePerUnit = { unit: args.unit, price: p, currency: "USD" };
+          out.pricePerUnit = { unit: args.unit, price: p, currency: native };
         }
         const cur = args.currency ? args.currency.toUpperCase() : null;
-        if (cur && cur !== "USD") {
+        if (cur) {
+          // Native-currency conversion (D1), same rule as /v1/price.
           const r = getRates();
-          if (!r.updated) throw mcpErr(-32000, "rates not ready");
           try {
-            const cv = convertCurrencyAmount(v.price, "USD", cur, r.rates);
-            out.priceInCurrency = { currency: cur, price: cv.converted, rate: cv.rate };
-            if (out.pricePerUnit) out.pricePerUnit = { unit: args.unit, price: convertCurrencyAmount(out.pricePerUnit.price, "USD", cur, r.rates).converted, currency: cur };
-          } catch (e) { throw mcpErr(-32602, e.message); }
+            out.priceInCurrency = convertPriceCurrency(BY_SYM[sym0], v.price, cur, r.updated ? r.rates : null);
+            if (out.pricePerUnit) out.pricePerUnit = { unit: args.unit, price: convertPriceCurrency(BY_SYM[sym0], out.pricePerUnit.price, cur, r.updated ? r.rates : null).price, currency: cur };
+          } catch (e) { throw mcpErr(e.status === 503 ? -32000 : -32602, e.message); }
         }
         return out;
       }
@@ -553,11 +832,14 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   app.post("/mcp", requireKey, async (req, res) => {
     const b = req.body || {}, id = b.id ?? null;
     const reply = (result) => res.json({ jsonrpc: "2.0", id, result });
-    const fail = (code, message) => res.json({ jsonrpc: "2.0", id, error: { code, message } });
+    // JSON-RPC errors ride HTTP 200, so the charge-on-success hook in
+    // requireKey cannot see them from the status alone: flag the request
+    // non-chargeable (scope failures, unknown tools/symbols, no price).
+    const fail = (code, message) => { req.apiNoCharge = true; return res.json({ jsonrpc: "2.0", id, error: { code, message } }); };
     try {
-      if (b.method === "initialize") return reply({ protocolVersion: b.params?.protocolVersion || "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "radar-price", version: "1.1.0" }, instructions: "Read-only Radar Price market data. Tools: search and list assets, current and historical prices, FX rates, currency and unit conversion, asset comparison, data-source and freshness metadata. Prices are USD per each asset's canonical unit unless a tool converts them. Your API key's plan scopes and rate limits apply to every call." });
+      if (b.method === "initialize") return reply({ protocolVersion: b.params?.protocolVersion || "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "radar-price", version: "1.1.0" }, instructions: "Read-only Radar Price market data. Tools: search and list assets, current and historical prices, FX rates, currency and unit conversion, asset comparison, data-source and freshness metadata. Prices are per each asset's canonical unit in its native quote currency (the currency field: USD for most assets, the listing currency for stocks, null for indices in points and forex rates) unless a tool converts them. Your API key's plan scopes and rate limits apply to every call." });
       if (b.method === "ping") return reply({});
-      if (typeof b.method === "string" && b.method.startsWith("notifications/")) return res.status(202).end();
+      if (typeof b.method === "string" && b.method.startsWith("notifications/")) { req.apiNoCharge = true; return res.status(202).end(); }
       if (b.method === "tools/list") return reply({ tools: TOOL_DEFS });
       if (b.method === "tools/call") {
         const t0 = Date.now(), name = b.params?.name;
@@ -605,7 +887,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const limit = Math.min(1000, Math.max(1, Number(req.query.limit) || 200));
     try {
       return await serveSnapshot(snap, req, res, `lh|${cc}|${series}|${field}|${since}|${limit}`, 300000, async () => {
-        const rows = await localHistory(sql, { country: cc, series, field, since, limit });
+        const rows = await localHistory(db, { country: cc, series, field, since, limit });
         if (!rows) throw { status: 503, error: "storage unavailable" };
         return { country: cc, count: rows.length, observations: rows };
       });

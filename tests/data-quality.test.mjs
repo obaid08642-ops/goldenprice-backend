@@ -102,8 +102,9 @@ test("monthly staleness: grace runs from month-end, not the month stamp", () => 
   assert.equal(staleWindowMs({ src: "monthly", t: Date.UTC(2026, 0, 1) }), 75 * 24 * 3600 * 1000);
 });
 
-test("monthly staleness: non-monthly window unchanged at 3 days", () => {
+test("staleness: history closes keep 3 days; live classes are cadence-aware", () => {
   assert.equal(staleWindowMs({ src: "history", t: NOW }), 3 * 24 * 3600 * 1000);
+  assert.equal(staleWindowMs({ src: "yahoo:GC=F", t: NOW }, "GOLD"), 15 * 60 * 1000); // 3x 5-min cadence, not 3 days
   const old = NOW - 4 * 24 * 3600 * 1000;
   assert.equal(priceModel("GOLD", { price: 2650, src: "history", t: old }, NOW).stale, true);
 });

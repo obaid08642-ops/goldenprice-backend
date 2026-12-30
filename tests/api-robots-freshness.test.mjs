@@ -24,9 +24,13 @@ ok(!/Allow: \/api/.test(src), "no /api path may be crawl-allowed");
 // ---------- health: liveness ok + explicit data degradation ----------
 ok(src.includes("degraded: majors.BTC.stale || majors.ETH.stale"), "health data.degraded missing");
 ok(src.includes("const m = priceModel(sym, v, t);"), "health majors must reuse priceModel (one stale window)");
-ok(src.includes("streamLastSeenAgeSec"), "health must expose stream silence age");
-ok(src.includes("majorsFallback: {"), "health must expose fallback counters");
-ok(!/majorsFallback: \{[^}]*coingecko|majorsFallback: \{[^}]*coincap/i.test(src), "provider names must not leak into health payload");
+// Phase 1 M10: public health is liveness + degraded/majors only; stream
+// silence and fallback counters are internals (admin health), so the
+// public handler must NOT carry them (stricter than the old exposure pin).
+const healthHandler = src.slice(src.indexOf('app.get("/api/health"'), src.indexOf('app.get("/api/freshness"'));
+ok(healthHandler.length > 0 && !healthHandler.includes("streamLastSeenAgeSec"), "public health must not expose stream silence age");
+ok(!healthHandler.includes("majorsFallback"), "public health must not expose fallback counters");
+ok(!/coingecko|coincap/i.test(healthHandler), "provider names must not leak into health payload");
 ok(src.includes("majorsFallbackStats.failures++"), "fallback failures must be counted, not silent");
 ok(src.includes("majors fallback leg ${leg} failed"), "fallback failures must be logged");
 

@@ -12,8 +12,10 @@ const HEADLINE = ["GOLD", "SILVER", "PLATINUM", "COPPER", "BRENT", "WTI", "BTC",
 // can arrive either way) — never a boolean (true priced as a fabricated
 // -99% move), never NaN/Infinity, never an empty string coerced to 0.
 const cleanPrice = (v) => {
-  if (typeof v === "number") return Number.isFinite(v) ? v : null;
-  if (typeof v === "string" && v.trim()) { const n = Number(v); return Number.isFinite(n) ? n : null; }
+  // Positive only: a zero/negative close is poison, not a level — it
+  // used to pass here and rank as a mover / poison the 1y high.
+  if (typeof v === "number") return Number.isFinite(v) && v > 0 ? v : null;
+  if (typeof v === "string" && v.trim()) { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; }
   return null;
 };
 const pct = (a, b) => {
@@ -91,29 +93,46 @@ function singleFlight(build) {
 async function buildBriefOnce({ getOverview, dailyHistory, catalog, bySym }) {
   const ov = await getOverview();
   const hist = memoHist(dailyHistory);
+  // "Daily" means daily (Phase 1 honesty): the last two closes must
+  // be at most 4 calendar days apart (weekend + one holiday). The old
+  // code took the last two rows however far apart, so a monthly
+  // asset's month-over-month move ranked as a daily mover and a
+  // 10-day gap read as one day's change. Monthly series are excluded
+  // from movers outright — their cadence is not daily by definition.
+  const MAX_DAILY_GAP_DAYS = 4;
   const lastChange = async (sym) => {
     const rows = await hist(sym, 10);
     if (rows.length < 2) return null;
     const last = rows[rows.length - 1], prev = rows[rows.length - 2];
-    return { price: last.value, changePct: pct(last.value, prev.value), date: last.date };
+    const gapDays = Math.round((Date.parse(`${last.date}T00:00:00Z`) - Date.parse(`${prev.date}T00:00:00Z`)) / 86400000);
+    if (!(gapDays >= 1 && gapDays <= MAX_DAILY_GAP_DAYS)) return null;
+    return { price: last.value, changePct: pct(last.value, prev.value), date: last.date, fromDate: prev.date, gapDays };
   };
   const levels = (await mapLimit(HEADLINE.filter((sym) => bySym[sym]), async (sym) => {
     const c = await lastChange(sym);
-    return { sym, name: bySym[sym].name, price: c?.price ?? cleanPrice(ov.items?.[sym]?.price), changePct: c?.changePct ?? null, date: c?.date ?? null };
+    // Headline level is the LIVE overview price when present; the
+    // last close is only the fallback. asOf is the overview time, so
+    // a close from a prior session must not pose as the current level.
+    return { sym, name: bySym[sym].name, price: cleanPrice(ov.items?.[sym]?.price) ?? c?.price ?? null, changePct: c?.changePct ?? null, date: c?.date ?? null };
   }));
-  const moves = (await mapLimit(catalog, async (c) => {
+  const moves = (await mapLimit(catalog.filter((c) => !c.monthly), async (c) => {
     const r = await lastChange(c.sym);
-    return r && r.changePct != null ? { sym: c.sym, name: c.name, kind: c.kind, price: r.price, changePct: r.changePct } : null;
+    return r && r.changePct != null ? { sym: c.sym, name: c.name, kind: c.kind, price: r.price, changePct: r.changePct, date: r.date, fromDate: r.fromDate } : null;
   })).filter(Boolean);
   moves.sort((a, b) => b.changePct - a.changePct);
   const gainers = moves.filter((m) => m.changePct > 0).slice(0, 5);
   const losers = moves.filter((m) => m.changePct < 0).slice(-5).reverse();
   const goldRows = await hist("GOLD", 370);
   let goldHigh = null;
-  if (goldRows.length > 30) {
+  // A "1-year high" needs a year of evidence: >=300 days of span and
+  // >=120 closes. 31 sparse rows used to qualify.
+  const goldSpanDays = goldRows.length > 1
+    ? Math.round((Date.parse(`${goldRows[goldRows.length - 1].date}T00:00:00Z`) - Date.parse(`${goldRows[0].date}T00:00:00Z`)) / 86400000)
+    : 0;
+  if (goldRows.length >= 120 && goldSpanDays >= 300) {
     const high = Math.max(...goldRows.map((r) => r.value));
     const last = goldRows[goldRows.length - 1].value;
-    goldHigh = { high1y: high, price: last, belowPct: pct(last, high) };
+    goldHigh = { high1y: high, price: last, belowPct: pct(last, high), rows: goldRows.length, spanDays: goldSpanDays };
   }
   return { asOf: ov.updated || null, levels, gainers, losers, goldHigh };
 }
@@ -150,9 +169,9 @@ async function buildWeeklyBriefOnce({ getOverview, dailyHistory, catalog, bySym 
   const levels = await mapLimit(HEADLINE.filter((sym) => bySym[sym]), async (sym) => {
     const c = await weekChange(sym);
     if (c) weekBySym[sym] = c;
-    return { sym, name: bySym[sym].name, price: c?.price ?? cleanPrice(ov.items?.[sym]?.price), changePct: c?.changePct ?? null, date: c?.date ?? null, fromDate: c?.fromDate ?? null };
+    return { sym, name: bySym[sym].name, price: cleanPrice(ov.items?.[sym]?.price) ?? c?.price ?? null, changePct: c?.changePct ?? null, date: c?.date ?? null, fromDate: c?.fromDate ?? null };
   });
-  const moves = (await mapLimit(catalog, async (c) => {
+  const moves = (await mapLimit(catalog.filter((c) => !c.monthly), async (c) => {
     const r = weekBySym[c.sym] || await weekChange(c.sym);
     return r && r.changePct != null ? { sym: c.sym, name: c.name, kind: c.kind, price: r.price, changePct: r.changePct } : null;
   })).filter(Boolean);

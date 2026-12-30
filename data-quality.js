@@ -33,29 +33,50 @@ export function publicEntry(entry) {
 
 export const DATA_STATUSES = ["real-time", "near-real-time", "delayed", "periodic", "indicative", "derived", "estimated", "unavailable"];
 
-// Staleness windows (single source; server.js imports this): everything
-// else is stale after 3 days. A monthly point is stamped with the FIRST
-// day of its data month, so a flat 45-day window from that stamp flags
-// the newest possible value stale from ~16 December for November data —
-// weeks before a December average can even exist. The 45 days are the
-// publication grace AFTER the data month completes, so the window runs
-// to month-end + 45 days. (The public /status page applies a stricter
-// 15-minute "fresh" display rule; that is a display rule, not the
-// data-status taxonomy.)
-// BTC/ETH are advertised on a 15-second cadence, so their honesty window
-// is 60 seconds — the flat 3-day window below reported a 21–26 minute
-// freeze as stale:false / "real-time" (measured live 2026-12-24). The
-// stream source tag only ever carries the two majors, so it implies the
-// same window even where the caller has no symbol at hand.
+// Staleness windows (single source; server.js imports this) are
+// CADENCE-AWARE (Phase 1 data honesty): a live price may only call
+// itself near-real-time for 3x its promised refresh interval. The old
+// flat 3-day window labelled a gold price frozen Friday 16:00 CT as
+// near-real-time / stale:false all weekend and into Monday, and a
+// 2.9-day-old stock the same. Now: BTC/ETH (15 s cadence) 60 s,
+// GOLD/SILVER/alt-crypto (5 min) 15 min, catalog/energy/forex/index/
+// stock (15 min) 45 min, manual-scrape industrials (3 h) 9 h. Past the
+// window the status degrades to "delayed" AND stale:true — including
+// weekends: a closed market's last close is a delayed price, stated
+// as such, never dressed as near-real-time.
+// Exceptions keep their own truth: monthly (below), manual admin
+// entries (indicative; stale after 48 h, the re-check promise),
+// recorded history closes (delayed by class; stale after 3 days),
+// derived cross-rates (the FX table is daily: stale after 36 h).
+// A monthly point is stamped with the FIRST day of its data month, so
+// a flat 45-day window from that stamp flags the newest possible
+// value stale weeks before the next average can exist. The 45 days
+// are the publication grace AFTER the data month completes, so the
+// window runs to month-end + 45 days.
+// The stream source tag only ever carries the two majors, so it
+// implies their window even where the caller has no symbol at hand.
 export const CRYPTO_MAJOR_STALE_MS = 60_000;
+const DAY_MS = 24 * 3600 * 1000;
 export function staleWindowMs(entry, sym = null) {
-  if (sym === "BTC" || sym === "ETH" || String(entry?.src || "").startsWith("binancews")) return CRYPTO_MAJOR_STALE_MS;
-  if (!/pinksheet|monthly/i.test(entry?.src || "")) return 3 * 24 * 3600 * 1000;
-  const t = Number(entry?.t);
-  if (!Number.isFinite(t) || t <= 0) return 45 * 24 * 3600 * 1000;
-  const d = new Date(t);
-  const daysInMonth = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
-  return (daysInMonth - 1 + 45) * 24 * 3600 * 1000;
+  const src = String(entry?.src || "");
+  if (sym === "BTC" || sym === "ETH" || src.startsWith("binancews")) return CRYPTO_MAJOR_STALE_MS;
+  if (/pinksheet|monthly/i.test(src)) {
+    const t = Number(entry?.t);
+    if (!Number.isFinite(t) || t <= 0) return 45 * DAY_MS;
+    const d = new Date(t);
+    const daysInMonth = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    return (daysInMonth - 1 + 45) * DAY_MS;
+  }
+  if (src === "manual") return 2 * DAY_MS;
+  if (src.startsWith("history")) return 3 * DAY_MS;
+  if (src.startsWith("rates-cross")) return 36 * 3600 * 1000;
+  const c = sym ? BY_SYM[sym] : null;
+  if (c?.monthly) return staleWindowMs({ ...entry, src: "monthly" }, sym);
+  const interval = updateIntervalSec(c, src);
+  if (interval) return Math.max(3 * interval * 1000, CRYPTO_MAJOR_STALE_MS);
+  // Non-catalog tracked symbols (e.g. the USD/EGP table echo): the FX
+  // table is a daily source fetched 3x/day, so 36 h is its honesty bound.
+  return 36 * 3600 * 1000;
 }
 
 // Expected refresh cadence in seconds, by feed class — the intervals the
@@ -100,7 +121,11 @@ export function classifyStatus(entry, c, now = Date.now()) {
   if (c?.monthly || /pinksheet|monthly/i.test(src)) return "periodic";
   if (src === "manual") return "indicative";
   if (src.startsWith("history")) return "delayed";
-  if (src.startsWith("rates-cross")) return "derived";
+  if (src.startsWith("rates-cross")) {
+    // A cross-rate derived from a days-old FX table is delayed, not
+    // freshly derived; the stale flag in priceModel says the same.
+    return validStamp(entry.t, now) && now - Number(entry.t) <= staleWindowMs(entry, c?.sym) ? "derived" : "delayed";
+  }
   if (src.startsWith("estimate")) return "estimated";
   if (!validStamp(entry.t, now) || now - Number(entry.t) > staleWindowMs(entry, c?.sym)) return "delayed";
   if (src.startsWith("binancews")) return "real-time";
@@ -124,18 +149,18 @@ export function delayStatus(status) {
   }
 }
 
-// Exchange status is stated ONLY where a rule is safe: crypto and spot FX
-// trade continuously; monthly benchmarks have no session; exchange-traded
-// classes are closed on weekends. Everything else is "unknown" — this
-// platform keeps no holiday calendar, so it never claims "open" (§5.1:
-// exchange status "where relevant", stated honestly or not at all).
+// Exchange status is stated ONLY where a rule is safe: crypto trades
+// continuously; monthly benchmarks have no session; exchange-traded
+// classes are closed on weekends. Spot FX is NOT "always-open": it
+// closes Fri ~17:00–Sun ~17:00 New York and on holidays, and this
+// platform keeps no holiday/session calendar, so weekday FX is
+// "unknown", never a claim of open (§5.1: stated honestly or not at all).
 export function exchangeStatus(entry, c, now = Date.now()) {
   if (!c || !entry) return "unknown";
   if (c.monthly) return "not-applicable";
   if (c.kind === "crypto") return "always-open";
   const day = new Date(now).getUTCDay(); // 0 Sun, 6 Sat
   if (day === 0 || day === 6) return "closed-weekend";
-  if (c.kind === "forex") return "always-open";
   return "unknown";
 }
 
@@ -178,18 +203,93 @@ export function priceModel(sym, entry, now = Date.now()) {
 // repeated report of an unchanged price is fresh data, while
 // price_daily upserts ON CONFLICT (symbol, day) and put() keeps exactly
 // one history entry per day, so no duplicate record can be stored.
-export function validatePrice(c, value, { prev = null, src = "", unit = null, maxJump = 0.3 } = {}) {
+// Effective sanity band for every catalog asset. 101 of 157 entries
+// (all crypto/index/stock/forex) carry no catalog min/max, so the old
+// range check was a no-op for them and a x1000 micro-cap tick or a
+// points-as-currency index value sailed through. Catalog bands win
+// where present; otherwise a wide kind band (plausibility, not a
+// forecast) plus named majors. The jump gate below is the tight check.
+const KIND_BANDS = {
+  crypto: [0, 2_000_000], // per coin; micro-prices are >0, majors capped
+  index: [10, 500_000], // points
+  stock: [0.01, 2_000_000], // native currency (KRW/JPY listings, BRK-class)
+  forex: [0.0001, 10_000], // pair rate or DXY points
+  precious: [0.1, 100_000], industrial: [0.01, 1_000_000],
+  energy: [0.01, 10_000], agri: [0.001, 100_000],
+};
+const SYM_BANDS = {
+  BTC: [1_000, 2_000_000], ETH: [50, 100_000],
+  FX_USD_EGP: [5, 500], SLX: [0, 1_000],
+};
+export function effectiveRange(c, sym = null) {
+  if (c && c.min != null && c.max != null) return [c.min, c.max];
+  if (sym && SYM_BANDS[sym]) return SYM_BANDS[sym];
+  if (c?.sym && SYM_BANDS[c.sym]) return SYM_BANDS[c.sym];
+  return c ? KIND_BANDS[c.kind] ?? null : null;
+}
+// Jump threshold by class: a >10% FX-pair move between polls, or >20%
+// on flagship/energy, is a bad tick until proven; crypto/index/stock
+// gaps of 30% happen on real news, so they get the wider gate (still
+// agreement-gated in evaluateWrite below).
+export function maxJumpFor(c, sym = null) {
+  if (!c) return sym === "FX_USD_EGP" ? 0.1 : 0.5;
+  if (c.kind === "forex") return 0.1;
+  if (c.kind === "energy" || c.kind === "precious") return 0.2;
+  return 0.3;
+}
+
+export function validatePrice(c, value, { prev = null, src = "", unit = null, maxJump = null, sym = null } = {}) {
   const reasons = [];
   const v = Number(value);
-  if (value == null || value === "" || !Number.isFinite(v)) reasons.push("missing-or-non-numeric");
+  if (value == null || value === "" || typeof value === "boolean" || !Number.isFinite(v)) reasons.push("missing-or-non-numeric");
+  else if (v <= 0) reasons.push("non-positive");
   if (reasons.length) return { ok: false, reasons };
-  if (src !== "manual" && c) {
-    if (c.min != null && (v < c.min || v > c.max)) reasons.push("out-of-range");
-    const expectedUnit = c.kind === "forex" ? "rate" : c.index ? "points" : c.nativeCur ? c.nativeCur.toLowerCase() : "usd";
-    if (unit != null && unit !== expectedUnit) reasons.push("unit-mismatch");
-    if (prev && prev.price != null && prev.src !== "manual" && Math.abs(v - prev.price) / prev.price > maxJump) reasons.push("abnormal-jump");
+  if (src !== "manual") {
+    const band = effectiveRange(c, sym ?? c?.sym);
+    if (band && (v < band[0] || v > band[1])) reasons.push("out-of-range");
+    if (c) {
+      const expectedUnit = c.kind === "forex" ? "rate" : c.index ? "points" : c.nativeCur ? c.nativeCur.toLowerCase() : "usd";
+      if (unit != null && unit !== expectedUnit) reasons.push("unit-mismatch");
+    }
+    const jump = maxJump ?? maxJumpFor(c, sym ?? c?.sym);
+    if (prev && Number(prev.price) > 0 && prev.src !== "manual" && Math.abs(v - prev.price) / prev.price > jump) reasons.push("abnormal-jump");
   }
   return { ok: reasons.length === 0, reasons };
+}
+
+// Unified write gate (Phase 1): EVERY feed path ends in server.js
+// put(), so the gate lives here and put() consults it — direct-put
+// paths (crypto majors/alts, streamed majors, energy, legacy FX
+// pairs, SLX) get the same range+jump protection putCatalog always
+// had. A jump candidate is HELD, not published and not forgotten:
+// it is accepted only after 3 reports AGREEING within 2% of each
+// other (the old counter accepted the 3rd report whatever its value,
+// so 100 -> 140 -> 190 -> 260 ratcheted +160% in with no two reports
+// agreeing). A disagreeing candidate restarts the count. Pending
+// candidates expire after 6 h so a stale hold cannot bless a later
+// unrelated tick. Manual/forced writes bypass (admin correction
+// path). A prev older than 30 days does not jump-gate: after a month
+// dark the level may legitimately be a new regime (range still gates).
+export const JUMP_AGREEMENTS_REQUIRED = 3;
+export const JUMP_AGREE_TOLERANCE = 0.02;
+export const JUMP_PENDING_TTL_MS = 6 * 3600 * 1000;
+export function evaluateWrite({ c = null, sym = null, value, unit = null, src = "", prev = null, pending = null, now = Date.now(), maxJump = null, force = false } = {}) {
+  if (force || src === "manual") return { action: "accept", reasons: [], pending: null };
+  const verdict = validatePrice(c, value, { prev, src, unit, maxJump, sym });
+  const hard = verdict.reasons.filter((r) => r !== "abnormal-jump");
+  if (hard.length) return { action: "reject", reasons: hard, pending };
+  if (!verdict.reasons.includes("abnormal-jump")) return { action: "accept", reasons: [], pending: null };
+  if (prev && Number(prev.t) > 0 && now - Number(prev.t) > 30 * DAY_MS) {
+    return { action: "accept", reasons: [], pending: null };
+  }
+  const v = Number(value);
+  const live = pending && now - pending.lastAt <= JUMP_PENDING_TTL_MS ? pending : null;
+  const agrees = live && Math.abs(v - live.value) / live.value <= JUMP_AGREE_TOLERANCE;
+  const next = agrees
+    ? { value: v, count: live.count + 1, firstAt: live.firstAt, lastAt: now }
+    : { value: v, count: 1, firstAt: now, lastAt: now };
+  if (next.count >= JUMP_AGREEMENTS_REQUIRED) return { action: "accept", reasons: [], pending: null, confirmedJump: true };
+  return { action: "hold", reasons: ["abnormal-jump"], pending: next };
 }
 
 // Timestamp sanity for any externally supplied timestamp (history

@@ -17,6 +17,7 @@
 // - Delete this file + the endpoint after the switch is verified and Neon
 //   has been kept for the rollback window.
 import pg from "pg";
+import { dbSslOptions } from "./pool-config.js";
 
 export const MIGRATE_CONFIRM = "MIGRATE_TO_PRISMA";
 export const REPLACE_CONFIRM = "REPLACE_PRISMA_TARGET";
@@ -246,7 +247,7 @@ export async function runPrismaMigration({ replace = false } = {}) {
   const problem = checkUrls(sourceUrl, targetUrl);
   if (problem) throw new Error(problem);
   const mk = (connectionString) => new pg.Client({
-    connectionString, ssl: { rejectUnauthorized: false },
+    connectionString, ssl: dbSslOptions(connectionString),
     connectionTimeoutMillis: 15000, query_timeout: 600000, statement_timeout: 600000,
   });
   const source = mk(sourceUrl), target = mk(targetUrl);
