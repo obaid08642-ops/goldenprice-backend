@@ -9,9 +9,9 @@ const BY = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
 const GOLD = BY.GOLD, NICKEL = BY.NICKEL;
 const near = (a, b, eps = 1e-6) => Math.abs(a - b) < eps;
 
-test("tool catalogue: 11 unique read-only tools", () => {
-  assert.equal(TOOL_DEFS.length, 11);
-  assert.equal(new Set(TOOL_NAMES).size, 11);
+test("tool catalogue: 12 unique read-only tools", () => {
+  assert.equal(TOOL_DEFS.length, 12);
+  assert.equal(new Set(TOOL_NAMES).size, 12);
   for (const t of TOOL_DEFS) assert.equal(t.annotations.readOnlyHint, true, t.name);
   for (const t of TOOL_DEFS) assert.equal(t.inputSchema.additionalProperties, false, t.name);
 });

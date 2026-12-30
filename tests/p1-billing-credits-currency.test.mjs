@@ -99,6 +99,7 @@ function harness({ fetchImpl } = {}) {
     use: () => {},
     get: (path, ...handlers) => routes.push({ method: "GET", path, handlers }),
     post: (path, ...handlers) => routes.push({ method: "POST", path, handlers }),
+    delete: (path, ...handlers) => routes.push({ method: "DELETE", path, handlers }),
   };
   const buckets = new Map();
   const limited = (ip, bucket, cap) => {

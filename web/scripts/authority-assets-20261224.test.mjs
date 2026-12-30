@@ -47,7 +47,7 @@ check("buildSnippet attribution param, default on, false = link-free",
 // (b) WordPress readiness
 const php = readRoot("wordpress/radar-price-widget/radar-price-widget.php");
 check("wp version bumped in header + constant",
-  php.includes("Version:           0.2.0") && php.includes("RPW_VERSION', '0.2.0'"));
+  php.includes("Version:           0.3.0") && php.includes("RPW_VERSION', '0.3.0'"));
 check("wp credit default OFF (site setting)",
   php.includes("get_option( 'rpw_show_credit', 0 )") && php.includes("'default' => 0"));
 check("wp per-shortcode credit explicit (1 on / 0 off / absent = site)",
