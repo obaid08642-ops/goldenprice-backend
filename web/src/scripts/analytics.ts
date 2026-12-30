@@ -74,3 +74,9 @@ export function trackOnce(key: string, event: string, params: Params = {}): void
     if (oldest !== undefined) firedOnce.delete(oldest);
   }
 }
+
+// Phase 6 conversions: canonical names (observability.js CONVERSION_EVENTS).
+// Product dimensions only — never email, key material or price targets.
+export function trackKeySignup(plan: string): void { track("key_signup", { plan: String(plan || "free").slice(0, 32), method: "developers_page" }); }
+export function trackPurchase(plan: string, provider: string): void { track("purchase", { plan: String(plan || "").slice(0, 32), provider: String(provider || "").slice(0, 32), currency: "USD" }); }
+export function trackAlertCreate(method: string, asset: string): void { track("alert_create", { method: String(method || "").slice(0, 32), asset: String(asset || "").slice(0, 32) }); }

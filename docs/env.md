@@ -7,6 +7,8 @@
 | `PRISMA_DIRECT_URL` | db-migrate.js | Prisma Postgres DIRECT (non-pooled) URL, only during the Neon→Prisma migration; delete after the switch |
 | `DB_EGRESS_SAVER` | db-cadence.js | DB egress saver: on unless `0`; set `0` to restore normal cadence |
 | `ADMIN_TOKEN` | server.js | Gates /api/admin/*; admin endpoints are disabled when unset |
+| `ADMIN_MFA_REQUIRED` | server.js | `1` = admin mutations require passkey (mfa) session; enrol passkey first (docs/ops/admin-security.md) |
+| `ADMIN_SESSION_TTL_DAYS` | server.js | Admin session cookie TTL days, 1-30, default 7 |
 | `TWELVEDATA_KEY` | server.js | Twelve Data price feed |
 | `ALPHAVANTAGE_KEY` | server.js | Alpha Vantage price feed |
 | `EXR_HOST` | server.js | Exchange-rate host base URL (has a public default) |
@@ -17,7 +19,10 @@
 | `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_ENV` | clients.js | PayPal checkout + webhook verification for paid API plans (card path) |
 | `NOWPAYMENTS_API_KEY`, `NOWPAYMENTS_IPN_SECRET` | clients.js | NOWPayments crypto checkout + IPN for paid API plans |
 | `ALERT_EMAIL` | server.js | Inbox that receives contact-form mail |
-| `MAIL_FROM` | server.js | From address for outgoing mail |
+| `MAIL_FROM` | server.js | From address — MUST be a verified domain; unset/sandbox refuses to send (docs/email-auth-owner.md) |
+| `MAIL_ALLOW_SANDBOX` | retention.js | `1` re-enables Resend sandbox sender (dev only, never production) |
+| `PAYPAL_PLAN_<PLAN>_<MONTHLY\|ANNUAL>` | clients.js | PayPal Subscriptions billing-plan ids enabling auto-renew per plan/period |
+| `RETENTION_SWEEP` | clients.js | `off` disables the 6-hourly renewal/dunning/churn-save email sweep |
 | `SITE_URL` | server.js / clients.js | Public base URL of the website (links in mail and API responses) |
 | `API_PUBLIC_URL` | clients.js | Public base URL of this API as shown to API clients |
 | `PINKSHEET_URL` | monthly.js | Source sheet URL for the monthly industrial-metals update |
@@ -31,7 +36,16 @@
 | `SNAPSHOT_R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `SNAPSHOT_R2_ACCOUNT_ID` | snapshot-push.js | R2 snapshot push (Phase 4): bucket-scoped S3 keys; pusher stays OFF until all are set — owner steps in `docs/snapshot-push-owner.md` |
 | `SNAPSHOT_SIGNING_SECRET`, `SNAPSHOT_PUSH`, `SNAPSHOT_R2_ENDPOINT` | snapshot-push.js | Optional HMAC signing secret for snapshots; `SNAPSHOT_PUSH=off` kill switch; optional S3 endpoint override |
 
+| `LOG_FORMAT` | observability.js | `json` = structured JSON log lines (redacted); default text |
+| `ERROR_WEBHOOK_URL`, `ERROR_SAMPLE_RATE` | observability.js | Error-tracking webhook (https only, env-gated off); sample rate 0-1 |
+| `OPS_ALERT_WEBHOOK_URL` | observability.js / ops-budget | Freshness + uptime alert webhook, 6h cooldown per incident |
+| `BACKUP_DIR`, `BACKUP_KEEP` | scripts/backup.mjs | Backup output dir / retention count (default 14) |
+
 ## Backup and restore (owner steps)
+
+Owned dumps + monthly restore drill: `docs/ops/backup-dr.md`
+(`scripts/backup.mjs`, `scripts/restore-drill.mjs`). Observability:
+`docs/ops/observability.md`.
 
 - While production is on Neon (today): keep point-in-time recovery enabled on
   the Neon project (Neon retains history within the plan's window). Restore

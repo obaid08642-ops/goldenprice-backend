@@ -1,0 +1,50 @@
+# Pin GitHub Actions to full commit SHAs (supply-chain). Apply: git apply docs/ops/action-pinning.patch
+# SHAs resolved from the v4 tags via GitHub API 2026-12-31. Dependabot (github-actions ecosystem) bumps pins after.
+--- a/.github/workflows/costs.yml
++++ b/.github/workflows/costs.yml
+@@ -7,7 +7,7 @@
+   costs:
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+       - run: cd web && python3 scripts/fetch-costs.py
+       - run: |
+           git config user.name "costs-bot"; git config user.email "bot@users.noreply.github.com"
+--- a/.github/workflows/pinksheet.yml
++++ b/.github/workflows/pinksheet.yml
+@@ -7,7 +7,7 @@
+   pinksheet:
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+       - run: python3 scripts/fetch-pinksheet.py
+       - run: |
+           git config user.name "data-bot"; git config user.email "bot@users.noreply.github.com"
+--- a/.github/workflows/retail.yml
++++ b/.github/workflows/retail.yml
+@@ -7,8 +7,8 @@
+   retail:
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: { node-version: 22 }
+       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+       - run: cd web && node scripts/update-retail.mjs && node scripts/check-retail.mjs $(ls src/data/retail | grep -v '^_' | sed 's/.json//')
+--- a/.github/workflows/validate.yml
++++ b/.github/workflows/validate.yml
+@@ -6,8 +6,8 @@
+   validate:
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: { node-version: 22 }
+       - name: Translations
+         run: cd web && node scripts/check-i18n.mjs $(ls src/i18n/lang | sed 's/.json//' | grep -v '^en$')

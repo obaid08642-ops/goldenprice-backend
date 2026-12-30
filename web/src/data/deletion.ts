@@ -42,6 +42,10 @@ export const DELETION: Record<"en" | "ar", DeletionText> = {
         p: "your name, email address, the message you sent us, and the network address it was sent from.",
       },
       {
+        h: "Web-push subscriptions and Telegram alerts",
+        p: "if you enabled browser notifications, the subscription endpoint, its encryption keys, language, country, notification preferences and the alerts on it; if you set Telegram alerts, your chat id and thresholds. Neither is linked to your email: turning notifications off or deleting the alerts in the bot stops delivery, idle subscriptions are deleted after 180 days, alerts after 90 days, and we can delete by endpoint or chat id on request.",
+      },
+      {
         h: "Push notifications (app)",
         p: "if you allowed notifications in the app, we hold your device's push token so alerts can reach you. The token is not linked to your name or email, so we cannot find it from your email address; turning notifications off in your device settings, or uninstalling the app, stops delivery immediately, and tokens that can no longer be delivered to are deleted and never used for anything else.",
       },
@@ -49,10 +53,10 @@ export const DELETION: Record<"en" | "ar", DeletionText> = {
     stats:
       "Our visit statistics cannot be deleted per person because they are never stored per person: they are anonymous daily totals (page, country, device type, language) with no address, cookie or identifier attached.",
     howH: "How to request deletion",
-    how: "Send the request from the same email address you used for the key, alert or message, using the contact form on our contact page or by emailing support@radarprice.org, and simply say \u201cdelete my data\u201d. If you are asking about an API key, quoting your request ID helps us find it faster.",
+    how: "Use the form below with the same email address you used for the key, alert or message: choose delete or export, and we email a confirmation code to that address. Entering the code executes the request immediately — export shows your data, deletion removes it and confirms the counts. You can also email support@radarprice.org saying \u201cdelete my data\u201d or \u201cexport my data\u201d.",
     contactLink: "Go to the contact page",
     nextH: "What happens next",
-    next: "We verify the request came from the address on file, delete the records listed above, and email you a confirmation naming what was deleted. We complete requests within 30 days, and usually much sooner.",
+    next: "The confirmation code proves the request came from the address on file. Self-serve deletion completes at once with a counts summary; requests by email are completed within 30 days, usually much sooner, with a confirmation naming what was deleted. A completed request is kept only as an anonymised proof record (hashed email, counts, date).",
     excIntro: "Two honest exceptions:",
     exceptions: [
       "If you bought a paid plan, the payment itself was processed by PayPal or NOWPayments; their transaction records are kept by them under their own privacy policies and legal duties, and we cannot delete those. Deleting your data with us ends the plan immediately and the key stops working; any refund for the unused part of a paid period follows the API terms, which refund the days you did not use.",
@@ -80,6 +84,10 @@ export const DELETION: Record<"en" | "ar", DeletionText> = {
         p: "اسمك وبريدك الإلكتروني والرسالة التي أرسلتها إلينا، وعنوان الشبكة الذي أُرسلت منه.",
       },
       {
+        h: "اشتراكات إشعارات الويب وتنبيهات تيليجرام",
+        p: "إذا فعّلت إشعارات المتصفح: نقطة وصول الاشتراك ومفاتيح تشفيره واللغة والدولة وتفضيلات الإشعارات والتنبيهات عليه؛ وإذا ضبطت تنبيهات تيليجرام: معرّف محادثتك وحدودها. ولا يرتبط أيٌّ منهما ببريدك: إيقاف الإشعارات أو حذف التنبيهات في البوت يوقف الوصول، وتُحذف الاشتراكات الخاملة بعد 180 يومًا والتنبيهات بعد 90 يومًا، ويمكننا الحذف بنقطة الوصول أو معرّف المحادثة عند الطلب.",
+      },
+      {
         h: "الإشعارات الفورية (التطبيق)",
         p: "إذا سمحت بالإشعارات في التطبيق، نحتفظ برمز الإشعارات الخاص بجهازك حتى تصلك التنبيهات. وهذا الرمز غير مرتبط باسمك أو بريدك الإلكتروني، فلا يمكننا العثور عليه من عنوان بريدك؛ وإيقاف الإشعارات من إعدادات جهازك، أو إلغاء تثبيت التطبيق، يوقف الوصول فوراً، والرموز التي لم يعد ممكناً الوصول إليها تُحذف ولا تُستخدم لأي غرض آخر أبداً.",
       },
@@ -87,10 +95,10 @@ export const DELETION: Record<"en" | "ar", DeletionText> = {
     stats:
       "لا يمكن حذف إحصاءات الزيارات لكل شخص على حدة، لأنها لا تُخزَّن لكل شخص أصلاً: فهي مجاميع يومية مجهولة الهوية (الصفحة، والبلد، ونوع الجهاز، واللغة) دون أي عنوان أو ملف تعريف أو معرّف مرتبط بها.",
     howH: "كيف تطلب الحذف",
-    how: "أرسل الطلب من نفس عنوان البريد الإلكتروني الذي استخدمته للمفتاح أو التنبيه أو الرسالة، عبر نموذج التواصل في صفحة التواصل لدينا أو بالبريد إلى support@radarprice.org، واكتب ببساطة: «احذف بياناتي». وإذا كان طلبك يخص مفتاح API، فإن ذكر رقم الطلب يساعدنا على العثور عليه أسرع.",
+    how: "استخدم النموذج أدناه بنفس عنوان البريد الذي استخدمته للمفتاح أو التنبيه أو الرسالة: اختر الحذف أو التصدير، ونرسل رمز تأكيد إلى ذلك العنوان. إدخال الرمز ينفّذ الطلب فورًا — التصدير يعرض بياناتك، والحذف يزيلها ويؤكد الأعداد. ويمكنك أيضًا مراسلة support@radarprice.org بعبارة «احذف بياناتي» أو «صدّر بياناتي».",
     contactLink: "اذهب إلى صفحة التواصل",
     nextH: "ماذا يحدث بعد ذلك",
-    next: "نتحقق من أن الطلب جاء من العنوان المسجّل لدينا، ثم نحذف السجلات المذكورة أعلاه، ونرسل إليك بريداً يؤكد الحذف ويذكر ما تم حذفه. ننجز الطلبات خلال 30 يوماً، وعادة قبل ذلك بكثير.",
+    next: "رمز التأكيد يثبت أن الطلب جاء من العنوان المسجّل. الحذف الذاتي يكتمل فورًا مع ملخص بالأعداد؛ وطلبات البريد تُنجز خلال 30 يومًا، وعادة قبل ذلك بكثير، مع تأكيد يذكر ما حُذف. ويُحتفظ بالطلب المكتمل فقط كسجل إثبات مجهّل (بريد مجزّأ، أعداد، تاريخ).",
     excIntro: "استثناءان بصراحة:",
     exceptions: [
       "إذا اشتريت خطة مدفوعة، فالدفع نفسه عالجته PayPal أو NOWPayments؛ وسجلات معاملاتهما يحتفظان بها وفق سياسات الخصوصية والواجبات القانونية الخاصة بهما، ولا يمكننا حذفها. حذف بياناتك لدينا ينهي الخطة فوراً ويتوقف المفتاح عن العمل؛ وأي استرداد عن الجزء غير المستخدم من فترة مدفوعة يخضع لشروط API، التي تردّ قيمة الأيام التي لم تستخدمها.",

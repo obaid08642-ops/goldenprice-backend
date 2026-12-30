@@ -35,18 +35,18 @@ const b64url = (s) => Buffer.from(s, "utf8").toString("base64url");
 const flipTrailingBits = (seg) =>
   seg.slice(0, -1) + ALPHABET[ALPHABET.indexOf(seg.at(-1)) ^ 1];
 
-test("legitimately issued tokens keep verifying (format unchanged)", () => {
+test("legitimately issued tokens keep verifying (exp.kind.mac format, Phase 6)", () => {
   for (const [epoch, now] of [[0, T0], [1, T0], [7, T0 + 86_400_000], [0, Date.now()]]) {
     const v = signSession(TOKEN, epoch, now);
-    assert.match(v, /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/, "unpadded base64url '.' base64url");
+    assert.match(v, /^[A-Za-z0-9_-]+\.token\.[A-Za-z0-9_-]+$/, "exp.kind.mac");
     assert.equal(verifySession(TOKEN, epoch, v, now), true);
     assert.equal(verifySession(TOKEN, epoch, v, now + 29 * 24 * 3600 * 1000), true);
   }
-  // A token in the exact pre-fix issued form (fixed vector for TOKEN/0/T0)
-  // still verifies: the fix rejects spellings, not issued cookies.
+  // Pre-Phase-6 cookies (exp.mac, no kind) are rejected by design:
+  // one re-login, no legacy downgrade path for MFA enforcement.
   assert.equal(
     verifySession(TOKEN, 0, "MTgwMjU5MjAwMA.fZKrHWMQGpL8sNE-z98PGP2qNqavdzprPiPlbzZyD4U", T0),
-    true,
+    false,
   );
 });
 
@@ -58,38 +58,38 @@ test("trailing junk after the MAC is rejected", () => {
 });
 
 test("junk embedded in either segment is rejected", () => {
-  const [exp, mac] = signSession(TOKEN, 0, T0).split(".");
+  const [exp, kind, mac] = signSession(TOKEN, 0, T0).split(".");
   const mutated = [
-    `${exp}.${mac.slice(0, 5)}!!!${mac.slice(5)}`,
-    `${exp}.${mac.slice(0, 5)} ${mac.slice(5)}`,
-    `${exp}!!!.${mac}`,
-    `${exp}==.${mac}`,
-    `${exp}=.${mac}`,
-    `.${exp}.${mac}`,
-    `${exp}..${mac}`,
-    `${exp}.${mac}.AAAA`,
+    `${exp}.${kind}.${mac.slice(0, 5)}!!!${mac.slice(5)}`,
+    `${exp}.${kind}.${mac.slice(0, 5)} ${mac.slice(5)}`,
+    `${exp}!!!.${kind}.${mac}`,
+    `${exp}==.${kind}.${mac}`,
+    `${exp}=.${kind}.${mac}`,
+    `.${exp}.${kind}.${mac}`,
+    `${exp}..${kind}.${mac}`,
+    `${exp}.${kind}.${mac}.AAAA`,
   ];
   for (const m of mutated) assert.equal(verifySession(TOKEN, 0, m, T0), false, JSON.stringify(m));
 });
 
 test("standard-base64 spelling of the MAC is rejected", () => {
-  const [exp, mac] = signSession(TOKEN, 0, T0).split(".");
+  const [exp, kind, mac] = signSession(TOKEN, 0, T0).split(".");
   const std = Buffer.from(mac, "base64url").toString("base64"); // '+'/'/' and '=' padding
   assert.notEqual(std, mac);
-  assert.equal(verifySession(TOKEN, 0, `${exp}.${std}`, T0), false);
+  assert.equal(verifySession(TOKEN, 0, `${exp}.${kind}.${std}`, T0), false);
 });
 
 test("non-canonical trailing bits in either segment are rejected", () => {
-  const [exp, mac] = signSession(TOKEN, 0, T0).split(".");
+  const [exp, kind, mac] = signSession(TOKEN, 0, T0).split(".");
   // Same decoded bytes, different spelling.
   assert.deepEqual(Buffer.from(flipTrailingBits(mac), "base64url"), Buffer.from(mac, "base64url"));
   assert.deepEqual(Buffer.from(flipTrailingBits(exp), "base64url"), Buffer.from(exp, "base64url"));
-  assert.equal(verifySession(TOKEN, 0, `${exp}.${flipTrailingBits(mac)}`, T0), false);
+  assert.equal(verifySession(TOKEN, 0, `${exp}.${kind}.${flipTrailingBits(mac)}`, T0), false);
   assert.equal(verifySession(TOKEN, 0, `${flipTrailingBits(exp)}.${mac}`, T0), false);
 });
 
 test("non-canonical expiry spellings reusing the real MAC are rejected", () => {
-  const [exp, mac] = signSession(TOKEN, 0, T0).split(".");
+  const [exp, kind, mac] = signSession(TOKEN, 0, T0).split(".");
   const expStr = Buffer.from(exp, "base64url").toString("utf8");
   const variants = [
     `0${expStr}`, // leading zero
@@ -102,21 +102,21 @@ test("non-canonical expiry spellings reusing the real MAC are rejected", () => {
   ];
   for (const s of variants) {
     assert.equal(Number(s), Number(expStr), `variant ${JSON.stringify(s)} is the same expiry`);
-    assert.equal(verifySession(TOKEN, 0, `${b64url(s)}.${mac}`, T0), false, JSON.stringify(s));
+    assert.equal(verifySession(TOKEN, 0, `${b64url(s)}.${kind}.${mac}`, T0), false, JSON.stringify(s));
   }
 });
 
 test("canonical form does not weaken the existing checks", () => {
   const v = signSession(TOKEN, 0, T0);
-  const [exp, mac] = v.split(".");
+  const [exp, kind, mac] = v.split(".");
   const flippedMac = (mac[0] === "A" ? "B" : "A") + mac.slice(1);
-  assert.equal(verifySession(TOKEN, 0, `${exp}.${flippedMac}`, T0), false, "wrong MAC");
+  assert.equal(verifySession(TOKEN, 0, `${exp}.${kind}.${flippedMac}`, T0), false, "wrong MAC");
   assert.equal(verifySession(TOKEN, 1, v, T0), false, "wrong epoch");
   assert.equal(verifySession("some-other-token", 0, v, T0), false, "wrong token");
   assert.equal(verifySession("", 0, v, T0), false, "empty token");
   assert.equal(verifySession(TOKEN, 0, v, T0 + (30 * 24 * 3600 + 1) * 1000), false, "expired");
   assert.equal(verifySession(TOKEN, 0, v.slice(0, -2), T0), false, "truncated MAC");
-  assert.equal(verifySession(TOKEN, 0, `${exp}.${mac}A`, T0), false, "extended MAC");
+  assert.equal(verifySession(TOKEN, 0, `${exp}.${kind}.${mac}A`, T0), false, "extended MAC");
   assert.equal(verifySession(TOKEN, 0, "not-a-cookie", T0), false);
   assert.equal(verifySession(TOKEN, 0, "", T0), false);
   assert.equal(verifySession(TOKEN, 0, null, T0), false);

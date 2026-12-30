@@ -12,6 +12,7 @@ import { pruneGatewayFlushClaims } from "./gateway/backend/flush-prune.js";
 import crypto from "node:crypto";
 import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv, egressSaverFromEnv, clampIntRange } from "./db-cadence.js";
 import { publicSrc } from "./data-quality.js";
+import { runRetention, ensurePrivacyTable } from "./privacy-rights.js";
 
 const URL = process.env.DATABASE_URL || "";
 const rawSql = URL ? makeSql(createPool(URL)) : null;
@@ -291,6 +292,27 @@ export async function initDb() {
   // webhook or the capture-on-return + webhook pair can never extend a
   // plan twice. clients.js keeps the same CREATE IF NOT EXISTS lazily as
   // a belt-and-braces guard for a database initDb has not reached yet.
+  // Phase 6 retention/billing: period + auto-renew subscription +
+  // dunning + churn-save state on the client row; lifecycle email
+  // dedupe ledger; double opt-in subscriptions (newsletter/alerts).
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS billing_period TEXT NOT NULL DEFAULT 'monthly'`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS auto_renew BOOLEAN NOT NULL DEFAULT false`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS subscription_id TEXT`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS dunning_since TIMESTAMPTZ`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS save_discount_pct INT NOT NULL DEFAULT 0`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS save_paused_at TIMESTAMPTZ`;
+  await sql`CREATE TABLE IF NOT EXISTS retention_events (id SERIAL PRIMARY KEY, client_id INT NOT NULL, kind TEXT NOT NULL, cycle TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (client_id, kind, cycle))`;
+  await sql`CREATE TABLE IF NOT EXISTS email_subscriptions (id SERIAL PRIMARY KEY, email TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'newsletter', lang TEXT NOT NULL DEFAULT 'en', token TEXT NOT NULL UNIQUE, confirmed_at TIMESTAMPTZ, unsubscribed_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (email, kind))`;
+  // Double opt-in for email price alerts: new alerts carry confirmed_at
+  // NULL and never fire until the owner clicks the confirmation link.
+  // Legacy rows (created before this column) are grandfathered confirmed.
+  await sql`ALTER TABLE alerts ADD COLUMN IF NOT EXISTS confirmed_at TIMESTAMPTZ`;
+  // One-time grandfathering, marker-guarded: running the UPDATE on
+  // every boot would auto-confirm new unconfirmed alerts after a
+  // restart, silently defeating double opt-in.
+  await sql`CREATE TABLE IF NOT EXISTS schema_markers (name TEXT PRIMARY KEY, done_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  const grandfathered = await sql`INSERT INTO schema_markers (name) VALUES ('alerts-optin-grandfather') ON CONFLICT (name) DO NOTHING RETURNING name`;
+  if (grandfathered.length) await sql`UPDATE alerts SET confirmed_at = created_at WHERE confirmed_at IS NULL`;
   await sql`CREATE TABLE IF NOT EXISTS payment_events (
     id SERIAL PRIMARY KEY, provider TEXT NOT NULL, event_ref TEXT NOT NULL,
     client_id INT, kind TEXT NOT NULL, amount NUMERIC, currency TEXT,
@@ -305,6 +327,12 @@ export async function initDb() {
   await sql`CREATE TABLE IF NOT EXISTS admin_webauthn (
     id TEXT PRIMARY KEY, pubkey_jwk JSONB NOT NULL, counter BIGINT NOT NULL DEFAULT 0,
     label TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  // Admin audit log (admin-audit.js): hash-chained, body values never stored.
+  await sql`CREATE TABLE IF NOT EXISTS admin_audit (
+    id BIGSERIAL PRIMARY KEY, ts TIMESTAMPTZ NOT NULL, actor TEXT NOT NULL,
+    method TEXT NOT NULL, path TEXT NOT NULL, status INT NOT NULL, ip TEXT,
+    body_keys JSONB NOT NULL DEFAULT '[]', symbol TEXT,
+    prev_hash TEXT NOT NULL, hash TEXT NOT NULL UNIQUE)`;
   return true;
 }
 
@@ -351,6 +379,11 @@ export async function pruneTicks() {
     ON CONFLICT (month, path, ref, country, device, lang)
     DO UPDATE SET hits = page_hits_monthly.hits + EXCLUDED.hits`;
   await pruneGatewayFlushClaims(sql);
+  // Phase 6 retention schedule (privacy-rights.js RETENTION): personal-data
+  // categories expire on the published schedule, counts logged, never silent.
+  await ensurePrivacyTable(sql);
+  const retained = await runRetention(sql);
+  if (retained && Object.values(retained).some((n) => n > 0)) console.log("retention prune", retained);
 }
 
 // History/ticks/symbols snapshots: refreshed at most once per cadence
@@ -478,10 +511,11 @@ export async function keyActive(key) { if (!sql) return false; const r = await s
 // mutation below updates/invalidates its snapshot immediately, so a new
 // alert can fire on the next evaluation and a fired/cancelled one cannot
 // fire twice. Only the 90-day expiry boundary can lag by one window.
-const emailAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND created_at > now() - interval '90 days'` });
+const emailAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND confirmed_at IS NOT NULL AND created_at > now() - interval '90 days'` });
 export async function addAlert(a) { if (!sql) return false; await sql`INSERT INTO alerts (email, sym, dir, target, label, lang, token) VALUES (${a.email}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.token})`; emailAlertsCache.invalidate(); return true; }
 export async function activeAlerts() { if (!sql) return []; return emailAlertsCache.get(); } // alerts expire after 90 days
 export async function markAlertFired(id) { if (!sql) return; await sql`UPDATE alerts SET fired_at = now() WHERE id = ${id}`; emailAlertsCache.removeWhere((a) => a.id === id); }
+export async function confirmAlert(token) { if (!sql) return 0; const n = (await sql`UPDATE alerts SET confirmed_at = COALESCE(confirmed_at, now()) WHERE token = ${token} AND fired_at IS NULL RETURNING 1`).length; if (n) emailAlertsCache.invalidate(); return n; }
 export async function cancelAlert(token) { if (!sql) return 0; const n = (await sql`DELETE FROM alerts WHERE token = ${token} AND fired_at IS NULL RETURNING 1`).length; if (n) emailAlertsCache.invalidate(); return n; }
 
 // ---- web push alerts: browser PushManager subscriptions + one-shot threshold alerts.
@@ -658,4 +692,17 @@ export function dbHealth() {
     },
     model: cuModel({ windowMin: DB_WINDOW_MS / 60000 }),
   };
+}
+
+export async function insertAdminAudit(e) {
+  if (!sql) return false;
+  await sql`INSERT INTO admin_audit (ts, actor, method, path, status, ip, body_keys, symbol, prev_hash, hash)
+    VALUES (${e.ts}, ${e.actor}, ${e.method}, ${e.path}, ${e.status}, ${e.ip}, ${JSON.stringify(e.bodyKeys)}::jsonb, ${e.symbol}, ${e.prevHash}, ${e.hash})
+    ON CONFLICT (hash) DO NOTHING`;
+  return true;
+}
+export async function listAdminAudit(limit = 100) {
+  if (!sql) return [];
+  return sql`SELECT ts, actor, method, path, status, ip, body_keys, symbol, prev_hash, hash
+    FROM admin_audit ORDER BY id DESC LIMIT ${Math.min(Math.max(limit, 1), 1000)}`;
 }

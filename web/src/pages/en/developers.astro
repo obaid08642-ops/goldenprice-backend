@@ -186,6 +186,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
         const r = await fetch(boot.api + (free ? "/api/keys" : "/api/billing/checkout"), { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ email: fd.get("email"), plan: fd.get("plan"), provider: fd.get("provider"), purpose: fd.get("purpose"), scopes, website: fd.get("website") }) });
         const j = await r.json();
         if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+        try { (window as any).gtag && (window as any).gtag("event", free ? "key_signup" : "checkout_start", { plan: String(fd.get("plan") || ""), method: "developers_page" }); } catch {}
         // Checkout URL is backend-supplied: https-only, no userinfo
         // (same rule as the [lang] page, 0405) — a javascript:/data:
         // value must never execute from this trusted page.
@@ -203,6 +204,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
       // The stash must belong to the returned client when one is named,
       // so a stale stash from another checkout is never auto-used.
       const stash = readStash();
+      if (q.get("payment") === "done") { try { (window as any).gtag && (window as any).gtag("event", "purchase", { method: "developers_page", currency: "USD" }); } catch {} }
       if (stash && (q.get("payment") === "done" || q.get("client")) && (!q.get("client") || Number(q.get("client")) === stash.id)) check(String(stash.id), stash.statusToken);
     }
   </script>
