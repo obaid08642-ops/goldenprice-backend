@@ -257,6 +257,12 @@ export async function initDb() {
   // OFF (it was registered by an auto-prompt) and a legacy web
   // subscription as alerts-only (it exists via an explicit alert action).
   await sql`ALTER TABLE push_tokens ADD COLUMN IF NOT EXISTS prefs JSONB`;
+  // Phase 5 iOS fix: 'fcm' tokens are FCM registration tokens (the only
+  // kind FCM HTTP v1 accepts); 'apns' rows are raw APNs device tokens
+  // from the old Capacitor iOS path and must never enter the FCM sender
+  // (push-token-kind.js). NULL = legacy row, classified by platform.
+  await sql`ALTER TABLE push_tokens ADD COLUMN IF NOT EXISTS token_kind TEXT`;
+  await sql`UPDATE push_tokens SET token_kind = CASE WHEN platform = 'ios' THEN 'apns' ELSE 'fcm' END WHERE token_kind IS NULL`;
   await sql`ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS prefs JSONB`;
   await sql`CREATE INDEX IF NOT EXISTS push_subscriptions_sub ON push_subscriptions (sub_hash)`;
   const unhashed = await sql`SELECT endpoint FROM push_subscriptions WHERE sub_hash IS NULL`;

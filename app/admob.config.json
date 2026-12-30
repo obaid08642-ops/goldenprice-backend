@@ -1,0 +1,4 @@
+{
+  "_comment": "Owner: paste the AdMob Android app id (ca-app-pub-XXXXXXXXXXXXXXXX~NNNNNNNNNN) from the AdMob console. Empty = apply-native-config inserts NO APPLICATION_ID meta-data and the web layer never initialises the SDK (unit id also empty in web/src/lib/admob-config.ts), so the app ships ad-free and crash-free. Both ids must be set together. See docs/ADMOB-ANDROID-OWNER.md.",
+  "androidAppId": ""
+}
