@@ -17,6 +17,7 @@
 // on notification tap (web/src/scripts/push.ts) — so a compromised or
 // mistaken admin call cannot deep-link the app anywhere else.
 import crypto from "node:crypto";
+import { classifyTokenKind, looksLikeRawApnsToken, TOKEN_KINDS } from "./push-token-kind.js";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const SCOPE = "https://www.googleapis.com/auth/firebase.messaging";
@@ -52,7 +53,32 @@ export function radarPushUrl(raw) {
   return u.href;
 }
 
-export function buildFcmMessage({ token, title, body, url } = {}) {
+// Push token kinds (Phase 5): Android Capacitor tokens are FCM
+// registration tokens; iOS Capacitor tokens are RAW APNs device tokens
+// (64 hex chars) unless the Firebase iOS SDK is integrated — FCM
+// rejects raw APNs tokens, and treating that rejection as a dead token
+// used to prune iOS devices. Kind is therefore declared by the client,
+// validated against platform + token shape here, stored on push_tokens,
+// and only kind="fcm" rows are ever sent to FCM. iOS rows stay stored
+// (alerts deferred, never pruned) until an FCM token replaces them.
+export const PUSH_TOKEN_KINDS = TOKEN_KINDS;
+// Validation wrapper over the ONE classifier (push-token-kind.js):
+// returns null for shape/platform mismatches registration must reject.
+export function tokenKindFor(platform, declared, token) {
+  const t = typeof token === "string" ? token.trim() : "";
+  if (t.length < 20 || t.length > 512) return null;
+  if (platform !== "android" && platform !== "ios") return null;
+  const d = typeof declared === "string" ? declared.trim().toLowerCase() : "";
+  if (d && !TOKEN_KINDS.includes(d)) return null;
+  const kind = classifyTokenKind({ platform, token: t, declared: d });
+  if (d && kind !== d) return null; // declared/shape mismatch rejected, never silently relabelled
+  if (platform === "android" && kind !== "fcm") return null;
+  if (kind === "apns" && !looksLikeRawApnsToken(t)) return null;
+  if (kind === "fcm" && looksLikeRawApnsToken(t)) return null;
+  return kind;
+}
+
+export function buildFcmMessage({ token, title, body, url, badge, type, sym } = {}) {
   const t = typeof token === "string" ? token.trim() : "";
   if (t.length < 20 || t.length > 512) return null;
   const ttl = typeof title === "string" ? title.trim().slice(0, 120) : "";
@@ -60,20 +86,29 @@ export function buildFcmMessage({ token, title, body, url } = {}) {
   if (!ttl || !bdy) return null;
   const target = radarPushUrl(url);
   if (!target) return null;
+  const badgeN = Number.isFinite(Number(badge)) ? Math.max(0, Math.min(99, Math.round(Number(badge)))) : null;
+  const data = { url: target };
+  if (typeof type === "string" && /^[a-z-]{1,20}$/.test(type)) data.type = type;
+  if (typeof sym === "string" && /^[A-Z0-9._-]{1,20}$/.test(sym)) data.sym = sym;
   return {
     message: {
       token: t,
       notification: { title: ttl, body: bdy },
       // data.url is what the app's pushNotificationActionPerformed
       // listener opens on tap (asset page, not app home).
-      data: { url: target },
+      data,
       android: {
         priority: "high",
-        notification: { channel_id: "price_alerts" },
+        ...(data.sym ? { collapse_key: `price-alert-${data.sym}` } : {}),
+        notification: {
+          channel_id: "price_alerts",
+          ...(badgeN !== null ? { notification_count: badgeN } : {}),
+          ...(data.sym ? { tag: `price-alert-${data.sym}` } : {}),
+        },
       },
       apns: {
-        headers: { "apns-priority": "10" },
-        payload: { aps: { sound: "default" } },
+        headers: { "apns-priority": "10", ...(data.sym ? { "apns-collapse-id": `price-alert-${data.sym}` } : {}) },
+        payload: { aps: { sound: "default", ...(badgeN !== null ? { badge: badgeN } : {}), ...(data.sym ? { "thread-id": `price-alert-${data.sym}` } : {}) } },
       },
     },
   };

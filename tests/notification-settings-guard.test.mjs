@@ -18,7 +18,8 @@ for (const key of ["alerts_title", "push_btn", "push_digest", "nw_title", "wl_ti
 ok("settings script imported", page.includes('import "../../scripts/notifications.ts"'));
 
 const push = read("web/src/scripts/push.ts");
-ok("init never prompts (only enablePush requests)", push.indexOf("requestPermissions") > push.indexOf("export async function enablePush"));
+const initBody = push.slice(push.indexOf("export function initPush"), push.indexOf("export async function enablePush"));
+ok("init never prompts (only enablePush requests)", !initBody.includes("requestPermissions") && push.slice(push.indexOf("export async function enablePush")).includes("requestPermissions"));
 ok("register payload carries prefs", push.includes("prefs: ctx.prefs"));
 ok("master off unregisters", push.includes("PushNotifications.unregister"));
 

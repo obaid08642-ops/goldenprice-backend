@@ -85,3 +85,9 @@ the scheduled `costs.yml`, `pinksheet.yml`, `rebuild.yml` and `retail.yml`
 workflows. What CI does not do is sign or submit the native apps: signing
 keys/secrets and store submission stay owner-side (above) and are never
 committed to this repository.
+
+Store listings/ASO/screenshots/privacy labels: see `docs/store/README.md`
+(single source `docs/store/listings.json`, 10 locales, limits test-enforced).
+Version bump: `cd app && npm run release:bump -- minor --notes "…" --notes-ar "…"`
+(updates package.json, Android versionCode/iOS build in generated projects,
+and `app/CHANGELOG.md`).

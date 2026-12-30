@@ -23,7 +23,7 @@ const TOKEN = "t".repeat(64);
 let seq = 0;
 // Fresh module per scenario (module-level dedupe state), shared stub object.
 const PREFS = { enabled: true, types: { alerts: true, daily: false, news: false }, quiet: { enabled: false, start: "22:00", end: "07:00" }, tzOffsetMinutes: 180, favorites: ["GOLD"] };
-async function scenario({ platform = "ios", native = true, perm = "granted", registerThrows = false, fetchImpl, prefs = PREFS } = {}) {
+async function scenario({ platform = "ios", native = true, perm = "granted", registerThrows = false, fetchImpl, prefs = PREFS, fmToken = TOKEN } = {}) {
   const calls = { perm: 0, register: 0, listeners: {}, fetches: [] };
   globalThis.__pushStub = globalThis.__pushStub || {};
   Object.assign(globalThis.__pushStub, {
@@ -32,12 +32,25 @@ async function scenario({ platform = "ios", native = true, perm = "granted", reg
     addListener: (ev, cb) => { (calls.listeners[ev] ||= []).push(cb); },
     register: async () => { calls.register++; if (registerThrows) throw new Error("nope"); },
   });
-  globalThis.window = { Capacitor: { isNativePlatform: () => native, getPlatform: () => platform } };
+  // Phase 5: iOS registers through the Firebase Messaging plugin in the
+  // shell (FCM token), not @capacitor/push-notifications (raw APNs).
+  const firebaseMessaging = {
+    requestPermissions: async () => { calls.perm++; return { receive: perm }; },
+    checkPermissions: async () => ({ receive: perm }),
+    addListener: (ev, cb) => { (calls.listeners[ev] ||= []).push(cb); },
+    getToken: async () => { calls.register++; if (registerThrows) throw new Error("nope"); return { token: fmToken }; },
+    deleteToken: async () => {},
+  };
+  globalThis.window = { Capacitor: { isNativePlatform: () => native, getPlatform: () => platform, Plugins: { FirebaseMessaging: firebaseMessaging } } };
   const store = new Map(prefs ? [["rp_notif_prefs", JSON.stringify(prefs)]] : []);
   globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
   globalThis.fetch = fetchImpl || (async (url, opts) => { calls.fetches.push([url, JSON.parse(opts.body)]); return { ok: true }; });
   const { initPush, enablePush } = await import(`../web/src/scripts/push.ts?case=${++seq}`);
-  const fire = (ev, arg) => (calls.listeners[ev] || []).forEach((cb) => cb(arg));
+  const fire = (ev, arg) => {
+    (calls.listeners[ev] || []).forEach((cb) => cb(arg));
+    // iOS registration events arrive via Firebase tokenReceived
+    if (ev === "registration") (calls.listeners.tokenReceived || []).forEach((cb) => cb({ token: arg?.value }));
+  };
   const settle = () => new Promise((r) => setTimeout(r, 10));
   return { calls, initPush, enablePush, fire, settle };
 }
@@ -49,10 +62,10 @@ async function scenario({ platform = "ios", native = true, perm = "granted", reg
   await s.initPush("https://api.radarprice.org", "ar", "eg");
   is("init never prompts", s.calls.perm, 0);
   is("register once", s.calls.register, 1);
-  ok("listener before register", (s.calls.listeners.registration || []).length === 1);
+  ok("listener before register", (s.calls.listeners.tokenReceived || []).length === 1);
   s.fire("registration", { value: TOKEN });
   await s.settle();
-  is("one POST exact", s.calls.fetches, [["https://api.radarprice.org/api/push/register", { token: TOKEN, platform: "ios", lang: "ar", cc: "EG", prefs: PREFS }]]);
+  is("one POST exact", s.calls.fetches, [["https://api.radarprice.org/api/push/register", { token: TOKEN, platform: "ios", tokenKind: "fcm", lang: "ar", cc: "EG", prefs: PREFS }]]);
   // same token event again: no duplicate POST
   s.fire("registration", { value: TOKEN });
   await s.settle();
@@ -64,7 +77,7 @@ async function scenario({ platform = "ios", native = true, perm = "granted", reg
   // repeated init after success: no second prompt/listener/register
   await s.initPush("https://api.radarprice.org", "ar", "eg");
   is("re-init no prompt", s.calls.perm, 0);
-  is("re-init no listener stack", (s.calls.listeners.registration || []).length, 1);
+  is("re-init no listener stack", (s.calls.listeners.tokenReceived || []).length, 1);
   is("re-init no register", s.calls.register, 1);
 }
 
@@ -96,7 +109,7 @@ for (const api of ["", "not a url", "javascript:alert(1)", "//evil.example", nul
 
 // invalid tokens never posted (server: 20..512 chars)
 {
-  const s = await scenario();
+  const s = await scenario({ fmToken: "" });
   await s.initPush("https://api.radarprice.org", "ar", "EG");
   for (const bad of ["", "short", "x".repeat(513), null, undefined, 42, {}, "   "]) s.fire("registration", { value: bad });
   s.fire("registration", null);
@@ -130,7 +143,7 @@ for (const api of ["", "not a url", "javascript:alert(1)", "//evil.example", nul
   await s.initPush("https://api.radarprice.org", "ar", "EG");
   is("denied no register", s.calls.register, 0);
   is("denied init no prompt", s.calls.perm, 0);
-  is("denied tap listener attached", (s.calls.listeners.pushNotificationActionPerformed || []).length, 1);
+  is("denied tap listener attached", (s.calls.listeners.notificationActionPerformed || []).length, 1);
   const state = await s.enablePush("https://api.radarprice.org", "ar", "EG", PREFS);
   is("enablePush prompts once", s.calls.perm, 1);
   is("enablePush denied state", state, "denied");
@@ -151,7 +164,7 @@ for (const prefs of [null, { ...PREFS, enabled: false }]) {
   await s.initPush("https://api.radarprice.org", "ar", "EG");
   await s.initPush("https://api.radarprice.org", "ar", "EG");
   is("register retried", s.calls.register, 2);
-  is("listener not stacked on retry", (s.calls.listeners.registration || []).length, 1);
+  is("listener not stacked on retry", (s.calls.listeners.tokenReceived || []).length, 1);
 }
 
 // failed POST does not mark token sent: same event retries, success dedupes

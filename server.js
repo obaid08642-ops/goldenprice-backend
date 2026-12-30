@@ -54,7 +54,8 @@ import { sql as dbSql, dbHealth, flushDbBatches, DB_WINDOW_MS } from "./db.js";
 import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js";
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, setPushPrefs, pushPrefsState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
-import { sendFcmPush, fcmConfigured, radarPushUrl } from "./fcm-push.js";
+import { sendFcmPush, fcmConfigured, radarPushUrl, tokenKindFor } from "./fcm-push.js";
+import { classifyTokenKind, isFcmSendable } from "./push-token-kind.js";
 import { validateNativeAlert, checkNativeAlerts, isTokenHash, MAX_NATIVE_ALERTS_PER_TOKEN } from "./native-price-alerts.js";
 import { normalizePrefs, canSend, NOTIF_TYPES } from "./notification-prefs.js";
 import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
@@ -3157,10 +3158,13 @@ app.post("/api/push/register", async (req, res) => {
   const b = req.body || {};
   const token = clean(b.token, 512), platform = clean(b.platform, 10);
   if (token.length < 20 || !["ios", "android"].includes(platform)) return res.status(400).json({ ok: false, error: "invalid token" });
+  const kind = tokenKindFor(platform, clean(b.tokenKind || b.kind, 10), token);
+  if (!kind) return res.status(400).json({ ok: false, error: "invalid token kind" });
   const prefs = b.prefs && typeof b.prefs === "object" ? JSON.stringify(prefsOf(b.prefs)) : null;
+  const tokenKind = kind; // ONE token-kind implementation (push-token-kind.js)
   try {
-    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc, prefs) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()}, ${prefs}::jsonb)
-      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, prefs = COALESCE(EXCLUDED.prefs, push_tokens.prefs), updated_at = now()`;
+    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc, prefs, token_kind) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()}, ${prefs}::jsonb, ${tokenKind})
+      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, prefs = COALESCE(EXCLUDED.prefs, push_tokens.prefs), token_kind = EXCLUDED.token_kind, updated_at = now()`;
     res.json({ ok: true });
   } catch { res.status(500).json({ ok: false, error: "failed" }); }
 });
@@ -3210,15 +3214,16 @@ app.post("/api/admin/push/send", async (req, res) => {
   const type = NOTIF_TYPES.includes(b.type) ? b.type : "news";
   let rows;
   try {
-    rows = await dbSql`SELECT token, platform, lang, cc, prefs FROM push_tokens ORDER BY updated_at DESC LIMIT 500`;
+    rows = await dbSql`SELECT token, platform, lang, cc, prefs, token_kind FROM push_tokens ORDER BY updated_at DESC LIMIT 500`;
   } catch { return res.status(500).json({ ok: false, error: "failed" }); }
   const eligible = rows.filter((r) =>
     (!platform || r.platform === platform) && (!lang || r.lang === lang) && (!cc || r.cc === cc));
-  const targets = eligible.filter((r) => canSend(r.prefs, type));
-  const skippedPrefs = eligible.length - targets.length;
+  const targets = eligible.filter((r) => canSend(r.prefs, type) && isFcmSendable(r)); // raw APNs rows never enter FCM
+  const skippedKind = eligible.filter((r) => !isFcmSendable(r)).length;
+  const skippedPrefs = eligible.length - targets.length - skippedKind;
   let sent = 0, failed = 0, pruned = 0;
   for (const r of targets) {
-    const out = await sendFcmPush({ token: r.token, title, body, url });
+    const out = await sendFcmPush({ token: r.token, title, body, url, type, badge: 1 });
     if (out.ok) sent++;
     else {
       failed++;
@@ -3227,7 +3232,7 @@ app.post("/api/admin/push/send", async (req, res) => {
       }
     }
   }
-  res.json({ ok: true, type, targeted: targets.length, skippedPrefs, sent, failed, pruned });
+  res.json({ ok: true, type, targeted: targets.length, skippedPrefs, skippedKind, sent, failed, pruned });
 });
 
 // ---- web push alerts: browsers subscribe via PushManager (the service worker
@@ -3316,8 +3321,8 @@ app.post("/api/push/native-alerts", async (req, res) => {
     // are deliberately untouched: an explicit settings choice keeps
     // winning, and a token with no stored choice is treated at send time
     // exactly like a legacy web subscription (the alert was explicit).
-    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc) VALUES (${a.token}, ${a.platform}, ${clean(a.lang, 5)}, ${a.cc})
-      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`;
+    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc, token_kind) VALUES (${a.token}, ${a.platform}, ${clean(a.lang, 5)}, ${a.cc}, ${classifyTokenKind({ platform: a.platform, token: a.token, declared: b.tokenKind })})
+      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, token_kind = EXCLUDED.token_kind, updated_at = now()`;
     const n = await dbSql`SELECT count(*)::int AS n FROM native_alerts WHERE token_hash = ${a.tokenHash} AND fired_at IS NULL`;
     if ((n[0]?.n || 0) >= MAX_NATIVE_ALERTS_PER_TOKEN) return res.status(400).json({ ok: false, error: "alert limit reached" });
     await dbSql`INSERT INTO native_alerts (token, token_hash, sym, dir, target, label, currency, lang, cc)
@@ -3394,12 +3399,12 @@ async function checkNativePriceAlerts() {
   if (!fcmConfigured() || !dbSql) return;
   let rows;
   try {
-    rows = await dbSql`SELECT a.id, a.token, a.sym, a.dir, a.target, a.label, a.lang, a.cc, t.prefs
+    rows = await dbSql`SELECT a.id, a.token, a.sym, a.dir, a.target, a.label, a.lang, a.cc, t.prefs, t.platform, t.token_kind
       FROM native_alerts a JOIN push_tokens t ON t.token = a.token
       WHERE a.fired_at IS NULL AND a.created_at > now() - interval '90 days'`;
   } catch { return; }
   await checkNativeAlerts({
-    rows: rows.filter((r) => canSend(r.prefs, "alerts", { legacyWebSubscription: true })),
+    rows, // prefs/quiet-hours/token-kind gates live in checkNativeAlerts (defer, never drop)
     prices: cache.prices,
     send: (row, p) => sendFcmPush({ token: row.token, ...p }),
     markFired: (id) => dbSql`UPDATE native_alerts SET fired_at = now() WHERE id = ${id}`,
