@@ -80,6 +80,10 @@ export function initAppShell(): void {
       .then((launch) => openTarget(launch?.url))
       .catch(() => { /* launch URL is best-effort; never break boot */ });
 
+    // AdMob anchored banner (Android, fixed reserved strip only).
+    // Dynamic import: inert with empty unit id / older store builds.
+    import("./admob.ts").then((m) => m.initAdMob()).catch(() => {});
+
     // Zoom unlocked (Phase 3 slice C accessibility): the 2026-12-25
     // gesture-event swallow is removed — pinch zoom must work in the
     // app exactly as on the web.
