@@ -74,13 +74,14 @@ is("radarTarget apex", radarTarget("https://radarprice.org/en/us/bitcoin/"), "ht
 is("radarTarget foreign", radarTarget("https://example.com/"), null);
 is("radarTarget non-string", radarTarget(7), null);
 
-// Zoom lock: iOS gesture events are swallowed inside the app.
-let prevented = 0;
+// Zoom unlocked (Phase 3 accessibility): no gesture-event swallow.
 for (const ev of ["gesturestart", "gesturechange", "gestureend"]) {
-  is(`${ev} listener once`, (docListeners[ev] || []).length, 1);
-  (docListeners[ev] || []).forEach((cb) => cb({ preventDefault: () => { prevented++; } }));
+  is(`${ev} not listened to`, (docListeners[ev] || []).length, 0);
 }
-is("gestures prevented", prevented, 3);
+// Pull-to-refresh listeners registered in app context.
+for (const ev of ["touchstart", "touchmove", "touchend"]) {
+  is(`${ev} listener once`, (docListeners[ev] || []).length, 1);
+}
 
 // Navigation skeleton: internal link tap shows it, hash jump does not.
 const click = (href) => (docListeners.click || []).forEach((cb) => cb({

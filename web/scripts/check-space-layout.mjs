@@ -31,28 +31,28 @@ for (const f of ["pages/[lang]/[country]/costs.astro","pages/[lang]/[country]/co
   "pages/[lang]/[country]/cities/index.astro","pages/[lang]/[country]/cities/[city].astro",
   "pages/[lang]/developers.astro","pages/[lang]/forecast/gold.astro",
   "pages/[lang]/my-gold.astro"])
-  need(f, ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="mid"','<AdSlot name="feed"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 5);
+  need(f, ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="mid"','<AdSlot name="feed"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 14);
 // Owner fill order 2026-12-13: feed2 distributes down long pages.
 need("pages/[lang]/news.astro",
-  ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="mid"','<AdSlot name="feed"','<AdSlot name="feed2"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 6);
+  ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="mid"','<AdSlot name="feed"','<AdSlot name="feed2"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 16);
 need("pages/[lang]/crypto.astro",
-  ['class="pairintro"','<AdSlot name="mid"','<AdSlot name="wide"','<AdSlot name="feed"','<AdSlot name="feed2"','<AdSlot name="bottom"'], 5);
+  ['class="pairintro"','<AdSlot name="mid"','<AdSlot name="wide"','<AdSlot name="feed"','<AdSlot name="feed2"','<AdSlot name="bottom"'], 14);
 need("pages/[lang]/currencies.astro",
-  ['class="pairintro"','<AdSlot name="mid"','<AdSlot name="wide"','<AdSlot name="feed2"','<AdSlot name="bottom"'], 4);
+  ['class="pairintro"','<AdSlot name="mid"','<AdSlot name="wide"','<AdSlot name="feed2"','<AdSlot name="bottom"'], 12);
 // Prose pages that carried no slots: compressed beside the rail stack.
 for (const f of ["pages/[lang]/compare/index.astro","pages/[lang]/compare/[cmp].astro",
   "pages/[lang]/partners.astro","pages/[lang]/status.astro","pages/[lang]/widget.astro"])
-  need(f, ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="feed"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 4);
+  need(f, ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="feed"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 12);
 need("pages/[lang]/[legal].astro",
-  ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 3);
-need("pages/[lang]/p/index.astro", ['<AdSlot name="wide"','<AdSlot name="bottom"'], 2);
+  ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 10);
+need("pages/[lang]/p/index.astro", ['<AdSlot name="wide"','<AdSlot name="bottom"'], 8);
 // AssetPage markers are view-conditional (13 markers; max 6 on any one
 // view: asset side/afterData/feed-or-mid/rail/rail2/bottom, home
 // side/side2/wide/mid/bottom, calc+compare feed/mid/rail/rail2/bottom).
 need("components/AssetPage.astro", ['class="homeintro"','withrail: view !== "home"',
-  'view !== "home" && <aside class="adrail"','<AdSlot name="side2"','<AdSlot name="wide"',
+  'class="adrail homerail"','<AdSlot name="side2"','<AdSlot name="wide"',
   '<AdSlot name="feed"','<AdSlot name="feed2"','<AdSlot name="feed3"','<AdSlot name="rail2"','class="adrail2"','<AdSlot name="railL"',
-  '!CLICKADU_RAILL_ZONE'], 16);
+  '!CLICKADU_RAILL_ZONE'], 36);
 need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-columns",
   ".adrail{min-width:0;display:grid;gap:14px;align-content:start}",
   ".withrail{grid-template-columns:minmax(0,860px)",
@@ -90,12 +90,12 @@ if (!read("styles/global.css").includes(".withrail:has(>.adrail .adslot){")) { c
 // slots and never assigns the desktop rail below 1024px, so the
 // single-column flow cannot end in a filled ad stack.
 need("lib/ads.ts", ["function prune(els)", "function adjacent(a,b)",
-  '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024', '"(max-width:509px)"'], 99);
+  '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024', '"(max-width:509px)"'], 202);
 // Owner 2026-12-13: strip is sticky inside its reserved track along
 // the whole scroll (supersedes 2026-12-12 static); never fixed, never
 // overlaying content, content width unchanged.
-if (!read("styles/global.css").includes(".withrail>.adrail{position:sticky;top:88px;align-self:start")) { console.error("STICKY STRIP lost (owner fill order 2026-12-13)"); fail++; }
-if (/\.adrail\{[^}]*position:fixed/.test(read("styles/global.css"))) { console.error("FIXED RAIL adrail must be sticky in-track, never fixed overlay"); fail++; }
+if (read("styles/global.css").includes(".withrail>.adrail{position:sticky")) { console.error("STICKY STRIP present (owner Phase 3 fixed-place rule: no sticky ads)"); fail++; }
+if (/\.adrail\{[^}]*position:fixed/.test(read("styles/global.css"))) { console.error("FIXED RAIL adrail must be fixed in-track, never fixed overlay"); fail++; }
 if (/\.card td[^}]*overflow-wrap:anywhere/.test(read("styles/global.css"))) { console.error("CELL BREAK anywhere crushes Arabic names"); fail++; }
 if (read("styles/global.css").includes("@media(min-width:1280px){.withrail .two{grid-template-columns:1fr 1fr}}")) { console.error("EQUAL HALVES crush paired markets table"); fail++; }
 // PageSpeed 2026-12-20: 48px floors in BOTH axes + exact-height ad

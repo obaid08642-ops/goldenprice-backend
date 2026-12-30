@@ -68,7 +68,9 @@ if (ads.includes("<script>${AD_LOADER_JS}</script>"))
   bad("slot markup regained per-slot inline AD_LOADER_JS (emit once in Base)");
 {
   const baseForLoader = read("src/layouts/Base.astro");
-  const emissions = baseForLoader.split("set:html={AD_LOADER_JS}").length - 1;
+  const emissions = baseForLoader.split("${AD_LOADER_JS}").length - 1;
+  if (!baseForLoader.includes('__rpOnConsent("ads",function(){${AD_LOADER_JS}})'))
+    bad("AD_LOADER_JS emission lost its consent gate (Phase 3D)");
   if (emissions !== 1)
     bad(`Base must emit AD_LOADER_JS exactly once per page (found ${emissions})`);
 }
@@ -77,8 +79,8 @@ if (!/export const ADSTERRA_ENABLED = true;/.test(ads))
   bad("ADSTERRA_ENABLED is not true (owner activation 2026-12-11)");
 if (!/export const ADCASH_ENABLED = true;/.test(ads))
   bad("ADCASH_ENABLED is not true (owner Display zones 2026-12-11)");
-if (!/export const MAX_NETWORKS_PER_PAGE = [123];/.test(ads))
-  bad("MAX_NETWORKS_PER_PAGE must be 1-3");
+if (!/export const MAX_NETWORKS_PER_PAGE = [1-5];/.test(ads))
+  bad("MAX_NETWORKS_PER_PAGE must be 1-5 (Phase 3 max-fill, lazy per-network load)");
 
 // Registry entries: one object literal per network, name first.
 const entries = [...ads.matchAll(
@@ -94,7 +96,10 @@ if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
   "468x60", "728x90", "250x250", "native", "responsive", "intext", "inarticle",
-  "inpagepush", "videoslider", "vast"]);
+  "inpagepush", "videoslider", "vast",
+  // Phase 3 banner/native sizes (Clickadu/Mondiad/Bitmedia panels)
+  "300x100", "320x100", "250x100", "200x200", "180x150", "125x125",
+  "120x600", "300x600", "336x280", "970x90"]);
 for (const e of entries) {
   for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
     if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
@@ -158,9 +163,9 @@ for (const marker of [
   'feed: { sizes: ["728x90", "468x60", "300x250", "320x50"], reserveD: 90',
   'wide: { sizes: ["728x90", "468x60", "320x50"], reserveD: 90'])
   if (!plan.includes(marker)) bad(`slot plan lost empty-space size match: ${marker}`);
-// "native" appears in the plan type union + the bottom entry only.
-if ((plan.match(/"native"/g) || []).length !== 2)
-  bad("native may appear only in the bottom slot plan");
+// "native" appears in the plan type union + bottom + tileNative entries.
+if ((plan.match(/"native"/g) || []).length !== 3)
+  bad("native may appear only in bottom/tileNative slot plans");
 
 // Loader + label + CLS + app-shell contracts.
 if (!ads.includes("window.Capacitor")) bad("loader lost Capacitor guard");
@@ -362,8 +367,8 @@ for (const marker of ['feed2: { sizes: ["320x50", "468x60", "300x250"], reserveD
   '"rail3", "rail4"'])
   if (!ads.includes(marker) && !slot.includes(marker))
     bad(`in-content continuation lost ${marker}`);
-if (slot.includes('"rail5", "rail6", "rail7"'))
-  bad("strip tail rail5/6/7 back under the sticky strip (must stay in-content feed2/feed3)");
+if (!slot.includes('"rail3", "rail4", "rail5", "rail6", "rail7"'))
+  bad("Phase 3 strip must render rail3-rail7 in fixed reserved rail track");
 if (!css.includes('.adrail .adslot[data-ad-slot-name="rail7"]{order:7}'))
   bad("global.css lost rail7 strip order");
 if (!/export const COINTRAFFIC_ENABLED = false;/.test(ads))
@@ -407,31 +412,31 @@ if (/COINTRAFFIC_ENABLED = false/.test(ads) && /cointraffic\.com/i.test(adsTxt))
 
 // Density: templates that exist in this tree (full tree in CI).
 const TEMPLATES = [
-  ["src/components/AssetPage.astro", 16], // view-conditional markers; asset view renders 8 + strip rail3/rail4, filled <=10 distinct units
-  ["src/pages/[lang]/crypto.astro", 5],
-  ["src/pages/[lang]/currencies.astro", 4],
-  ["src/pages/[lang]/news.astro", 6],
-  ["src/pages/[lang]/my-gold.astro", 5],
-  ["src/pages/[lang]/developers.astro", 5],
-  ["src/pages/[lang]/forecast/gold.astro", 5],
-  ["src/pages/[lang]/[country]/costs.astro", 5],
-  ["src/pages/[lang]/[country]/coins.astro", 5],
-  ["src/pages/[lang]/[country]/cities/index.astro", 5],
-  ["src/pages/[lang]/[country]/cities/[city].astro", 5],
-  ["src/pages/[lang]/compare/index.astro", 4],
-  ["src/pages/[lang]/compare/[cmp].astro", 4],
-  ["src/pages/[lang]/partners.astro", 4],
-  ["src/pages/[lang]/status.astro", 4],
-  ["src/pages/[lang]/widget.astro", 4],
-  ["src/pages/[lang]/[legal].astro", 3],
-  ["src/pages/[lang]/p/index.astro", 2],
+  ["src/components/AssetPage.astro", 30], // view-conditional markers; asset view renders 8 + strip rail3/rail4, filled <=10 distinct units
+  ["src/pages/[lang]/crypto.astro", 12],
+  ["src/pages/[lang]/currencies.astro", 12],
+  ["src/pages/[lang]/news.astro", 12],
+  ["src/pages/[lang]/my-gold.astro", 10],
+  ["src/pages/[lang]/developers.astro", 10],
+  ["src/pages/[lang]/forecast/gold.astro", 10],
+  ["src/pages/[lang]/[country]/costs.astro", 10],
+  ["src/pages/[lang]/[country]/coins.astro", 10],
+  ["src/pages/[lang]/[country]/cities/index.astro", 10],
+  ["src/pages/[lang]/[country]/cities/[city].astro", 10],
+  ["src/pages/[lang]/compare/index.astro", 10],
+  ["src/pages/[lang]/compare/[cmp].astro", 10],
+  ["src/pages/[lang]/partners.astro", 10],
+  ["src/pages/[lang]/status.astro", 10],
+  ["src/pages/[lang]/widget.astro", 10],
+  ["src/pages/[lang]/[legal].astro", 8],
+  ["src/pages/[lang]/p/index.astro", 10],
 ];
 for (const [file, cap] of TEMPLATES) {
   if (!existsSync(new URL(file, root))) continue;
   const units = [...read(file).matchAll(/<AdSlot name="(\w+)"/g)].map((x) => x[1]);
   if (units.length > cap) bad(`density ${units.length} units in ${file} (cap ${cap})`);
   for (const u of units)
-    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "railL", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3"].includes(u))
+    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "railL", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"].includes(u))
       bad(`unknown slot "${u}" in ${file}`);
 }
 
@@ -502,7 +507,7 @@ if (!ads.includes('if (slot === "railL") return CLICKADU_RAILL_ZONE ? "clickadu"
 if (!/export const CLICKADU_RAILL_ZONE = "";/.test(ads))
   bad("CLICKADU_RAILL_ZONE must stay empty until owner supplies Clickadu 160x600 zone + no-sexual confirmation");
 const clickadu = entries.find((e) => e.name === "clickadu");
-if (clickadu && !clickadu.slots.includes('"railL"')) bad("clickadu registry lost railL slot");
+if (clickadu && clickadu.slots.includes('"railL"')) bad("clickadu has no 160x600; railL is Mondiad/Bitmedia only");
 if (adsterra && adsterra.slots.includes('"railL"')) bad("adsterra must never fill railL (duplicate 160x600 key)");
 if (adcash && adcash.slots.includes('"railL"')) bad("adcash has no 160x600 zone; must never fill railL");
 if (hilltop && !hilltop.sizes.includes("inpagepush")) bad("hilltop registry lost inpagepush (format stays registered, disabled 2026-12-14)");
@@ -623,10 +628,10 @@ if (existsSync(new URL("src/pages/[lang]/data-deletion.astro", root)) &&
   bad("data-deletion page lost its Base noAds opt-out");
 if (existsSync(new URL("src/layouts/Base.astro", root))) {
   const base = read("src/layouts/Base.astro");
-  for (const marker of ['{!noAds && <Fragment set:html={infolinksHtml()} />}',
-      '{!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider", lang)} />}',
-      '{!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush", lang)} />}',
-      '{!noAds && <Fragment set:html={hilltopTrialHtml("vast", lang)} />}',
+  for (const marker of ['{!noAds && <Fragment set:html={gateAdsHtml(infolinksHtml())} />}',
+      '{!noAds && <Fragment set:html={gateAdsHtml(hilltopTrialHtml("videoSlider", lang))} />}',
+      '{!noAds && <Fragment set:html={gateAdsHtml(hilltopTrialHtml("inPagePush", lang))} />}',
+      '{!noAds && <Fragment set:html={gateAdsHtml(hilltopTrialHtml("vast", lang))} />}',
       "{!noAds && adsSupported(lang)"])
     if (!base.includes(marker)) bad(`Base.astro lost noAds gate ${marker}`);
 }
@@ -644,8 +649,8 @@ for (const marker of ['"rail3", "rail4"',
   'rail3: { sizes: ["300x250"]',
   'rail4: { sizes: ["320x50"]',
   'rail4: { sizes: ["250x250"]',
-  "function prio(el)",
-  'n==="rail"?0:n==="rail2"?1'])
+  "function chooseAll(els)",
+  'n==="rail"||n==="homeRail"?0'])
   if (!ads.includes(marker)) bad(`end-rail strip lost ${marker}`);
 if (adcash && !adcash.slots.includes('"rail4"'))
   bad("adcash lost rail4 spanning slot (250x250 fill)");
@@ -812,3 +817,18 @@ console.log("check-ads OK");
 for (const banned of ["2147483000", "__rpPinned", "__rpClose", "function pin(n)", "function refix(n)", "function creative(n)"])
   if (read("src/lib/ads.ts").includes(banned))
     bad(`contain pinning returned (${banned}) — freezes first-party content over the page`);
+
+// Phase 3 max-fill contract (owner 2026-12-31, design V3 approved):
+// fixed reserved places only; no sticky/overlay ad CSS; global matching,
+// density governor, telemetry hooks, owner-placement config empty-safe.
+for (const marker of ["chooseAll", "densityCap", "__rpAdLog", "rp_ad_", "viewable",
+  "ADSTERRA_EXTRA_KEYS", "ADCASH_EXTRA_ZONES", "CLICKADU_ZONES", "MONDIAD_ZONES",
+  "BITMEDIA_ZONES", "hasPlacements", '"sec1"', '"pair1"', '"tabRail"', '"homeRail"',
+  '"footWide"', '"small1"', '"tileNative"'])
+  if (!ads.includes(marker)) bad(`Phase 3 ads lost ${marker}`);
+if (/\.adrail\{[^}]*position:sticky/.test(css) || css.includes(".withrail>.adrail{position:sticky"))
+  bad("ad rail must not be sticky (owner fixed-place rule)");
+if (!css.includes(".adpair{")) bad("pair side-by-side CSS missing");
+if (!existsSync(new URL("public/app-ads.txt", root)) ||
+    !read("public/app-ads.txt").includes("google.com, pub-3802691403744261, DIRECT"))
+  bad("app-ads.txt missing Google DIRECT line");

@@ -100,7 +100,7 @@ if (sec) {
 
   const postWebPrefs = async (): Promise<boolean> => {
     const sub = await webSub(false);
-    if (!sub) return false;
+    if (!sub) return true; // no subscription yet: local prefs ARE the confirmed state
     try {
       const r = await fetch(`${api}/api/push/preferences`, {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -111,12 +111,20 @@ if (sec) {
   };
 
   let syncTimer: ReturnType<typeof setTimeout> | undefined;
+  // Optimistic with rollback: toggles render instantly; if the server
+  // sync fails, prefs revert to the last confirmed state and the UI
+  // re-renders it instead of claiming a setting that never saved.
+  let confirmedPrefs = prefs;
   const sync = (immediate = false) => {
     saveNotifPrefs(prefs);
     render();
+    const snapshot = prefs, before = confirmedPrefs;
     const run = async () => {
-      if (isNative) await syncPushPrefs(api, lang, cc, prefs);
-      else await postWebPrefs();
+      let ok = false;
+      try { ok = isNative ? await syncPushPrefs(api, lang, cc, snapshot) !== false : await postWebPrefs(); }
+      catch { ok = false; }
+      if (ok) { confirmedPrefs = snapshot; return; }
+      if (prefs === snapshot) { prefs = before; saveNotifPrefs(prefs); render(); setStatus(txt("pushErr", ""), false); }
     };
     if (immediate) { void run(); return; }
     clearTimeout(syncTimer);
@@ -180,8 +188,11 @@ if (sec) {
     const b = (e.target as HTMLElement).closest("[data-nt-fav]") as HTMLElement | null;
     if (!b) return;
     const sym = b.dataset.ntFav || "";
-    const next = watchlist().filter((s) => s !== sym);
-    try { localStorage.setItem("rp_watch", JSON.stringify(next)); } catch { /* private mode */ }
+    const before = watchlist();
+    const next = before.filter((s) => s !== sym);
+    let wrote = false;
+    try { localStorage.setItem("rp_watch", JSON.stringify(next)); wrote = watchlist().join() === next.join(); } catch { /* private mode */ }
+    if (!wrote) { render(); return; } // rollback: favourite stays
     prefs = { ...prefs, favorites: next };
     sync();
   });

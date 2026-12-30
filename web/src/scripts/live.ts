@@ -8,6 +8,7 @@ import { absStamp, renderBars, renderCurrencies, renderHero, renderHomeCatRest, 
 import { assetHref } from "../lib/paths-core";
 import { calcMaking, defaultMakingPerGram, karatGramPrice, makingBoundsPerGram } from "../lib/making-calc";
 import { track, trackOnce } from "./analytics";
+import { haptic, optimistic, skeletonRows, skeletonTiles } from "./ux-motion";
 // The chart renderer (./chart — Lightweight Charts, ~190 KB of this page's
 // bundle) loads on first use instead of with the page: the hero price is
 // the LCP element and must not wait on chart code to download or parse
@@ -359,7 +360,7 @@ if (page) {
   const wlRead = (): string[] => {
     try { const v = JSON.parse(localStorage.getItem("rp_watch") || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch { return []; }
   };
-  const wlWrite = (list: string[]) => { try { localStorage.setItem("rp_watch", JSON.stringify(list)); } catch { /* private mode */ } };
+  const wlWrite = (list: string[]): boolean => { try { localStorage.setItem("rp_watch", JSON.stringify(list)); return wlRead().join() === list.join(); } catch { return false; } };
   function renderWlStrip() {
     const sec = $("watchlist");
     if (!sec) return;
@@ -369,27 +370,34 @@ if (page) {
     // The visitor HAS saved assets, so the empty-state line must never show —
     // tiles fill in as soon as the first poll lands.
     ($("wl-empty") as HTMLElement).hidden = true;
-    if (!data) return;
+    if (!data) { const tiles = $("wl-tiles"); if (tiles && !tiles.children.length) tiles.innerHTML = skeletonTiles(Math.min(list.length, 6)); return; }
     setHtml($("wl-tiles"), renderWatchlist(ctx(), list)); // 0315: unchanged tiles not re-parsed per paint
   }
   const star = $("wl-star") as HTMLButtonElement | null;
   if (star && boot.view === "asset") {
-    const syncStar = () => {
-      const on = wlRead().includes(asset.sym);
+    const syncStarTo = (list: string[]) => {
+      const on = list.includes(asset.sym);
       star.classList.toggle("on", on);
       star.setAttribute("aria-pressed", String(on));
       const label = on ? star.dataset.remove : star.dataset.add;
       if (label) { star.setAttribute("aria-label", label); star.title = label; }
     };
+    const syncStar = () => syncStarTo(wlRead());
     star.hidden = false;
     syncStar();
     star.addEventListener("click", () => {
-      const list = wlRead();
+      const before = wlRead();
+      const list = [...before];
       const i = list.indexOf(asset.sym);
       if (i >= 0) list.splice(i, 1); else list.push(asset.sym);
-      wlWrite(list);
-      syncStar();
-      renderWlStrip();
+      // Optimistic: star/strip flip instantly; if the storage write
+      // does not verify (private mode / quota), roll the UI back so
+      // it never claims a favourite that was not saved.
+      void optimistic(
+        () => { syncStarTo(list); renderWlStrip(); },
+        async () => { if (!wlWrite(list)) throw new Error("watchlist write failed"); },
+        () => { syncStarTo(before); renderWlStrip(); haptic("error"); },
+      ).then(() => haptic(i >= 0 ? "tap" : "success")).catch(() => {});
       track(i >= 0 ? "watchlist_remove" : "watchlist_add", { asset: asset.sym });
     });
   }
@@ -1246,8 +1254,10 @@ if (page) {
       const box = $("push-mine"), list = $("push-list");
       const subHash = isNative ? nativeHash : psubHash;
       if (!box || !list || !subHash) return;
+      if (!list.children.length) { box.hidden = false; list.innerHTML = skeletonRows(2); list.setAttribute("aria-busy", "true"); }
       try {
         const j = await readJson(`${boot.api}/api/push/${isNative ? "native-alerts" : "alerts"}?sub=${subHash}`);
+        list.removeAttribute("aria-busy");
         if (digestBox && typeof j.digest === "boolean") digestBox.checked = j.digest;
         const rows = (j.alerts || []) as { id: number; sym: string; dir: string; target: number; label?: string }[];
         box.hidden = !rows.length;
@@ -1330,6 +1340,18 @@ if (page) {
         const target = validTarget(fd.target, factor);
         if (target == null) throw new Error("bad target");
         const label = `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim();
+        // Optimistic row: the new alert appears instantly (pending),
+        // renderMine() replaces it with server truth on success, and
+        // the catch below removes it if the save fails.
+        const mineBox = $("push-mine"), mineList = $("push-list");
+        let pendingRow: HTMLElement | null = null;
+        if (mineBox && mineList) {
+          mineBox.hidden = false;
+          pendingRow = document.createElement("li");
+          pendingRow.className = "rp-pending";
+          pendingRow.textContent = `${asset.sym} · ${fd.dir === "below" ? "↓" : "↑"} ${label}`;
+          mineList.prepend(pendingRow);
+        }
         let j: any;
         if (isNative) {
           // Creating the alert is the explicit opt-in: nativeAlertToken
@@ -1353,8 +1375,9 @@ if (page) {
         }
         pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
         bell.classList.add("on");
+        haptic("success");
         renderMine();
-      } catch { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
+      } catch { document.querySelector("#push-list .rp-pending")?.remove(); haptic("error"); pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
       finally { ps?.done(); pushSending = false; f.removeAttribute("aria-busy"); }
     });
     digestBox?.addEventListener("change", async () => {
@@ -1386,7 +1409,11 @@ if (page) {
       // empty id would DELETE the collection URL.
       const delId = b.dataset.del || "";
       if (!delId || delId === "." || delId === "..") return;
-      try { await readJson(`${boot.api}/api/push/${isNative ? "native-alerts" : "alerts"}/${encodeURIComponent(delId)}?sub=${subHash}`, { method: "DELETE" }); } catch { /* ignore */ }
+      const row = b.closest("li") as HTMLElement | null;
+      if (row) row.hidden = true; // optimistic: gone instantly
+      haptic("tap");
+      try { await readJson(`${boot.api}/api/push/${isNative ? "native-alerts" : "alerts"}/${encodeURIComponent(delId)}?sub=${subHash}`, { method: "DELETE" }); }
+      catch { if (row) row.hidden = false; haptic("error"); } // rollback
       renderMine();
     });
   }

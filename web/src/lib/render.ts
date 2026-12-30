@@ -409,7 +409,7 @@ export function renderUsed(c: Ctx) {
   const g = local(c, asset, "gram");
   if (g == null) return "";
   const d = retail.gold.usedGoldDiscountPct.typical;
-  const rows = [24, 22, 21, 18, 14].map((k) => `<tr><th scope="row">${k}K</th><td class="n">${fmt(lang, g * (k / 24))}</td><td class="n">${fmt(lang, g * (k / 24) * (1 - d / 100))}</td></tr>`).join("");
+  const rows = [24, 22, 21, 18, 14].map((k) => `<tr${k===21?' class="hl"':""}><th scope="row">${k}K</th><td class="n">${fmt(lang, g * (k / 24))}</td><td class="n">${fmt(lang, g * (k / 24) * (1 - d / 100))}</td></tr>`).join("");
   return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2>${tblRegion(t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur }))}<table><thead><tr><th scope="col">${t(lang, "karat")}</th><th scope="col" class="n">${t(lang, "global_price")}</th><th scope="col" class="n">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
 }
 
@@ -476,7 +476,7 @@ export function renderShopTable(c: Ctx) {
     if (b.newPrem == null || b.usedDisc == null || vat == null) meltFallback = true;
     const nw = b.newPrem != null && vat != null ? fmt(lang, vatOnMaking ? melt * (1 + b.newPrem / 100) + melt * (b.newPrem / 100) * (vat / 100) : melt * (1 + b.newPrem / 100) * (1 + vat / 100)) : `${fmt(lang, melt)} †`;
     const us = b.usedDisc != null ? fmt(lang, melt * (1 - b.usedDisc / 100)) : `${fmt(lang, melt)} †`;
-    return `<tr><th scope="row">${k}K</th><td class="n">${nw}</td><td class="n">${us}</td></tr>`;
+    return `<tr${k===21?' class="hl"':""}><th scope="row">${k}K</th><td class="n">${nw}</td><td class="n">${us}</td></tr>`;
   });
   const rowsHtml = rows.join("");
   let note = `${t(lang, "est_note")} ${t(lang, "used_note")}`;
@@ -512,7 +512,7 @@ export function renderGoldPremium(c: Ctx) {
     if (!Number.isFinite(board)) return "";
     const diff = board - spot;
     const pctv = spot ? (diff / spot) * 100 : 0;
-    return `<tr><th scope="row">${k}K</th><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr>`;
+    return `<tr${k===21?' class="hl"':""}><th scope="row">${k}K</th><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr>`;
   }).join("");
   if (!rows) return "";
   let note = t(lang, gp.includesMaking ? "gp_note_incl" : "gp_note_excl", { term });
@@ -604,7 +604,7 @@ export function renderLocalGram(c: Ctx) {
   const boardEstAnchor = rows.find((r) => r.boardEst != null)?.boardEstAnchor ?? null;
   const boardCell = (r: (typeof rows)[number]) => r.board != null ? fmt(lang, r.board)
     : r.boardEst != null ? `${fmt(lang, r.boardEst)} †` : "—";
-  const rowsHtml = rows.map((r) => `<tr><th scope="row">${r.k}K</th>${hasBoard ? `<td class="n">${boardCell(r)}</td>` : ""}<td class="n">${fmt(lang, r.spot)}</td>${hasEst ? `<td class="n">${r.estimate != null ? fmt(lang, r.estimate) : "—"}</td>` : ""}${hasUsed ? `<td class="n">${r.used != null ? fmt(lang, r.used) : "—"}</td>` : ""}</tr>`).join("");
+  const rowsHtml = rows.map((r) => `<tr${r.k===21?' class="hl"':""}><th scope="row">${r.k}K</th>${hasBoard ? `<td class="n">${boardCell(r)}</td>` : ""}<td class="n">${fmt(lang, r.spot)}</td>${hasEst ? `<td class="n">${r.estimate != null ? fmt(lang, r.estimate) : "—"}</td>` : ""}${hasUsed ? `<td class="n">${r.used != null ? fmt(lang, r.used) : "—"}</td>` : ""}</tr>`).join("");
   const term = makingTerm(c);
   let note = "";
   if (gp && hasBoard) {

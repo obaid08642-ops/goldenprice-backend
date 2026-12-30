@@ -37,7 +37,7 @@ const rotated =
 // desktop-only via CSS (<1024px hidden, loader collapses it there
 // without consuming a key/zone).
 const strip = name === "rail2"
-  ? (["rail3", "rail4"] as const).map((n) => {
+  ? (["rail3", "rail4", "rail5", "rail6", "rail7"] as const).map((n) => {
       const sn = pickNetwork(n, lang, Astro.url.pathname);
       return sn === "adsterra" ? adsterraSlotHtml(n, lang)
         : sn === "adcash" ? adcashSlotHtml(n, lang) : "";
@@ -56,5 +56,11 @@ const strip = name === "rail2"
     <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});(function(d){var loadAt=0,seen=null;var iv=setInterval(function(){var f=d.querySelector("iframe");if(f&&!f.title)f.title=d.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){d.removeAttribute("data-ad-empty");d.setAttribute("data-ad-filled","1");clearInterval(iv)}},250);setTimeout(function(){var cw=setInterval(function(){if(d.getAttribute("data-ad-filled")==="1"){clearInterval(cw);return}if(d.getBoundingClientRect().top>window.innerHeight+600){d.setAttribute("data-ad-empty","1");clearInterval(cw)}},1000)},12000);setTimeout(function(){clearInterval(iv)},60000)})(document.currentScript.parentElement);</script>
   </div>
 )}
-{rotated && <Fragment set:html={rotated} />}
+{name === "pair1" ? (
+  <div class="adpair"><Fragment set:html={rotated} /><AdSlot name="pair2" lang={lang} /></div>
+) : name === "bottom" ? (
+  <><AdSlot name="footWide" lang={lang} />{net === "adsense" ? null : <Fragment set:html={rotated} />}</>
+) : (
+  <Fragment set:html={rotated} />
+)}
 {strip && <Fragment set:html={strip} />}

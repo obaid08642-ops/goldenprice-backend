@@ -31,12 +31,12 @@ ok("digest favorites first", server.includes("prefsOf(s.prefs, true).favorites")
 
 const base = read("web/src/layouts/Base.astro");
 ok("web viewport stays accessible", base.includes('content="width=device-width,initial-scale=1,viewport-fit=cover"'));
-ok("zoom lock is Capacitor-only", base.includes("user-scalable=no") && base.indexOf("user-scalable=no") > base.indexOf("if (window.Capacitor)"));
+ok("zoom unlocked everywhere (Phase 3 a11y)", !base.includes("user-scalable=no") && !base.includes("maximum-scale"));
 ok("boot skeleton markup", base.includes('id="rp-skel-boot"'));
 ok("navigation skeleton markup", base.includes('id="rp-skel-nav"'));
 
 const shell = read("web/src/scripts/app-shell.ts");
-ok("gesture zoom swallowed in app", shell.includes('"gesturestart"'));
+ok("gesture zoom not swallowed in app", !shell.includes("gesturestart"));
 ok("navigation skeleton shown on tap", shell.includes('getElementById("rp-skel-nav")'));
 
 const css = read("web/src/styles/global.css");

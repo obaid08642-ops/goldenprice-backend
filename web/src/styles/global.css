@@ -774,8 +774,8 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
    full-width sticky squeezing the page, not this reserved track).
    Strip tail (rail5/6/7) moved in-content as feed2/feed3 so the
    sticky stack (600 + 250 + 50 + labels/gaps) fits one viewport. */
-.withrail>.adrail{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 104px)}
-.withrail>.adrail2{position:sticky;top:88px;align-self:start}
+.withrail>.adrail{align-self:start;max-height:none}/* Phase3 owner: no sticky ads, fixed reserved track only */
+.withrail>.adrail2{align-self:start}
 /* mid/feed inside the widened 860/900px column now fit the 728x90
    leaderboard size-matched (loader hugs --adw to the size actually
    picked, so a fallback 468/300 never sits in a wide white frame).
@@ -1143,3 +1143,79 @@ td a,th a{padding-inline:6px}
 footer a{min-width:48px;justify-content:center}
 .plink{min-height:48px}
 .prose a,.faq a,.small a{padding-block:14px}
+
+/* ===== Design V3 (owner-approved 2026-12-31) =====
+   Single top bar + gold rule (rainbow dropped), white ticker strip,
+   type/spacing scale, contrast fixes, shaded table headers + key
+   column + highlighted karat row, local/global boxes, freshness
+   badges, tablet layout, safe-area all insets, mobile bottom nav.
+   Logical properties only: RTL/LTR mirror automatically. Ad slot
+   positions/API untouched (ads slice owns slot logic); rails are
+   in-flow fixed places, never sticky-over-content in this layer. */
+:root{--sky:#0369a1;--line:#ddd2b8;--r:16px;--fs1:12px;--fs2:13px;--fs3:14px;--fs4:16px;--fs5:20px;--fs6:28px;--sp1:8px;--sp2:16px;--sp3:24px;--adlab:#5c470d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#38bdf8;--line:#2e3a58;--adlab:#e9c766}}
+:root[data-theme="dark"]{--sky:#38bdf8;--line:#2e3a58;--adlab:#e9c766}
+body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+.hd{border-bottom:2px solid var(--c1);border-image:none;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+.hd-in{height:58px}
+.hd-nav{height:auto;overflow:visible;padding-bottom:6px}
+.hd-nav .nav{overflow-x:auto;scrollbar-width:thin}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 12px;font-size:var(--fs2)}
+.m{gap:var(--sp2);margin-top:var(--sp2)}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:20px 24px}
+.card h2{font-size:var(--fs5)}
+h1{font-size:var(--fs6)}
+.k{font-size:var(--fs2)}.small{font-size:var(--fs1)}
+/* tables: shaded gold header, shaded key column, no vertical rules/zebra */
+table thead th{background:var(--thbg);color:var(--thfg);border-bottom:2.5px solid var(--c1);font-size:var(--fs2);padding:10px 12px}
+table thead th:first-child{border-start-start-radius:10px}
+table thead th:last-child{border-start-end-radius:10px}
+td+td,th+th,th+td{border-inline-start:0}
+tbody tr:nth-child(even) td,tbody tr:nth-child(even) th{background:transparent}
+tbody th{background:color-mix(in srgb,var(--accbg) 55%,transparent);font-weight:600}
+td,tbody th{padding:10px 12px;font-size:var(--fs3)}
+tbody tr:hover td,tbody tr:hover th{background:color-mix(in srgb,var(--accbg) 45%,transparent)}
+tbody tr.hl td,tbody tr.hl th{background:var(--accbg);font-weight:700;box-shadow:inset 3px 0 0 var(--c1)}
+[dir="rtl"] tbody tr.hl td,[dir="rtl"] tbody tr.hl th{box-shadow:inset -3px 0 0 var(--c1)}
+/* local vs global boxes + freshness */
+.prices{gap:var(--sp2);align-items:stretch}
+.pwrap{border:1.5px solid var(--c1);border-radius:14px;padding:12px 16px;background:var(--card)}
+.globox{border-radius:14px}
+.plabel{font-size:var(--fs1)}
+.chip{border-radius:99px;font-size:var(--fs2);padding:4px 12px}
+.ans .k.small{display:inline-flex;align-items:center;gap:6px;background:var(--accbg);border-radius:99px;padding:3px 12px;margin-top:8px;font-weight:600;color:var(--acc)}
+.adslot .adlabel{color:var(--adlab);font-size:var(--fs1)}
+.withrail>.adrail,.withrail>.adrail2{position:static;max-height:none}
+/* breakpoints */
+@media(max-width:359px){.p{font-size:36px}.m{padding:0 10px}.card{padding:16px 14px}.prices{flex-direction:column}.hd-in{padding-inline:10px}}
+@media(min-width:510px) and (max-width:767px){.top{grid-template-columns:1.4fr 1fr}.two{grid-template-columns:1fr 1fr}}
+@media(min-width:768px) and (max-width:1023px){
+  .hd-nav{display:block}.nav{display:flex}
+  .top{grid-template-columns:1.5fr 1fr}.two{grid-template-columns:1fr 1fr}
+  .withrail{grid-template-columns:minmax(0,1fr) 302px;gap:20px;align-items:start}
+  .withrail>.railmain{order:0}.withrail>.adrail{order:1;display:grid;gap:14px;align-content:start}
+  .m{padding:0 20px}
+}
+@media(min-width:1600px){.card{padding:24px}}
+/* mobile bottom nav (markup in Base.astro) */
+.bnav{display:none}
+@media(max-width:767px){
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--hd);color:var(--onhd);border-top:2px solid var(--c1);padding-bottom:env(safe-area-inset-bottom);padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+  .bnav a{display:grid;place-items:center;gap:2px;min-height:52px;padding:6px 2px;font-size:11px;font-weight:600;color:var(--hdmut);text-align:center}
+  .bnav a svg{width:20px;height:20px}
+  .bnav a.on{color:var(--hdonfg)}
+  body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  .geo{bottom:calc(66px + env(safe-area-inset-bottom))}
+  .pwa{bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+html.rp-app .bnav{display:none}
+/* Phase 3 max-fill slots: fixed reserved places only, never overlay/sticky */
+.adpair{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.adpair .adslot{margin:0}
+@media(max-width:767px){.adpair{flex-direction:column;align-items:center}}
+.adslot[data-ad-slot-name="tabRail"]{display:none}
+@media(min-width:768px) and (max-width:1023px){.adslot[data-ad-slot-name="tabRail"]{display:block}.adrail.homerail{display:grid;grid-template-columns:1fr 302px;gap:14px;align-items:start}}
+@media(min-width:1024px){.adrail.homerail{grid-template-columns:162px 162px}}
+.adslot[data-ad-slot-name="footWide"]{margin-top:22px}
+.adslot[data-ad-slot-name="small1"]{max-width:302px}
+html.rp-app .adpair{display:none}
