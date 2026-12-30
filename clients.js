@@ -9,6 +9,7 @@ import { assetSource } from "./data-sources.js";
 import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
 import { localHistory } from "./local-history.js";
 import { SnapshotCache, serveSnapshot } from "./snapshot-cache.js";
+import { periodOf, periodPrice, periodDays, paypalPlanEnvName, lifecycleAction, lifecycleEmail, churnSaveEffect } from "./retention.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
@@ -251,12 +252,12 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     return r.length > 0;
   }
   const clientRow = async (id) =>
-    (await db`SELECT id, status, plan, requested_plan, provider, provider_ref, expires_at FROM api_clients WHERE id = ${id}`)[0] || null;
+    (await db`SELECT id, email, status, plan, requested_plan, provider, provider_ref, expires_at, billing_period, auto_renew, subscription_id, save_discount_pct, save_paused_at, dunning_since FROM api_clients WHERE id = ${id}`)[0] || null;
   // Shared activation path for every "money received" signal (PayPal
   // capture-on-return, PayPal webhook, NOWPayments finished IPN), so the
   // state-machine + amount + idempotency checks cannot drift between
   // entry points. Returns a short outcome string for logging/tests.
-  async function processPayment({ provider, eventRef, id, plan, amount, currency }) {
+  async function processPayment({ provider, eventRef, id, plan, amount, currency, period, subscriptionId }) {
     if (!planOf(plan) || plan === "free" || !Number(id) || !eventRef) return "ignored";
     const row = await clientRow(Number(id));
     if (!row) return "unknown-client";
@@ -266,10 +267,15 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     // paid plan must be the plan that was actually requested at checkout.
     if (row.status !== "awaiting_payment" && row.status !== "approved") return "bad-state";
     if (row.requested_plan && row.requested_plan !== plan) return "plan-mismatch";
-    if (currency !== "USD" || !(Number(amount) >= PLANS[plan].price)) return "amount-mismatch";
+    const per = periodOf(period || row.billing_period);
+    const due = periodPrice(plan, per, row.save_discount_pct || 0);
+    if (currency !== "USD" || !(Number(amount) >= due)) return "amount-mismatch";
     if (!(await claimEvent(provider, eventRef, Number(id), "capture", Number(amount), currency))) return "duplicate";
     const base0 = row.expires_at && new Date(row.expires_at) > new Date() ? new Date(row.expires_at) : new Date();
-    await activate(Number(id), plan, new Date(base0.getTime() + 30 * 864e5), provider, eventRef.replace(/^capture:/, ""));
+    await activate(Number(id), plan, new Date(base0.getTime() + periodDays(per) * 864e5), provider, eventRef.replace(/^(capture|sale):/, ""));
+    // Billing state in a second statement (keeps activate()'s shape):
+    // period/subscription recorded, dunning + one-shot save discount cleared.
+    await db`UPDATE api_clients SET billing_period = ${per}, subscription_id = COALESCE(${subscriptionId || null}, subscription_id), auto_renew = ${!!(subscriptionId || row.auto_renew)}, dunning_since = NULL, save_discount_pct = 0 WHERE id = ${Number(id)}`.catch(() => {});
     return "activated";
   }
   // Refund / chargeback: take back the time the refunded money bought.
@@ -308,6 +314,8 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!need(res)) return;
     if (limited(clientIp(req), "checkout", 10, 24 * 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
     const email = clean(b.email, 200), plan = clean(b.plan, 20), provider = b.provider === "crypto" ? "crypto" : "card";
+    const period = periodOf(clean(b.period, 10)), wantAutoRenew = b.autoRenew === true && provider === "card";
+    const paypalPlanId = wantAutoRenew ? env[paypalPlanEnvName(plan, period)] : null;
     const scopes = (Array.isArray(b.scopes) ? b.scopes : []).map((s) => clean(s, 40));
     if (!EMAIL_RE.test(email) || !planOf(plan) || plan === "free") return res.status(400).json({ ok: false, error: "invalid input" });
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
@@ -316,12 +324,26 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if ((provider === "card" && !ppReady) || (provider === "crypto" && !npReady)) return res.status(503).json({ ok: false, error: "payments are not open yet" });
     const token = crypto.randomBytes(16).toString("hex");
     try {
-      const r = await db`INSERT INTO api_clients (email, requested_plan, requested_scopes, status, status_token, provider) VALUES (${email}, ${plan}, ${scopes}, 'awaiting_payment', ${token}, ${provider}) RETURNING id`;
+      // Churn-save discount rides on the customer's existing row; a fresh
+      // checkout with the same email inherits it (promised in the email).
+      const prior = (await db`SELECT save_discount_pct FROM api_clients WHERE email = ${email} AND save_discount_pct > 0 ORDER BY id DESC LIMIT 1`.catch(() => []))[0];
+      const discountPct = prior?.save_discount_pct || 0;
+      const amount = periodPrice(plan, period, discountPct);
+      const r = await db`INSERT INTO api_clients (email, requested_plan, requested_scopes, status, status_token, provider, billing_period, auto_renew, save_discount_pct) VALUES (${email}, ${plan}, ${scopes}, 'awaiting_payment', ${token}, ${provider}, ${period}, ${!!paypalPlanId}, ${discountPct}) RETURNING id`;
       const id = r[0].id;
       let url;
       if (provider === "card") {
         const access = await paypalToken();
         if (!access) throw new Error("paypal auth failed");
+        if (paypalPlanId) {
+          // Auto-renew: PayPal Subscriptions against the owner's
+          // pre-created billing plan. Renewal money arrives as
+          // PAYMENT.SALE.COMPLETED webhooks; failures as
+          // BILLING.SUBSCRIPTION.PAYMENT.FAILED -> dunning.
+          const j = await payJson(`${paypalBase()}/v1/billing/subscriptions`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" }, body: JSON.stringify({ plan_id: paypalPlanId, custom_id: `${id}:${plan}:${period}`, application_context: { return_url: `${SITE}/en/developers/?client=${id}&payment=done`, cancel_url: `${SITE}/en/developers/`, user_action: "SUBSCRIBE_NOW" } }) });
+          url = (j.links || []).find((l) => l.rel === "approve")?.href;
+          if (j.id) await db`UPDATE api_clients SET subscription_id = ${j.id} WHERE id = ${id}`.catch(() => {});
+        } else {
         // return_url is OUR capture endpoint, not the developers page:
         // Orders v2 with intent CAPTURE only authorises on approval —
         // the merchant must POST .../capture after the buyer returns, or
@@ -330,14 +352,15 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
         // audit H7). It also keeps the status token out of the return
         // URL entirely (browser history / proxy logs / referrers, H2):
         // the buyer already holds id+token from the checkout response.
-        const j = await payJson(`${paypalBase()}/v2/checkout/orders`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" }, body: JSON.stringify({ intent: "CAPTURE", purchase_units: [{ amount: { currency_code: "USD", value: String(PLANS[plan].price) }, custom_id: `${id}:${plan}`, description: `Radar Price API ${PLANS[plan].name} (30 days)` }], application_context: { return_url: `${API_PUBLIC}/api/billing/paypal/return`, cancel_url: `${SITE}/en/developers/`, user_action: "PAY_NOW" } }) });
+        const j = await payJson(`${paypalBase()}/v2/checkout/orders`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" }, body: JSON.stringify({ intent: "CAPTURE", purchase_units: [{ amount: { currency_code: "USD", value: String(amount) }, custom_id: `${id}:${plan}:${period}`, description: `Radar Price API ${PLANS[plan].name} (${period})` }], application_context: { return_url: `${API_PUBLIC}/api/billing/paypal/return`, cancel_url: `${SITE}/en/developers/`, user_action: "PAY_NOW" } }) });
         url = (j.links || []).find((l) => l.rel === "approve")?.href;
+        }
       } else {
-        const j = await payJson("https://api.nowpayments.io/v1/invoice", { method: "POST", signal: paySignal(), headers: { "x-api-key": env.NOWPAYMENTS_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ price_amount: PLANS[plan].price, price_currency: "usd", order_id: `${id}:${plan}`, order_description: `API ${PLANS[plan].name} (30 days)`, ipn_callback_url: `${API_PUBLIC}/api/billing/nowpayments`, success_url: `${SITE}/en/developers/?client=${id}`, cancel_url: `${SITE}/en/developers/` }) });
+        const j = await payJson("https://api.nowpayments.io/v1/invoice", { method: "POST", signal: paySignal(), headers: { "x-api-key": env.NOWPAYMENTS_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ price_amount: amount, price_currency: "usd", order_id: `${id}:${plan}:${period}`, order_description: `API ${PLANS[plan].name} (${period})`, ipn_callback_url: `${API_PUBLIC}/api/billing/nowpayments`, success_url: `${SITE}/en/developers/?client=${id}`, cancel_url: `${SITE}/en/developers/` }) });
         url = j?.invoice_url;
       }
       if (!url) throw new Error("no checkout url");
-      res.json({ ok: true, url, id, statusToken: token });
+      res.json({ ok: true, url, id, statusToken: token, period, amount, autoRenew: !!paypalPlanId, autoRenewUnavailable: wantAutoRenew && !paypalPlanId });
     } catch (e) { console.error("checkout error", e.message || e); res.status(502).json({ ok: false, error: "could not start checkout" }); }
   });
   // PayPal return: the buyer approved the order; capture it now. PayPal
@@ -367,8 +390,8 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
         capture = unit.payments?.captures?.[0] || null;
       }
       if (!capture || capture.status !== "COMPLETED") return back("payment=pending");
-      const [id, plan] = String(capture.custom_id || unit.custom_id || "").split(":");
-      const outcome = await processPayment({ provider: "paypal", eventRef: `capture:${capture.id}`, id, plan, amount: capture.amount?.value, currency: capture.amount?.currency_code });
+      const [id, plan, period] = String(capture.custom_id || unit.custom_id || "").split(":");
+      const outcome = await processPayment({ provider: "paypal", eventRef: `capture:${capture.id}`, id, plan, period, amount: capture.amount?.value, currency: capture.amount?.currency_code });
       return back(outcome === "activated" || outcome === "duplicate" ? `client=${Number(id) || ""}&payment=done` : "payment=error");
     } catch (e) { console.error("paypal capture return", e.message || e); return back("payment=error"); }
   });
@@ -383,9 +406,23 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       if (v.verification_status !== "SUCCESS") return res.status(401).end();
       const ev = req.body?.event_type, r = req.body?.resource || {};
       if (ev === "PAYMENT.CAPTURE.COMPLETED" && r.status === "COMPLETED") {
-        const [id, plan] = String(r.custom_id || "").split(":");
-        const outcome = await processPayment({ provider: "paypal", eventRef: `capture:${r.id || ""}`, id, plan, amount: r.amount?.value, currency: r.amount?.currency_code });
+        const [id, plan, period] = String(r.custom_id || "").split(":");
+        const outcome = await processPayment({ provider: "paypal", eventRef: `capture:${r.id || ""}`, id, plan, period, amount: r.amount?.value, currency: r.amount?.currency_code });
         if (outcome === "amount-mismatch" || outcome === "plan-mismatch") console.error("paypal webhook rejected", outcome, id);
+      } else if (ev === "PAYMENT.SALE.COMPLETED" && r.billing_agreement_id) {
+        // Auto-renew charge landed. Resolve client by subscription id;
+        // amount is the sale total. Ledger event = sale id, so PayPal
+        // webhook retries cannot extend twice.
+        const row = (await db`SELECT id, requested_plan, plan, billing_period FROM api_clients WHERE subscription_id = ${r.billing_agreement_id} ORDER BY id DESC LIMIT 1`)[0];
+        if (row) await processPayment({ provider: "paypal", eventRef: `sale:${r.id || ""}`, id: row.id, plan: row.plan !== "free" ? row.plan : row.requested_plan, period: row.billing_period, subscriptionId: r.billing_agreement_id, amount: r.amount?.total, currency: r.amount?.currency });
+      } else if (ev === "BILLING.SUBSCRIPTION.PAYMENT.FAILED" || ev === "BILLING.SUBSCRIPTION.SUSPENDED") {
+        const row = (await db`SELECT id, email, plan, expires_at FROM api_clients WHERE subscription_id = ${r.id || ""} ORDER BY id DESC LIMIT 1`)[0];
+        if (row) {
+          await db`UPDATE api_clients SET dunning_since = COALESCE(dunning_since, now()) WHERE id = ${row.id}`;
+          if (env.RESEND_API_KEY) { const m = lifecycleEmail({ ...row, dunning_since: new Date() }, { kind: "dunning-1" }, { site: SITE }); sendMail(row.email, m.subject, m.text).catch(() => {}); }
+        }
+      } else if (ev === "BILLING.SUBSCRIPTION.CANCELLED" || ev === "BILLING.SUBSCRIPTION.EXPIRED") {
+        await db`UPDATE api_clients SET auto_renew = false WHERE subscription_id = ${r.id || ""}`;
       } else if (ev === "PAYMENT.CAPTURE.REFUNDED" || ev === "PAYMENT.CAPTURE.REVERSED") {
         // Refund resource: id is the REFUND id; the original capture id
         // rides in the "up" link (.../payments/captures/<id>), and
@@ -422,16 +459,16 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!expectedSig || !safeEq(expectedSig, req.headers["x-nowpayments-sig"] || "")) return res.status(401).end();
     if (!need(res)) return;
     try {
-      const [id, plan] = String(req.body.order_id || "").split(":"), ref = String(req.body.payment_id || "");
+      const [id, plan, period] = String(req.body.order_id || "").split(":"), ref = String(req.body.payment_id || "");
       if (!planOf(plan) || !Number(id) || !ref) return res.json({ ok: true });
       if (req.body.payment_status === "finished") {
         // price_currency must be the USD we invoiced in — a same-number
         // amount in another currency is not the plan price.
-        if (String(req.body.price_currency || "").toLowerCase() !== "usd" || Number(req.body.price_amount) !== PLANS[plan].price) {
+        if (String(req.body.price_currency || "").toLowerCase() !== "usd" || !(Number(req.body.price_amount) > 0)) {
           console.error("nowpayments ipn amount mismatch", id, req.body.price_amount, req.body.price_currency);
           return res.json({ ok: true });
         }
-        await processPayment({ provider: "crypto", eventRef: `capture:${ref}`, id, plan, amount: req.body.price_amount, currency: "USD" });
+        await processPayment({ provider: "crypto", eventRef: `capture:${ref}`, id, plan, period, amount: req.body.price_amount, currency: "USD" });
       } else if (req.body.payment_status === "refunded") {
         // Crypto refund: downgrade exactly like a card refund. The
         // refunded fiat amount rides in price_amount on the IPN.
@@ -443,6 +480,52 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       res.json({ ok: true });
     } catch (e) { console.error("nowpayments ipn", e.message || e); res.status(500).end(); }
   });
+
+  // ---- churn-save + retention sweep (Phase 6 slice C) ----
+  // Customer-authenticated by the same id+status-token pair as key
+  // status. Offers: pause 30d once/year, 30% off next period, switch
+  // to annual, downgrade to free (same key), cancel auto-renew.
+  app.post("/api/billing/churn-save", async (req, res) => {
+    if (limited(clientIp(req), "churn-save", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+    if (!need(res)) return;
+    const id = Number(req.body?.id), token = clean(req.body?.token, 64), action = clean(req.body?.action, 30);
+    const row = id ? (await db`SELECT id, email, status, plan, expires_at, billing_period, auto_renew, subscription_id, save_discount_pct, save_paused_at FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []))[0] : null;
+    if (!row) return res.status(404).json({ ok: false, error: "not found" });
+    const fx = churnSaveEffect(row, action);
+    if (!fx.ok) return res.status(400).json({ ok: false, error: fx.error });
+    if (action === "pause") await db`UPDATE api_clients SET status = 'approved', expires_at = ${fx.expiresAt}, save_paused_at = now(), note = ${fx.note} WHERE id = ${id}`;
+    else if (action === "discount") await db`UPDATE api_clients SET save_discount_pct = ${fx.saveDiscountPct}, note = ${fx.note} WHERE id = ${id}`;
+    else if (action === "annual") await db`UPDATE api_clients SET billing_period = 'annual', note = ${fx.note} WHERE id = ${id}`;
+    else if (action === "downgrade") { await db`UPDATE api_clients SET plan = 'free', auto_renew = false, note = ${fx.note} WHERE id = ${id}`; keyCache.clear(); negCache.clear(); }
+    else if (action === "cancel-auto-renew") {
+      // Cancel at PayPal too when a subscription exists; local flag is
+      // set regardless so reminders/dunning stop even if PayPal lags.
+      if (row.subscription_id && env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET) {
+        try { const access = await paypalToken(); if (access) await payJson(`${paypalBase()}/v1/billing/subscriptions/${row.subscription_id}/cancel`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" }, body: JSON.stringify({ reason: "customer request" }) }); } catch (e) { console.error("paypal cancel", e.message || e); }
+      }
+      await db`UPDATE api_clients SET auto_renew = false, note = ${fx.note} WHERE id = ${id}`;
+    }
+    res.json({ ok: true, action, expiresAt: fx.expiresAt || row.expires_at });
+  });
+  // Lifecycle sweep: renewal reminders, dunning escalation, churn-save
+  // offer. Dedupe ledger retention_events UNIQUE(client_id, kind, cycle)
+  // makes any sweep cadence safe. Exported via mount return for tests/ops.
+  async function runRetentionSweep(now = Date.now()) {
+    if (!db) return { scanned: 0, sent: 0 };
+    await db`CREATE TABLE IF NOT EXISTS retention_events (id SERIAL PRIMARY KEY, client_id INT NOT NULL, kind TEXT NOT NULL, cycle TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (client_id, kind, cycle))`.catch(() => {});
+    const rows = await db`SELECT id, email, status, plan, expires_at, billing_period, auto_renew, dunning_since FROM api_clients WHERE plan <> 'free' AND expires_at IS NOT NULL AND expires_at > now() - interval '21 days' AND expires_at < now() + interval '8 days' LIMIT 500`;
+    let sent = 0;
+    for (const row of rows) {
+      const action = lifecycleAction(row, now);
+      if (!action) continue;
+      const claim = await db`INSERT INTO retention_events (client_id, kind, cycle) VALUES (${row.id}, ${action.kind}, ${action.cycle}) ON CONFLICT (client_id, kind, cycle) DO NOTHING RETURNING id`.catch(() => []);
+      if (!claim.length) continue; // already emailed this cycle
+      const m = lifecycleEmail(row, action, { site: SITE });
+      if (await sendMail(row.email, m.subject, m.text).catch(() => false)) sent++;
+    }
+    return { scanned: rows.length, sent };
+  }
+  if (env.RETENTION_SWEEP !== "off") setInterval(() => runRetentionSweep().catch((e) => console.error("retention sweep", e.message || e)), 6 * 3600 * 1000).unref?.();
 
   // ---- /v1: key required, scopes and credit limits enforced ----
   // Limits are credits (plans.js): per-minute + daily-burst + monthly caps
@@ -895,5 +978,6 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   });
   // Public, keyless, and changes only on deploy: cacheable for an hour
   // (stale-while-revalidate a day) instead of hitting the origin per view.
-  app.get("/v1/plans", (req, res) => { res.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400"); res.json({ plans: PLANS, unit: "credits", creditCosts: CREDIT_COSTS, dailyIsBurst: true, creditEffectiveAt, grandfathering: "Paid keys approved before creditEffectiveAt keep legacy 1-per-request counting and the higher of the old/new caps, with no bandwidth cap, until their first renewal after that date.", categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }); });
+  app.get("/v1/plans", (req, res) => { res.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400"); res.json({ plans: PLANS, unit: "credits", creditCosts: CREDIT_COSTS, dailyIsBurst: true, creditEffectiveAt, grandfathering: "Paid keys approved before creditEffectiveAt keep legacy 1-per-request counting and the higher of the old/new caps, with no bandwidth cap, until their first renewal after that date.", categories: KINDS, billingPeriods: { monthly: { days: 30 }, annual: { days: 365, monthsCharged: 10, note: "two months free" } }, autoRenew: { card: Object.keys(PLANS).some((p) => env[paypalPlanEnvName(p, "monthly")]) }, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }); });
+  return { runRetentionSweep };
 }
