@@ -7,7 +7,7 @@ jobs:
   pinksheet:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 scripts/fetch-pinksheet.py
       - run: |
           git config user.name "data-bot"; git config user.email "bot@users.noreply.github.com"
