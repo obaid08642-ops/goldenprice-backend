@@ -1248,6 +1248,15 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
             <label>{t(lang, "calc_unit")}<select id="gc-u"><option value="gram">{t(lang, "u_gram")}</option><option value="ounce">{t(lang, "u_ounce")}</option><option value="kilo">{t(lang, "u_kilo")}</option>{country.tola && <option value="tola">{t(lang, "u_tola")}</option>}</select></label>
             <label>{t(lang, "calc_karat")}<select id="gc-k">{GOLD.karats!.map((k) => <option value={k} selected={k === 21}>{k}K</option>)}</select></label></div>
           <div class="conv-out"><span class="k">{t(lang, "calc_value")}</span><div class="big n" id="gc-out"></div></div><div class="k small">{t(lang, "calc_note")}</div></section>
+        <section class="card" id="buysell"><h2>{lang === "ar" ? "حاسبة البيع والشراء والمصنعية" : lang === "en" ? "Buy / sell & making-charge calculator" : t(lang, "shop_title", { a: aName, cur: country.cur })}</h2>
+          <div class="conv"><label>{t(lang, "calc_weight")}<input id="bs-w" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
+            <label>{t(lang, "calc_karat")}<select id="bs-k">{GOLD.karats!.map((k) => <option value={k} selected={k === 21}>{k}K</option>)}</select></label>
+            <label>{lang === "ar" ? "المصنعية للجرام" : lang === "en" ? "Making charge / gram" : t(lang, "lg_making")}<input id="bs-m" type="number" inputmode="decimal" value="0" min="0" step="any" /></label>
+            <label>{lang === "ar" ? "خصم الكسر (المستعمل) %" : lang === "en" ? "Used-gold discount %" : t(lang, "scrap_discount")}<input id="bs-d" type="number" inputmode="decimal" value="0" min="0" max="90" step="any" /></label></div>
+          <div class="row"><span>{lang === "ar" ? "قيمة المعدن" : lang === "en" ? "Metal value" : t(lang, "calc_value")}</span><b class="n" id="bs-metal"></b></div>
+          <div class="row"><span>{lang === "ar" ? "إجمالي الشراء (معدن + مصنعية)" : lang === "en" ? "Buy total (metal + making)" : t(lang, "est_retail")}</span><b class="n" id="bs-buy"></b></div>
+          <div class="conv-out"><span class="k">{lang === "ar" ? "البيع ككسر (مستعمل)" : lang === "en" ? "Sell as used gold" : t(lang, "used_col")}</span><div class="big n" id="bs-sell"></div></div>
+          <div class="k small">{lang === "ar" ? "المصنعية وخصم الكسر (المستعمل) أرقام تدخلها أنت من عرض التاجر؛ لا نفترضها عنك. قبل الدمغة والضريبة حيث تنطبق." : lang === "en" ? "Making charge and used-gold discount are your dealer's figures, entered by you; we never assume them. Before hallmark/tax where they apply." : t(lang, "calc_note")}</div></section>
         <section class="card" id="zakat"><h2>{t(lang, "zakat_title")}</h2>
           <div class="conv"><label>{t(lang, "zakat_gold_g")}<input id="zk-g" type="number" inputmode="decimal" value="0" min="0" step="any" /></label>
             <label>{t(lang, "calc_karat")}<select id="zk-gk"><option value="24" selected>24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select></label>

@@ -6,6 +6,7 @@ import { registerDict, t, assetLabel } from "../i18n/ui";
 import { countryName, fmt, pct } from "../lib/format";
 import { absStamp, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderBeforeYouBuy, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief, videoEligibleFor } from "../lib/render";
 import { assetHref } from "../lib/paths-core";
+import { encodeWatchlist, decodeWatchlist, mergeWatchlist } from "../lib/watchlist-sync";
 import { calcMaking, defaultMakingPerGram, karatGramPrice, makingBoundsPerGram } from "../lib/making-calc";
 import { track, trackOnce } from "./analytics";
 import { haptic, optimistic, skeletonRows, skeletonTiles } from "./ux-motion";
@@ -277,6 +278,23 @@ if (page) {
     if ($("calc") || $("makingcalc")) calc();
     if (boot.view === "compare") loadStatic().then(() => compare());
     renderWlStrip();
+  // Watchlist sync-ready (Phase 7): portable code export/import, merge-only.
+  (() => {
+    const sec = $("watchlist"); if (!sec || $("wl-sync")) return;
+    const ar = boot.lang === "ar";
+    const row = document.createElement("div"); row.id = "wl-sync"; row.className = "chipsrow";
+    const mk = (label: string) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip2"; b.textContent = label; row.appendChild(b); return b; };
+    mk(ar ? "نسخ كود المزامنة" : "Copy sync code").addEventListener("click", async (e) => {
+      try { await navigator.clipboard.writeText(encodeWatchlist(wlRead())); (e.target as HTMLElement).textContent = "✓"; } catch {}
+    });
+    mk(ar ? "استيراد كود" : "Import code").addEventListener("click", () => {
+      const code = prompt(ar ? "الصق كود مزامنة قائمة المتابعة" : "Paste watchlist sync code");
+      const incoming = code ? decodeWatchlist(code) : null;
+      if (!incoming) return;
+      if (wlWrite(mergeWatchlist(wlRead(), incoming))) { renderWlStrip(); haptic("success"); }
+    });
+    sec.appendChild(row);
+  })();
     // Lane C #2: the baked answer card + first FAQ answer carry the same
     // singlePrice as the hero, so they must move with it — a live hero
     // beside a build-time answer is two prices on one page. AssetPage
@@ -906,6 +924,17 @@ if (page) {
         $("sc-melt")!.textContent = `${fmt(boot.lang, melt)} ${country.cur}`;
         $("sc-out")!.textContent = `${fmt(boot.lang, melt * (1 - disc / 100))} ${country.cur}`;
       }
+    }
+    // ---- buy/sell + making (Phase 7): metal via calcMaking, sell = metal
+    // minus the visitor-entered used discount; nothing assumed. ----
+    if ($("bs-buy") && gold != null && rate != null) {
+      const k = parseFloat(($("bs-k") as HTMLSelectElement).value);
+      const gramPrice = karatGramPrice((gold / TROY_OZ_G) * rate, k);
+      const bd = calcMaking({ weightG: num("bs-w"), gramPrice, makingPerGram: num("bs-m") });
+      const disc = Math.min(90, Math.max(0, num("bs-d")));
+      $("bs-metal")!.textContent = `${fmt(boot.lang, bd.metal)} ${country.cur}`;
+      $("bs-buy")!.textContent = `${fmt(boot.lang, bd.total)} ${country.cur}`;
+      $("bs-sell")!.textContent = `${fmt(boot.lang, bd.metal * (1 - disc / 100))} ${country.cur}`;
     }
     // ---- tax & duty: researched per-country gold taxes on the melt value ----
     const txBox = $("tax");
