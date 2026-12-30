@@ -36,7 +36,7 @@ const handler = server.slice(start, end);
 check("BY_SYM already imported (no new import needed)",
   /import \{ CATALOG, BY_SYM \} from "\.\/catalog\.js";/.test(server));
 check("DB rows still return 200 first",
-  /if \(rows && rows\.length\) return res\.json\(\{ symbol, source: "db", history: rows \}\);/.test(handler));
+  /if \(rows && rows\.length\) \{ res\.set\("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600"\); return res\.json\(\{ symbol, source: "db", history: rows \}\); \}/.test(handler));
 check("cache rows captured before the 404 decision",
   /const cached = \(cache\.history && cache\.history\[symbol\]\) \|\| \[\];/.test(handler));
 check("404 only when dataless AND not catalog AND not live-priced",

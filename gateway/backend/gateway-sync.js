@@ -16,7 +16,7 @@ import crypto from "node:crypto";
 // plans.js is two levels up; planOf is the own-property lookup — a stored
 // plan named "constructor"/"toString" must fall back to free limits, not
 // resolve through Object.prototype into a function with undefined caps.
-import { planOf } from "../../plans.js";
+import { planOf, effectiveLimits, CREDIT_COSTS, PLAN_CREDIT_EFFECTIVE_AT } from "../../plans.js";
 
 const hmac = (secret, msg) => crypto.createHmac("sha256", secret).update(msg).digest("hex");
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
@@ -90,10 +90,17 @@ export function parseUsagePayload(parsed) {
   const byDay = new Map();
   for (const d of raw) {
     const hits = Math.floor(Number(d?.hits));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d?.day || "") || !(hits > 0) || hits > 10000000) continue;
-    byDay.set(d.day, (byDay.get(d.day) || 0) + hits);
+    // Credits/bytes ride along (credit ladder); legacy deltas without
+    // them counted hits==credits and no bytes.
+    const credits = d?.credits === undefined ? hits : Math.floor(Number(d.credits));
+    const bytes = d?.bytes === undefined ? 0 : Math.floor(Number(d.bytes));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d?.day || "") || !(hits > 0) || hits > 10000000
+      || !(credits >= 0) || credits > 100000000 || !(bytes >= 0) || bytes > 10000000000) continue;
+    const cur = byDay.get(d.day) || { hits: 0, credits: 0, bytes: 0 };
+    cur.hits += hits; cur.credits += credits; cur.bytes += bytes;
+    byDay.set(d.day, cur);
   }
-  const deltas = [...byDay.entries()].map(([day, hits]) => ({ day, hits }));
+  const deltas = [...byDay.entries()].map(([day, v]) => ({ day, ...v }));
   return { clientId, deltas, flushId };
 }
 
@@ -130,15 +137,17 @@ export async function applyUsageFlush(sql, { clientId, deltas, flushId }) {
   if (!deltas.length) return { ok: true, duplicate: false, applied: 0 };
   if (!flushId) {
     for (const d of deltas) {
-      await sql`INSERT INTO api_hits (day, client_id, hits) VALUES (${d.day}, ${clientId}, ${d.hits})
-        ON CONFLICT (day, client_id) DO UPDATE SET hits = api_hits.hits + ${d.hits}`;
+      await sql`INSERT INTO api_hits (day, client_id, hits, credits, bytes)
+        VALUES (${d.day}, ${clientId}, ${d.hits}, ${d.credits ?? d.hits}, ${d.bytes ?? 0})
+        ON CONFLICT (day, client_id) DO UPDATE SET hits = api_hits.hits + EXCLUDED.hits,
+          credits = api_hits.credits + EXCLUDED.credits, bytes = api_hits.bytes + EXCLUDED.bytes`;
     }
     return { ok: true, duplicate: false, applied: deltas.length };
   }
   await ensureFlushTable(sql);
   let values = null;
   for (const d of deltas) {
-    const row = sql`(${d.day}::date, ${d.hits}::int)`;
+    const row = sql`(${d.day}::date, ${d.hits}::int, ${(d.credits ?? d.hits)}::bigint, ${(d.bytes ?? 0)}::bigint)`;
     values = values ? sql`${values}, ${row}` : row;
   }
   const rows = await sql`WITH claimed AS (
@@ -147,12 +156,13 @@ export async function applyUsageFlush(sql, { clientId, deltas, flushId }) {
       ON CONFLICT (flush_id) DO NOTHING
       RETURNING flush_id
     ), applied AS (
-      INSERT INTO api_hits (day, client_id, hits)
-      SELECT v.day, ${clientId}, v.hits
-      FROM (VALUES ${values}) AS v(day, hits)
+      INSERT INTO api_hits (day, client_id, hits, credits, bytes)
+      SELECT v.day, ${clientId}, v.hits, v.credits, v.bytes
+      FROM (VALUES ${values}) AS v(day, hits, credits, bytes)
       WHERE EXISTS (SELECT 1 FROM claimed)
       ON CONFLICT (day, client_id)
-      DO UPDATE SET hits = api_hits.hits + EXCLUDED.hits
+      DO UPDATE SET hits = api_hits.hits + EXCLUDED.hits,
+        credits = api_hits.credits + EXCLUDED.credits, bytes = api_hits.bytes + EXCLUDED.bytes
       RETURNING 1 AS one
     )
     SELECT EXISTS (SELECT 1 FROM claimed) AS inserted,
@@ -175,30 +185,34 @@ export async function mountGateway({ app, sql, PLANS, getOverview, getRates, CAT
 
   app.get("/internal/gateway/keys", guard("GET", "/internal/gateway/keys"), async (req, res) => {
     if (!sql) return res.status(503).json({ error: "storage unavailable" });
-    const rows = await sql`SELECT id, plan, scopes, expires_at, api_key FROM api_clients
+    const rows = await sql`SELECT id, plan, scopes, expires_at, approved_at, api_key FROM api_clients
       WHERE status = 'approved' AND api_key IS NOT NULL
         AND (expires_at IS NULL OR expires_at > now())`;
     const hits = await sql`SELECT client_id,
-        COALESCE(sum(hits) FILTER (WHERE day = CURRENT_DATE), 0)::int AS d,
-        COALESCE(sum(hits), 0)::int AS m
+        COALESCE(sum(credits) FILTER (WHERE day = CURRENT_DATE), 0)::bigint AS d,
+        COALESCE(sum(credits), 0)::bigint AS m,
+        COALESCE(sum(bytes), 0)::bigint AS b
       FROM api_hits WHERE day >= date_trunc('month', CURRENT_DATE)::date GROUP BY client_id`;
     const byId = Object.fromEntries(hits.map((h) => [h.client_id, h]));
     const today = new Date().toISOString().slice(0, 10);
     res.json({
       keys: rows.map((r) => {
-        const p = planOf(r.plan) || PLANS.free;
+        // Effective limits incl. grandfathering + bandwidth, exactly as
+        // origin requireKey computes them; credit costs synced so the
+        // edge debits overview=25 etc., never 1-per-request.
+        const p = effectiveLimits(r.plan, r.approved_at,
+          process.env.PLAN_CREDIT_EFFECTIVE_AT || PLAN_CREDIT_EFFECTIVE_AT);
         return {
           id: keyIdFor(secret, r.api_key),
           clientId: r.id, plan: r.plan, planName: p.name, scopes: r.scopes,
           status: "approved", expiresAt: r.expires_at,
           freshnessSec: p.freshnessSec || 60,
-          // Limits come from PLANS at sync time: when the credit ladder
-          // merges, add p.costs there and the edge debits credits with
-          // no gateway change.
-          limits: { perMin: p.perMin, daily: p.daily, monthly: p.monthly || null },
-          costs: p.costs || null,
-          baseDay: byId[r.id]?.d || 0, baseDayDate: today,
-          baseMonth: byId[r.id]?.m || 0, baseMonthYm: today.slice(0, 7),
+          limits: { perMin: p.perMin, daily: p.daily, monthly: p.monthly || null,
+            bandwidthMB: p.bandwidthMB ?? null },
+          costs: CREDIT_COSTS, grandfathered: !!p.grandfathered,
+          baseDay: Number(byId[r.id]?.d) || 0, baseDayDate: today,
+          baseMonth: Number(byId[r.id]?.m) || 0, baseMonthYm: today.slice(0, 7),
+          baseBytesMonth: Number(byId[r.id]?.b) || 0,
         };
       }),
     });
@@ -207,6 +221,7 @@ export async function mountGateway({ app, sql, PLANS, getOverview, getRates, CAT
   app.get("/internal/gateway/snapshot", guard("GET", "/internal/gateway/snapshot"), async (req, res) => {
     const body = await getOverview();
     res.json({
+      seq: Date.parse(body.updated) || null,
       updated: body.updated, items: body.items, rates: getRates(),
       catalog: CATALOG.map((c) => ({ sym: c.sym, name: c.name, kind: c.kind })),
     });

@@ -32,7 +32,7 @@ export async function diffKeys(manifest, records) {
     // diff; baseDayDate/baseMonthYm stay hashed so the stored snapshot
     // still refreshes once per day/month rollover, and any stable-field
     // change (plan/scopes/expiry/status) puts a fresh base with it.
-    const { baseDay, baseMonth, ...stable } = body;
+    const { baseDay, baseMonth, baseBytesMonth, ...stable } = body;
     const hash = await sha256Hex(JSON.stringify(stable));
     nextMap.set(id, hash);
     // Duplicate ids collapse to one put, last record wins — KV writes

@@ -67,7 +67,7 @@ test("parseUsagePayload: legacy, malformed id, normalization", () => {
   // Old gateway: no flushId -> legacy (null), deltas still applied.
   assert.deepEqual(
     parseUsagePayload({ clientId: 7, deltas: [{ day: "2026-12-21", hits: 3 }] }),
-    { clientId: 7, deltas: [{ day: "2026-12-21", hits: 3 }], flushId: null });
+    { clientId: 7, deltas: [{ day: "2026-12-21", hits: 3, credits: 3, bytes: 0 }], flushId: null });
   assert.equal(parseUsagePayload({ clientId: 7, flushId: null,
     deltas: [{ day: "2026-12-21", hits: 3 }] }).flushId, null);
   // Present but malformed: error, never silently legacy.
@@ -88,7 +88,7 @@ test("parseUsagePayload: legacy, malformed id, normalization", () => {
       null,
     ] }),
     { clientId: 7, flushId: UUID, deltas: [
-      { day: "2026-12-21", hits: 7 }, { day: "2026-12-20", hits: 2 }] });
+      { day: "2026-12-21", hits: 7, credits: 7, bytes: 0 }, { day: "2026-12-20", hits: 2, credits: 2, bytes: 0 }] });
 });
 
 test("applyUsageFlush with flushId: claim+apply in one statement, duplicate applies nothing", async () => {

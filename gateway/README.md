@@ -110,3 +110,25 @@ budget; verify in the dashboard after deploy (DEPLOY-AR.md).
 credit costs + rollover + seeding, snapshot filtering, sync diff,
 backend signature verify, and full worker flows (401/403/304/429, usage,
 sync + revocation) against faked KV/Cache/DO/origin.
+
+## Phase 4 fixes (2026-12-31, audit 04+10)
+- **Credit parity**: overview=25, chart/local=10, symbols=5, rates=2,
+  single=1, grandfathered 1/request; effective limits incl. bandwidth
+  synced from `plans.js`; usage deltas carry hits+credits+bytes into
+  `api_hits`. Charged **only on delivered success** (reserve/commit/
+  release; 403/404/503/502 free), 304 still debits.
+- **CORS/OPTIONS/HEAD** + origin-identical 401/usage shapes.
+- **Snapshot from R2** (Render pushes one bundled snapshot ~15s):
+  shape/size validation fail-closed, seq/updated rollback rejection,
+  stale-if-error declared (`X-Gateway-Stale`, `X-Snapshot-Age`) up to
+  6h policy, then honest 503. Origin fetch-through is pre-R2 fallback
+  only — per-colo pull breaks Render free egress (~23.5GB/mo at 30
+  colos/60s; earlier 0.2–0.8GB figures in this file were wrong).
+- **Flush alarm** no longer postponed by active keys.
+- **100k/day guardrails**: KV-free health, negative-key cache, per-IP
+  miss/credit windows, hourly `meta:lastSync`, budget telemetry at
+  50/80/95% of the 80k operating budget. Global backstop = owner WAF
+  rate-limit rule (DEPLOY-AR.md). Free ceiling remains ~100–800 active
+  subscribers depending on polling pattern — not thousands.
+- `workers-parallel/` is **frozen**: never deploy its competing v1
+  gateway; this Worker is the only /v1 gateway.

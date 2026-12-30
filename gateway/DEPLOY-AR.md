@@ -63,3 +63,16 @@ Cloudflare ← الدومين ← Workers Routes ← احذف Route البواب
 المجاني يكفي حتى ~١٠٠ ألف طلب API/يوم (~١١٧ مشتركًا بالمزيج الواقعي).
 عند الاقتراب: Cloudflare ← Workers ← Plans ← Workers Paid ($5/شهر،
 ١٠ ملايين طلب). لا تغيير في الكود.
+
+## ٧) إضافات المرحلة ٤ (R2 + ميزانية 100k)
+1. أنشئ R2 bucket وفعّل دفع اللقطة من Render (مفاتيح S3 على Render
+   فقط)، ثم فكّ تعليق `[[r2_buckets]]` في `wrangler.toml` باسم الـbucket
+   وانشر. تحقق: `gateway-health` يرجع `r2Snapshot:true` وعمر لقطة صغير.
+2. قاعدة WAF rate-limit واحدة على `api.radarprice.org/v1/*`
+   (مثلًا 600 طلب/10ث/IP) لحماية ميزانية Workers المجانية
+   (100k طلب/يوم للحساب كله) من حرق مفاتيح وهمية.
+3. راقب `isolateRequestsToday` في health وتنبيهات الميزانية في
+   سجلات Worker؛ عند الاقتراب من 80k/يوم شرعيًا القرار للمالك:
+   قبول سقف المجاني أو Workers Paid — لا ترقية Render أبدًا.
+4. تجربة ظل قبل الـroute: انشر بلا routes، جرّب بمفتاح حقيقي
+   (overview يخصم 25، usage، 401/403/429، CORS من متصفح)، ثم فعّل.

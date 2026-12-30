@@ -28,6 +28,8 @@
 | `FCM_SERVICE_ACCOUNT_JSON` | fcm-push.js / server.js | Firebase service-account JSON (raw or base64) for native app push via FCM HTTP v1; sending stays dark (fail-closed) without it — owner steps in `docs/app-mobile-ar.md` |
 | `TELEGRAM_CHANNEL_ID` | server.js | Public Telegram channel @username for the daily-video post/link |
 | `EMBED_BADGES_ENABLED` | server.js | `1`/`0` deploy-time override for embed badges (wins over the kv config) |
+| `SNAPSHOT_R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `SNAPSHOT_R2_ACCOUNT_ID` | snapshot-push.js | R2 snapshot push (Phase 4): bucket-scoped S3 keys; pusher stays OFF until all are set — owner steps in `docs/snapshot-push-owner.md` |
+| `SNAPSHOT_SIGNING_SECRET`, `SNAPSHOT_PUSH`, `SNAPSHOT_R2_ENDPOINT` | snapshot-push.js | Optional HMAC signing secret for snapshots; `SNAPSHOT_PUSH=off` kill switch; optional S3 endpoint override |
 
 ## Backup and restore (owner steps)
 
