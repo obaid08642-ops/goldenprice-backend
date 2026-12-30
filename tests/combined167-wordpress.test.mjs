@@ -33,7 +33,7 @@ assert.match(php, /if \( ! isset\( \$names\[ \$symbol \] \) \) \{ \$names\[ \$sy
 // 6. Unchanged contracts: credit opt-in default OFF, escaping intact,
 // symbol whitelist shape unchanged.
 assert.match(php, /get_option\( 'rpw_show_credit', 0 \)/, 'credit stays opt-in default OFF');
-assert.match(php, /esc_url\( RPW_EMBED_BASE \. \$symbol \)/, 'embed URL stays escaped');
+assert.match(php, /esc_url\( RPW_EMBED_BASE \. \$symbol \. '\?theme=' \. \$theme/, 'embed URL stays escaped');
 assert.match(php, /preg_match\( '\/\^\[A-Z0-9\]\{2,12\}\$\/'/, 'symbol shape unchanged');
 
 console.log('combined167-wordpress: 11/11 OK');

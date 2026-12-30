@@ -60,3 +60,4 @@ Owned dumps + monthly restore drill: `docs/ops/backup-dr.md`
 - `price_daily` is the long-lived record (kept indefinitely); `price_ticks` is
   pruned to 30 days by the application (pruning pauses while the egress saver
   is on), so a restore older than 30 days still has complete daily history.
+| `WEBHOOK_SWEEP` | `off` disables the 60s webhook-alert firing sweep (Phase 7). |

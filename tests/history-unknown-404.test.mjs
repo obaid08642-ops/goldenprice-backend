@@ -28,7 +28,8 @@ const check = (name, ok) => {
 
 // Isolate the history handler so pins cannot be satisfied by other routes.
 const start = server.indexOf('app.get("/api/history/:symbol"');
-const end = server.indexOf('app.get("/api/chart/:symbol"', start);
+const longStart = server.indexOf('app.get("/api/history/:symbol/long"', start);
+const end = longStart > start ? longStart : server.indexOf('app.get("/api/chart/:symbol"', start);
 check("history handler found", start >= 0 && end > start);
 const handler = server.slice(start, end);
 

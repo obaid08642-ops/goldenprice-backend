@@ -21,7 +21,7 @@
 // licensing (R-0) is not cleared in writing for every source feeding /v1,
 // so plan copy must not claim such rights until it is.
 export const PLANS = {
-  free: { name: "Free", price: 0, daily: 1050, perMin: 110, monthly: 10500, bandwidthMB: 100, freshnessSec: 300, approval: "manual" },
+  free: { name: "Free", price: 0, daily: 1050, perMin: 110, monthly: 10500, bandwidthMB: 100, freshnessSec: 300, approval: "instant-email-verified" },
   starter: { name: "Starter", price: 7, daily: 3500, perMin: 150, monthly: 63000, bandwidthMB: 500, kinds: ["precious", "crypto", "energy", "forex"], freshnessSec: 60, approval: "payment" },
   pro: { name: "Pro", price: 19, daily: 10500, perMin: 300, monthly: 210000, bandwidthMB: 2048, freshnessSec: 30, approval: "payment" },
   business: { name: "Business", price: 49, daily: 105000, perMin: 1000, monthly: 2100000, bandwidthMB: 20480, freshnessSec: 15, approval: "payment" },

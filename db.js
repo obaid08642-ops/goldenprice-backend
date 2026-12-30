@@ -301,7 +301,20 @@ export async function initDb() {
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS dunning_since TIMESTAMPTZ`;
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS save_discount_pct INT NOT NULL DEFAULT 0`;
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS save_paused_at TIMESTAMPTZ`;
+  // Phase 7 instant free keys: email verification + issuance provenance.
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS verify_code_hash TEXT`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS verify_expires_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS verify_attempts INT NOT NULL DEFAULT 0`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS issued_via TEXT`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS key_shown_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS signup_ip_hash TEXT`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS canonical_email TEXT`;
   await sql`CREATE TABLE IF NOT EXISTS retention_events (id SERIAL PRIMARY KEY, client_id INT NOT NULL, kind TEXT NOT NULL, cycle TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (client_id, kind, cycle))`;
+  // Webhook price alerts (Phase 7): subscriber-owned, secret shown once.
+  await sql`CREATE TABLE IF NOT EXISTS webhook_alerts (id BIGSERIAL PRIMARY KEY, client_id INT NOT NULL REFERENCES api_clients(id) ON DELETE CASCADE, url TEXT NOT NULL, secret TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL CHECK (dir IN ('above','below')), target DOUBLE PRECISION NOT NULL CHECK (target > 0), repeat BOOLEAN NOT NULL DEFAULT false, active BOOLEAN NOT NULL DEFAULT true, last_fired_at TIMESTAMPTZ, fail_count INT NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`CREATE INDEX IF NOT EXISTS webhook_alerts_active ON webhook_alerts (active, sym)`;
+  await sql`CREATE TABLE IF NOT EXISTS webhook_deliveries (id BIGSERIAL PRIMARY KEY, alert_id BIGINT NOT NULL REFERENCES webhook_alerts(id) ON DELETE CASCADE, delivery_id TEXT NOT NULL UNIQUE, ok BOOLEAN NOT NULL, status INT, attempts INT NOT NULL DEFAULT 1, error TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
   await sql`CREATE TABLE IF NOT EXISTS email_subscriptions (id SERIAL PRIMARY KEY, email TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'newsletter', lang TEXT NOT NULL DEFAULT 'en', token TEXT NOT NULL UNIQUE, confirmed_at TIMESTAMPTZ, unsubscribed_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (email, kind))`;
   // Double opt-in for email price alerts: new alerts carry confirmed_at
   // NULL and never fire until the owner clicks the confirmation link.

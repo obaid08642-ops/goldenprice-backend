@@ -1,5 +1,5 @@
-// API clients: request + manual approval (free), payment-activated paid plans, scopes, rate limits, /v1 endpoints, admin endpoints.
-// Nothing is activated without either an admin approval (free) or a verified payment webhook (paid).
+// API clients: instant email-verified free keys (Phase 7) + manual admin issuance, payment-activated paid plans, scopes, rate limits, /v1, admin.
+// Free activates only after email-code verification + abuse/budget guards; paid only after verified payment.
 import crypto from "node:crypto";
 import { sql, dailyHistory, recordApiHit, recordApiBytes, pendingApiUsage } from "./db.js";
 import { PLANS, planOf, KINDS, validateScopes, inScope, CREDIT_COSTS, creditCostFor, effectiveLimits, PLAN_CREDIT_EFFECTIVE_AT } from "./plans.js";
@@ -9,7 +9,9 @@ import { assetSource } from "./data-sources.js";
 import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
 import { localHistory } from "./local-history.js";
 import { SnapshotCache, serveSnapshot } from "./snapshot-cache.js";
+import { isDisposableEmail, canonicalEmail, emailDomain, newVerifyCode, hashCode, codeMatches, ipHash, gatewayBudget, issuanceDecision } from "./instant-key.js";
 import { periodOf, periodPrice, periodDays, paypalPlanEnvName, lifecycleAction, lifecycleEmail, churnSaveEffect } from "./retention.js";
+import { validateWebhookUrl, newWebhookSecret, deliverWebhook, crossed } from "./webhook-alerts.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
@@ -158,44 +160,107 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   const SITE = env.SITE_URL || "https://radarprice.org", API_PUBLIC = env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com";
   const need = (res) => (db ? true : (res.status(503).json({ ok: false, error: "storage unavailable" }), false));
 
-  // ---- request a free key (manual approval) ----
+  // ---- instant free key: automatic after email verification ----
+  // Flow: POST /api/keys {email,scopes,purpose,website(honeypot)}
+  //   -> 6-digit code emailed (hash only stored, 30 min, 5 attempts)
+  //   -> POST /api/keys/verify {id,token,code} -> key shown ONCE + emailed,
+  //      owner notified (ALERT_EMAIL) + visible in admin dashboard.
+  // Guards: honeypot, IP rate limit, disposable domains, canonical-email
+  // dedupe (1 active free key per inbox), per-domain/day + per-IP/day caps,
+  // global active-free cap from Cloudflare budget (instant-key.js).
+  // If mail is unconfigured, falls back to manual owner approval (pending).
+  const mailReady = () => !!(env.RESEND_API_KEY && env.MAIL_FROM && !/@resend\.dev/i.test(env.MAIL_FROM));
+  async function freeCounts() {
+    const a = await db`SELECT count(*)::int AS n FROM api_clients WHERE status = 'approved' AND plan = 'free' AND (expires_at IS NULL OR expires_at > now())`;
+    const d = await db`SELECT count(*)::int AS n FROM api_clients WHERE issued_via = 'instant' AND approved_at > now() - interval '1 day'`;
+    return { activeFree: a[0]?.n || 0, issuedToday: d[0]?.n || 0 };
+  }
   app.post("/api/keys", async (req, res) => {
     const b = req.body || {};
     if (b.website) return res.json({ ok: true });
     if (!need(res)) return;
     if (limited(clientIp(req), "keys", 5, 24 * 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
-    const email = clean(b.email, 200);
-    const scopes = (Array.isArray(b.scopes) ? b.scopes : []).map((s) => clean(s, 40));
+    const email = clean(b.email, 200).toLowerCase();
+    const scopes = (Array.isArray(b.scopes) ? b.scopes : []).map((x) => clean(x, 40));
     if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "invalid email" });
+    if (isDisposableEmail(email)) return res.status(400).json({ ok: false, error: "disposable email addresses are not accepted — use a permanent email" });
     const bad = validateScopes("free", scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ ok: false, error: bad });
-    const token = crypto.randomBytes(16).toString("hex");
+    const canon = canonicalEmail(email), domain = emailDomain(email), iph = ipHash(clientIp(req));
     try {
-      const r = await db`INSERT INTO api_clients (email, purpose, requested_plan, requested_scopes, scopes, status, status_token) VALUES (${email}, ${clean(b.purpose, 400)}, 'free', ${scopes}, ${scopes}, 'pending', ${token}) RETURNING id`;
-      if (env.RESEND_API_KEY && env.ALERT_EMAIL) sendMail(env.ALERT_EMAIL, "New API key request", `${email}\n${clean(b.purpose, 400)}\nscopes: ${scopes.join(", ")}`).catch(() => {});
-      res.json({ ok: true, id: r[0].id, statusToken: token });
-    } catch { res.status(500).json({ ok: false, error: "failed" }); }
+      const dup = await db`SELECT id, status FROM api_clients WHERE canonical_email = ${canon} AND status IN ('approved','pending','pending_verification') ORDER BY id DESC LIMIT 1`;
+      if (dup.length && dup[0].status === "approved") return res.status(409).json({ ok: false, error: "this email already has an active key — check your inbox or contact us to recover it" });
+      const dom = await db`SELECT count(*)::int AS n FROM api_clients WHERE email LIKE ${"%@" + domain} AND created_at > now() - interval '1 day'`;
+      if ((dom[0]?.n || 0) >= 20) return res.status(429).json({ ok: false, error: "too many requests from this domain today" });
+      const ipc = await db`SELECT count(*)::int AS n FROM api_clients WHERE signup_ip_hash = ${iph} AND created_at > now() - interval '1 day'`;
+      if ((ipc[0]?.n || 0) >= 3) return res.status(429).json({ ok: false, error: "too many key requests from this connection today" });
+      const budget = gatewayBudget(env);
+      const decision = issuanceDecision({ ...(await freeCounts()), budget });
+      if (!decision.ok) return res.status(503).json({ ok: false, error: decision.message, reason: decision.reason });
+      const token = crypto.randomBytes(16).toString("hex");
+      const instant = mailReady();
+      const code = instant ? newVerifyCode() : null;
+      const r = await db`INSERT INTO api_clients (email, canonical_email, purpose, requested_plan, requested_scopes, scopes, status, status_token, verify_expires_at, signup_ip_hash, issued_via) VALUES (${email}, ${canon}, ${clean(b.purpose, 400)}, 'free', ${scopes}, ${scopes}, ${instant ? "pending_verification" : "pending"}, ${token}, ${instant ? new Date(Date.now() + 30 * 60000) : null}, ${iph}, ${instant ? "instant" : "manual-pending"}) RETURNING id`;
+      const id = r[0].id;
+      if (instant) {
+        await db`UPDATE api_clients SET verify_code_hash = ${hashCode(code, id)} WHERE id = ${id}`;
+        const sent = await sendMail(email, "Your Radar Price API verification code", `Your verification code is: ${code}\nIt expires in 30 minutes. Enter it on the developers page to receive your free API key instantly.\nIf you did not request this, ignore this email.\n`).catch(() => false);
+        if (!sent) { await db`UPDATE api_clients SET status = 'pending', issued_via = 'manual-pending' WHERE id = ${id}`; }
+        else return res.json({ ok: true, id, statusToken: token, status: "pending_verification", message: "Verification code sent — enter it to get your key instantly." });
+      }
+      if (env.ALERT_EMAIL) sendMail(env.ALERT_EMAIL, "API key request (manual approval)", `${email}\n${clean(b.purpose, 400)}\nscopes: ${scopes.join(", ")}\nApprove in admin dashboard.`).catch(() => {});
+      res.json({ ok: true, id, statusToken: token, status: "pending", message: "Request received — approval is manual right now; you will get an email." });
+    } catch (e) { console.error("keys", e.message || e); res.status(500).json({ ok: false, error: "failed" }); }
+  });
+  app.post("/api/keys/verify", async (req, res) => {
+    if (limited(clientIp(req), "keys-verify", 20, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many attempts" });
+    if (!need(res)) return;
+    const id = Number(req.body?.id), token = clean(req.body?.token, 64), code = clean(req.body?.code, 10);
+    const rows = id ? await db`SELECT id, email, status, scopes, verify_code_hash, verify_expires_at, verify_attempts FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []) : [];
+    if (!rows.length) return res.status(404).json({ ok: false, error: "not found" });
+    const c = rows[0];
+    if (c.status !== "pending_verification") return res.status(409).json({ ok: false, error: `status is ${c.status}` });
+    if (!c.verify_expires_at || new Date(c.verify_expires_at) < new Date()) return res.status(410).json({ ok: false, error: "code expired — request a new key" });
+    if ((c.verify_attempts || 0) >= 5) return res.status(429).json({ ok: false, error: "too many wrong codes — request a new key" });
+    if (!codeMatches(code, id, c.verify_code_hash)) {
+      await db`UPDATE api_clients SET verify_attempts = verify_attempts + 1 WHERE id = ${id}`.catch(() => {});
+      return res.status(400).json({ ok: false, error: "wrong code" });
+    }
+    const decision = issuanceDecision({ ...(await freeCounts()), budget: gatewayBudget(env) });
+    if (!decision.ok) return res.status(503).json({ ok: false, error: decision.message, reason: decision.reason });
+    const key = newKey();
+    const r = await db`UPDATE api_clients SET status = 'approved', plan = 'free', approved_at = now(), email_verified_at = now(), verify_code_hash = NULL, api_key = ${key}, key_shown_at = now() WHERE id = ${id} AND status = 'pending_verification' RETURNING email`;
+    if (!r.length) return res.status(409).json({ ok: false, error: "already issued" });
+    keyCache.clear(); negCache.clear();
+    sendMail(c.email, "Your Radar Price free API key", `Your free API key:\n${key}\n\nBase URL: https://api.radarprice.org\nHeader: x-api-key: ${key}\nDocs: ${SITE}/en/developers/\nKeep it secret. Limits: ${PLANS.free.monthly} credits/month.\n`).catch(() => {});
+    if (env.ALERT_EMAIL) sendMail(env.ALERT_EMAIL, "New free API key issued (instant)", `${c.email} verified and received a free key automatically.\nScopes: ${(c.scopes || []).join(", ")}\nSee admin dashboard > API clients for counts/usage; disable there anytime.`).catch(() => {});
+    res.set("Cache-Control", "no-store");
+    res.json({ ok: true, status: "approved", key, message: "Save this key now — shown once here and emailed to you." });
   });
   app.get("/api/keys/status", async (req, res) => {
-    // This route returns the full API key to whoever holds id+token and
-    // had NO limiter (audit H2/M3): token guessing was unbounded. 30 per
-    // 15 min per IP is far above a human checking their request status.
     if (limited(clientIp(req), "keys-status", 30, 15 * 60 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
     if (!need(res)) return;
     const id = Number(req.query.id), token = clean(req.query.token, 64);
-    const r = id ? await db`SELECT status, plan, scopes, api_key, expires_at, note FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []) : [];
+    const r = id ? await db`SELECT status, plan, scopes, api_key, expires_at, note, key_shown_at FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []) : [];
     if (!r.length) return res.status(404).json({ ok: false, error: "not found" });
     const c = r[0];
+    // Key shown once: first approved status check reveals + marks shown;
+    // afterwards only the emailed copy / owner re-issue can recover it.
+    let key;
+    if (c.status === "approved" && c.api_key && !c.key_shown_at) {
+      key = c.api_key;
+      await db`UPDATE api_clients SET key_shown_at = now() WHERE id = ${id}`.catch(() => {});
+    }
     res.set("Cache-Control", "no-store");
-    res.json({ ok: true, status: c.status, plan: c.plan, scopes: c.scopes, expiresAt: c.expires_at, note: c.status === "rejected" ? c.note : undefined, key: c.status === "approved" ? c.api_key : undefined });
+    res.json({ ok: true, status: c.status, plan: c.plan, scopes: c.scopes, expiresAt: c.expires_at, note: c.status === "rejected" ? c.note : undefined, key, keyAlreadyShown: c.status === "approved" && !key });
   });
 
   // ---- admin ----
   const adm = (fn) => async (req, res) => { if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" }); if (!need(res)) return; try { await fn(req, res); } catch (e) { console.error("admin clients error", e.message || e); res.status(500).json({ error: "failed" }); } };
   app.get("/api/admin/clients", adm(async (req, res) => {
     const st = clean(req.query.status, 20);
-    const rows = st && st !== "all" ? await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key FROM api_clients WHERE status = ${st} ORDER BY id DESC LIMIT 200`
-      : await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key FROM api_clients ORDER BY id DESC LIMIT 200`;
+    const rows = st && st !== "all" ? await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key, issued_via, email_verified_at, COALESCE((SELECT sum(hits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS hits30, COALESCE((SELECT sum(credits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS credits30 FROM api_clients WHERE status = ${st} ORDER BY id DESC LIMIT 200`
+      : await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key, issued_via, email_verified_at, COALESCE((SELECT sum(hits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS hits30, COALESCE((SELECT sum(credits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS credits30 FROM api_clients ORDER BY id DESC LIMIT 200`;
     // overview for the admin: what is active, what is about to expire, expected monthly income (list prices of active paid plans)
     const act = await db`SELECT plan, expires_at FROM api_clients WHERE status = 'approved' AND (expires_at IS NULL OR expires_at > now())`;
     const soon = Date.now() + 7 * 864e5;
@@ -204,6 +269,10 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       expired: (await db`SELECT count(*)::int AS n FROM api_clients WHERE status = 'expired' OR (status = 'approved' AND expires_at <= now())`)[0].n,
       pending: (await db`SELECT count(*)::int AS n FROM api_clients WHERE status = 'pending'`)[0].n,
       monthlyListPriceUsd: act.reduce((t, a) => t + (PLANS[a.plan]?.price || 0), 0) };
+    summary.byPlan = Object.fromEntries(Object.keys(PLANS).map((k) => [k, act.filter((a) => a.plan === k).length]));
+    summary.byStatus = Object.fromEntries((await db`SELECT status, count(*)::int AS n FROM api_clients GROUP BY status`).map((r) => [r.status, r.n]));
+    summary.totalSubscribers = act.length;
+    summary.budget = { ...gatewayBudget(env), ...(await freeCounts()) };
     res.json({ clients: rows, plans: PLANS, summary });
   }));
   app.post("/api/admin/clients/:id/approve", adm(async (req, res) => {
@@ -220,6 +289,23 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   }));
   app.post("/api/admin/clients/:id/reject", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'rejected', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
   app.post("/api/admin/clients/:id/disable", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
+  app.post("/api/admin/clients/:id/suspend", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note || "suspended by owner", 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true, status: "disabled" }); }));
+  app.post("/api/admin/clients/:id/revoke", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'revoked', api_key = NULL, note = ${clean(req.body?.note || "revoked by owner", 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true, status: "revoked" }); }));
+  // Manual issuance by owner: create key for any email/plan, optionally email it.
+  app.post("/api/admin/clients/issue", adm(async (req, res) => {
+    const email = clean(req.body?.email, 200).toLowerCase(), plan = planOf(req.body?.plan) ? req.body.plan : "free";
+    const scopes = (Array.isArray(req.body?.scopes) ? req.body.scopes : []).map((x) => clean(x, 40));
+    if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "invalid email" });
+    const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
+    if (bad) return res.status(400).json({ error: bad });
+    const days = Number(req.body?.days) > 0 ? Number(req.body.days) : null;
+    const key = newKey(), token = crypto.randomBytes(16).toString("hex");
+    const r = await db`INSERT INTO api_clients (email, canonical_email, purpose, requested_plan, requested_scopes, scopes, status, plan, status_token, api_key, approved_at, email_verified_at, issued_via, expires_at) VALUES (${email}, ${canonicalEmail(email)}, ${clean(req.body?.purpose, 400)}, ${plan}, ${scopes}, ${scopes}, 'approved', ${plan}, ${token}, ${key}, now(), now(), 'manual-admin', ${days ? new Date(Date.now() + days * 864e5) : null}) RETURNING id`;
+    keyCache.clear(); negCache.clear();
+    let emailed = false;
+    if (req.body?.sendEmail !== false) emailed = await sendMail(email, "Your Radar Price API key", `Your ${PLANS[plan].name} API key:\n${key}\n\nBase URL: https://api.radarprice.org\nHeader: x-api-key: ${key}\nDocs: ${SITE}/en/developers/\n`).catch(() => false);
+    res.json({ ok: true, id: r[0].id, key, emailed, message: emailed ? "Key created and emailed; also shown once here." : "Key created; email not sent — copy it now and send it yourself." });
+  }));
 
   // ---- paid plans: checkout + verified webhooks ----
   async function activate(id, plan, until, provider, ref) {
@@ -846,6 +932,15 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
         }
         return out;
       }
+      case "get_movers": {
+        const body = await getOverview();
+        const rows = Object.entries(body.items)
+          .filter(([sym, v]) => BY_SYM[sym] && inScope(req.apiClient.scopes, BY_SYM[sym]) && Number.isFinite(v.changePct))
+          .map(([sym, v]) => ({ symbol: sym, name: BY_SYM[sym].name, price: v.price, changePct: v.changePct }))
+          .sort((a, b) => b.changePct - a.changePct);
+        const n = Math.min(25, Math.max(1, Number(args.limit) || 10));
+        return { updated: body.updated, gainers: rows.slice(0, n), losers: rows.slice(-n).reverse() };
+      }
       case "get_history": {
         gate(sym0);
         const days = Math.min(3650, Math.max(1, Number(args.days) || 365));
@@ -979,5 +1074,77 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   // Public, keyless, and changes only on deploy: cacheable for an hour
   // (stale-while-revalidate a day) instead of hitting the origin per view.
   app.get("/v1/plans", (req, res) => { res.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400"); res.json({ plans: PLANS, unit: "credits", creditCosts: CREDIT_COSTS, dailyIsBurst: true, creditEffectiveAt, grandfathering: "Paid keys approved before creditEffectiveAt keep legacy 1-per-request counting and the higher of the old/new caps, with no bandwidth cap, until their first renewal after that date.", categories: KINDS, billingPeriods: { monthly: { days: 30 }, annual: { days: 365, monthsCharged: 10, note: "two months free" } }, autoRenew: { card: Object.keys(PLANS).some((p) => env[paypalPlanEnvName(p, "monthly")]) }, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }); });
-  return { runRetentionSweep };
+  // ---- Webhook price alerts (Phase 7): subscriber CRUD + firing sweep.
+  // Secret returned ONCE at creation; list never echoes it. Caps by plan.
+  const WEBHOOK_CAPS = { free: 3, starter: 10, pro: 25, business: 100, local: 25 };
+  app.post("/v1/webhooks", requireKey, async (req, res) => {
+    const b = req.body || {};
+    const url = validateWebhookUrl(b.url);
+    const sym = String(b.symbol || "").toUpperCase();
+    const dir = b.dir === "below" ? "below" : b.dir === "above" ? "above" : null;
+    const target = Number(b.target);
+    if (!url) return res.status(400).json({ error: "url must be a public https URL (no IP literals, port 443 only)" });
+    if (!BY_SYM[sym] || !inScope(req.apiClient.scopes, BY_SYM[sym])) return res.status(403).json({ error: "symbol not in your key scope" });
+    if (!dir || !Number.isFinite(target) || target <= 0) return res.status(400).json({ error: "dir above|below and positive target required" });
+    if (!db) return res.status(503).json({ error: "storage unavailable" });
+    const cap = WEBHOOK_CAPS[req.apiClient.plan] ?? 3;
+    const [{ n }] = await db`SELECT count(*)::int AS n FROM webhook_alerts WHERE client_id = ${req.apiClient.id} AND active`;
+    if (n >= cap) return res.status(429).json({ error: `webhook alert cap reached (${cap} on your plan)` });
+    const secret = newWebhookSecret();
+    const [row] = await db`INSERT INTO webhook_alerts (client_id, url, secret, sym, dir, target, repeat)
+      VALUES (${req.apiClient.id}, ${url}, ${secret}, ${sym}, ${dir}, ${target}, ${!!b.repeat}) RETURNING id, created_at`;
+    res.status(201).json({ id: Number(row.id), url, symbol: sym, dir, target, repeat: !!b.repeat, secret,
+      signature: "x-radar-signature: t=<unix>,v1=HMAC_SHA256(secret, t + '.' + body)", createdAt: row.created_at });
+  });
+  app.get("/v1/webhooks", requireKey, async (req, res) => {
+    if (!db) return res.status(503).json({ error: "storage unavailable" });
+    const rows = await db`SELECT id, url, sym, dir, target, repeat, active, last_fired_at, fail_count, created_at
+      FROM webhook_alerts WHERE client_id = ${req.apiClient.id} ORDER BY id DESC LIMIT 100`;
+    res.json({ webhooks: rows.map((r) => ({ ...r, id: Number(r.id) })) });
+  });
+  app.delete("/v1/webhooks/:id", requireKey, async (req, res) => {
+    if (!db) return res.status(503).json({ error: "storage unavailable" });
+    const rows = await db`DELETE FROM webhook_alerts WHERE id = ${Number(req.params.id) || 0} AND client_id = ${req.apiClient.id} RETURNING id`;
+    if (!rows.length) return res.status(404).json({ error: "not found" });
+    res.json({ deleted: true });
+  });
+  app.post("/v1/webhooks/:id/test", requireKey, async (req, res) => {
+    if (!db) return res.status(503).json({ error: "storage unavailable" });
+    const [row] = await db`SELECT * FROM webhook_alerts WHERE id = ${Number(req.params.id) || 0} AND client_id = ${req.apiClient.id}`;
+    if (!row) return res.status(404).json({ error: "not found" });
+    const event = { id: "evt_" + crypto.randomBytes(12).toString("hex"), type: "webhook.test",
+      createdAt: new Date().toISOString(), data: { symbol: row.sym, dir: row.dir, target: row.target } };
+    const out = await deliverWebhook({ url: row.url, secret: row.secret, event, fetchImpl });
+    await db`INSERT INTO webhook_deliveries (alert_id, delivery_id, ok, status, attempts, error)
+      VALUES (${row.id}, ${event.id}, ${out.ok}, ${out.status}, ${out.attempts}, ${out.error || null})`.catch(() => {});
+    res.json({ delivered: out.ok, status: out.status, attempts: out.attempts });
+  });
+  // Firing sweep: every 60s against the shared overview snapshot.
+  // One-shot alerts deactivate on fire; repeat re-arms after 1h.
+  // 10 consecutive delivery failures deactivate (dead endpoint hygiene).
+  async function runWebhookSweep() {
+    if (!db) return 0;
+    const rows = await db`SELECT * FROM webhook_alerts WHERE active AND (last_fired_at IS NULL OR last_fired_at < now() - interval '1 hour') LIMIT 500`;
+    if (!rows.length) return 0;
+    const body = await getOverview().catch(() => null);
+    if (!body?.items) return 0;
+    let fired = 0;
+    for (const row of rows) {
+      const item = body.items[row.sym];
+      if (!item || !crossed(row.dir, item.price, row.target)) continue;
+      const event = { id: "evt_" + crypto.randomBytes(12).toString("hex"), type: "price.alert",
+        createdAt: new Date().toISOString(),
+        data: { symbol: row.sym, dir: row.dir, target: row.target, price: item.price, updated: body.updated } };
+      const out = await deliverWebhook({ url: row.url, secret: row.secret, event, fetchImpl });
+      fired++;
+      await db`INSERT INTO webhook_deliveries (alert_id, delivery_id, ok, status, attempts, error)
+        VALUES (${row.id}, ${event.id}, ${out.ok}, ${out.status}, ${out.attempts}, ${out.error || null})`.catch(() => {});
+      const fails = out.ok ? 0 : (row.fail_count || 0) + 1;
+      await db`UPDATE webhook_alerts SET last_fired_at = now(), fail_count = ${fails},
+        active = ${row.repeat && fails < 10} WHERE id = ${row.id}`.catch(() => {});
+    }
+    return fired;
+  }
+  if (env.WEBHOOK_SWEEP !== "off") setInterval(() => runWebhookSweep().catch((e) => console.error("webhook sweep", e.message)), 60000).unref?.();
+  return { runRetentionSweep, runWebhookSweep };
 }
