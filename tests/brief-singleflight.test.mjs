@@ -19,7 +19,8 @@ function deps() {
     dailyHistory: async () => {
       calls.hist++;
       await new Promise((r) => setTimeout(r, 2));
-      return [{ date: "2026-12-13", value: 100 }, { date: "2026-12-20", value: 110 }];
+      // 13th anchors the weekly change; 19th->20th is the daily change.
+      return [{ date: "2026-12-13", value: 100 }, { date: "2026-12-19", value: 105 }, { date: "2026-12-20", value: 110 }];
     },
     catalog, bySym,
   };

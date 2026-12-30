@@ -36,7 +36,9 @@ import { b64url as waB64url, fromB64url as waFromB64url, verifyRegistration, ver
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
 import { buildOpenApiSpec } from "./openapi-spec.js";
-import { classifyStatus, priceModel, publicEntry, publicSrc, staleWindowMs, validatePrice, validTimestamp } from "./data-quality.js";
+import { classifyStatus, priceModel, publicEntry, publicSrc, staleWindowMs, validTimestamp, evaluateWrite } from "./data-quality.js";
+import { validateFxTable, fxTablesAgree, fxSourceUpdatedAt } from "./fx-table.js";
+import { forecastSummary } from "./forecast-honesty.js";
 import { sourceRegistry } from "./data-sources.js";
 import { MAJOR_PUBLISH_MS, fallbackDue, majorNeedsFallback, reconnectDelayMs, streamEntryFresh, streamSilent } from "./crypto-watchdog.js";
 import { buildBrief, buildWeeklyBrief } from "./brief.js";
@@ -56,7 +58,7 @@ import { sendFcmPush, fcmConfigured, radarPushUrl } from "./fcm-push.js";
 import { validateNativeAlert, checkNativeAlerts, isTokenHash, MAX_NATIVE_ALERTS_PER_TOKEN } from "./native-price-alerts.js";
 import { normalizePrefs, canSend, NOTIF_TYPES } from "./notification-prefs.js";
 import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
-import { SlidingWindowLimiter, AdminFailTracker, applyHttpTimeouts } from "./server-hardening.js";
+import { SlidingWindowLimiter, AdminFailTracker, applyHttpTimeouts, parseTrustProxyHops, resolveClientIp, wrapAsyncHandlers, installRejectionGuard, isAllowedPushEndpoint, securityHeadersFor } from "./server-hardening.js";
 import { readResponseBodyCapped, discardResponseBody } from "./api-limits.js";
 
 // ---------- paths ----------
@@ -80,6 +82,15 @@ const SLX_PAIR_ADDRESS = (process.env.SLX_PAIR_ADDRESS || "0x7c755e961a8d415c407
 
 // ---------- app ----------
 const app = express();
+// Phase 1 H1/H5: trust exactly N proxy hops for req.ip (default 1 =
+// Render; see parseTrustProxyHops for why 2 is unsafe while the Render
+// hostname is directly reachable), wrap every handler registered from
+// here on (mount* modules register through these same methods) so an
+// async rejection reaches the error middleware instead of killing the
+// process, and keep stray timer/fire-and-forget rejections non-fatal.
+app.set("trust proxy", parseTrustProxyHops(process.env.TRUST_PROXY_HOPS));
+wrapAsyncHandlers(app);
+installRejectionGuard();
 // Routing must be case-sensitive: every gate below (security headers,
 // CORS selection, the Origin gate, cache/privacy classification, the
 // admin lockout counter, billing raw-body capture) matches lowercase
@@ -150,15 +161,8 @@ app.use(express.json({ limit: "256kb", verify: (req, _res, buf) => { if (String(
 // /embed/:symbol is iframed — so the framing/cross-origin restrictions apply to
 // the API and the admin page only, never to /widget.js or /embed/*.
 app.use((req, res, next) => {
-  res.set("X-Content-Type-Options", "nosniff");
-  const pth = req.path || "";
-  if (pth.startsWith("/api/") || pth === "/admin.html") {
-    res.set({
-      "X-Frame-Options": "DENY",
-      "Referrer-Policy": "no-referrer",
-      "Cross-Origin-Resource-Policy": "same-site",
-    });
-  }
+  // CSP/HSTS per surface (Phase 1 H10); embed/widget stay iframable.
+  res.set(securityHeadersFor(req.path || "", { secure: !!req.secure }));
   next();
 });
 app.use(express.urlencoded({ extended: true }));
@@ -388,19 +392,32 @@ function todayISO() {
   return d.toISOString().slice(0, 10);
 }
 
-// put: updates cache.prices and appends daily history (max 30 days)
-function put(symbol, price, unit = "usd", src = "unknown", force = false, atMs = null) {
+// put: updates cache.prices and appends daily history (max 30 days).
+// Returns true only when the value was actually published.
+// Phase 1 unified write gate: put() is the single write gate — every
+// feed path ends here, so range + jump protection lives here and no
+// loop can publish a bad tick by calling put() directly (crypto
+// majors/alts, streamed majors, energy and legacy FX pairs used to
+// bypass the jump check entirely). Jump candidates are held until 3
+// agreeing reports confirm them (evaluateWrite in data-quality.js);
+// opts.maxJump lets stricter callers (flagship/metals/energy, 20%)
+// keep their tighter threshold inside the same gate. Manual admin
+// entry is exempt (it is the correction path).
+const jumpPending = {};
+function put(symbol, price, unit = "usd", src = "unknown", force = false, atMs = null, opts = {}) {
   try {
-    if (!isValidNumber(price)) return;
+    if (!isValidNumber(price)) return false;
     const num = Number(price);
-    // Phase 5 (§5.4): put() is the single write gate — every feed path
-    // ends here, so the catalog range check lives here too and no loop
-    // can publish an out-of-range value by calling put() directly.
-    // Manual admin entry is exempt (it is the correction path).
     const cat = BY_SYM[symbol];
-    if (cat && src !== "manual" && cat.min != null && (num < cat.min || num > cat.max)) {
-      console.warn(`${symbol} rejected at write gate (out of range): ${num} from ${src}`);
-      return;
+    const gate = evaluateWrite({
+      c: cat || null, sym: symbol, value: num, unit, src,
+      prev: cache.prices[symbol] || null, pending: jumpPending[symbol] || null,
+      maxJump: opts.maxJump ?? null, force,
+    });
+    jumpPending[symbol] = gate.pending;
+    if (gate.action !== "accept") {
+      console.warn(`${symbol} ${gate.action === "hold" ? "held at write gate (jump unconfirmed)" : "rejected at write gate"} (${gate.reasons.join(",")}): ${num} from ${src}`);
+      return false;
     }
     const prevStored = cache.prices[symbol];
     const stamp = Number.isFinite(atMs) && atMs > 0 && atMs <= now() ? atMs : now();
@@ -430,8 +447,10 @@ function put(symbol, price, unit = "usd", src = "unknown", force = false, atMs =
     }
     saveCache();
     recordPrice(symbol, num, src, force).catch((e) => console.error("db record error", e.message || e));
+    return true;
   } catch (e) {
     console.error("put error", e.message || e);
+    return false;
   }
 }
 function get(symbol) {
@@ -458,13 +477,8 @@ function putMetal(name, price, src) {
     console.warn(`metal ${sym} rejected (out of range): ${v} from ${src}`);
     return false;
   }
-  const prev = cache.prices[sym];
-  if (prev && prev.src !== "manual" && Math.abs(v - prev.price) / prev.price > MAX_JUMP) {
-    console.warn(`metal ${sym} rejected (jump >${MAX_JUMP * 100}%): ${prev.price} -> ${v} from ${src}`);
-    return false;
-  }
-  put(sym, v, "usd", src);
-  return true;
+  // Jump protection is the unified gate's, at this lane's tighter 20%.
+  return put(sym, v, "usd", src, false, null, { maxJump: MAX_JUMP });
 }
 
 // GOLD/SILVER write the flagship prices through scrapers and rotations that bypass
@@ -480,13 +494,7 @@ function putChecked(sym, price, unit, src) {
     console.warn(`flagship ${sym} rejected (out of range): ${v} from ${src}`);
     return false;
   }
-  const prev = cache.prices[sym];
-  if (prev && prev.src !== "manual" && Math.abs(v - prev.price) / prev.price > MAX_JUMP) {
-    console.warn(`flagship ${sym} rejected (jump >${MAX_JUMP * 100}%): ${prev.price} -> ${v} from ${src}`);
-    return false;
-  }
-  put(sym, v, unit, src);
-  return true;
+  return put(sym, v, unit, src, false, null, { maxJump: MAX_JUMP });
 }
 
 // text/JSON fetch helpers live in egress-fetch.js: conditional GET
@@ -1086,26 +1094,13 @@ async function updateCatalogLive(filterFn = null) {
     }));
   }
 }
-const jumpRejects = {};
 function putCatalog(c, price, src) {
   const v = Number(price);
   const unit = c.kind === "forex" ? "rate" : c.index ? "points" : c.nativeCur ? c.nativeCur.toLowerCase() : "usd";
-  const prev = cache.prices[c.sym];
-  // Phase 5 (§5.4): the unified validation rules live in data-quality.js;
-  // this gate keeps its long-standing jump semantics on top of them — a
-  // >30% jump is usually a bad tick, accepted only if the feed keeps
-  // reporting it (real crashes/gaps), while range/unit/missing reject
-  // immediately.
-  const verdict = validatePrice(c, v, { prev, src, unit, maxJump: 0.3 });
-  const hard = verdict.reasons.filter((r) => r !== "abnormal-jump");
-  if (hard.length) { console.warn(`${c.sym} rejected (${hard.join(", ")}): ${v} from ${src}`); return false; }
-  if (verdict.reasons.includes("abnormal-jump")) {
-    const n = (jumpRejects[c.sym] = (jumpRejects[c.sym] || 0) + 1);
-    if (n < 3) { console.warn(`${c.sym} rejected (jump >30%): ${prev.price} -> ${v} from ${src}`); return false; }
-  }
-  jumpRejects[c.sym] = 0;
-  put(c.sym, v, unit, src);
-  return true;
+  // Range/unit/jump all live in the unified write gate inside put()
+  // (agreement-confirmed jumps, per-class thresholds). The old local
+  // counter accepted the 3rd jump report whatever its value.
+  return put(c.sym, v, unit, src);
 }
 async function updateMetalsLive() { return updateCatalogLive(); } // legacy alias
 // LME base metals, battery metals, uranium, iron ore, steel from public pages (see sources.js). Every few hours, validated by bounds and a cross-check.
@@ -1137,8 +1132,7 @@ async function updateEnergy() {
         const v = await fromYahoo(src.split(":")[1]);
         if (!isValidNumber(v)) continue;
         if (r && (v < r.min || v > r.max)) { console.warn(`energy ${sym} rejected: ${v} from ${src}`); continue; }
-        put(sym, v, "usd", src);
-        break;
+        if (put(sym, v, "usd", src, false, null, { maxJump: 0.2 })) break;
       } catch {}
     }
   }
@@ -1161,8 +1155,7 @@ async function updateSLXOnce() {
     const src = SLX_SOURCES[pick];
     try {
       const price = await src.fn();
-      if (isValidNumber(price)) {
-        put("SLX", price, "usd", src.type);
+      if (isValidNumber(price) && put("SLX", price, "usd", src.type)) {
         cache.lastUpdate.slx = now();
         cache.rotate.slxLoop = (pick + 1) % SLX_SOURCES.length;
         saveCache();
@@ -1467,38 +1460,18 @@ app.get("/openapi.json", (req, res) => {
   res.send(OPENAPI_SPEC_JSON);
 });
 app.get("/api/health", (req, res) => {
-  // Database cadence summary (memory only — health never touches the DB):
-  // touches/hour and batch-queue depth prove the compute can scale to zero
-  // between 15-minute windows. Full detail is on /api/admin/health.
-  const db = dbHealth();
-  // Liveness vs data honesty: `ok` stays the process-liveness answer
-  // (deploy healthchecks must not restart-loop on an upstream outage),
-  // but it used to be the ONLY signal — ok:true while BTC/ETH were
-  // 95 s old and stale (live 2026-12-25), with lastUpdate.crypto naming
-  // the rotation attempt, not the majors. `data.majors` now carries the
-  // same age/stale/status /api/freshness reports (one priceModel, one
-  // 60 s window), `data.degraded` is the machine-readable data alarm,
-  // and the fallback counters show whether recovery legs are failing.
+  // Public liveness only (Phase 1 M10): ok + data-degraded signal for
+  // BTC/ETH majors. Egress accounting, DB cadence/queue stats,
+  // cross-check divergences and flatline/FX alerts are internals and
+  // now live on the admin-gated /api/admin/health instead.
   const t = Date.now();
   const majors = {};
   for (const sym of ["BTC", "ETH"]) {
     const v = cache.prices[sym] || null;
     const m = priceModel(sym, v, t);
-    majors[sym] = { ageSec: v?.t ? Math.round((t - v.t) / 1000) : null, stale: m.stale, status: m.dataStatus, updateIntervalSec: m.updateIntervalSec };
+    majors[sym] = { ageSec: v?.t ? Math.round((t - v.t) / 1000) : null, stale: m.stale, status: m.dataStatus };
   }
-  const fb = majorsFallbackStats;
-  const data = {
-    degraded: majors.BTC.stale || majors.ETH.stale,
-    majors,
-    streamLastSeenAgeSec: wsLastSeenAt ? Math.round((t - wsLastSeenAt) / 1000) : null,
-    majorsFallback: {
-      attempts: fb.attempts, failures: fb.failures,
-      lastAttemptAgeSec: fb.lastAttemptAt ? Math.round((t - fb.lastAttemptAt) / 1000) : null,
-      lastSuccessAgeSec: fb.lastSuccessAt ? Math.round((t - fb.lastSuccessAt) / 1000) : null,
-      lastFailureAgeSec: fb.lastFailureAt ? Math.round((t - fb.lastFailureAt) / 1000) : null,
-    },
-  };
-  res.json({ ok: true, ts: t, data, lastUpdate: cache.lastUpdate, egress: egressGuard.status(), crossCheck: lastCrossCheck, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() }, db: { enabled: db.enabled, egressSaver: db.egressSaver, overviewCacheErrors: db.caches?.overview?.errors ?? null, historyCacheErrors: db.caches?.history?.errors ?? null, windowMin: db.windowMin, touchesLastHour: db.touchesLastHour, lastTouchAgeSec: db.lastTouchAgeSec, batchQueued: db.batch.queued, batchOldestAgeSec: db.batch.oldestQueuedAgeSec, lastFlushAgeSec: db.batch.lastFlushAgeSec } });
+  res.json({ ok: true, ts: t, data: { degraded: majors.BTC.stale || majors.ETH.stale, majors } });
 });
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
@@ -1572,7 +1545,19 @@ app.get("/api/brief", async (req, res) => {
   catch (e) { console.error("brief", e.message || e); res.status(503).json({ error: "brief unavailable" }); }
 });
 app.get("/api/news", async (req, res) => { try { const items = await getNews(); if (!items.length) return res.status(503).json({ ok: false, error: "news unavailable" }); res.json({ ok: true, items }); } catch { res.status(503).json({ ok: false, error: "news unavailable" }); } });
-app.get("/api/forecasts", (req, res) => res.json(FORECASTS));
+app.get("/api/forecasts", (req, res) => {
+  // Expired horizons are flagged, never presented as future targets;
+  // the summary median is per-horizon (forecast-honesty.js).
+  const s = forecastSummary(FORECASTS.entries);
+  const expiredSet = new Set(s.expired);
+  res.json({
+    ...FORECASTS,
+    entries: (FORECASTS.entries || []).map((e) => ({ ...e, expired: expiredSet.has(e) })),
+    currentCount: s.current.length,
+    expiredCount: s.expired.length,
+    summaryByHorizon: s.byHorizon.map(({ horizonKey, count, median, low, high, dispersionPct }) => ({ horizonKey, count, median, low, high, dispersionPct })),
+  });
+});
 
 app.get("/api/gold", (req, res) => {
   const v = get("GOLD");
@@ -1620,33 +1605,58 @@ app.get("/api/fx", (req, res) => {
 // checkFxTripwire below); exposed on /api/health and via the freshness
 // monitor. Declared here so the health route can read it at request time.
 let lastFxCheck = { at: 0, breaches: [] };
-let RATES = { base: "USD", rates: {}, updated: 0, source: "" };
+// updated = the SOURCE table's own update time (honest age of the
+// data); receivedAt = when we fetched/accepted it. A day-old daily
+// table fetched now must not read as fresh.
+let RATES = { base: "USD", rates: {}, updated: 0, receivedAt: 0, source: "" };
+let heldFxTable = null; // deviating candidate awaiting confirmation
 async function updateRates() {
   const sources = [
-    ["open.er-api.com", async () => (await getJSON("https://open.er-api.com/v6/latest/USD")).rates],
-    ["exchangerate-api.com", async () => (await getJSON("https://api.exchangerate-api.com/v4/latest/USD")).rates],
+    ["open.er-api.com", async () => getJSON("https://open.er-api.com/v6/latest/USD")],
+    ["exchangerate-api.com", async () => getJSON("https://api.exchangerate-api.com/v4/latest/USD")],
   ];
   for (const [name, fn] of sources) {
     try {
-      const r = await fn();
-      if (r && r.EUR && r.EGP && Object.keys(r).length > 100) {
-        RATES = { base: "USD", rates: r, updated: Date.now(), source: name };
-        if (r.EGP) put("FX_USD_EGP", Number(r.EGP), "egp", name);
-        checkFxTripwire(r).catch(() => {}); // alarm-only cross-check; never gates the accepted table
-        return;
+      const payload = await fn();
+      const candidate = payload?.rates;
+      // Validate BEFORE publish (fx-table.js): per-rate sanity, peg
+      // bands, deviation vs the last good table, coverage. A held
+      // table never replaces the last good one; it is accepted only
+      // when another fetch/source agrees with it (real devaluation),
+      // and peg breaches never auto-confirm.
+      const verdict = validateFxTable(candidate, RATES.updated ? RATES.rates : null);
+      if (!verdict.ok) {
+        const pegBreach = verdict.breaches.some((b) => b.kind === "peg");
+        const confirmed = !pegBreach && verdict.rates && heldFxTable && fxTablesAgree(verdict.rates, heldFxTable);
+        if (!confirmed) {
+          if (verdict.rates && !pegBreach) heldFxTable = verdict.rates;
+          lastFxCheck = { at: Date.now(), breaches: [...verdict.reasons, ...verdict.breaches.map((b) => `${b.cur}: ${b.rate} vs ${b.reference} (${b.devPct.toFixed(2)}%)`)] };
+          console.error(`[fx-gate] table from ${name} held, last good kept: ${lastFxCheck.breaches.join("; ")}`);
+          continue;
+        }
+        console.warn(`[fx-gate] deviating table from ${name} confirmed by agreement, accepting`);
       }
+      heldFxTable = null;
+      const receivedAt = Date.now();
+      RATES = {
+        base: "USD", rates: verdict.rates,
+        updated: fxSourceUpdatedAt(payload, receivedAt) ?? receivedAt,
+        receivedAt, source: name,
+      };
+      if (verdict.rates.EGP) put("FX_USD_EGP", verdict.rates.EGP, "egp", name);
+      checkFxTripwire(verdict.rates).catch(() => {}); // reference cross-check on the accepted table
+      return;
     } catch (e) { console.warn(`rates from ${name} failed: ${e.message || e}`); }
   }
 }
 updateRates().then(() => updateIndustrial());
 setInterval(() => updateRates(), CADENCE_B["fx-table"].fetchMs); // 3x/day; source table is daily
 // ---------- data-integrity: FX deviation tripwire ----------
-// The er-api table multiplies into every local price on ~38K pages and into
-// the paid /v1 API, yet updateRates() accepts any table that merely contains
-// EUR, EGP and >100 keys — a corrupted upstream would flow through unchecked.
-// After each accepted table, cross-check it here. ALARM ONLY — availability
-// first: a failing or alarming reference never blocks or rolls back the
-// update. Legs:
+// The FX table multiplies into every local price and the paid /v1 API.
+// Acceptance is gated BEFORE publish in updateRates() (fx-table.js:
+// per-rate sanity, peg bands, deviation-vs-previous hold). This
+// reference cross-check then runs on the ACCEPTED table as an alarm
+// for slow drift the deviation gate cannot see. Legs:
 //  - EUR, GBP, JPY, INR, TRY against the ECB reference via Frankfurter
 //    (free, keyless, already used by the legacy pair rotation). Frankfurter
 //    does not publish EGP or the Gulf currencies, so those are covered by:
@@ -2922,7 +2932,11 @@ function freshnessIncidents() {
     if (row.state === "missing") out.push({ key: `missing:${row.symbol}`, text: `${row.symbol}: no price stored at all` });
     else if (row.state === "stale") out.push({ key: `stale:${row.symbol}`, text: row.limitSec < 3600 ? `${row.symbol}: stale ${row.ageSec}s (limit ${row.limitSec}s, src ${row.src})` : `${row.symbol}: stale ${row.ageHours}h (src ${row.src})` });
   }
-  if (!RATES.updated || t - RATES.updated > 2 * 3600 * 1000) out.push({ key: "rates-basket", text: "FX rate basket stale (>2h) — currency conversion at risk" });
+  // Fetch cadence is 8 h and updated is now the source table's own
+  // (daily) timestamp, so the alarm keys on receivedAt: no accepted
+  // table for >12 h means fetches/gate are failing, not a daily table
+  // being a day old.
+  if (!RATES.receivedAt || t - RATES.receivedAt > 12 * 3600 * 1000) out.push({ key: "rates-basket", text: "FX rate basket stale (no accepted table >12h) — currency conversion at risk" });
   const byProvider = new Map();
   for (const row of rows) {
     if (!row.src) continue;
@@ -2994,6 +3008,11 @@ app.get("/api/admin/health", (req, res) => {
     prices: { ok: items.filter((i) => i.state === "ok").length, stale: items.filter((i) => i.state === "stale").length, missing: items.filter((i) => i.state === "missing").length, attention: items.filter((i) => i.state !== "ok") },
     datasets: datasetFreshness(),
     dbCadence: dbHealth(),
+    // Internals moved off public /api/health (Phase 1 M10).
+    lastUpdate: cache.lastUpdate,
+    egress: egressGuard.status(),
+    crossCheck: lastCrossCheck,
+    alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() },
   });
 });
 app.get("/api/admin/stats", async (req, res) => {
@@ -3067,7 +3086,7 @@ function limited(ip, name, max, windowMs) {
   return bucketLimiter.limited(`${name}:${ip}`, max, windowMs);
 }
 setInterval(() => bucketLimiter.prune(24 * 3600 * 1000), 3600 * 1000).unref?.();
-const clientIp = (req) => String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim(); // no cf-connecting-ip: the backend is reached via Render, not Cloudflare, so that header would be client-spoofable
+const clientIp = resolveClientIp; // trust-proxy-resolved req.ip only; raw XFF/CF headers are client-forgeable (Phase 1 H1)
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
@@ -3187,7 +3206,7 @@ if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
 }
 if (!pushReady) console.log("push alerts: VAPID keys not set — web push sending disabled (feature dark)");
 const subHashOf = (endpoint) => crypto.createHash("sha256").update(String(endpoint)).digest("hex");
-const validEndpoint = (u) => typeof u === "string" && u.startsWith("https://") && u.length >= 32 && u.length <= 1024;
+const validEndpoint = isAllowedPushEndpoint; // real push services only; any-https was a stored-SSRF primitive (Phase 1 H9)
 
 app.get("/api/push/key", (req, res) => {
   if (!VAPID_PUBLIC_KEY) return res.status(204).end();

@@ -31,6 +31,7 @@ if (process.env.DB_QUEUE_SCENARIO) {
   const { register } = await import("node:module");
   globalThis.__fakePg = { fail: true, calls: [] };
   const stub = `export default { Pool: class {
+    on() { return this; } // real pg Pool is an EventEmitter (pool-config attaches an error handler)
     async query(text, params) {
       const f = globalThis.__fakePg;
       f.calls.push({ text, params });

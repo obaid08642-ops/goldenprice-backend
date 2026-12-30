@@ -60,7 +60,9 @@ test("stale honesty: majors go stale at 60 s, not 3 days", () => {
   assert.equal(staleWindowMs({ src: "binancews", t: NOW }, "BTC"), 60_000);
   assert.equal(staleWindowMs({ src: "coingecko", t: NOW }, "ETH"), 60_000); // fallback-written majors too
   assert.equal(staleWindowMs({ src: "binancews", t: NOW }), 60_000); // stream tag implies majors
-  assert.equal(staleWindowMs({ src: "yahoo:GC=F", t: NOW }, "GOLD"), 3 * 24 * 3600 * 1000);
+  // Phase 1 cadence-aware honesty: GOLD promises 5 min, so its
+  // near-real-time window is 15 min — not the old flat 3 days.
+  assert.equal(staleWindowMs({ src: "yahoo:GC=F", t: NOW }, "GOLD"), 15 * 60 * 1000);
   const frozen21m = { price: 90000, src: "binancews", t: NOW - 21 * 60_000 };
   assert.equal(priceModel("BTC", frozen21m, NOW).stale, true);
   assert.equal(priceModel("BTC", frozen21m, NOW).dataStatus, "delayed");

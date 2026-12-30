@@ -9,8 +9,9 @@ const check = (name, ok) => { console.log(`${ok ? "ok" : "FAIL"} ${name}`); if (
 const SYMS = ["GOLD", "SILVER", "PLATINUM", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
 const catalog = SYMS.map((sym) => ({ sym, name: sym, kind: "precious" }));
 const bySym = Object.fromEntries(catalog.map((c) => [c.sym, c]));
+// Consecutive closes: a 7-day gap is not a daily change (Phase 1).
 const rows = [
-  { date: "2026-12-16", value: 100 },
+  { date: "2026-12-22", value: 100 },
   { date: "2026-12-23", value: 110 },
 ];
 const deps = {

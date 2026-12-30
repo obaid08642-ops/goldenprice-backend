@@ -37,9 +37,10 @@ test("clients.js trust boundaries use planOf, not PLANS[...]", () => {
   assert.match(clients, /plan = planOf\(req\.body\?\.plan\) \? req\.body\.plan : "free"/);
   // checkout: prototype plan is invalid input
   assert.match(clients, /!planOf\(plan\) \|\| plan === "free"/);
-  // both payment webhooks: prototype plan never activates
-  assert.match(clients, /if \(!planOf\(plan\) \|\| !Number\(id\)\) return res\.json\(\{ ok: true \}\);/);
-  assert.match(clients, /payment_status !== "finished" \|\| !planOf\(plan\)/);
+  // both payment webhooks: prototype plan never activates (the shared
+  // processPayment gate + the NOWPayments IPN entry check)
+  assert.match(clients, /if \(!planOf\(plan\) \|\| plan === "free" \|\| !Number\(id\) \|\| !eventRef\) return "ignored";/);
+  assert.match(clients, /if \(!planOf\(plan\) \|\| !Number\(id\) \|\| !ref\) return res\.json\(\{ ok: true \}\);/);
   assert.ok(!/PLANS\[req\.body/.test(clients), "no direct indexing of request plan");
   assert.ok(!/!PLANS\[plan\]/.test(clients), "no truthiness guard on direct indexing");
 });

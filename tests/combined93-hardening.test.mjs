@@ -38,7 +38,7 @@ test("93a admin-fail spray at the cap is O(1), not a full-map scan", () => {
     `spray scanned ${counting.scanned} records for 100 new IPs (full-map scan = 1,000,000)`);
 });
 
-test("93a eviction semantics preserved: expired oldest goes first, lock survives", () => {
+test("93a eviction semantics: expired first, sub-threshold before locked, lock survives spray", () => {
   const a = new AdminFailTracker({ maxKeys: 3, threshold: 2, windowMs: 1000 });
   a.recordFailure("old", 0);              // until 1000
   a.recordFailure("locked", 500);
@@ -48,9 +48,10 @@ test("93a eviction semantics preserved: expired oldest goes first, lock survives
   a.recordFailure("new", 1200);           // "old" expired by now: it is evicted
   assert.equal(a.size, 3);
   assert.equal(a.locked("locked", 1200), true); // lock not evicted
-  a.recordFailure("newer", 1250);         // none expired: oldest ("locked") evicted
+  a.recordFailure("newer", 1250);         // none expired: oldest sub-threshold ("third") evicted, lock survives
   assert.equal(a.size, 3);
-  assert.equal(a.locked("locked", 1250), false);
+  assert.equal(a.fails.has("third"), false);
+  assert.equal(a.locked("locked", 1250), true); // spray cannot unlock a locked IP while sub-threshold records exist
 });
 
 // 93b: the catalog lookup tables were plain objects, so a poisoned key

@@ -59,7 +59,7 @@ console.log("ok registration updateViaCache none + update() + one-time reload");
 // 1d) HTML Cache-Control: no stale-while-revalidate on s-maxage rules,
 //     edge freshness (s-maxage) and stale-if-error retained.
 const htmlRules = headers.split("\n").filter((l) => l.includes("Cache-Control") && l.includes("s-maxage=900"));
-assert.equal(htmlRules.length, 3, "expected 3 HTML cache rules");
+assert.equal(htmlRules.length, 4, "expected 4 HTML cache rules (/*.html, /*/, /, /offline)");
 for (const line of htmlRules) {
   assert.ok(!line.includes("stale-while-revalidate"),
     `HTML rule serves stale loader again: ${line.trim()}`);

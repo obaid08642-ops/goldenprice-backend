@@ -97,6 +97,9 @@ test("own-origins surface stays closed to foreign origins (no widening)", async 
 test("key gate and route shape in clients.js are untouched", () => {
   assert.ok(clientsSrc.includes('app.post("/mcp", requireKey'));
   assert.ok(clientsSrc.includes('app.get("/mcp", requireKey'));
-  assert.ok(clientsSrc.includes('res.status(401).json({ error: "missing or invalid x-api-key" })'));
+  assert.ok(clientsSrc.includes('apiKeyUnauthorized(res, "missing_or_invalid_api_key", "missing or invalid x-api-key")'));
+  assert.ok(clientsSrc.includes('return res.status(401).json({ error, code, docs: API_DOCS_URL })'));
+  assert.ok(clientsSrc.includes('res.status(503).json({ error: "storage unavailable", code: "storage_unavailable", docs: API_DOCS_URL })'),
+    "storage outage is an honest 503, never a 401 that blames the key");
   assert.ok(serverSrc.includes('req.path === "/mcp"'), "pickCors routes exact /mcp to openCors");
 });

@@ -24,6 +24,11 @@ const base = () => ({ EG: { fuel: fuel() } });
 function run(data, opts = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cost140-"));
   fs.mkdirSync(path.join(dir, "src/data/costs-extra"), { recursive: true });
+  // Guard also validates costs keys against published country codes and
+  // costs.json aggregates; fixture both so the normal path can pass.
+  fs.writeFileSync(path.join(dir, "src/data/countries.ts"),
+    'export const COUNTRIES = [{ code: "EG" }, { code: "SA" }];\n');
+  fs.writeFileSync(path.join(dir, "src/data/costs.json"), "{}");
   fs.mkdirSync(path.join(dir, "src/pages/[lang]/[country]"), { recursive: true });
   fs.writeFileSync(path.join(dir, "src/pages/[lang]/[country]/costs.astro"),
     'const siteRoot = absLangUrl(lang, "");\nlicense: `${siteRoot}/${lang}/terms/`\n');

@@ -52,9 +52,10 @@ const bySym = Object.fromEntries(catalog.map((c) => [c.sym, c]));
 test("87 daily brief drops boolean/NaN/impossible-date rows instead of pricing them", async () => {
   const dailyHistory = async (sym, days) => {
     if (days > 30) {
-      const rows = Array.from({ length: 40 }, (_, i) => ({
-        date: new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10),
-        value: 100 + i,
+      // A full year of closes: a "1y high" needs >=300d span/120 rows.
+      const rows = Array.from({ length: 340 }, (_, i) => ({
+        date: new Date(Date.UTC(2026, 0, 15 + i)).toISOString().slice(0, 10),
+        value: 100 + (i % 20),
       }));
       rows.push({ date: "2026-12-20", value: 120 }, { date: "2026-12-21", value: NaN });
       return rows;

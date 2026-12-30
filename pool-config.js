@@ -21,10 +21,31 @@ export const POOL_CONNECTION_TIMEOUT_MS = 10_000;
 export const POOL_IDLE_TIMEOUT_MS = 30_000;
 export const POOL_MAX_USES = 10_000; // recycle long-lived connections
 
-export function poolOptions(connectionString) {
+// TLS certificate verification is ON by default (Phase 1 H3): the
+// Render->Postgres hop crosses the public internet, and
+// rejectUnauthorized:false let any routing/DNS redirect MITM the full
+// DB protocol. Managed endpoints (Neon/Prisma) present publicly
+// trusted certs, so verification needs no extra config. Overrides:
+// - DATABASE_CA_CERT: PEM of a private CA (literal \n escapes are
+//   unescaped), for providers with a non-public chain.
+// - DATABASE_SSL_REJECT_UNAUTHORIZED=false: explicit escape hatch if
+//   a provider change breaks verification in production — restores
+//   the old unverified behaviour, loudly, by owner decision only.
+// - sslmode=disable in the connection string (local dev) turns TLS
+//   off entirely, as pg itself would.
+export function dbSslOptions(connectionString, env = process.env) {
+  let mode = "";
+  try { mode = new URL(connectionString).searchParams.get("sslmode") || ""; } catch {}
+  if (mode === "disable") return false;
+  const ca = env.DATABASE_CA_CERT ? String(env.DATABASE_CA_CERT).replace(/\\n/g, "\n") : undefined;
+  const rejectUnauthorized = env.DATABASE_SSL_REJECT_UNAUTHORIZED !== "false";
+  return ca ? { rejectUnauthorized, ca } : { rejectUnauthorized };
+}
+
+export function poolOptions(connectionString, env = process.env) {
   return {
     connectionString,
-    ssl: { rejectUnauthorized: false },
+    ssl: dbSslOptions(connectionString, env),
     max: POOL_MAX,
     idleTimeoutMillis: POOL_IDLE_TIMEOUT_MS,
     connectionTimeoutMillis: POOL_CONNECTION_TIMEOUT_MS,

@@ -279,6 +279,16 @@ export async function initDb() {
     status TEXT NOT NULL DEFAULT 'pending', plan TEXT NOT NULL DEFAULT 'free', scopes TEXT[] NOT NULL DEFAULT '{}', api_key TEXT UNIQUE, status_token TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(), approved_at TIMESTAMPTZ, expires_at TIMESTAMPTZ, provider TEXT, provider_ref TEXT, note TEXT)`;
   await sql`CREATE INDEX IF NOT EXISTS api_clients_status ON api_clients (status)`;
+  // Payment-events ledger (clients.js claimEvent): every provider event
+  // (capture / refund / chargeback / crypto finished / refunded) is
+  // claimed exactly once by UNIQUE(provider, event_ref), so a replayed
+  // webhook or the capture-on-return + webhook pair can never extend a
+  // plan twice. clients.js keeps the same CREATE IF NOT EXISTS lazily as
+  // a belt-and-braces guard for a database initDb has not reached yet.
+  await sql`CREATE TABLE IF NOT EXISTS payment_events (
+    id SERIAL PRIMARY KEY, provider TEXT NOT NULL, event_ref TEXT NOT NULL,
+    client_id INT, kind TEXT NOT NULL, amount NUMERIC, currency TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (provider, event_ref))`;
   // History-backfill automation: one row per scheduler/manual pass, so the
   // admin status surface can show what the healer did and when.
   await sql`CREATE TABLE IF NOT EXISTS backfill_runs (
