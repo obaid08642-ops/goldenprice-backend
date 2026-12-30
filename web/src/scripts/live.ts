@@ -1388,7 +1388,7 @@ if (page) {
           const t = await nativeAlertToken(boot.api, boot.lang, boot.cc);
           if (!t) { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushDenied", "Blocked"); return; }
           ps = postSignal();
-          const r = await fetch(`${boot.api}/api/push/native-alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ token: t.token, platform: t.platform, sym: asset.sym, dir: fd.dir, target, label, currency: country.cur, lang: boot.lang, cc: boot.cc }) });
+          const r = await fetch(`${boot.api}/api/push/native-alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ token: t.token, platform: t.platform, tokenKind: t.tokenKind, sym: asset.sym, dir: fd.dir, target, label, currency: country.cur, lang: boot.lang, cc: boot.cc }) });
           j = await r.json();
           if (!r.ok || !j.ok) throw new Error(j.error || "failed");
           nativeHash = typeof j.sub === "string" ? j.sub : await sha256Hex(t.token);

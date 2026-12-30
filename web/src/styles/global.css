@@ -1209,6 +1209,10 @@ tbody tr.hl td,tbody tr.hl th{background:var(--accbg);font-weight:700;box-shadow
   .pwa{bottom:calc(66px + env(safe-area-inset-bottom))}
 }
 html.rp-app .bnav{display:none}
+/* AdMob anchored banner reserve (Phase 5A): --rp-admob-h is set from the
+   native bannerAdSizeChanged event; 0px until a banner actually loads,
+   so empty/unfilled = no dead space and the banner never covers content */
+html.rp-app body{padding-bottom:calc(var(--rp-admob-h,0px) + env(safe-area-inset-bottom))}
 /* Phase 3 max-fill slots: fixed reserved places only, never overlay/sticky */
 .adpair{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .adpair .adslot{margin:0}

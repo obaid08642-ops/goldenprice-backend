@@ -64,7 +64,7 @@ test("check: fires once, prunes dead token, caps transient failures", async () =
   });
   assert.deepEqual(fired, [1]); // id3 attempt-capped, id4 not crossed
   assert.equal(pruned.length, 1);
-  assert.deepEqual(stats, { checked: 2, fired: 1, failed: 0, pruned: 1, skipped: 2 });
+  assert.deepEqual(stats, { checked: 2, fired: 1, failed: 0, pruned: 1, skipped: 2, deferred: 0 });
 });
 
 test("DDL: cascade from push_tokens, active index, dir/target checks", () => {
@@ -80,7 +80,8 @@ test("wiring pins: routes, table, firing pass and app bell stay connected", () =
   for (const needle of [
     'app.post("/api/push/native-alerts"', 'app.get("/api/push/native-alerts"',
     'app.delete("/api/push/native-alerts/:id"', "checkNativePriceAlerts().catch",
-    'canSend(r.prefs, "alerts", { legacyWebSubscription: true })',
+    // Phase 5: prefs/quiet/token-kind gates live inside checkNativeAlerts
+    't.platform, t.token_kind',
   ]) assert.ok(server.includes(needle), `server.js missing ${needle}`);
   assert.ok(db.includes("CREATE TABLE IF NOT EXISTS native_alerts"), "db.js missing native_alerts DDL");
   assert.ok(live.includes("native-alerts") && live.includes("nativeAlertToken"), "live.ts bell not wired to native alerts");

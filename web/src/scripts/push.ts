@@ -51,7 +51,7 @@ let listening = false;
 let sentKey = ""; // last payload the server accepted (2xx)
 let pendingKey = ""; // payload whose POST is currently in flight
 let ctx: { url: string; platform: string; lang: string; cc: string; prefs: NotifPrefs | null } | null = null;
-let lastToken: { token: string; platform: string } | null = null; // last registration token this session (native alerts post it directly)
+let lastToken: { token: string; platform: string; tokenKind: string } | null = null; // last registration token this session (native alerts post it directly)
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -64,6 +64,49 @@ function nativePlatform(): string {
     const platform = cap.getPlatform?.() || "";
     return platform === "ios" || platform === "android" ? platform : "";
   } catch { return ""; }
+}
+
+// Android notification channel (Phase 5 root fix): the server sends
+// channel_id "price_alerts", but Android 8+ silently DROPS notifications
+// naming a channel the app never created — and nothing created it.
+// Create it before register() (idempotent; user channel settings win on
+// re-create) and mirror it as the FCM default channel in the manifest
+// (apply-native-config.mjs) for killed-app delivery before JS runs.
+export const PRICE_ALERTS_CHANNEL = {
+  id: "price_alerts",
+  name: "Price alerts",
+  description: "Price alerts and daily price updates",
+  importance: 5, // IMPORTANCE_HIGH: heads-up + sound for price alerts
+  visibility: 1, // VISIBILITY_PUBLIC
+  vibration: true,
+  lights: true,
+  lightColor: "#c9a227",
+};
+
+async function ensureChannel(PushNotifications: any): Promise<void> {
+  if (ctx?.platform !== "android") return;
+  try {
+    if (typeof PushNotifications.createChannel === "function") {
+      await PushNotifications.createChannel(PRICE_ALERTS_CHANNEL);
+    }
+  } catch { /* channel is best-effort here; manifest default still applies */ }
+}
+
+// Badge/delivered cleanup: opening the app (or tapping a notification)
+// clears delivered notifications so the launcher badge cannot stick at
+// a stale count. Guarded — older shells may lack the method.
+async function clearDelivered(PushNotifications: any): Promise<void> {
+  try {
+    if (typeof PushNotifications.removeAllDeliveredNotifications === "function") {
+      await PushNotifications.removeAllDeliveredNotifications();
+    }
+  } catch { /* badge cleanup must never break boot */ }
+}
+
+// Token kind the server stores: both paths yield FCM tokens now
+// (Android Capacitor, iOS Firebase Messaging; raw APNs never registers).
+export function tokenKind(_platform: string): string {
+  return "fcm";
 }
 
 function setCtx(api: string, lang: string, cc: string, prefs: NotifPrefs | null): boolean {
@@ -87,13 +130,15 @@ async function attachListeners(PushNotifications: any): Promise<void> {
   // register() is still resolving, and a listener attached afterwards
   // never sees that token. Attached once per session; it reads the
   // latest ctx, so retries never stack a second listener.
+  await ensureChannel(PushNotifications);
   if (!listening) {
     listening = true;
+    void clearDelivered(PushNotifications); // app opened: badge resets
     PushNotifications.addListener("registration", (t: any) => {
       const token = typeof t?.value === "string" ? t.value.trim() : "";
       if (!ctx || token.length < 20 || token.length > 512) return; // reject, never post a truncated token
-      lastToken = { token, platform: ctx.platform }; // recorded even when the register POST dedupes below
-      const body = { token, platform: ctx.platform, lang: ctx.lang, cc: ctx.cc, prefs: ctx.prefs };
+      lastToken = { token, platform: ctx.platform, tokenKind: "fcm" }; // both paths now yield FCM tokens (see loadPlugin) // recorded even when the register POST dedupes below
+      const body = { token, platform: ctx.platform, tokenKind: "fcm", lang: ctx.lang, cc: ctx.cc, prefs: ctx.prefs };
       const key = JSON.stringify(body);
       // sentKey alone cannot stop a registration-event repeat that
       // arrives while the first POST is still in flight: it is only
@@ -132,12 +177,55 @@ async function attachListeners(PushNotifications: any): Promise<void> {
       try { target = new URL(raw); } catch { return; }
       if (target.protocol !== "https:") return;
       if (target.hostname !== "radarprice.org" && target.hostname !== "world.radarprice.org") return;
+      void clearDelivered(PushNotifications);
       if (window.location.href !== target.href) window.location.href = target.href;
     });
   }
 }
 
+// iOS token path (Phase 5 fix): @capacitor/push-notifications returns
+// the RAW APNs device token on iOS, which FCM HTTP v1 cannot deliver
+// to — the old design stored it and every iOS send failed. On iOS we
+// therefore register through the Firebase Messaging plugin bundled in
+// the native shell (@capacitor-firebase/messaging, app/package.json),
+// whose getToken() returns a real FCM registration token (Firebase
+// exchanges it with APNs using the owner's APNs key uploaded to the
+// Firebase project). The plugin is reached through the Capacitor
+// bridge (window.Capacitor.Plugins) so the live web bundle needs no
+// extra dependency and an older shell without the plugin simply has
+// no push (fail closed) instead of registering an undeliverable token.
+// Android keeps @capacitor/push-notifications: its token already is
+// an FCM token via google-services.json.
+let fmAdapter: any | null = null; // singleton: re-loading must not stack Firebase listeners
+function firebaseMessagingAdapter(): any | null {
+  if (fmAdapter) return fmAdapter;
+  try {
+    const fm = (window as any).Capacitor?.Plugins?.FirebaseMessaging;
+    if (!fm || typeof fm.getToken !== "function") return null;
+    const listeners: Record<string, ((e: any) => void)[]> = {};
+    const emit = (name: string, e: any) => { for (const cb of listeners[name] || []) { try { cb(e); } catch { /* listener */ } } };
+    if (typeof fm.addListener === "function") {
+      fm.addListener("notificationActionPerformed", (e: any) =>
+        emit("pushNotificationActionPerformed", { notification: { data: e?.notification?.data || {} } }));
+      fm.addListener("tokenReceived", (e: any) => { if (e?.token) emit("registration", { value: e.token }); });
+    }
+    fmAdapter = {
+      addListener: (name: string, cb: (e: any) => void) => { (listeners[name] ||= []).push(cb); },
+      checkPermissions: async () => fm.checkPermissions ? fm.checkPermissions() : { receive: "prompt" },
+      requestPermissions: async () => fm.requestPermissions(),
+      register: async () => {
+        const r = await fm.getToken();
+        if (r?.token) emit("registration", { value: r.token });
+        else emit("registrationError", {});
+      },
+      unregister: async () => { if (typeof fm.deleteToken === "function") await fm.deleteToken(); },
+    };
+    return fmAdapter;
+  } catch { return null; }
+}
+
 async function loadPlugin(): Promise<any | null> {
+  if (nativePlatform() === "ios") return firebaseMessagingAdapter(); // null = shell lacks Firebase: no raw-APNs fallback
   try {
     const { PushNotifications } = await import("@capacitor/push-notifications");
     return PushNotifications;
@@ -226,7 +314,7 @@ export async function syncPushPrefs(api: string, lang: string, cc: string, prefs
 
 // Last native token registered this session, or null. The price-alert
 // bell reads it to address /api/push/native-alerts without re-prompting.
-export function lastNativeToken(): { token: string; platform: string } | null {
+export function lastNativeToken(): { token: string; platform: string; tokenKind: string } | null {
   return lastToken;
 }
 
@@ -237,7 +325,7 @@ export function lastNativeToken(): { token: string; platform: string } | null {
 // and waits a bounded window for the registration token. Returns null
 // outside the app or when permission is denied, so the bell can show
 // its blocked message instead of saving an alert that cannot arrive.
-export async function nativeAlertToken(api: string, lang: string, cc: string): Promise<{ token: string; platform: string } | null> {
+export async function nativeAlertToken(api: string, lang: string, cc: string): Promise<{ token: string; platform: string; tokenKind: string } | null> {
   if (!nativePlatform()) return null;
   const existing = readNotifPrefs();
   const prefs: NotifPrefs = {

@@ -37,7 +37,17 @@ ${hosts}
             </intent-filter>`;
 }
 
-export function patchAndroidManifest(xml) {
+// AdMob (Phase 5A): APPLICATION_ID meta-data + AD_ID permission, only
+// when the owner has pasted a real app id into app/admob.config.json.
+// Empty id inserts nothing — the web layer likewise never initialises
+// the SDK with an empty unit id, so the app stays ad-free/crash-free.
+export function admobManifestPatch(appId) {
+  const id = String(appId || "").trim();
+  if (!/^ca-app-pub-\d{16}~\d+$/.test(id)) return "";
+  return `        <!-- Radar Price AdMob (apply-native-config.mjs) -->\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${id}" />`;
+}
+
+export function patchAndroidManifest(xml, admobAppId = "") {
   let out = String(xml);
   const notes = [];
   // Android 13+ runtime notification permission: the push plugin
@@ -47,6 +57,25 @@ export function patchAndroidManifest(xml) {
     out = out.replace(/(\s*)<application\b/,
       `$1<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />$1<application`);
     notes.push("added POST_NOTIFICATIONS permission");
+  }
+  const admob = admobManifestPatch(admobAppId);
+  if (admob && !out.includes("com.google.android.gms.ads.APPLICATION_ID")) {
+    if (!out.includes("com.google.android.gms.permission.AD_ID")) {
+      out = out.replace(/(\s*)<application\b/,
+        `$1<uses-permission android:name="com.google.android.gms.permission.AD_ID" />$1<application`);
+      notes.push("added AD_ID permission (AdMob)");
+    }
+    out = out.replace(/(<application\b[^>]*>)/, `$1\n${admob}`);
+    notes.push("added AdMob APPLICATION_ID meta-data");
+  }
+  // FCM default notification channel: killed/background delivery lands
+  // on price_alerts even before JS creates the channel (push.ts). The
+  // channel itself is created by the app; this only names the default.
+  if (!out.includes("com.google.firebase.messaging.default_notification_channel_id")) {
+    const appClose = out.indexOf("</application>");
+    if (appClose === -1) throw new Error("AndroidManifest.xml: no </application> for FCM default channel meta-data");
+    out = `${out.slice(0, appClose)}        <!-- Radar Price FCM default channel (apply-native-config.mjs) -->\n        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="price_alerts" />\n    ${out.slice(appClose)}`;
+    notes.push("added FCM default_notification_channel_id=price_alerts");
   }
   if (!out.includes('android:autoVerify="true"')) {
     // Insert into the launcher activity (the one carrying MAIN/LAUNCHER),
@@ -82,8 +111,13 @@ export function patchAppBuildGradle(gradle) {
   };
 }
 
-// iOS Universal Links: associated domains entitlement. Xcode must also
-// reference this file (CODE_SIGN_ENTITLEMENTS) — patchPbxproj does it.
+// iOS entitlements: Universal Links (associated domains) + Push
+// Notifications (aps-environment). Xcode must also reference this file
+// (CODE_SIGN_ENTITLEMENTS) — patchPbxproj does it. aps-environment
+// ships as "development" for debug builds; the App Store archive must
+// be signed with the production value — enabling the Push Notifications
+// capability in Xcode (owner step, docs/ios-launch.md) manages this,
+// verify it before archiving.
 export function iosEntitlements() {
   const domains = APP_HOSTS.map((h) => `\t\t<string>applinks:${h}</string>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -94,6 +128,8 @@ export function iosEntitlements() {
 \t<array>
 ${domains}
 \t</array>
+\t<key>aps-environment</key>
+\t<string>development</string>
 </dict>
 </plist>
 `;
@@ -112,10 +148,127 @@ export function patchPbxproj(pbx) {
   };
 }
 
-function patchFile(path, fn, key) {
+// Info.plist additions for iOS launch (Phase 5): background remote
+// notifications (silent/data pushes + FCM), export-compliance answer
+// (standard HTTPS only = non-exempt encryption false, so App Store
+// Connect stops asking per build), and — ONLY when the owner sets
+// ADMOB_IOS_APP_ID — the AdMob app id + Google SKAdNetwork id + ATT
+// usage string. AdMob stays fully gated: no env, no ad keys, no ATT
+// prompt, privacy manifest stays the no-ads version.
+export function patchInfoPlist(plist, env = {}) {
+  let out = String(plist);
+  const notes = [];
+  const insert = (xml, note) => {
+    if (!out.includes("</dict>")) throw new Error("Info.plist: no closing </dict>");
+    out = out.replace(/\s*<\/dict>\s*<\/plist>\s*$/, `\n${xml}\n</dict>\n</plist>\n`);
+    notes.push(note);
+  };
+  if (!out.includes("UIBackgroundModes")) {
+    insert("\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>remote-notification</string>\n\t</array>",
+      "added UIBackgroundModes remote-notification");
+  }
+  if (!out.includes("ITSAppUsesNonExemptEncryption")) {
+    insert("\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>",
+      "added ITSAppUsesNonExemptEncryption=false (HTTPS only)");
+  }
+  const admobId = typeof env.ADMOB_IOS_APP_ID === "string" ? env.ADMOB_IOS_APP_ID.trim() : "";
+  if (admobId) {
+    if (!/^ca-app-pub-\d+~\d+$/.test(admobId)) throw new Error("ADMOB_IOS_APP_ID: expected ca-app-pub-<digits>~<digits>");
+    if (!out.includes("GADApplicationIdentifier")) {
+      insert(`\t<key>GADApplicationIdentifier</key>\n\t<string>${admobId}</string>`,
+        "added GADApplicationIdentifier (AdMob iOS enabled by owner env)");
+    }
+    if (!out.includes("SKAdNetworkItems")) {
+      insert("\t<key>SKAdNetworkItems</key>\n\t<array>\n\t\t<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>cstr6suwn9.skadnetwork</string>\n\t\t</dict>\n\t</array>",
+        "added SKAdNetworkItems (Google)");
+    }
+    if (!out.includes("NSUserTrackingUsageDescription")) {
+      insert("\t<key>NSUserTrackingUsageDescription</key>\n\t<string>Radar Price uses this identifier to show relevant ads and measure ad performance.</string>",
+        "added NSUserTrackingUsageDescription (ATT, AdMob only)");
+    }
+  }
+  return { plist: out, notes };
+}
+
+// AppDelegate: Firebase must configure before any plugin touches FCM,
+// and the APNs device token must reach Firebase Messaging so it can
+// mint the FCM registration token the server sends to (the Phase 5
+// fix — the raw APNs token alone is undeliverable via FCM). Patches
+// the generated Capacitor AppDelegate.swift idempotently; a template
+// without the expected anchors fails loudly instead of half-applying.
+export function patchAppDelegate(swift) {
+  let out = String(swift);
+  const notes = [];
+  if (!out.includes("FirebaseApp.configure()")) {
+    if (!/^import UIKit$/m.test(out)) throw new Error("AppDelegate.swift: no `import UIKit` anchor");
+    out = out.replace(/^import UIKit$/m, "import UIKit\nimport FirebaseCore // Radar Price FCM (apply-native-config.mjs)");
+    const launch = out.indexOf("didFinishLaunchingWithOptions");
+    if (launch === -1) throw new Error("AppDelegate.swift: no didFinishLaunchingWithOptions");
+    const brace = out.indexOf("{", launch);
+    if (brace === -1) throw new Error("AppDelegate.swift: launch method has no body");
+    out = `${out.slice(0, brace + 1)}\n        FirebaseApp.configure() // Radar Price FCM: before Capacitor bridge starts${out.slice(brace + 1)}`;
+    notes.push("added FirebaseApp.configure() + FirebaseCore import");
+  }
+  if (!out.includes("didRegisterForRemoteNotificationsWithDeviceToken")) {
+    const marker = "// Radar Price FCM: hand the APNs token to Firebase Messaging";
+    const methods = `
+    ${marker}
+    // so it can mint the FCM registration token; the raw APNs token
+    // alone cannot be delivered to via FCM HTTP v1.
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        Messaging.messaging().apnsToken = deviceToken
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        print("Radar Price: APNs registration failed: \\(error)")
+    }
+`;
+    if (!out.includes("import FirebaseMessaging")) {
+      out = out.replace("import FirebaseCore // Radar Price FCM (apply-native-config.mjs)",
+        "import FirebaseCore // Radar Price FCM (apply-native-config.mjs)\nimport FirebaseMessaging");
+    }
+    const lastBrace = out.lastIndexOf("}");
+    if (lastBrace === -1) throw new Error("AppDelegate.swift: no closing brace for APNs methods");
+    out = `${out.slice(0, lastBrace)}${methods}${out.slice(lastBrace)}`;
+    notes.push("added APNs token forwarding to Firebase Messaging");
+  }
+  return { swift: out, notes };
+}
+
+// Versioning: MARKETING_VERSION from app/package.json version,
+// CURRENT_PROJECT_VERSION (build number) from IOS_BUILD_NUMBER env
+// (default 1, must increase every App Store upload). Replaces existing
+// values so re-running with a bumped version actually updates them.
+export function patchPbxprojVersion(pbx, { marketingVersion, buildNumber } = {}) {
+  if (!/^\d+\.\d+(\.\d+)?$/.test(String(marketingVersion || ""))) {
+    throw new Error("patchPbxprojVersion: marketingVersion must be x.y[.z]");
+  }
+  const build = String(buildNumber ?? "1");
+  if (!/^\d+$/.test(build)) throw new Error("patchPbxprojVersion: buildNumber must be an integer");
+  let out = String(pbx);
+  const notes = [];
+  if (/MARKETING_VERSION = [^;]+;/.test(out)) {
+    out = out.replace(/MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${marketingVersion};`);
+  } else if (out.includes("PRODUCT_BUNDLE_IDENTIFIER")) {
+    out = out.replace(/(\s*)PRODUCT_BUNDLE_IDENTIFIER/g, `$1MARKETING_VERSION = ${marketingVersion};$1PRODUCT_BUNDLE_IDENTIFIER`);
+  } else throw new Error("project.pbxproj: no anchor for MARKETING_VERSION");
+  if (/CURRENT_PROJECT_VERSION = [^;]+;/.test(out)) {
+    out = out.replace(/CURRENT_PROJECT_VERSION = [^;]+;/g, `CURRENT_PROJECT_VERSION = ${build};`);
+  } else {
+    out = out.replace(/(\s*)MARKETING_VERSION/g, `$1CURRENT_PROJECT_VERSION = ${build};$1MARKETING_VERSION`);
+  }
+  notes.push(`set MARKETING_VERSION=${marketingVersion} CURRENT_PROJECT_VERSION=${build}`);
+  return { pbx: out, notes };
+}
+
+export function privacyManifest() {
+  return readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "native", "PrivacyInfo.xcprivacy"), "utf8");
+}
+
+function patchFile(path, fn, key, ...args) {
   if (!existsSync(path)) { console.log(`skip (missing): ${path}`); return; }
   const before = readFileSync(path, "utf8");
-  const result = fn(before);
+  const result = fn(before, ...args);
   const after = result[key];
   if (after !== before) writeFileSync(path, after);
   for (const n of result.notes) console.log(`ok: ${n}`);
@@ -126,7 +279,10 @@ export function applyNativeConfig(appDir) {
   const android = join(appDir, "android");
   const ios = join(appDir, "ios");
   if (existsSync(android)) {
-    patchFile(join(android, "app/src/main/AndroidManifest.xml"), patchAndroidManifest, "xml");
+    let admobAppId = "";
+    try { admobAppId = JSON.parse(readFileSync(join(appDir, "admob.config.json"), "utf8")).androidAppId || ""; } catch { /* no config = no ads */ }
+    if (!admobManifestPatch(admobAppId)) console.log("OWNER: app/admob.config.json androidAppId empty/invalid — AdMob disabled (docs/ADMOB-ANDROID-OWNER.md).");
+    patchFile(join(android, "app/src/main/AndroidManifest.xml"), patchAndroidManifest, "xml", admobAppId);
     patchFile(join(android, "build.gradle"), patchRootBuildGradle, "gradle");
     patchFile(join(android, "app/build.gradle"), patchAppBuildGradle, "gradle");
     if (!existsSync(join(android, "app/google-services.json"))) {
@@ -140,7 +296,18 @@ export function applyNativeConfig(appDir) {
     writeFileSync(ent, iosEntitlements());
     console.log(`ok: wrote ${ent}`);
     patchFile(join(ios, "App/App.xcodeproj/project.pbxproj"), patchPbxproj, "pbx");
-    console.log("OWNER (Xcode): enable Push Notifications + Background Modes (Remote notifications) capabilities; add GoogleService-Info.plist to the App target. See docs/app-mobile-ar.md.");
+    const pkg = JSON.parse(readFileSync(join(appDir, "package.json"), "utf8"));
+    patchFile(join(ios, "App/App.xcodeproj/project.pbxproj"),
+      (pbx) => patchPbxprojVersion(pbx, { marketingVersion: pkg.version, buildNumber: process.env.IOS_BUILD_NUMBER || "1" }), "pbx");
+    patchFile(join(ios, "App/App/Info.plist"), (p) => patchInfoPlist(p, process.env), "plist");
+    patchFile(join(ios, "App/App/AppDelegate.swift"), patchAppDelegate, "swift");
+    const privacy = join(ios, "App/App/PrivacyInfo.xcprivacy");
+    writeFileSync(privacy, privacyManifest());
+    console.log(`ok: wrote ${privacy} (OWNER: add it to the App target in Xcode once)`);
+    if (!existsSync(join(ios, "App/App/GoogleService-Info.plist"))) {
+      console.log("OWNER: app/ios/App/App/GoogleService-Info.plist missing — download it from the Firebase project (iOS app com.radarprice.app) and add it to the App target, or FCM registration fails. See docs/ios-launch.md.");
+    }
+    console.log("OWNER (Xcode): enable Push Notifications + Background Modes (Remote notifications) capabilities; verify aps-environment=production for the archive. See docs/ios-launch.md.");
   } else {
     console.log("skip ios: run `npx cap add ios` on macOS first");
   }

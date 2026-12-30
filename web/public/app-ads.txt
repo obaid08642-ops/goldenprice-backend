@@ -1,5 +1,8 @@
 # Radar Price app-ads.txt — mirrors ads.txt for the published Android app.
-# No in-app ad network is live yet; when AdMob (or another network) is
-# enabled in the app (Phase 5), add that network's exact DIRECT line from
-# its console. Never invent a line.
+# AdMob (Phase 5A): the line below is the existing Google publisher line.
+# OWNER: in the AdMob console (Apps > app-ads.txt) verify this exact line
+# is the one AdMob expects for your publisher id; if AdMob shows a
+# different pub- id, replace the line with AdMob's exact DIRECT line:
+#   google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Never invent a line, and do not duplicate the google.com line.
 google.com, pub-3802691403744261, DIRECT, f08c47fec0942fa0

@@ -15,6 +15,9 @@
 // the 5-minute firing pass in server.js next to checkPushAlerts(), and
 // the Capacitor bell in web/src/scripts/live.ts + push.ts.
 import crypto from "node:crypto";
+import { tokenKindFor } from "./fcm-push.js";
+import { isFcmSendable } from "./push-token-kind.js";
+import { canSend } from "./notification-prefs.js";
 
 export const NATIVE_ALERTS_DDL = `CREATE TABLE IF NOT EXISTS native_alerts (
   id BIGSERIAL PRIMARY KEY,
@@ -58,6 +61,8 @@ export function validateNativeAlert(body, bySym) {
   const target = Number(b.target);
   if (token.length < 20 || token.length > 512) return { ok: false, error: "invalid token" };
   if (platform !== "ios" && platform !== "android") return { ok: false, error: "invalid platform" };
+  const kind = tokenKindFor(platform, clean(b.tokenKind || b.kind, 10), token);
+  if (!kind) return { ok: false, error: "invalid token kind" };
   if (!bySym || !bySym[sym]) return { ok: false, error: "invalid input" };
   if (!Number.isFinite(target) || target <= 0) return { ok: false, error: "invalid input" };
   return {
@@ -66,6 +71,7 @@ export function validateNativeAlert(body, bySym) {
       token,
       tokenHash: tokenHashOf(token),
       platform,
+      kind,
       sym,
       dir: b.dir === "below" ? "below" : "above",
       target,
@@ -85,7 +91,7 @@ export function crossed(dir, price, target) {
 // Title/body reuse the exact ar/en strings checkPushAlerts() already
 // sends for web push — no new translations are invented here; other
 // languages fall back to English until their dictionary entry exists.
-export function nativeAlertPayload(alert, name, url) {
+export function nativeAlertPayload(alert, name, url, badge) {
   const ar = alert.lang === "ar";
   const shown = alert.label || alert.target;
   return {
@@ -96,6 +102,9 @@ export function nativeAlertPayload(alert, name, url) {
       ? `${name} تجاوز هدفك (${shown}). لن يتكرر هذا التنبيه.`
       : `${name} has crossed your target (${shown}). This alert will not repeat.`,
     url,
+    type: "alerts",
+    sym: alert.sym,
+    ...(Number.isFinite(Number(badge)) ? { badge: Number(badge) } : {}),
   };
 }
 
@@ -107,17 +116,34 @@ export function nativeAlertPayload(alert, name, url) {
 // transient failure counts toward MAX_SEND_ATTEMPTS and the alert
 // stays active for the next pass. One-shot: markFired runs only after
 // a successful send, so a crash mid-pass cannot lose the alert.
-export async function checkNativeAlerts({ rows, prices, send, markFired, pruneToken, pathFor, site, nameFor, attempts }) {
-  const stats = { checked: 0, fired: 0, failed: 0, pruned: 0, skipped: 0 };
+export async function checkNativeAlerts({ rows, prices, send, markFired, pruneToken, pathFor, site, nameFor, attempts, date = new Date() }) {
+  const stats = { checked: 0, fired: 0, failed: 0, pruned: 0, skipped: 0, deferred: 0 };
+  // Badge = alerts firing for this token in this pass (unread count the
+  // device shows until the app clears delivered notifications on open).
+  const firingByToken = new Map();
+  for (const a of Array.isArray(rows) ? rows : []) {
+    const raw = prices?.[a.sym];
+    if (crossed(a.dir, typeof raw === "number" ? raw : raw?.price, a.target)) {
+      firingByToken.set(a.token, (firingByToken.get(a.token) || 0) + 1);
+    }
+  }
   const base = String(site || "https://radarprice.org").replace(/\/+$/, "");
   for (const a of Array.isArray(rows) ? rows : []) {
     const raw = prices?.[a.sym];
     const price = typeof raw === "number" ? raw : raw?.price;
     if (!crossed(a.dir, price, a.target)) { stats.skipped++; continue; }
+    // Token-kind gate: raw APNs tokens cannot go to FCM. Defer (never
+    // mark fired, never prune, no attempt counted) until the device
+    // re-registers with an FCM token. Rows without kind are legacy:
+    // android = fcm, ios = apns.
+    if (!isFcmSendable({ token: a.token, platform: a.platform, token_kind: a.token_kind || a.kind || (a.platform ? undefined : "fcm") })) { stats.deferred++; continue; }
+    // Prefs gate incl. quiet hours, enforced here as well as by the
+    // caller so no future caller can bypass it: defer, still one-shot.
+    if ("prefs" in a && !canSend(a.prefs, "alerts", { legacyWebSubscription: true, date })) { stats.deferred++; continue; }
     if ((attempts?.get(a.id) || 0) >= MAX_SEND_ATTEMPTS) { stats.skipped++; continue; }
     stats.checked++;
     const lang = /^[a-z-]{2,8}$/.test(a.lang || "") ? a.lang : "en";
-    const payload = nativeAlertPayload({ ...a, lang }, nameFor?.(a.sym) || a.sym, `${base}${pathFor(lang, a.cc, a.sym)}`);
+    const payload = nativeAlertPayload({ ...a, lang }, nameFor?.(a.sym) || a.sym, `${base}${pathFor(lang, a.cc, a.sym)}`, firingByToken.get(a.token) || 1);
     let out;
     try { out = await send(a, payload); } catch { out = { ok: false }; }
     if (out?.ok) {
