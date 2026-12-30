@@ -7,10 +7,11 @@ import { fmt, pct } from "../lib/format";
 import { tpForm } from "../lib/plural";
 import { track } from "./analytics";
 import { METALS, karatToPurity, purityToKarat, summarize, sanitizeHoldings, type Holding, type MetalSym } from "../lib/mygold-math";
+import { createSnapshotFetcher } from "../lib/snapshot-client"; // Phase 4: snapshot CDN switch, origin fallback
 
 interface Preset { label: string; sym: MetalSym; grams: number; fine: number }
 interface Boot {
-  lang: string; api: string; bcp: string;
+  lang: string; api: string; snapshot?: string; bcp: string;
   ui: Record<string, string>;
   countries: [string, string][]; // [country code, currency]
   presets: Preset[];
@@ -137,6 +138,7 @@ if (bootEl) {
     }
   }
 
+  const snapshot = createSnapshotFetcher({ url: boot.snapshot });
   let loadBusy = false; // 0153: interval + visibilitychange could overlap a slow fetch (older response overwriting newer)
   async function load(): Promise<boolean> {
     if (loadBusy) return true; // a poll is already in flight: not a failure, no backoff
@@ -144,10 +146,19 @@ if (bootEl) {
     const ctl = new AbortController();
     const tm = setTimeout(() => ctl.abort(), 15_000);
     try {
-      const [o, r] = await Promise.all([
-        fetch(`${boot.api}/api/overview`, { signal: ctl.signal }).then((x) => x.json()),
-        fetch(`${boot.api}/api/rates`, { signal: ctl.signal }).then((x) => x.json()),
-      ]);
+      let o: any, r: any;
+      if (snapshot.enabled) {
+        try { const snap = await snapshot.fetchSnapshot(ctl.signal); o = snap.overview; r = snap.rates; if (!o?.items || !r?.rates) throw new Error("snapshot incomplete"); }
+        catch { [o, r] = await Promise.all([
+          fetch(`${boot.api}/api/overview`, { signal: ctl.signal }).then((x) => x.json()),
+          fetch(`${boot.api}/api/rates`, { signal: ctl.signal }).then((x) => x.json()),
+        ]); }
+      } else {
+        [o, r] = await Promise.all([
+          fetch(`${boot.api}/api/overview`, { signal: ctl.signal }).then((x) => x.json()),
+          fetch(`${boot.api}/api/rates`, { signal: ctl.signal }).then((x) => x.json()),
+        ]);
+      }
       if (o?.items && r?.rates) {
         // 0153: a NaN/Infinity price or rate rendered money as NaN/Infinity
         // over the last good render; keep only finite positives.

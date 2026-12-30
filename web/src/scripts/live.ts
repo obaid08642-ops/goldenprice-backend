@@ -18,6 +18,7 @@ import { haptic, optimistic, skeletonRows, skeletonTiles } from "./ux-motion";
 let chartModulePromise: Promise<typeof import("./chart")> | null = null;
 function loadChartModule() { return (chartModulePromise ??= import("./chart").catch((e) => { chartModulePromise = null; throw e; })); } // 0300: a failed chunk load must not poison every later paintChart for the session
 import { plausibleStamp, sanitizeItemChangeSpark, sanitizeItemDates, sanitizeItemPrices, sanitizeItemStamps, sanitizeItemStats, sanitizeRates, type Data } from "../lib/api"; // 0530: the poll sanitizers getData() applies at build (see loadOnce); 0720: stamp plausibility too
+import { createSnapshotFetcher } from "../lib/snapshot-client"; // Phase 4: snapshot CDN poll switch (off until boot.snapshot set)
 
 // 0126: #623 unified <main id="main"> in every consumer; the staged
 // copy still read the pre-#623 id "page" (no such id exists), which
@@ -664,6 +665,7 @@ if (page) {
     loadInFlight ??= loadOnce(dicts).finally(() => { loadInFlight = null; });
     return loadInFlight;
   }
+  const snapshot = createSnapshotFetcher({ url: boot.snapshot });
   const fetchJson = async (u: string) => {
     const ctl = new AbortController();
     const tm = setTimeout(() => ctl.abort(), 25_000);
@@ -682,10 +684,35 @@ if (page) {
       // 5 min; `since` is the previous payload's change timestamp.
       const delta = lite && prevUpdated && Date.now() - liteAt < 300_000;
       if (lite && !delta) liteAt = Date.now();
-      const [o, r] = await Promise.all([
-        fetchJson(`${boot.api}/api/overview${lite ? `?lite=1${delta ? `&since=${prevUpdated}` : ""}` : ""}`),
-        wantRates ? fetchJson(`${boot.api}/api/rates`) : Promise.resolve(null),
-      ]);
+      // Phase 4 client switch: when the owner has set the snapshot CDN
+      // URL (boot.snapshot), poll the one bundled snapshot document
+      // (all assets + rates, ETag/304) instead of the origin. Any
+      // snapshot failure/invalid/stale falls back to the origin API
+      // for this poll; with no URL configured this is exactly the
+      // pre-Phase-4 origin behaviour. Chart/local/history stay origin.
+      let o: any, r: any;
+      if (snapshot.enabled) {
+        try {
+          const ctl = new AbortController();
+          const tm = setTimeout(() => ctl.abort(), 25_000);
+          try {
+            const snap = await snapshot.fetchSnapshot(ctl.signal);
+            o = snap.overview;
+            r = wantRates ? snap.rates : null;
+            if (!o?.items || (wantRates && !r?.rates && !data?.rates)) throw new Error("snapshot incomplete");
+          } finally { clearTimeout(tm); }
+        } catch {
+          [o, r] = await Promise.all([
+            fetchJson(`${boot.api}/api/overview${lite ? `?lite=1${delta ? `&since=${prevUpdated}` : ""}` : ""}`),
+            wantRates ? fetchJson(`${boot.api}/api/rates`) : Promise.resolve(null),
+          ]);
+        }
+      } else {
+        [o, r] = await Promise.all([
+          fetchJson(`${boot.api}/api/overview${lite ? `?lite=1${delta ? `&since=${prevUpdated}` : ""}` : ""}`),
+          wantRates ? fetchJson(`${boot.api}/api/rates`) : Promise.resolve(null),
+        ]);
+      }
       // 0530: the live poll bypassed every build-time sanitizer in
       // getData() (0355 rate keys, 0400 dates, 0505 prices, 0515 stats,
       // 0525 change/spark) and painted the raw payload via innerHTML:
@@ -710,7 +737,7 @@ if (page) {
         sanitizeItemPrices(items); sanitizeItemStats(items); sanitizeItemChangeSpark(items); sanitizeItemDates(items); sanitizeItemStamps(items); // 0720: t/validated plausible or null, as at build
         const upd = plausibleStamp(o.updated); // 0530: a string/Infinity stamp rode into the delta `since=` query; 0720: finite-only also let a seconds-unit (1970) or far-future stamp delta from junk — implausible is undefined, so the next poll resyncs
         const prevItems = data?.items, prevRates = data?.rates;
-        data = { items, rates, live: true, updated: upd }; updatedAt = upd || Date.now();
+        data = { items, rates, live: true, updated: upd }; updatedAt = upd || updatedAt || Date.now(); // age honesty: a stamp-less payload keeps the last honest stamp, never re-dates prices as "now" (Phase 4 snapshot staleness included)
         // An unchanged poll (the common case at 15-20 s; the backend
         // refreshes slower than the cadence) skips repaint + chart. But
         // `updated` alone must not gate the repaint (lane C #3): a payload

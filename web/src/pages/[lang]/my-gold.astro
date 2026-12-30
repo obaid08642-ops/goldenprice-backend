@@ -47,7 +47,7 @@ const presets = [
 ];
 const uiKeys = ["mg_total_value", "mg_total_cost", "mg_gain", "mg_add", "mg_edit", "mg_delete", "mg_asset", "mg_preset", "mg_preset_custom", "mg_weight", "mg_unit_g", "mg_unit_oz", "mg_karat", "mg_buy_price", "mg_buy_cur", "mg_buy_date", "mg_label", "mg_empty", "mg_cost_unknown", "mg_unavailable", "mg_partial", "mg_import_err", "mg_bar"];
 const boot = {
-  lang, api: API, bcp: bcpOf(lang),
+  lang, api: API, snapshot: import.meta.env.PUBLIC_SNAPSHOT_URL || undefined, bcp: bcpOf(lang),
   ui: Object.fromEntries(uiKeys.map((k) => [k, t(lang, k)])),
   countries: COUNTRIES.map((c) => [c.code, c.cur]),
   presets,
