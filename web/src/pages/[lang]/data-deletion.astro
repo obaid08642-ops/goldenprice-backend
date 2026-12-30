@@ -15,6 +15,7 @@ const alternates = [
   { hreflang: "ar", href: `/ar/data-deletion/` },
   { hreflang: "x-default", href: `/en/data-deletion/` },
 ];
+const api = import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org";
 const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 // Audit 2026-12-17 (lane 4 #16): a document page, not a product —
 // WebPage structured data only, no Product/Offer/price.
@@ -56,7 +57,7 @@ const delParas: string[] = [
 
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/data-deletion/`} alternates={alternates} title={`${d.title} – ${SITE_NAME}`} description={d.intro} noAds jsonld={jsonld}>
-  <main class="m" id="main" tabindex="-1">
+  <main class="m" id="main" tabindex="-1" data-api={api}>
     <section class="card prose">
       <h1>{d.title}</h1>
       <p>{d.intro}</p>
@@ -70,6 +71,21 @@ const delParas: string[] = [
       <h2>{d.howH}</h2>
       <p>{d.how}</p>
       <p><a href={`/${lang}/contact/`}>{d.contactLink}</a></p>
+      <form class="form" id="privacy-form" novalidate>
+        <label>{delAr ? "البريد الإلكتروني" : "Email"}<input name="email" type="email" required autocomplete="email" /></label>
+        <label>{delAr ? "الطلب" : "Request"}<select name="kind"><option value="delete">{delAr ? "حذف بياناتي" : "Delete my data"}</option><option value="export">{delAr ? "تصدير بياناتي" : "Export my data"}</option></select></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn" type="submit">{delAr ? "أرسل رمز التأكيد" : "Send confirmation code"}</button>
+        <div class="msg" id="privacy-msg" role="status"></div>
+      </form>
+      <form class="form" id="privacy-exec" novalidate>
+        <label>{delAr ? "رقم الطلب" : "Request ID"}<input name="id" inputmode="numeric" required /></label>
+        <label>{delAr ? "رمز التأكيد" : "Confirmation code"}<input name="token" required autocomplete="one-time-code" /></label>
+        <button class="btn" type="submit">{delAr ? "تنفيذ" : "Execute"}</button>
+        <div class="msg" id="privacy-exec-msg" role="status"></div>
+        <pre id="privacy-out" hidden style="white-space:pre-wrap;word-break:break-word"></pre>
+      </form>
+
       <h2>{d.nextH}</h2>
       <p>{d.next}</p>
       <p>{d.excIntro}</p>
@@ -83,4 +99,31 @@ const delParas: string[] = [
       <p><a href={`/${lang}/methodology/`}>{delAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
     </section>
   </main>
+
+  <script>
+    const api = document.getElementById("main")!.dataset.api!;
+    const post = async (path: string, body: object) => {
+      const r = await fetch(api + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+      return j;
+    };
+    document.getElementById("privacy-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target as HTMLFormElement, msg = document.getElementById("privacy-msg")!;
+      msg.textContent = "…";
+      try { const j = await post("/api/privacy/request", Object.fromEntries(new FormData(f))); msg.className = "msg ok"; msg.textContent = j.message; }
+      catch { msg.className = "msg err"; msg.textContent = "✗"; }
+    });
+    document.getElementById("privacy-exec")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target as HTMLFormElement, msg = document.getElementById("privacy-exec-msg")!, out = document.getElementById("privacy-out")!;
+      msg.textContent = "…";
+      try {
+        const j = await post("/api/privacy/execute", Object.fromEntries(new FormData(f)));
+        msg.className = "msg ok"; msg.textContent = "✓";
+        out.hidden = false; out.textContent = JSON.stringify(j.data || j.summary, null, 2);
+      } catch { msg.className = "msg err"; msg.textContent = "✗"; }
+    });
+  </script>
 </Base>
