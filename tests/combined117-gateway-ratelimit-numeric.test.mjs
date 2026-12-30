@@ -57,9 +57,9 @@ assert.equal(check(emptyState(), { cost: 9999, limits: { perMin: 0, daily: null 
 {
   const st = emptyState();
   st.pending = { "2026-12-22": 5, "2026-12-21": NaN, "2026-12-20": -3 };
-  assert.deepEqual(drainPending(st), [{ day: "2026-12-22", hits: 5 }]);
+  assert.deepEqual(drainPending(st), [{ day: "2026-12-22", hits: 5, credits: 5, bytes: 0 }]);
   requeuePending(st, [{ day: "2026-12-22", hits: NaN }, { day: "2026-12-22", hits: 2 }, null, { hits: 9 }]);
-  assert.deepEqual(st.pending, { "2026-12-22": 2 });
+  assert.deepEqual(st.pending, { "2026-12-22": { hits: 2, credits: 2, bytes: 0 } });
 }
 
 // Invalid clock fails closed instead of throwing RangeError.
@@ -70,7 +70,7 @@ assert.equal(check(emptyState(), { cost: 1, limits: LIM, nowMs: NaN }).ok, false
   const st = emptyState();
   const r = check(st, { cost: 5, limits: LIM, nowMs: NOW });
   assert.deepEqual([r.ok, r.usedDay, r.usedMonth, r.remainingDay], [true, 5, 5, 5]);
-  assert.deepEqual(st.pending, { "2026-12-22": 5 });
+  assert.deepEqual(st.pending, { "2026-12-22": { hits: 1, credits: 5, bytes: 0 } });
 }
 
 console.log("combined117 gateway-ratelimit-numeric: PASS");

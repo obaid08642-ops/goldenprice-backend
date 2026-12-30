@@ -60,6 +60,9 @@ import { normalizePrefs, canSend, NOTIF_TYPES } from "./notification-prefs.js";
 import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
 import { SlidingWindowLimiter, AdminFailTracker, applyHttpTimeouts, parseTrustProxyHops, resolveClientIp, wrapAsyncHandlers, installRejectionGuard, isAllowedPushEndpoint, securityHeadersFor } from "./server-hardening.js";
 import { readResponseBodyCapped, discardResponseBody } from "./api-limits.js";
+import { SnapshotPusher, snapshotPushConfig } from "./snapshot-push.js";
+import { mountGateway } from "./gateway/backend/gateway-sync.js";
+import { PLANS } from "./plans.js";
 
 // ---------- paths ----------
 const __filename = fileURLToPath(import.meta.url);
@@ -1325,7 +1328,7 @@ app.get("/api/history/:symbol", async (req, res) => {
   const days = Math.min(36500, Number(req.query.days || 365));
   try {
     const rows = await dailyHistory(symbol, days);
-    if (rows && rows.length) return res.json({ symbol, source: "db", history: rows });
+    if (rows && rows.length) { res.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600"); return res.json({ symbol, source: "db", history: rows }); }
   } catch (e) { console.error("history db error", e.message || e); }
   const cached = (cache.history && cache.history[symbol]) || [];
   // Unknown symbol with no data anywhere is a 404, matching /v1/chart's
@@ -1337,7 +1340,7 @@ app.get("/api/history/:symbol", async (req, res) => {
   // symbol with DB/cache rows already returned above.
   if (!cached.length && !BY_SYM[symbol] && !(cache.prices && cache.prices[symbol]))
     return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
-  res.json({ symbol, source: "cache", history: cached });
+  res.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600"); res.json({ symbol, source: "cache", history: cached });
 });
 
 // chart endpoint: /api/chart/:symbol?days=30 (daily points; ?days up to 3650 when DB is on)
@@ -1349,14 +1352,14 @@ app.get("/api/chart/:symbol", async (req, res) => {
     let rows = await dailyHistory(symbol, days);
     const maxPts = Math.min(1500, Number(req.query.points || 400));
     if (rows && rows.length > maxPts) { const step = rows.length / maxPts; rows = rows.filter((_, i) => Math.floor(i % step) === 0 || i === rows.length - 1); }
-    if (rows && rows.length) { res.set("Cache-Control", "public, max-age=300"); return res.json({ symbol, source: "db", data: rows }); }
+    if (rows && rows.length) { res.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600"); return res.json({ symbol, source: "db", data: rows }); }
   } catch (e) { console.error("chart db error", e.message || e); }
   const cached = ((cache.history && cache.history[symbol]) || []).slice(-days);
   // Unknown symbol = 404 like /api/history (was 200 [] — typos looked like
   // a real asset with no data); known-but-empty stays 200 [].
   if (!cached.length && !BY_SYM[symbol] && !(cache.prices && cache.prices[symbol]))
     return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
-  res.json({ symbol, source: "cache", data: cached });
+  res.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600"); res.json({ symbol, source: "cache", data: cached });
 });
 
 app.get("/api/ticks/:symbol", async (req, res) => {
@@ -1366,7 +1369,7 @@ app.get("/api/ticks/:symbol", async (req, res) => {
     const rows = await recentTicks(symbol, Math.min(720, Number(req.query.hours || 24)));
     if ((!rows || !rows.length) && !BY_SYM[symbol] && !(cache.prices && cache.prices[symbol]))
       return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
-    res.json({ symbol, data: rows || [] });
+    res.set("Cache-Control", "public, max-age=15, s-maxage=30, stale-while-revalidate=60"); res.json({ symbol, data: rows || [] });
   } catch (e) { console.error("ticks db error", e.message || e); res.set("Cache-Control", "public, max-age=60"); res.json({ symbol, source: "cache", data: [] }); }
 });
 
@@ -1609,6 +1612,18 @@ let lastFxCheck = { at: 0, breaches: [] };
 // data); receivedAt = when we fetched/accepted it. A day-old daily
 // table fetched now must not read as fresh.
 let RATES = { base: "USD", rates: {}, updated: 0, receivedAt: 0, source: "" };
+// Restore the last accepted table from cache.json (Phase 4 ops fix): the
+// table used to live only in memory, so every restart — or a source/gate
+// failure at boot — left /api/rates at 503 "rates not ready" until the
+// next 8h cadence tick. The restored table keeps its honest source
+// `updated` stamp; it is re-validated so a corrupt cache cannot publish.
+if (cache.fxRates?.rates) {
+  const restored = validateFxTable(cache.fxRates.rates, null);
+  if (restored.ok && cache.fxRates.updated > 0) {
+    RATES = { base: "USD", rates: restored.rates, updated: cache.fxRates.updated,
+      receivedAt: cache.fxRates.receivedAt || 0, source: cache.fxRates.source || "cache" };
+  }
+}
 let heldFxTable = null; // deviating candidate awaiting confirmation
 async function updateRates() {
   const sources = [
@@ -1643,6 +1658,9 @@ async function updateRates() {
         updated: fxSourceUpdatedAt(payload, receivedAt) ?? receivedAt,
         receivedAt, source: name,
       };
+      cache.fxRates = { rates: RATES.rates, updated: RATES.updated,
+        receivedAt: RATES.receivedAt, source: RATES.source };
+      saveCache();
       if (verdict.rates.EGP) put("FX_USD_EGP", verdict.rates.EGP, "egp", name);
       checkFxTripwire(verdict.rates).catch(() => {}); // reference cross-check on the accepted table
       return;
@@ -1651,6 +1669,10 @@ async function updateRates() {
 }
 updateRates().then(() => updateIndustrial());
 setInterval(() => updateRates(), CADENCE_B["fx-table"].fetchMs); // 3x/day; source table is daily
+// While no table has ever been accepted (cold cache + source/gate failure),
+// retry every 5 minutes instead of leaving /api/rates at 503 for 8 hours.
+const fxRetry = setInterval(() => { if (!RATES.updated) updateRates(); }, 5 * 60 * 1000);
+if (fxRetry.unref) fxRetry.unref();
 // ---------- data-integrity: FX deviation tripwire ----------
 // The FX table multiplies into every local price and the paid /v1 API.
 // Acceptance is gated BEFORE publish in updateRates() (fx-table.js:
@@ -2074,6 +2096,21 @@ app.get("/api/overview", async (req, res) => {
   const since = req.query.lite === "1" ? Number(req.query.since) || 0 : 0;
   sendJsonEtag(req, res, await overviewPayload(req.query.lite === "1", since), "public, max-age=0, s-maxage=10, stale-while-revalidate=30");
 });
+
+// Phase 4 slice A: push ONE bundled snapshot (all assets + rates) to
+// Cloudflare R2 every 15 s (adaptive 30/60 s on egress pace) so site,
+// app and API subscribers distribute from the edge and Render free
+// egress stops scaling with audience. Env-gated OFF without the R2
+// env (docs/snapshot-push-owner.md); collection stays here.
+const snapshotPusher = new SnapshotPusher({
+  cfg: snapshotPushConfig(process.env),
+  getOverview: async () => refreshOverviewStale(await getOverviewBody()),
+  getRates: () => ({ ...RATES, source: "Radar Price" }),
+  egressStatus: () => egressGuard.status(),
+  onEgress: (bytes, kind) => { egressGuard.record(bytes, kind); cache.egress = egressGuard.serialize(); },
+});
+if (snapshotPusher.start()) console.log("[snapshot-push] R2 snapshot push enabled (15s adaptive)");
+else console.log("[snapshot-push] disabled (R2 env not set or SNAPSHOT_PUSH=off)");
 
 // Compact crypto-board payload for /{lang}/crypto/ (2026-12-10): the 39
 // catalogue coins as [symbol, priceUSD, change24hPct, feedTs] arrays
@@ -3011,6 +3048,7 @@ app.get("/api/admin/health", (req, res) => {
     // Internals moved off public /api/health (Phase 1 M10).
     lastUpdate: cache.lastUpdate,
     egress: egressGuard.status(),
+    snapshotPush: snapshotPusher.status(),
     crossCheck: lastCrossCheck,
     alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() },
   });
@@ -3442,6 +3480,15 @@ async function checkPushDigests() {
 }
 
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
+// Phase 4: edge gateway internal sync endpoints (keys/snapshot/usage),
+// HMAC-signed, env-gated: without GATEWAY_SECRET nothing is mounted
+// (fail closed) and origin behaviour is unchanged. Rates source is
+// neutralized per owner rule before it can reach the edge.
+if (process.env.GATEWAY_SECRET) {
+  mountGateway({ app, sql: dbSql, PLANS, getOverview: getOverviewBody,
+    getRates: () => ({ ...RATES, source: "Radar Price" }), CATALOG })
+    .catch((e) => console.error("gateway mount", e));
+} else console.log("gateway: GATEWAY_SECRET unset, internal endpoints not mounted");
 const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG, kvGet, kvSet, getWeeklyBrief: () => buildWeeklyBrief({ getOverview: getOverviewBody, dailyHistory, catalog: CATALOG, bySym: BY_SYM }), tgAlerts: { add: addTgAlert, count: countTgAlerts, active: activeTgAlerts, markFired: markTgAlertFired, list: listTgAlerts, remove: deleteTgAlert }, tgLocalAlerts: { add: addTgLocalAlert, count: countTgLocalAlerts, active: activeTgLocalAlerts, markSent: markTgLocalAlertSent, retire: retireTgLocalAlert, list: listTgLocalAlerts, remove: deleteTgLocalAlert } });
 // Brief card first: its literal /api/card/brief/today.png route must win over /api/card/:cc/:file.
 mountBriefCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES });
