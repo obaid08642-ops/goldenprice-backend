@@ -80,15 +80,51 @@ export function initAppShell(): void {
       .then((launch) => openTarget(launch?.url))
       .catch(() => { /* launch URL is best-effort; never break boot */ });
 
-    // Fixed-size app feel (owner order 2026-12-25): the app-only
-    // viewport rewrite in Base.astro locks pinch zoom on Android;
-    // iOS WebView still fires gesture events, so swallow them here.
-    // Double-tap zoom is already off via touch-action in global.css.
-    // The public website never loads this chunk, so web zoom and its
-    // accessibility stay exactly as they were.
-    for (const ev of ["gesturestart", "gesturechange", "gestureend"]) {
-      document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
-    }
+    // Zoom unlocked (Phase 3 slice C accessibility): the 2026-12-25
+    // gesture-event swallow is removed — pinch zoom must work in the
+    // app exactly as on the web.
+
+    // Pull-to-refresh (app context): drag down from the very top past
+    // the threshold, release to reload fresh prices. Indicator is a
+    // fixed dot (ux-motion.css); a rp:pull-refresh event fires first
+    // so a future live.ts hook can soft-refresh instead of reloading.
+    // Guarded throughout: no touch, no document.body, reduced motion
+    // (indicator still shows, just no spin via CSS) all degrade safe.
+    try {
+      let ptrY: number | null = null, ptrDy = 0, ptrEl: HTMLElement | null = null;
+      const ptrShow = (dy: number, spin = false) => {
+        if (!ptrEl) {
+          ptrEl = document.createElement("div");
+          ptrEl.id = "rp-ptr";
+          ptrEl.setAttribute("aria-hidden", "true");
+          ptrEl.innerHTML = '<span class="rp-ptr-dot">\u21bb</span>';
+          document.body.appendChild(ptrEl);
+        }
+        ptrEl.classList.toggle("rp-ptr-on", dy > 8 || spin);
+        ptrEl.classList.toggle("rp-ptr-spin", spin);
+        const dot = ptrEl.firstElementChild as HTMLElement | null;
+        if (dot && !spin) dot.style.transform = `translateY(${Math.min(dy, 72)}px) rotate(${Math.min(dy * 3, 270)}deg)`;
+        if (dot && spin) dot.style.transform = "";
+      };
+      document.addEventListener("touchstart", (e: TouchEvent) => {
+        ptrY = window.scrollY <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null;
+        ptrDy = 0;
+      }, { passive: true });
+      document.addEventListener("touchmove", (e: TouchEvent) => {
+        if (ptrY == null || window.scrollY > 0) { ptrY = null; return; }
+        ptrDy = e.touches[0].clientY - ptrY;
+        if (ptrDy > 8) ptrShow(ptrDy / 2);
+      }, { passive: true });
+      document.addEventListener("touchend", () => {
+        if (ptrY != null && ptrDy > 96) {
+          ptrShow(72, true);
+          const ev = new CustomEvent("rp:pull-refresh", { cancelable: true });
+          if (document.dispatchEvent(ev)) setTimeout(() => window.location.reload(), 350);
+          else setTimeout(() => ptrShow(0), 600);
+        } else ptrShow(0);
+        ptrY = null; ptrDy = 0;
+      }, { passive: true });
+    } catch { /* pull-to-refresh is optional */ }
 
     // Navigation skeleton: cover the WebView white flash the moment an
     // in-app link is tapped. Same-host page links only — hash jumps,

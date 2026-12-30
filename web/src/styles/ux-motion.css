@@ -1,0 +1,103 @@
+/* Phase 3 slice C — UX motion layer. Behaviour/motion only: no layout
+   or token changes (design slice owns those, approved v3 shape).
+   Imported after global.css from Base.astro. */
+
+/* Spring easing tokens (mirror SPRING_EASING in ux-motion.ts). */
+:root{
+  --rp-spring:cubic-bezier(.22,1.36,.36,1);
+  --rp-spring-soft:cubic-bezier(.25,1.12,.4,1);
+  --rp-spring-fast:cubic-bezier(.3,1.5,.4,1);
+}
+
+/* Press feedback + panel entrances ride the spring curves. */
+.btn,.appbtn,.chip,.chip2,.seg button,.rg button,.dd-b,.ic,.wl-star{
+  transition:transform .28s var(--rp-spring),background-color .18s ease,border-color .18s ease;
+}
+.btn:active,.appbtn:active,.chip:active,.seg button:active,.rg button:active,.ic:active,.wl-star:active{transform:scale(.96)}
+.tile{transition:transform .34s var(--rp-spring),box-shadow .2s ease}
+.apppop-c{animation:rp-spring-in .42s var(--rp-spring)}
+.geo.show{animation:rp-spring-in .42s var(--rp-spring)}
+@keyframes rp-spring-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+/* Optimistic pending state: visible immediately, clearly provisional. */
+.rp-pending{opacity:.55}
+.rp-pending::after{content:"…";margin-inline-start:6px}
+
+/* Web skeleton rows/tiles (dimension-matched, shimmer from global.css
+   .rp-sk; static under reduced motion via the rule below). */
+.rp-skel-row{display:flex;align-items:center;list-style:none}
+.rp-skel-row .rp-sk-line{flex:1;height:18px}
+.rp-skel-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+
+/* Bottom sheets (<=900px): dropdown + alert panels dock to the bottom
+   edge above a backdrop, safe-area padded, drag handle on top. The
+   panel's own surface colours stay whatever global.css/design set. */
+.rp-sheet-handle{display:none}
+.rp-sheet-backdrop{display:none}
+@media(max-width:900px){
+  .rp-sheet{
+    position:fixed!important;inset-inline:0;bottom:0;top:auto!important;
+    width:100%!important;max-width:100%!important;
+    max-height:min(82dvh,720px);overflow:auto;overscroll-behavior:contain;
+    border-radius:20px 20px 0 0;z-index:96;
+    padding-bottom:calc(14px + env(safe-area-inset-bottom));
+    box-shadow:0 -12px 40px rgb(0 0 0/.28);
+    will-change:transform;touch-action:pan-y;
+  }
+  .rp-sheet[hidden]{display:none!important}
+  .rp-sheet-handle{
+    display:block;width:100%;min-height:48px;cursor:grab;touch-action:none;
+    position:sticky;top:0;z-index:2;background:inherit;
+  }
+  .rp-sheet-handle::before{
+    content:"";display:block;width:44px;height:5px;border-radius:99px;
+    background:var(--mut,#8a93a6);opacity:.55;margin:10px auto 0;
+  }
+  .rp-sheet-dragging .rp-sheet-handle{cursor:grabbing}
+  .rp-sheet-backdrop{
+    display:block;position:fixed;inset:0;z-index:95;
+    background:rgb(9 13 24/.48);animation:rp-fade-in .22s ease;
+  }
+  .rp-sheet-backdrop[hidden]{display:none}
+  body.rp-sheet-open{overflow:hidden}
+}
+@keyframes rp-fade-in{from{opacity:0}to{opacity:1}}
+
+/* Pull-to-refresh indicator (app context, app-shell.ts drives it). */
+#rp-ptr{
+  position:fixed;top:calc(env(safe-area-inset-top) + 8px);inset-inline:0;
+  display:flex;justify-content:center;z-index:97;pointer-events:none;
+  opacity:0;transition:opacity .18s ease;
+}
+#rp-ptr .rp-ptr-dot{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:var(--card,#fff);color:var(--acc,#b8860b);
+  box-shadow:0 6px 20px rgb(0 0 0/.22);font-size:18px;
+}
+#rp-ptr.rp-ptr-on{opacity:1}
+#rp-ptr.rp-ptr-spin .rp-ptr-dot{animation:rp-ptr-spin .8s linear infinite}
+@keyframes rp-ptr-spin{to{transform:rotate(360deg)}}
+
+/* Touch-target audit fixes (>=48px): the remaining sub-48 interactive
+   boxes found in global.css — header dropdown buttons were 40px tall
+   on mobile, the corner app card shrank to 44/40px under 430px, and
+   chart range segments could narrow below 48px wide. Hit area only;
+   glyphs and layout rhythm unchanged (header row grows 8px). */
+@media(max-width:900px){.hd .dd-b{height:48px;min-height:48px}}
+@media(max-width:430px){
+  .pwa .pw-ic{width:48px;min-width:48px;min-height:48px}
+  .pwa .pw-x{width:48px;min-width:48px;min-height:48px}
+}
+.chartbox #ranges button{min-height:48px}
+.dd-i,.mnc summary{min-height:48px}
+input[type="checkbox"],input[type="radio"]{min-width:24px;min-height:24px}
+.chk,.push-digest label{min-height:48px}
+
+/* Reduced motion: springs collapse to instant, shimmer/spin stop. */
+@media (prefers-reduced-motion:reduce){
+  .btn,.appbtn,.chip,.chip2,.seg button,.rg button,.dd-b,.ic,.wl-star,.tile{transition:none}
+  .btn:active,.appbtn:active,.chip:active,.seg button:active,.rg button:active,.ic:active,.wl-star:active{transform:none}
+  .apppop-c,.geo.show,.rp-sheet-backdrop{animation:none}
+  .rp-sk{animation:none}
+  #rp-ptr.rp-ptr-spin .rp-ptr-dot{animation:none}
+}

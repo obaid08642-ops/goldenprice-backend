@@ -197,7 +197,7 @@ const chips = rows.filter((r) => r.href).slice(0, 12).map((r) => ({ text: `${r.n
       <div class="chipsrow">{chips.map((c) => <a class="chip2" href={c.href}>{c.text}</a>)}</div>
     </section>
     )}
-    <AdSlot name="bottom" lang={lang} />
+    <AdSlot name="sec1" lang={lang} /><AdSlot name="pair1" lang={lang} /><aside class="adrail homerail"><AdSlot name="homeRail" lang={lang} /><AdSlot name="tabRail" lang={lang} /></aside><AdSlot name="bottom" lang={lang} />
   </main>
   <script>
     const page = document.getElementById("main")!;
