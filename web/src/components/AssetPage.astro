@@ -1151,6 +1151,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
     )}
 
     {isHome && <AdSlot name="wide" lang={lang} />}
+    {isHome && <AdSlot name="sec1" lang={lang} />}
 
     {isHome && <div class="stack" id="cats" set:html={homeCatsTop} />}
 
@@ -1233,6 +1234,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
     )}
 
 
+    {view === "asset" && <AdSlot name="sec1" lang={lang} />}
     {view === "asset" && <AdSlot name="feed2" lang={lang} />}
 
     {view === "asset" && a.sym === "GOLD" && (
@@ -1273,6 +1275,8 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
       </>
     ); })()}
 
+    {view === "asset" && <AdSlot name="sec2" lang={lang} />}
+    {view === "asset" && <AdSlot name="sec2" lang={lang} />}
     {view === "asset" && <AdSlot name="feed3" lang={lang} />}
 
     {view === "asset" && analysisParas.length > 0 && (
@@ -1330,6 +1334,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
     )}
 
 
+    {view === "asset" && <AdSlot name="pair1" lang={lang} />}
     {view === "asset" && <AdSlot name="afterData" lang={lang} />}
 
     {/* CLS 2026-12-19: history/karat sections ship visible with
@@ -1474,7 +1479,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
 
     {!CLICKADU_RAILL_ZONE && (view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") ? <AdSlot name="feed" lang={lang} /> : <AdSlot name="mid" lang={lang} />)}
     </div>
-    {view !== "home" && <aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside>}
+    {view !== "home" ? <aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside> : <aside class="adrail homerail"><AdSlot name="homeRail" lang={lang} /><AdSlot name="tabRail" lang={lang} /></aside>}
     {view !== "home" && <aside class="adrail2"><AdSlot name="railL" lang={lang} /></aside>}
     </div>
     {!isHome && view !== "calc" && view !== "rates" && view !== "compare" && (
@@ -1509,12 +1514,14 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
 
     {view === "asset" && <PartnerCard pageType={partnerPageType} lang={lang} slot="secondary" />}
 
+    {view === "asset" && <AdSlot name="sec3" lang={lang} />}
     {faq.length > 0 && (
       <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
         {bakedStamp && <p class="k small">{bakedStamp}</p>}
         {faq.map(([q, ans], i) => <details><summary>{q}</summary><p data-live-a1={view === "asset" && i === 0 && a1Key !== "a1_local" ? true : undefined} {...(i === 0 ? edgePAttrs : {})}>{ans}</p></details>)}
       </section>
     )}
+    {view === "asset" && <><AdSlot name="sec4" lang={lang} /><AdSlot name="small1" lang={lang} /></>}
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
