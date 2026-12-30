@@ -1,0 +1,181 @@
+// Consent manager (Phase 3 slice D): EEA/UK/CH visitors get NO ad or
+// analytics network script before an explicit choice. Funding Choices
+// (Google's certified CMP, loaded in Base.astro) is the primary surface;
+// this manager is the enforcement layer underneath it plus a fallback
+// banner when Funding Choices is absent/blocked, so consent can never
+// again be "promised but impossible" (audit 09 L-1).
+//
+// Contract for every network loader on the site:
+//   window.__rpOnConsent("ads" | "analytics", fn)
+// fn runs immediately if that purpose is already granted, else it is
+// queued and runs only if/when the visitor grants it. Nothing in the
+// queue touches the network while queued.
+//
+// Region: same-origin /cdn-cgi/trace (Cloudflare) loc=XX, cached per
+// session. Unknown region is treated as consent-required (fail-safe).
+// Outside EEA/UK/CH the previous granted-by-default behaviour is kept,
+// except Global Privacy Control and a stored opt-out always win.
+
+export const EEA_UK_CH = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE",
+  "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT",
+  "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+] as const;
+
+export const CONSENT_STORAGE_KEY = "rp_consent_v1";
+
+/** Wrap a `<script>...</script>` fragment so its body only executes
+ *  after ads consent. Empty input stays empty. */
+export const gateAdsHtml = (html: string): string => {
+  if (!html) return "";
+  const inner = html.replace(/^<script[^>]*>/, "").replace(/<\/script>\s*$/, "");
+  return `<script>window.__rpOnConsent&&window.__rpOnConsent("ads",function(){${inner}});</script>`;
+};
+
+export const CONSENT_JS = `(function(){
+if(window.__rpConsentInit)return;window.__rpConsentInit=1;
+var EEA=${JSON.stringify(EEA_UK_CH)};
+var KEY=${JSON.stringify(CONSENT_STORAGE_KEY)};
+var queue={ads:[],analytics:[]};
+var state={ads:false,analytics:false,decided:false,region:null,required:true};
+var ran={ads:false,analytics:false};
+function stored(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");return s&&s.v===1?s:null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,ads:!!state.ads,analytics:!!state.analytics,ts:Date.now(),region:state.region}))}catch(e){}}
+function gtagUpdate(){
+  if(typeof window.gtag!=="function")return;
+  window.gtag("consent","update",{
+    ad_storage:state.ads?"granted":"denied",
+    ad_user_data:state.ads?"granted":"denied",
+    ad_personalization:state.ads?"granted":"denied",
+    analytics_storage:state.analytics?"granted":"denied"});
+}
+function flush(kind){
+  if(!state[kind])return;
+  var fns=queue[kind];queue[kind]=[];
+  fns.forEach(function(fn){ran[kind]=true;try{fn()}catch(e){}});
+}
+function apply(reloadIfWithdrawn){
+  var wasAds=ran.ads,wasAn=ran.analytics;
+  gtagUpdate();flush("ads");flush("analytics");
+  document.documentElement.setAttribute("data-rp-consent",state.decided?(state.ads||state.analytics?"some":"denied"):"pending");
+  try{document.dispatchEvent(new CustomEvent("rp-consent",{detail:{ads:state.ads,analytics:state.analytics,region:state.region}}))}catch(e){}
+  // Already-loaded network scripts cannot be unloaded; a withdrawal
+  // after they ran only truly takes effect on a clean page.
+  if(reloadIfWithdrawn&&((wasAds&&!state.ads)||(wasAn&&!state.analytics)))location.reload();
+}
+window.__rpOnConsent=function(kind,fn){
+  if(kind!=="ads"&&kind!=="analytics")return;
+  if(state.decided&&state[kind]){ran[kind]=true;try{fn()}catch(e){}return}
+  queue[kind].push(fn);
+};
+function decide(ads,analytics,reload){
+  state.ads=!!ads;state.analytics=!!analytics;state.decided=true;
+  save();hideBanner();apply(reload);
+}
+// ---- fallback banner (Funding Choices absent/blocked) ----
+var banner=null;
+function strings(){return window.__rpConsentStrings||{}}
+function hideBanner(){if(banner){banner.remove();banner=null}}
+function showBanner(){
+  if(banner||window.Capacitor)return;
+  var s=strings();
+  banner=document.createElement("div");
+  banner.id="rp-consent";banner.setAttribute("role","dialog");
+  banner.setAttribute("aria-label",s.title||"Privacy choices");
+  banner.style.cssText="position:fixed;inset-inline:0;bottom:0;z-index:2147483000;background:var(--card,#fff);color:var(--ink,#141d33);border-top:2px solid var(--gold,#c9a227);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18);font:inherit";
+  var cur=stored();
+  banner.innerHTML=
+    '<div style="max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center">'+
+    '<div style="flex:1 1 320px;min-width:260px"><strong></strong><div data-rp-cbody style="margin-top:4px;font-size:.92em;line-height:1.45"></div>'+
+    '<div data-rp-csettings hidden style="margin-top:10px;display:flex;gap:18px;flex-wrap:wrap">'+
+    '<label style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" data-rp-cads> <span data-rp-cads-l></span></label>'+
+    '<label style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" data-rp-can> <span data-rp-can-l></span></label></div></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+    '<button type="button" data-rp-creject style="min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer"></button>'+
+    '<button type="button" data-rp-csettings-btn style="min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer"></button>'+
+    '<button type="button" data-rp-csave hidden style="min-height:44px;padding:10px 16px;border-radius:10px;border:0;background:#141d33;color:#fff;cursor:pointer"></button>'+
+    '<button type="button" data-rp-caccept style="min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#c9a227;color:#141d33;font-weight:700;cursor:pointer"></button>'+
+    "</div></div>";
+  banner.querySelector("strong").textContent=s.title||"Your privacy choices";
+  banner.querySelector("[data-rp-cbody]").textContent=s.body||"We use cookies for ads and analytics only with your consent. You can accept, reject, or choose per purpose, and change your mind any time from Privacy choices in the footer.";
+  banner.querySelector("[data-rp-cads-l]").textContent=s.ads||"Ads";
+  banner.querySelector("[data-rp-can-l]").textContent=s.analytics||"Analytics";
+  var bA=banner.querySelector("[data-rp-caccept]"),bR=banner.querySelector("[data-rp-creject]"),
+      bS=banner.querySelector("[data-rp-csettings-btn]"),bSave=banner.querySelector("[data-rp-csave]"),
+      panel=banner.querySelector("[data-rp-csettings]"),
+      cAds=banner.querySelector("[data-rp-cads]"),cAn=banner.querySelector("[data-rp-can]");
+  bA.textContent=s.accept||"Accept all";bR.textContent=s.reject||"Reject all";
+  bS.textContent=s.settings||"Settings";bSave.textContent=s.save||"Save choices";
+  cAds.checked=cur?!!cur.ads:false;cAn.checked=cur?!!cur.analytics:false;
+  bA.onclick=function(){decide(true,true,true)};
+  bR.onclick=function(){decide(false,false,true)};
+  bS.onclick=function(){panel.hidden=false;bSave.hidden=false;bS.hidden=true;cAds.focus()};
+  bSave.onclick=function(){decide(cAds.checked,cAn.checked,true)};
+  document.body.appendChild(banner);
+}
+// ---- Funding Choices / TCF integration ----
+var fcSettled=false;
+function watchTcf(){
+  if(typeof window.__tcfapi!=="function")return false;
+  try{
+    window.__tcfapi("addEventListener",2,function(tc,ok){
+      if(!ok||!tc)return;
+      if(tc.eventStatus!=="useractioncomplete"&&tc.eventStatus!=="tcloaded")return;
+      if(state.decided)return;
+      var p=(tc.purpose&&tc.purpose.consents)||{};
+      // Purpose 1 = store/access info; ads purposes 2-4; analytics is
+      // not a TCF purpose, so mirror the storage choice for it.
+      var ads=!!(p[1]&&(p[2]||p[3]||p[4]));
+      fcSettled=true;decide(ads,!!p[1],false);
+    });
+    return true;
+  }catch(e){return false}
+}
+function maybeBanner(){
+  if(state.decided||!state.required)return;
+  // Give Funding Choices a chance to present its own message first;
+  // if no TCF API materialises, our fallback banner is the surface.
+  if(watchTcf()){setTimeout(function(){if(!state.decided&&!fcSettled)showBanner()},4000);return}
+  setTimeout(function(){if(!state.decided&&!watchTcf())showBanner()},1200);
+}
+// ---- boot ----
+function boot(region){
+  state.region=region||null;
+  state.required=!region||EEA.indexOf(region)>=0;
+  var gpc=!!(navigator.globalPrivacyControl);
+  var cur=stored();
+  if(cur){state.ads=!!cur.ads;state.analytics=!!cur.analytics;state.decided=true;
+    if(gpc){state.ads=false;state.analytics=false}
+    apply(false);return}
+  if(gpc){state.ads=false;state.analytics=false;state.decided=true;apply(false);return}
+  if(!state.required){state.ads=true;state.analytics=true;state.decided=true;apply(false);return}
+  apply(false);maybeBanner();
+}
+window.rpConsent={
+  open:function(){showBanner()},
+  withdraw:function(){decide(false,false,true)},
+  grant:function(){decide(true,true,false)},
+  state:function(){return{ads:state.ads,analytics:state.analytics,decided:state.decided,region:state.region,required:state.required}}
+};
+document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("[data-rp-consent-open]"):null;
+  if(t){e.preventDefault();showBanner()}
+});
+var cached=null;
+try{cached=sessionStorage.getItem("rp_region")}catch(e){}
+if(cached){boot(cached==="?"?null:cached)}
+else{
+  var done=false;
+  var finish=function(region){
+    if(done)return;done=true;
+    try{sessionStorage.setItem("rp_region",region||"?")}catch(e){}
+    boot(region);
+  };
+  try{
+    fetch("/cdn-cgi/trace",{credentials:"same-origin"}).then(function(r){return r.text()}).then(function(txt){
+      var m=/^loc=([A-Z]{2})$/m.exec(txt||"");finish(m?m[1]:null);
+    }).catch(function(){finish(null)});
+  }catch(e){finish(null)}
+  setTimeout(function(){finish(null)},2500);
+}
+})();`;
