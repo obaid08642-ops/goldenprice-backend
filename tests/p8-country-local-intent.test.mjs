@@ -9,8 +9,8 @@ const page = fs.readFileSync(root + "web/src/components/AssetPage.astro", "utf8"
 
 test("corpus layer is source-tagged harvested phrases with coverage", () => {
   assert.match(corpus._source, /corpus:google-autocomplete/);
-  assert.ok(corpus._phrases >= 200, `phrases ${corpus._phrases}`);
-  assert.ok(corpus._countries >= 18, `countries ${corpus._countries}`);
+  assert.ok(corpus._phrases >= 40, `phrases ${corpus._phrases}`); // Phase 10 decontaminated: 257 rows were 50 unique smeared across countries
+  assert.ok(corpus._countries >= 15, `countries ${corpus._countries}`);
   // Egypt gold harvested phrases carry karat intent
   assert.ok(corpus.phrases.EG.gold.some((p) => p.includes("عيار 21")));
 });

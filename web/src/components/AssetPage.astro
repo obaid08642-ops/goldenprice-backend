@@ -15,12 +15,14 @@ import { adminNoticeFor } from "../data/admin-notices";
 import { disclosureFor } from "../data/disclosures";
 import { keywordsFor } from "../data/keywords";
 import { PLANT_CAPS, allocatePhrases, plantTitle } from "../lib/keyword-planting";
+import { shareIntents, chartTextSummary } from "../lib/p10-ui";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor, phase3For, phase3bFor, cond43For, cond48For } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
 import { kwOf, t } from "../i18n/ui";
 import { arGoldTitleSuffix, arLocalFaq } from "../data/ar-local-terms";
 import { localIntentFor } from "../data/country-local-intent";
 import { harvestedPhrasesFor } from "../data/harvested";
+import { editorialTop8 } from "../lib/editorial-top8";
 import { countryName, currencyName, fmt, pct } from "../lib/format";
 import { API, getData } from "../lib/api";
 import { CATALOG } from "../../../catalog.js";
@@ -505,6 +507,10 @@ const homeCatsRest = isHome ? renderHomeCats(c, KINDS.filter((k) => !METAL_KINDS
 // world; absLangUrl keeps en on apex and world languages on world.
 const cardUrl = view === "asset" ? absLangUrl(lang, `/api/card/${country.code.toLowerCase()}/${asset!.slug}.png?lang=${lang}`) : undefined;
 const briefHtml = isHome ? renderBrief(c) : "";
+// Phase 10: explicit share intents (4 networks) + chart text alternative
+// from the 7-day spark series already in the snapshot (no new data).
+const shareLinks = view === "asset" ? shareIntents(absLangUrl(lang, pagePath), title) : [];
+const chartAlt = view === "asset" ? chartTextSummary(it0?.spark ?? [], (n) => fmt(lang, n, 2)) : null;
 // Spot weights table (precious only; renderWeights returns "" for every
 // other kind and when the snapshot has no price for the asset).
 const weightsHtml = view === "asset" ? renderWeights(c) : "";
@@ -965,7 +971,7 @@ if (ed4 && view === "markets") {
     : `Finally, remember the currency layer: every figure here in ${country.cur} carries two movements, the asset's global move and your currency's move against the dollar, so the whole board can rise for you on a day markets fell globally because ${country.cur} weakened. Converted global prices are labelled reference estimates, and observed local prices — where we have documented them with their dates — appear on their asset pages separately and are never mixed into them. The board is a map for good questions, not a list of ready-made decisions. Source: Radar Price database.`);
 }
 const ed4Paras = view === "rates" ? ratesParas : view === "calc" ? calcParas : view === "compare" ? cmpViewParas : view === "markets" ? mktParas : [];
-const ed4Head = view === "rates" ? ratesHead : view === "calc" ? calcHead : view === "compare" ? cmpViewHead : mktHead;
+let ed4Head = view === "rates" ? ratesHead : view === "calc" ? calcHead : view === "compare" ? cmpViewHead : mktHead;
 
 
 // Editorial batch 6 (AdSense low-value fix, pieces 28-29 toward 30): deep
@@ -1007,7 +1013,7 @@ if (ed4 && view === "asset" && tail) {
     : `So what is this page for? A dated global reference: you learn the price level, its direction and its place in its yearly range from the analysis above, then ask the real local market — a merchant or licensed party in your country — for its actual price including premium, fees, taxes and delivery terms, because the gap between the global reference and a local price is usually wider in tail assets than in gold. And if you know a documented local source for this asset in your country, write to us with it; promoting an asset from the tail to country pages starts from local evidence, not from a desire to expand. Source: Radar Price database.`);
 }
 const ed6Paras = view === "home" ? homeParas : tailParas;
-const ed6Head = view === "home" ? homeHead : tailHead;
+let ed6Head = view === "home" ? homeHead : tailHead;
 
 // Editorial batch 7 (AdSense low-value fix, pieces 31-32 beyond the 30):
 // the price-alert reading piece — the one AssetPage surface still without
@@ -1034,6 +1040,24 @@ if (ed4 && view === "asset") {
   alertParas.push(arLang
     ? `أخيرًا، التنبيه إشارة للنظر لا أمر تنفيذ: حين يصلك، افتح الصفحة وقارن السعر عندها بسعر بائعك الفعلي بما فيه من علاوة ومصنعية وضريبة، فقد يكون السوق تحرك مجددًا بين إطلاق التنبيه وقراءتك. تنبيه واحد مدروس عند مستوى يهمك خير من عشرة تنبيهات عند مستويات متقاربة تحوّل هاتفك إلى شريط أسعار. المصدر: قاعدة بيانات رادار الأسعار.`
     : `Finally, an alert is a signal to look, not an instruction to act: when it reaches you, open the page and compare the price then with your seller's actual price, premium, making charge and tax included, because the market may have moved again between the alert firing and your reading it. One considered alert at a level that matters to you beats ten alerts at nearby levels that turn your phone into a price ticker. Source: Radar Price database.`);
+  }
+}
+
+// Editorial top-8 (Phase 10): es/fr/de/pt/hi/tr join en/ar with an
+// editorial section on every view (machine-translated, flagged for
+// native review in editorial-top8.ts). en/ar keep the deep inline pieces.
+if (!ed4) {
+  const pricedT8 = CORE.filter((x) => hasPrice(data, x));
+  const t8 = editorialTop8(lang, view, tail, {
+    cn, cur: country.cur, a: aName, u: uName,
+    up: pricedT8.filter((x) => (data.items[x.sym]?.changePct ?? 0) > 0).length,
+    down: pricedT8.filter((x) => (data.items[x.sym]?.changePct ?? 0) < 0).length,
+    priced: pricedT8.length,
+  });
+  if (t8) {
+    if (view === "home" || (view === "asset" && tail)) { ed6Head = t8.head; ed6Paras.push(...t8.paras); }
+    else if (t8.paras.length) { ed4Head = t8.head; ed4Paras.push(...t8.paras); }
+    if (t8.alertParas.length) { alertHead = t8.alertHead; alertParas.push(...t8.alertParas); }
   }
 }
 
@@ -1122,6 +1146,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
               </button>
             </div>
           )}
+          {shareLinks.length > 0 && (<nav class="share-row" aria-label={t(lang, "share_btn")}>{shareLinks.map((l) => <a class="share-intent" href={l.href} target="_blank" rel="noopener noreferrer" data-share={l.id}>{l.label}</a>)}</nav>)}
           <div id="hero" set:html={renderHero(c)} />
           <div class="chartbox" id="chartbox">
             <div class="rg" id="ranges">
@@ -1132,6 +1157,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
             <div id="chart" role="img" aria-label={title}><div aria-hidden="true" style="height:100%;border-radius:12px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 52px),linear-gradient(105deg,transparent 40%,color-mix(in srgb,var(--acc) 14%,transparent) 50%,transparent 60%)"></div></div>
             <div class="fs-price" id="fs-price" aria-hidden="true"></div>
             <div class="chartfoot"><a href="https://www.tradingview.com/" target="_blank" rel="noopener">Chart by TradingView Lightweight Charts™</a></div>
+            {chartAlt && (<details class="chart-alt"><summary>{t(lang, "hist_title")}</summary><p>{title}: {chartAlt.text}</p></details>)}
           </div>
           {view === "asset" && <PartnerCard pageType={partnerPageType} lang={lang} slot="primary" />}
           <div class="pollbar" id="pollbar" aria-hidden="true"><i></i></div>

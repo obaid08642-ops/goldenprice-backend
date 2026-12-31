@@ -7,9 +7,9 @@ const listings = JSON.parse(readFileSync(new URL("../docs/store/listings.json", 
 const LIMITS = { playTitle: 30, playShort: 80, appleName: 30, appleSubtitle: 30, appleKeywords: 100, applePromo: 170, full: 4000 };
 const chars = (s) => [...s].length;
 
-test("store listings: 10 locales within store character limits", () => {
+test("store listings: 16 locales within store character limits", () => {
   const locales = Object.keys(listings).filter((k) => !k.startsWith("_"));
-  assert.deepEqual(locales.sort(), ["ar", "de", "en", "es", "fr", "hi", "id", "pt", "tr", "ur"]);
+  assert.deepEqual(locales.sort(), ["ar", "de", "en", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pt", "ru", "tr", "ur", "zh"]);
   for (const loc of locales) {
     for (const [field, limit] of Object.entries(LIMITS)) {
       assert.ok(listings[loc][field], `${loc}.${field} missing`);

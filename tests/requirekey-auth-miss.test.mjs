@@ -20,7 +20,7 @@ function harness({ missCap = 600 } = {}) {
     const q = strings.join("?");
     if (q.includes("api_clients")) {
       selects++;
-      return Promise.resolve(vals[0] === VALID
+      return Promise.resolve(vals.includes(VALID) // hash + legacy-plaintext params (Phase 10)
         ? [{ id: 1, plan: "free", scopes: ["gold"], status: "approved", expires_at: null, approved_at: null }]
         : []);
     }
