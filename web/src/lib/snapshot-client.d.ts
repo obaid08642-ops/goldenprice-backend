@@ -8,6 +8,8 @@ export interface SnapshotResult {
   notModified: boolean;
   stale: boolean;
 }
+export function resolveSnapshotPointer(doc: unknown, pointerUrl: string): string | null;
+export function isSnapshotPointer(doc: unknown): boolean;
 export function normalizeSnapshotDoc(doc: unknown, now?: number): Omit<SnapshotResult, "ageMs" | "notModified" | "stale"> | null;
 export function snapshotAgeMs(updated: number | null, now?: number): number | null;
 export function isSnapshotStale(updated: number | null, now?: number, staleMs?: number): boolean;

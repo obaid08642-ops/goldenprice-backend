@@ -69,6 +69,9 @@ test("builder: trimmed items, neutral rates source, shape contract", () => {
   assert.equal(doc.items.GOLD.hi52, undefined);
   assert.equal(doc.items.GOLD.provider, undefined);
   assert.deepEqual(doc.rates, { base: "USD", rates: { EGP: 48.5, SAR: 3.75 }, updated: 999, source: "Radar Price" });
+  // kinds: compact catalog map for the gateway scope catalog (slice 6)
+  assert.equal(doc.kinds.GOLD, "precious");
+  assert.ok(Object.keys(doc.kinds).length >= 150);
 });
 
 test("builder: refuses implausible snapshots (last-good protection)", () => {

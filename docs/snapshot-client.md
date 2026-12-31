@@ -20,8 +20,15 @@ origin behaviour (`/api/overview` + `/api/rates`).
 - Chart / ticks / history stay on the origin with CDN shared-cache
   headers (`s-maxage` + `stale-while-revalidate`, set in server.js).
   Local prices are computed client-side from snapshot rates.
-- Edge-fresh (Phase 2) reads the same document via the Pages env var
-  `SNAPSHOT_URL` — already wired, no code change.
+- The configured URL serves the pusher's `snapshot/latest.json`
+  POINTER (`{seq, updated, key, sha256, bytes}`), not the full
+  document: both consumers follow `key` one hop to the immutable
+  epoch object `snapshot/<seq>.json` (Phase 13 slice 6; before that
+  fix both expected the full document at latest.json and would have
+  silently fallen back to origin forever). A URL serving the full
+  document directly is still accepted.
+- Edge-fresh (Phase 2) reads the same pointer via the Pages env var
+  `SNAPSHOT_URL`.
 
 ## Owner steps to switch on (in order)
 1. R2 snapshot object is being pushed and served on a public CDN host
@@ -32,11 +39,15 @@ origin behaviour (`/api/overview` + `/api/rates`).
      `Access-Control-Expose-Headers: ETag` (browser pollers are
      cross-origin; without CORS the fetch fails and clients silently
      fall back to origin — safe, but no egress saving).
-2. Add the snapshot host to `connect-src` in `web/public/_headers`
-   (CSP is report-only today, but keep it truthful before enforcing).
-3. Set build env `PUBLIC_SNAPSHOT_URL=https://<host>/snapshot.json`
+2. `https://snapshot.radarprice.org` is already in `connect-src` in
+   `web/public/_headers` (Phase 13 slice 6; CSP is report-only today,
+   but keep it truthful before enforcing). A different snapshot host
+   needs its own connect-src entry first.
+3. Set build env
+   `PUBLIC_SNAPSHOT_URL=https://snapshot.radarprice.org/snapshot/latest.json`
    in Pages (both projects) and redeploy. Set Pages env
-   `SNAPSHOT_URL` to the same URL for edge-fresh.
+   `SNAPSHOT_URL` to the same URL for edge-fresh. CORS on the snapshot
+   host must cover BOTH latest.json and snapshot/<seq>.json.
 4. Verify: page poll requests go to the snapshot host (304s between
    pushes), hero stamp stays minutes-fresh, origin `/api/overview`
    traffic drops to fallback-only. Watch Render egress for 3 days.

@@ -13,7 +13,7 @@ import { KEY_RE, keyIdFor, legacyKeyIdFor, signInternal, inScope, recordUsable }
 import { emptyState, seed, check, reserve, commit, release, normalizePending,
   beginFlush, completeFlush, validInflight } from "./ratelimit.js";
 import { overviewFor, priceFor, symbolsFor, etagFor, etagMatches, catalogEntry,
-  validateSnapshot, isNewerSnapshot } from "./snapshot.js";
+  validateSnapshot, isNewerSnapshot, snapshotPointerKey } from "./snapshot.js";
 import { CREDIT_COSTS, costForRecord } from "./credits.js";
 import { diffKeys } from "./sync.js";
 
@@ -78,6 +78,21 @@ let snapInflight = null;
 let lastSyncAt = 0;
 const staleMaxMs = (env) => Number(env.STALE_MAX_SEC || 21600) * 1000; // 6h policy
 
+/** Read one R2 object as text. Epoch objects are stored gzip-encoded
+ *  (snapshot-push.js); the R2 binding returns the stored bytes as-is
+ *  (no content-encoding negotiation like the public custom domain), so
+ *  gunzip by magic bytes when needed. */
+async function r2Text(obj) {
+  if (typeof obj.arrayBuffer !== "function") return obj.text();
+  const buf = await obj.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b && typeof DecompressionStream === "function") {
+    const stream = new Response(buf).body.pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(stream).text();
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 async function fetchSnapshot(env) {
   const r2 = env.SNAPSHOT || env.SNAPSHOT_R2;
   if (r2) {
@@ -87,8 +102,23 @@ async function fetchSnapshot(env) {
       try {
         const obj = await r2.get(key);
         if (!obj) continue;
-        const text = await obj.text();
-        const data = validateSnapshot(JSON.parse(text), text.length);
+        let text = await r2Text(obj);
+        let doc = JSON.parse(text);
+        // latest.json is a tiny POINTER {seq, key, ...}, not the full
+        // document (Phase 13 slice 6): follow it one hop to the
+        // immutable epoch object. A pointer-to-pointer is corrupt.
+        const epochKey = snapshotPointerKey(doc);
+        if (epochKey) {
+          const epochObj = await r2.get(epochKey);
+          if (!epochObj) throw new Error("corrupt snapshot in R2: epoch object missing");
+          text = await r2Text(epochObj);
+          const epochDoc = JSON.parse(text);
+          if (snapshotPointerKey(epochDoc)) throw new Error("corrupt snapshot in R2: pointer chain");
+          if (doc.seq != null && epochDoc?.seq != null && Number(epochDoc.seq) !== Number(doc.seq))
+            throw new Error("corrupt snapshot in R2: pointer/epoch seq mismatch");
+          doc = epochDoc;
+        }
+        const data = validateSnapshot(doc, text.length);
         if (!data) throw new Error("corrupt snapshot in R2"); // fail-closed
         return data;
       } catch (e) { lastErr = e; if (/corrupt|JSON/.test(e.message)) throw e; }

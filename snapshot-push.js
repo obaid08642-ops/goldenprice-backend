@@ -27,7 +27,11 @@
 //
 // Snapshot document shape (contract with web/functions edge-fresh and
 // the Phase 4 gateway): { v, seq, updated, generatedAt, items, rates,
-// sig? } where items is the overview item map trimmed to distribution
+// kinds, sig? } — kinds is the compact {SYM: kind} catalog map the
+// gateway rebuilds its scope catalog from (the full [{sym,name,kind}]
+// catalog exists only on the origin internal snapshot; without kinds
+// "kind:"-scoped keys would fail closed on the R2 path). ~0.8 KB gz
+// per push, inside the egress governor's accounting. where items is the overview item map trimmed to distribution
 // fields and rates is the /api/rates document (neutral source). When
 // SNAPSHOT_SIGNING_SECRET is set, sig = HMAC-SHA256 over the canonical
 // JSON of the document without sig; consumers verify with
@@ -46,6 +50,7 @@
 
 import crypto from "node:crypto";
 import zlib from "node:zlib";
+import { CATALOG } from "./catalog.js";
 
 export const SNAPSHOT_CAP_BYTES = 5e9; // Render free egress cap / month
 export const SNAPSHOT_RESERVE_FRACTION = 0.02; // safe-side reserve, unspent
@@ -101,6 +106,7 @@ export function buildSnapshot({ overview, rates, seq, now = Date.now(), signingS
     rates: rates && typeof rates === "object"
       ? { base: rates.base || "USD", rates: rates.rates || {}, updated: rates.updated || 0, source: "Radar Price" }
       : { base: "USD", rates: {}, updated: 0, source: "Radar Price" },
+    kinds: Object.fromEntries(CATALOG.map((c) => [c.sym, c.kind])),
   };
   if (signingSecret) doc.sig = signSnapshot(doc, signingSecret);
   return doc;
