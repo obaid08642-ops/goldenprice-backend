@@ -173,8 +173,23 @@ async function main() {
     }
     logoAfter = (await stat(DIST_LOGO)).size;
   }
+  // File-cap sprite (2027-01-01): composite the resized icons into ONE
+  // vertical sprite in sorted-slug order (src/lib/icons.ts ICON3D_ORDER)
+  // and delete the individual dist files: 55 icons + .gitkeep -> 1 file,
+  // freeing 55 files against the 20,000 cap with no page/SEO change.
+  const spriteTmp = path.join(DIST_ICONS, "sprite.tmp.webp");
+  try {
+    await sharp({ create: { width: SIZE, height: SIZE * files.length, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+      .composite(files.map((f, i) => ({ input: path.join(DIST_ICONS, f), top: i * SIZE, left: 0 })))
+      .webp({ quality: QUALITY, effort: 6 }).toFile(spriteTmp);
+    const sm = await sharp(spriteTmp).metadata();
+    if (sm.format !== "webp" || sm.width !== SIZE || sm.height !== SIZE * files.length) fail(`bad sprite output ${sm.format} ${sm.width}x${sm.height}`);
+    await rename(spriteTmp, path.join(DIST_ICONS, "sprite.webp"));
+  } catch (err) { await rm(spriteTmp, { force: true }).catch(() => {}); if (err instanceof Fail) throw err; fail("sprite composite failed"); }
+  for (const f of files) await rm(path.join(DIST_ICONS, f));
+  await rm(path.join(DIST_ICONS, ".gitkeep"), { force: true });
   console.log(
-    `resize-icons3d: ${files.length} icons, ${(before / 1024).toFixed(0)} KiB -> ` +
+    `resize-icons3d: ${files.length} icons -> 1 sprite,  ${(before / 1024).toFixed(0)} KiB -> ` +
     `${(after / 1024).toFixed(0)} KiB, logo.png ${(logoBefore / 1024).toFixed(0)} KiB -> ` +
     `${(logoAfter / 1024).toFixed(0)} KiB in dist (same filenames, +0 files)`,
   );

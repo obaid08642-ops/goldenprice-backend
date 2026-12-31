@@ -17,11 +17,16 @@ const dictFiles = { ...import.meta.glob("../../i18n/lang/*.json", { eager: true,
 // compare selects). These used to be inlined into EVERY page's data-boot
 // attribute (~34 KB of the ~96 KB country page); as one file per language the
 // browser downloads them once and caches them across the whole site.
-export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang } })); }
-export async function GET({ params }: { params: { lang: Lang } }) {
-  const lang = params.lang;
+// File-cap edge boot (2027-01-01): ONE dist file (/boot/all.json, a
+// lang -> payload map) instead of one per language (49 apex / 49 world),
+// freeing 48 files per build. The Pages Function
+// functions/boot/[lang].json.js slices /boot/<lang>.json out of it at the
+// edge, so client URLs and payloads are byte-identical and no page/SEO
+// surface changes. /boot/ is robots-disallowed either way.
+export function getStaticPaths() { return [{ params: { lang: "all" } }]; }
+export async function GET() {
   const data = await getData();
-  const body = {
+  const payload = (lang: Lang) => ({
     assets: ASSETS.filter((x) => hasPrice(data, x)).map((x) => ({ slug: x.slug, sym: x.sym, tail: x.tail, name: assetName(lang, x), en: assetName("en", x) })),
     // Search target language (audit 2026-12-24): live.ts sends a country
     // search hit to /{lang}/{cc}/ with this `lang`. The fallback used to be
@@ -40,6 +45,7 @@ export async function GET({ params }: { params: { lang: Lang } }) {
     // page for nothing. Same URL is safe both ways: old cached payloads
     // are a superset, and old clients never read the dropped sections.
     dict: (() => { const d = (Object.entries(dictFiles).find(([p]) => p.endsWith(`/${lang}.json`))?.[1] ?? {}) as any; return { ui: d.ui ?? {}, assets: d.assets ?? {}, kw: d.kw ?? {} }; })(),
-  };
+  });
+  const body = Object.fromEntries(LANG_CODES.map((lang) => [lang, payload(lang)]));
   return new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" } });
 }
