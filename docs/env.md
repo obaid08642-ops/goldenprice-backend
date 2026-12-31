@@ -61,3 +61,10 @@ Owned dumps + monthly restore drill: `docs/ops/backup-dr.md`
   pruned to 30 days by the application (pruning pauses while the egress saver
   is on), so a restore older than 30 days still has complete daily history.
 | `WEBHOOK_SWEEP` | `off` disables the 60s webhook-alert firing sweep (Phase 7). |
+
+| `RESEND_WEBHOOK_SECRET` | Resend webhook signing secret (`whsec_…`) for bounce/complaint suppression (`POST /api/email/resend-webhook`). Owner: create webhook in Resend pointing at `https://api.radarprice.org/api/email/resend-webhook`, events `email.bounced` + `email.complained`, plant secret on Render. Unset = webhook 503, no suppression updates. |
+| `KEY_ROTATION_GRACE_HOURS` | Hours the previous API key stays valid after rotation (default 24, 0 = immediate cutover). |
+| `INVOICE_SELLER_NAME`, `INVOICE_SELLER_ADDRESS`, `INVOICE_TAX_ID` | invoices.js | Seller identity on invoices; unset = document labelled payment receipt, not tax invoice |
+| `INVOICE_VAT_RATE_PCT`, `INVOICE_VAT_MODE` | invoices.js | VAT rate + `inclusive`/`exclusive`/`none` (default none — no rate invented) |
+| `INVOICE_PREFIX`, `INVOICE_FOOTER` | invoices.js | Invoice number prefix (default RP) / footer text |
+| `BACKUP_REPORT` | scripts/backup-cycle.mjs | Backup cycle report path (default `<BACKUP_DIR>/last-cycle.json`) |

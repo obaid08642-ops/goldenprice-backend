@@ -52,11 +52,23 @@
   // still-offline poll can never loop the page.
   (function () {
     var going = false;
+    function target() {
+      // Offline deep-link preservation: ?next= carries the page the
+      // user actually wanted; allow-listed https Radar Price hosts only.
+      try {
+        var next = new URLSearchParams(window.location.search).get("next");
+        var u = new URL(next);
+        if (u.protocol === "https:" && (u.hostname === "radarprice.org" || u.hostname === "world.radarprice.org")) return u.href;
+      } catch (e) { /* fall through to home */ }
+      return "https://radarprice.org/";
+    }
     function go() {
       if (going) return;
       going = true;
-      window.location.href = "https://radarprice.org/";
+      window.location.href = target();
     }
+    var retry = document.querySelector("a.retry");
+    if (retry) retry.href = target();
     window.addEventListener("online", go);
     var tries = 0;
     var timer = setInterval(function () {

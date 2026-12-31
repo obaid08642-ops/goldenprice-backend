@@ -24,9 +24,12 @@ const safeEq = (a, b) => {
   const x = Buffer.from(String(a)), y = Buffer.from(String(b));
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 };
-/** Must match src/auth.js keyIdFor: HMAC(HMAC(secret, pepper-label), apiKey). */
-export const keyIdFor = (secret, apiKey) =>
-  hmac(hmac(secret, "radar-gateway:key-pepper:v1"), apiKey);
+/** Must match src/auth.js keyIdFor: HMAC(HMAC(secret, pepper-label),
+ *  api_key_hash) where api_key_hash = sha256("radar:api-key:v1:"+key).
+ *  Takes the STORED HASH (Phase 10) — plaintext never reaches sync. */
+export const keyIdFor = (secret, apiKeyHash) =>
+  hmac(hmac(secret, "radar-gateway:key-pepper:v1"), apiKeyHash);
+export const apiKeyHashOf = (apiKey) => sha256(`radar:api-key:v1:${apiKey}`);
 
 /** Verify a worker internal call. rawBody is the exact request body text. */
 export function verifyInternal(secret, { ts, sig, method, path, rawBody = "" }, nowSec = Math.floor(Date.now() / 1000)) {
@@ -185,8 +188,8 @@ export async function mountGateway({ app, sql, PLANS, getOverview, getRates, CAT
 
   app.get("/internal/gateway/keys", guard("GET", "/internal/gateway/keys"), async (req, res) => {
     if (!sql) return res.status(503).json({ error: "storage unavailable" });
-    const rows = await sql`SELECT id, plan, scopes, expires_at, approved_at, api_key FROM api_clients
-      WHERE status = 'approved' AND api_key IS NOT NULL
+    const rows = await sql`SELECT id, plan, scopes, expires_at, approved_at, api_key, api_key_hash, prev_api_key_hash, prev_expires_at FROM api_clients
+      WHERE status = 'approved' AND (api_key_hash IS NOT NULL OR api_key IS NOT NULL)
         AND (expires_at IS NULL OR expires_at > now())`;
     const hits = await sql`SELECT client_id,
         COALESCE(sum(credits) FILTER (WHERE day = CURRENT_DATE), 0)::bigint AS d,
@@ -196,14 +199,14 @@ export async function mountGateway({ app, sql, PLANS, getOverview, getRates, CAT
     const byId = Object.fromEntries(hits.map((h) => [h.client_id, h]));
     const today = new Date().toISOString().slice(0, 10);
     res.json({
-      keys: rows.map((r) => {
+      keys: rows.flatMap((r) => {
         // Effective limits incl. grandfathering + bandwidth, exactly as
         // origin requireKey computes them; credit costs synced so the
         // edge debits overview=25 etc., never 1-per-request.
         const p = effectiveLimits(r.plan, r.approved_at,
           process.env.PLAN_CREDIT_EFFECTIVE_AT || PLAN_CREDIT_EFFECTIVE_AT);
-        return {
-          id: keyIdFor(secret, r.api_key),
+        const base = {
+          id: keyIdFor(secret, r.api_key_hash || apiKeyHashOf(r.api_key)),
           clientId: r.id, plan: r.plan, planName: p.name, scopes: r.scopes,
           status: "approved", expiresAt: r.expires_at,
           freshnessSec: p.freshnessSec || 60,
@@ -214,6 +217,12 @@ export async function mountGateway({ app, sql, PLANS, getOverview, getRates, CAT
           baseMonth: Number(byId[r.id]?.m) || 0, baseMonthYm: today.slice(0, 7),
           baseBytesMonth: Number(byId[r.id]?.b) || 0,
         };
+        const out = [base];
+        // Rotation grace: previous key keeps its own directory record
+        // until prev_expires_at (recordUsable enforces it at the edge).
+        if (r.prev_api_key_hash && r.prev_expires_at && new Date(r.prev_expires_at) > new Date())
+          out.push({ ...base, id: keyIdFor(secret, r.prev_api_key_hash), expiresAt: r.prev_expires_at });
+        return out;
       }),
     });
   });

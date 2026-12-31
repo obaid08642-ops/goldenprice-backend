@@ -64,13 +64,13 @@ const maskKey = (k) => (k ? `…${String(k).slice(-4)}` : null);
 export async function exportByEmail(sql, email) {
   const e = String(email || "").trim().toLowerCase();
   const clients = await sql`SELECT id, email, purpose, requested_plan, requested_scopes,
-      status, plan, scopes, api_key, created_at, approved_at, expires_at, provider
+      status, plan, scopes, api_key_prefix, created_at, approved_at, expires_at, provider
     FROM api_clients WHERE lower(email) = ${e} ORDER BY id`;
   const usage = clients.length
     ? await sql`SELECT day, client_id, hits, credits, bytes FROM api_hits
         WHERE client_id = ANY(${clients.map((c) => c.id)}::int[]) ORDER BY day`
     : [];
-  const legacyKeys = await sql`SELECT key, email, purpose, created_at, disabled
+  const legacyKeys = await sql`SELECT email, purpose, created_at, disabled, (key_hash IS NOT NULL OR key IS NOT NULL) AS has_key
     FROM api_keys WHERE lower(email) = ${e}`;
   const alerts = await sql`SELECT id, email, sym, dir, target, label, lang, created_at, fired_at
     FROM alerts WHERE lower(email) = ${e} ORDER BY id`;
@@ -79,9 +79,9 @@ export async function exportByEmail(sql, email) {
   return {
     exportedAt: new Date().toISOString(),
     email: e,
-    apiClients: clients.map(({ api_key, ...c }) => ({ ...c, apiKeyMasked: maskKey(api_key) })),
+    apiClients: clients.map(({ api_key, api_key_hash, prev_api_key_hash, status_token, status_token_hash, ...c }) => ({ ...c, apiKeyMasked: c.api_key_prefix ? c.api_key_prefix + '…' : maskKey(api_key) })), // hashed at rest: prefix only, secrets stripped
     apiUsageDaily: usage,
-    legacyApiKeys: legacyKeys.map(({ key, ...k }) => ({ ...k, keyMasked: maskKey(key) })),
+    legacyApiKeys: legacyKeys.map(({ key, key_hash, ...k }) => ({ ...k, keyMasked: maskKey(key) || (k.has_key ? '…' : null) })), // hashed at rest
     priceAlerts: alerts,
     contactMessages: contact,
     notEmailLinked:

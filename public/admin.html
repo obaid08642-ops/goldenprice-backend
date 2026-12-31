@@ -82,10 +82,10 @@
 <div class="bar"><button onclick="loadQuality()">Load data quality</button></div>
 <div id="quality" class="muted">Per-symbol history depth, gaps and grades.</div>
 <h3 id="privacy-sec">Privacy requests</h3>
-<div class="bar"><button onclick="loadPrivacy()">Load privacy requests</button></div>
+<div class="bar"><button onclick="loadPrivacy()">Load privacy requests</button><input id="privacy-filter" type="search" placeholder="filter kind/status/email" oninput="renderPrivacy()"><select id="privacy-status" onchange="renderPrivacy()"><option value="">all statuses</option><option>pending</option><option>completed</option><option>rejected</option></select></div>
 <div id="privacy" class="muted">Deletion/export requests and retention schedule.</div>
 <h3 id="audit-sec">Admin audit log</h3>
-<div class="bar"><button onclick="loadAudit()">Load audit log</button></div>
+<div class="bar"><button onclick="loadAudit()">Load audit log</button><input id="audit-filter" type="search" placeholder="filter actor/method/path/status" oninput="renderAudit()"></div>
 <div id="audit" class="muted">Hash-chained record of admin mutations (success and failure).</div>
 <h3 id="partners-sec">Partners (affiliate placements)</h3>
 <div class="muted">Ships OFF. Nothing renders on the site until you paste a real partner link, enable that partner, and turn the master switch on. One primary card under the chart + one small secondary button per page; never next to an ad slot. Disclosure shows beside every link.</div>
@@ -243,19 +243,29 @@ async function loadQuality() {
     $("#quality").textContent = `counts: ${JSON.stringify(j.counts || {})} · attention: ${att || "none"}`;
   } catch (err) { $("#quality").textContent = "data-quality error: " + err.message; }
 }
+let privacyCache = null;
 async function loadPrivacy() {
-  try {
-    const j = await api("/api/admin/privacy/requests");
-    const rows = (j.requests || []).slice(0, 30).map((r) => `#${r.id} ${r.kind} ${r.status} ${r.email || "(anonymised)"}`).join(" · ");
-    $("#privacy").textContent = `retention: ${JSON.stringify(j.retention || {})} · requests: ${rows || "none"}`;
-  } catch (err) { $("#privacy").textContent = "privacy error: " + err.message; }
+  try { privacyCache = await api("/api/admin/privacy/requests"); renderPrivacy(); }
+  catch (err) { $("#privacy").textContent = "privacy error: " + err.message; }
 }
+function renderPrivacy() {
+  if (!privacyCache) return;
+  const q = ($("#privacy-filter").value || "").toLowerCase(), st = $("#privacy-status").value;
+  const rows = (privacyCache.requests || []).filter((r) => (!st || r.status === st) && (!q || JSON.stringify(r).toLowerCase().includes(q)));
+  $("#privacy").innerHTML = `<div class="muted">retention: ${esc(JSON.stringify(privacyCache.retention || {}))} · showing ${rows.length}/${(privacyCache.requests || []).length}</div>` +
+    (rows.length ? `<table><thead><tr><th>#</th><th>kind</th><th>status</th><th>email</th><th>created</th></tr></thead><tbody>${rows.slice(0, 50).map((r) => `<tr><td>${esc(r.id)}</td><td>${esc(r.kind)}</td><td><span class="badge">${esc(r.status)}</span></td><td>${esc(r.email || "(anonymised)")}</td><td>${esc(r.created_at || r.at || "")}</td></tr>`).join("")}</tbody></table>` : '<div class="muted">none match</div>');
+}
+let auditCache = null;
 async function loadAudit() {
-  try {
-    const j = await api("/api/admin/audit?limit=50");
-    const rows = (j.entries || []).slice(0, 30).map((r) => `${r.at || r.created_at || ""} ${r.actor || ""} ${r.method || ""} ${r.path || ""} ${r.status ?? ""}`).join("\n");
-    $("#audit").innerHTML = `<div class="muted">MFA required: ${j.mfaRequired ? "yes" : "no"} · stats: ${esc(JSON.stringify(j.stats || {}))}</div><pre class="log">${esc(rows || "no entries")}</pre>`;
-  } catch (err) { $("#audit").textContent = "audit error: " + err.message; }
+  try { auditCache = await api("/api/admin/audit?limit=100"); renderAudit(); }
+  catch (err) { $("#audit").textContent = "audit error: " + err.message; }
+}
+function renderAudit() {
+  if (!auditCache) return;
+  const q = ($("#audit-filter").value || "").toLowerCase();
+  const rows = (auditCache.entries || []).filter((r) => !q || JSON.stringify(r).toLowerCase().includes(q));
+  $("#audit").innerHTML = `<div class="muted">MFA required: ${auditCache.mfaRequired ? "yes" : "no"} · stats: ${esc(JSON.stringify(auditCache.stats || {}))} · showing ${rows.length}/${(auditCache.entries || []).length}</div>` +
+    (rows.length ? `<table><thead><tr><th>time</th><th>actor</th><th>method</th><th>path</th><th>status</th></tr></thead><tbody>${rows.slice(0, 50).map((r) => `<tr><td>${esc(r.at || r.created_at || "")}</td><td>${esc(r.actor || "")}</td><td>${esc(r.method || "")}</td><td>${esc(r.path || "")}</td><td><span class="badge">${esc(r.status ?? "")}</span></td></tr>`).join("")}</tbody></table>` : '<div class="muted">none match</div>');
 }
 async function loadReports() {
   try {

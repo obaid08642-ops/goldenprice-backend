@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "refreshMinutes": 30,
+  "staleAfterMinutes": 90,
+  "sizes": [
+    "small",
+    "medium"
+  ],
+  "defaultSymbols": [
+    "GOLD",
+    "SILVER",
+    "BTC"
+  ],
+  "maxSymbols": 4,
+  "source": "https://api.radarprice.org/api/overview",
+  "deepLink": "https://radarprice.org/{lang}/{cc}/{slug}/",
+  "showAge": true,
+  "android": {
+    "provider": "AppWidgetProvider",
+    "minWidthDp": 110,
+    "minHeightDp": 40
+  },
+  "ios": {
+    "kind": "RadarPriceWidget",
+    "families": [
+      "systemSmall",
+      "systemMedium"
+    ]
+  },
+  "widgets": [
+    {
+      "id": "gold",
+      "symbol": "GOLD",
+      "refreshMinutes": 30,
+      "staleAfterMinutes": 90,
+      "deepLink": "radarprice://gold",
+      "showAge": true
+    },
+    {
+      "id": "silver",
+      "symbol": "SILVER",
+      "refreshMinutes": 30,
+      "staleAfterMinutes": 90,
+      "deepLink": "radarprice://silver",
+      "showAge": true
+    },
+    {
+      "id": "btc",
+      "symbol": "BTC",
+      "refreshMinutes": 30,
+      "staleAfterMinutes": 90,
+      "deepLink": "radarprice://bitcoin",
+      "showAge": true
+    }
+  ],
+  "note": "Config only: native widget targets are created on the build machine (Android Studio / Xcode) reading this file; prices must show their age and deep-link to the asset page. No stale price without its timestamp."
+}

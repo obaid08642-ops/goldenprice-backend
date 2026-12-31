@@ -13,6 +13,8 @@ import { isDisposableEmail, canonicalEmail, emailDomain, newVerifyCode, hashCode
 import { periodOf, periodPrice, periodDays, paypalPlanEnvName, lifecycleAction, lifecycleEmail, churnSaveEffect } from "./retention.js";
 import { validateWebhookUrl, newWebhookSecret, deliverWebhook, crossed } from "./webhook-alerts.js";
 import { isGatewayProxied } from "./gateway/backend/gateway-sync.js";
+import { hashApiKey, hashStatusToken, keyPrefix, statusTokenMatches } from "./api-key-hash.js";
+import { issueInvoice, renderInvoice, invoiceConfig } from "./invoices.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
@@ -201,7 +203,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       const token = crypto.randomBytes(16).toString("hex");
       const instant = mailReady();
       const code = instant ? newVerifyCode() : null;
-      const r = await db`INSERT INTO api_clients (email, canonical_email, purpose, requested_plan, requested_scopes, scopes, status, status_token, verify_expires_at, signup_ip_hash, issued_via) VALUES (${email}, ${canon}, ${clean(b.purpose, 400)}, 'free', ${scopes}, ${scopes}, ${instant ? "pending_verification" : "pending"}, ${token}, ${instant ? new Date(Date.now() + 30 * 60000) : null}, ${iph}, ${instant ? "instant" : "manual-pending"}) RETURNING id`;
+      const r = await db`INSERT INTO api_clients (email, canonical_email, purpose, requested_plan, requested_scopes, scopes, status, status_token_hash, verify_expires_at, signup_ip_hash, issued_via) VALUES (${email}, ${canon}, ${clean(b.purpose, 400)}, 'free', ${scopes}, ${scopes}, ${instant ? "pending_verification" : "pending"}, ${hashStatusToken(token)}, ${instant ? new Date(Date.now() + 30 * 60000) : null}, ${iph}, ${instant ? "instant" : "manual-pending"}) RETURNING id`;
       const id = r[0].id;
       if (instant) {
         await db`UPDATE api_clients SET verify_code_hash = ${hashCode(code, id)} WHERE id = ${id}`;
@@ -217,7 +219,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (limited(clientIp(req), "keys-verify", 20, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many attempts" });
     if (!need(res)) return;
     const id = Number(req.body?.id), token = clean(req.body?.token, 64), code = clean(req.body?.code, 10);
-    const rows = id ? await db`SELECT id, email, status, scopes, verify_code_hash, verify_expires_at, verify_attempts FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []) : [];
+    const rows = id ? await db`SELECT id, email, status, scopes, verify_code_hash, verify_expires_at, verify_attempts, status_token, status_token_hash FROM api_clients WHERE id = ${id} AND (status_token_hash = ${hashStatusToken(token)} OR status_token = ${token})`.catch(() => []) : [];
     if (!rows.length) return res.status(404).json({ ok: false, error: "not found" });
     const c = rows[0];
     if (c.status !== "pending_verification") return res.status(409).json({ ok: false, error: `status is ${c.status}` });
@@ -230,7 +232,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const decision = issuanceDecision({ ...(await freeCounts()), budget: gatewayBudget(env) });
     if (!decision.ok) return res.status(503).json({ ok: false, error: decision.message, reason: decision.reason });
     const key = newKey();
-    const r = await db`UPDATE api_clients SET status = 'approved', plan = 'free', approved_at = now(), email_verified_at = now(), verify_code_hash = NULL, api_key = ${key}, key_shown_at = now() WHERE id = ${id} AND status = 'pending_verification' RETURNING email`;
+    const r = await db`UPDATE api_clients SET status = 'approved', plan = 'free', approved_at = now(), email_verified_at = now(), verify_code_hash = NULL, api_key = NULL, api_key_hash = ${hashApiKey(key)}, api_key_prefix = ${keyPrefix(key)}, key_shown_at = now() WHERE id = ${id} AND status = 'pending_verification' RETURNING email`;
     if (!r.length) return res.status(409).json({ ok: false, error: "already issued" });
     keyCache.clear(); negCache.clear();
     sendMail(c.email, "Your Radar Price free API key", `Your free API key:\n${key}\n\nBase URL: https://api.radarprice.org\nHeader: x-api-key: ${key}\nDocs: ${SITE}/en/developers/\nKeep it secret. Limits: ${PLANS.free.monthly} credits/month.\n`).catch(() => {});
@@ -238,30 +240,60 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     res.set("Cache-Control", "no-store");
     res.json({ ok: true, status: "approved", key, message: "Save this key now — shown once here and emailed to you." });
   });
-  app.get("/api/keys/status", async (req, res) => {
+  // Status token travels in the POST body, never the URL query (query
+  // strings land in access logs, proxies and browser history). The old
+  // GET form answers 405 with the migration hint instead of accepting it.
+  app.get("/api/keys/status", (req, res) => res.status(405).json({ ok: false, error: "use POST /api/keys/status with {id, token} in the body" }));
+  app.post("/api/keys/status", async (req, res) => {
     if (limited(clientIp(req), "keys-status", 30, 15 * 60 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
     if (!need(res)) return;
-    const id = Number(req.query.id), token = clean(req.query.token, 64);
-    const r = id ? await db`SELECT status, plan, scopes, api_key, expires_at, note, key_shown_at FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []) : [];
-    if (!r.length) return res.status(404).json({ ok: false, error: "not found" });
+    const id = Number(req.body?.id), token = clean(req.body?.token, 64);
+    const r = id ? await db`SELECT status, plan, scopes, api_key, api_key_hash, api_key_prefix, expires_at, note, key_shown_at, status_token, status_token_hash FROM api_clients WHERE id = ${id} AND (status_token_hash = ${hashStatusToken(token)} OR status_token = ${token})`.catch(() => []) : [];
+    if (!r.length || !statusTokenMatches(token, r[0])) return res.status(404).json({ ok: false, error: "not found" });
     const c = r[0];
-    // Key shown once: first approved status check reveals + marks shown;
-    // afterwards only the emailed copy / owner re-issue can recover it.
+    // Keys are hashed at rest (Phase 10): status can never re-reveal one.
+    // Legacy plaintext rows not yet migrated still reveal exactly once.
     let key;
     if (c.status === "approved" && c.api_key && !c.key_shown_at) {
       key = c.api_key;
-      await db`UPDATE api_clients SET key_shown_at = now() WHERE id = ${id}`.catch(() => {});
+      await db`UPDATE api_clients SET key_shown_at = now(), api_key_hash = COALESCE(api_key_hash, ${hashApiKey(c.api_key)}), api_key_prefix = COALESCE(api_key_prefix, ${keyPrefix(c.api_key)}), api_key = NULL WHERE id = ${id}`.catch(() => {});
     }
     res.set("Cache-Control", "no-store");
-    res.json({ ok: true, status: c.status, plan: c.plan, scopes: c.scopes, expiresAt: c.expires_at, note: c.status === "rejected" ? c.note : undefined, key, keyAlreadyShown: c.status === "approved" && !key });
+    res.json({ ok: true, status: c.status, plan: c.plan, scopes: c.scopes, expiresAt: c.expires_at, note: c.status === "rejected" ? c.note : undefined, key, keyPrefix: c.api_key_prefix || undefined, keyAlreadyShown: c.status === "approved" && !key });
+  });
+  // Self-service rotation (status-token authenticated): new key shown
+  // once + emailed; previous key stays valid for a grace window
+  // (KEY_ROTATION_GRACE_HOURS, default 24) so deployed clients can swap.
+  app.post("/api/keys/rotate", async (req, res) => {
+    if (limited(clientIp(req), "keys-rotate", 5, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+    if (!need(res)) return;
+    const id = Number(req.body?.id), token = clean(req.body?.token, 64);
+    const r = id ? await db`SELECT id, email, status, api_key, api_key_hash, status_token, status_token_hash FROM api_clients WHERE id = ${id} AND (status_token_hash = ${hashStatusToken(token)} OR status_token = ${token})`.catch(() => []) : [];
+    if (!r.length || !statusTokenMatches(token, r[0])) return res.status(404).json({ ok: false, error: "not found" });
+    if (r[0].status !== "approved") return res.status(409).json({ ok: false, error: `status is ${r[0].status}` });
+    const out = await rotateKey(r[0]);
+    res.set("Cache-Control", "no-store");
+    res.json({ ok: true, key: out.key, keyPrefix: keyPrefix(out.key), prevValidUntil: out.prevValidUntil, message: "Save this key now — shown once here and emailed. The previous key works until prevValidUntil." });
   });
 
+  async function rotateKey(row) {
+    const key = newKey();
+    const graceH = Math.max(0, Number(env.KEY_ROTATION_GRACE_HOURS ?? 24) || 0);
+    const prevHash = row.api_key_hash || (row.api_key ? hashApiKey(row.api_key) : null);
+    const prevValidUntil = prevHash && graceH ? new Date(Date.now() + graceH * 3600 * 1000) : null;
+    await db`UPDATE api_clients SET api_key = NULL, api_key_hash = ${hashApiKey(key)}, api_key_prefix = ${keyPrefix(key)},
+      prev_api_key_hash = ${prevValidUntil ? prevHash : null}, prev_expires_at = ${prevValidUntil},
+      key_rotated_at = now(), key_shown_at = now() WHERE id = ${row.id}`;
+    keyCache.clear(); negCache.clear();
+    if (row.email) sendMail(row.email, "Your Radar Price API key was rotated", `Your new API key:\n${key}\n\nThe previous key ${prevValidUntil ? `stays valid until ${prevValidUntil.toISOString()}` : "is now invalid"}.\nDocs: ${SITE}/en/developers/\n`).catch(() => {});
+    return { key, prevValidUntil };
+  }
   // ---- admin ----
   const adm = (fn) => async (req, res) => { if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" }); if (!need(res)) return; try { await fn(req, res); } catch (e) { console.error("admin clients error", e.message || e); res.status(500).json({ error: "failed" }); } };
   app.get("/api/admin/clients", adm(async (req, res) => {
     const st = clean(req.query.status, 20);
-    const rows = st && st !== "all" ? await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key, issued_via, email_verified_at, COALESCE((SELECT sum(hits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS hits30, COALESCE((SELECT sum(credits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS credits30 FROM api_clients WHERE status = ${st} ORDER BY id DESC LIMIT 200`
-      : await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key IS NOT NULL) AS has_key, issued_via, email_verified_at, COALESCE((SELECT sum(hits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS hits30, COALESCE((SELECT sum(credits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS credits30 FROM api_clients ORDER BY id DESC LIMIT 200`;
+    const rows = st && st !== "all" ? await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key_hash IS NOT NULL OR api_key IS NOT NULL) AS has_key, api_key_prefix, key_rotated_at, issued_via, email_verified_at, COALESCE((SELECT sum(hits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS hits30, COALESCE((SELECT sum(credits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS credits30 FROM api_clients WHERE status = ${st} ORDER BY id DESC LIMIT 200`
+      : await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key_hash IS NOT NULL OR api_key IS NOT NULL) AS has_key, api_key_prefix, key_rotated_at, issued_via, email_verified_at, COALESCE((SELECT sum(hits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS hits30, COALESCE((SELECT sum(credits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS credits30 FROM api_clients ORDER BY id DESC LIMIT 200`;
     // overview for the admin: what is active, what is about to expire, expected monthly income (list prices of active paid plans)
     const act = await db`SELECT plan, expires_at FROM api_clients WHERE status = 'approved' AND (expires_at IS NULL OR expires_at > now())`;
     const soon = Date.now() + 7 * 864e5;
@@ -282,16 +314,24 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ error: bad });
     const days = Number(req.body?.days) > 0 ? Number(req.body.days) : null;
-    const r = await db`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = ${scopes}, approved_at = now(), expires_at = ${days ? db`now() + (${days}::int * interval '1 day')` : null}, api_key = COALESCE(api_key, ${newKey()}) WHERE id = ${id} RETURNING email, api_key`;
-    if (!r.length) return res.status(404).json({ error: "not found" });
+    const cur = (await db`SELECT email, api_key, api_key_hash FROM api_clients WHERE id = ${id}`)[0];
+    if (!cur) return res.status(404).json({ error: "not found" });
+    const fresh = cur.api_key_hash || cur.api_key ? null : newKey();
+    await db`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = ${scopes}, approved_at = now(), expires_at = ${days ? db`now() + (${days}::int * interval '1 day')` : null}, api_key = NULL, api_key_hash = COALESCE(api_key_hash, ${fresh ? hashApiKey(fresh) : (cur.api_key ? hashApiKey(cur.api_key) : null)}), api_key_prefix = COALESCE(api_key_prefix, ${fresh ? keyPrefix(fresh) : (cur.api_key ? keyPrefix(cur.api_key) : null)}) WHERE id = ${id}`;
     keyCache.clear(); negCache.clear();
-    if (env.RESEND_API_KEY) sendMail(r[0].email, "Your API key is ready", `Your ${PLANS[plan].name} API key is ready. Open the developer page and check the status of your request, or use this key: ${r[0].api_key}\n`).catch(() => {});
-    res.json({ ok: true, key: r[0].api_key });
+    if (env.RESEND_API_KEY) sendMail(cur.email, "Your API key is ready", fresh ? `Your ${PLANS[plan].name} API key:\n${fresh}\n\nBase URL: https://api.radarprice.org\nHeader: x-api-key: ${fresh}\n` : `Your ${PLANS[plan].name} API plan is approved. Your existing key stays valid; rotate it from the developers page if you lost it.\n`).catch(() => {});
+    res.json({ ok: true, key: fresh, keyAlreadyIssued: !fresh });
+  }));
+  app.post("/api/admin/clients/:id/rotate", adm(async (req, res) => {
+    const row = (await db`SELECT id, email, status, api_key, api_key_hash FROM api_clients WHERE id = ${Number(req.params.id)}`)[0];
+    if (!row) return res.status(404).json({ error: "not found" });
+    const out = await rotateKey(row);
+    res.json({ ok: true, key: out.key, keyPrefix: keyPrefix(out.key), prevValidUntil: out.prevValidUntil });
   }));
   app.post("/api/admin/clients/:id/reject", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'rejected', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
   app.post("/api/admin/clients/:id/disable", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
   app.post("/api/admin/clients/:id/suspend", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note || "suspended by owner", 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true, status: "disabled" }); }));
-  app.post("/api/admin/clients/:id/revoke", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'revoked', api_key = NULL, note = ${clean(req.body?.note || "revoked by owner", 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true, status: "revoked" }); }));
+  app.post("/api/admin/clients/:id/revoke", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'revoked', api_key = NULL, api_key_hash = NULL, prev_api_key_hash = NULL, prev_expires_at = NULL, note = ${clean(req.body?.note || "revoked by owner", 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true, status: "revoked" }); }));
   // Manual issuance by owner: create key for any email/plan, optionally email it.
   app.post("/api/admin/clients/issue", adm(async (req, res) => {
     const email = clean(req.body?.email, 200).toLowerCase(), plan = planOf(req.body?.plan) ? req.body.plan : "free";
@@ -301,18 +341,54 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (bad) return res.status(400).json({ error: bad });
     const days = Number(req.body?.days) > 0 ? Number(req.body.days) : null;
     const key = newKey(), token = crypto.randomBytes(16).toString("hex");
-    const r = await db`INSERT INTO api_clients (email, canonical_email, purpose, requested_plan, requested_scopes, scopes, status, plan, status_token, api_key, approved_at, email_verified_at, issued_via, expires_at) VALUES (${email}, ${canonicalEmail(email)}, ${clean(req.body?.purpose, 400)}, ${plan}, ${scopes}, ${scopes}, 'approved', ${plan}, ${token}, ${key}, now(), now(), 'manual-admin', ${days ? new Date(Date.now() + days * 864e5) : null}) RETURNING id`;
+    const r = await db`INSERT INTO api_clients (email, canonical_email, purpose, requested_plan, requested_scopes, scopes, status, plan, status_token_hash, api_key_hash, api_key_prefix, approved_at, email_verified_at, issued_via, expires_at) VALUES (${email}, ${canonicalEmail(email)}, ${clean(req.body?.purpose, 400)}, ${plan}, ${scopes}, ${scopes}, 'approved', ${plan}, ${hashStatusToken(token)}, ${hashApiKey(key)}, ${keyPrefix(key)}, now(), now(), 'manual-admin', ${days ? new Date(Date.now() + days * 864e5) : null}) RETURNING id`;
     keyCache.clear(); negCache.clear();
     let emailed = false;
     if (req.body?.sendEmail !== false) emailed = await sendMail(email, "Your Radar Price API key", `Your ${PLANS[plan].name} API key:\n${key}\n\nBase URL: https://api.radarprice.org\nHeader: x-api-key: ${key}\nDocs: ${SITE}/en/developers/\n`).catch(() => false);
     res.json({ ok: true, id: r[0].id, key, emailed, message: emailed ? "Key created and emailed; also shown once here." : "Key created; email not sent — copy it now and send it yourself." });
   }));
 
+
+  // ---- invoices (Phase 10): owner of the row (id + status token) or admin ----
+  const invoiceAuth = async (req) => {
+    const id = Number(req.query.id), token = clean(req.query.token, 64);
+    if (!id || !token) return null;
+    const r = await db`SELECT id, status_token, status_token_hash FROM api_clients WHERE id = ${id} AND (status_token_hash = ${hashStatusToken(token)} OR status_token = ${token})`.catch(() => []);
+    if (r.length && !statusTokenMatches(token, r[0])) return null;
+    return r.length ? id : null;
+  };
+  app.get("/api/billing/invoices", async (req, res) => {
+    if (!need(res)) return;
+    const clientId = await invoiceAuth(req);
+    if (!clientId) return res.status(401).json({ ok: false, error: "invalid id or token" });
+    const rows = await db`SELECT number, kind, plan, period, amount, currency, net, vat, vat_rate_pct, vat_mode, issued_at FROM invoices WHERE client_id = ${clientId} ORDER BY id DESC LIMIT 100`.catch(() => []);
+    res.json({ ok: true, invoices: rows, vatConfigured: invoiceConfig(env).vatMode !== "none" });
+  });
+  app.get("/api/billing/invoices/:number", async (req, res) => {
+    if (!need(res)) return;
+    const clientId = await invoiceAuth(req);
+    if (!clientId) return res.status(401).json({ ok: false, error: "invalid id or token" });
+    const rows = await db`SELECT * FROM invoices WHERE number = ${clean(req.params.number, 40)} AND client_id = ${clientId}`.catch(() => []);
+    if (!rows.length) return res.status(404).json({ ok: false, error: "invoice not found" });
+    const { html, text } = renderInvoice(rows[0], invoiceConfig(env));
+    if (req.query.format === "text") { res.set("Content-Type", "text/plain; charset=utf-8"); return res.send(text); }
+    res.set("Content-Type", "text/html; charset=utf-8");
+    res.set("Content-Disposition", `attachment; filename="${rows[0].number}.html"`);
+    res.send(html);
+  });
+  app.get("/api/admin/invoices", adm(async (req, res) => {
+    const rows = await db`SELECT number, kind, client_id, email, plan, period, provider, amount, currency, net, vat, issued_at FROM invoices ORDER BY id DESC LIMIT 200`.catch(() => []);
+    res.json({ ok: true, invoices: rows, config: { ...invoiceConfig(env), sellerAddress: undefined } });
+  }));
+
   // ---- paid plans: checkout + verified webhooks ----
   async function activate(id, plan, until, provider, ref) {
-    const r = await db`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = requested_scopes, approved_at = now(), expires_at = ${until}, provider = ${provider}, provider_ref = ${ref}, api_key = COALESCE(api_key, ${newKey()}) WHERE id = ${id} RETURNING email, api_key`;
+    const cur = (await db`SELECT email, api_key, api_key_hash FROM api_clients WHERE id = ${id}`)[0];
+    if (!cur) return;
+    const fresh = cur.api_key_hash || cur.api_key ? null : newKey();
+    await db`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = requested_scopes, approved_at = now(), expires_at = ${until}, provider = ${provider}, provider_ref = ${ref}, api_key = NULL, api_key_hash = COALESCE(api_key_hash, ${fresh ? hashApiKey(fresh) : (cur.api_key ? hashApiKey(cur.api_key) : null)}), api_key_prefix = COALESCE(api_key_prefix, ${fresh ? keyPrefix(fresh) : (cur.api_key ? keyPrefix(cur.api_key) : null)}) WHERE id = ${id}`;
     keyCache.clear(); negCache.clear();
-    if (r.length && env.RESEND_API_KEY) sendMail(r[0].email, "Your API plan is active", `Thank you. Your ${PLANS[plan].name} plan is active. Open the developer page and check your request status to see your key.\n`).catch(() => {});
+    if (env.RESEND_API_KEY) sendMail(cur.email, "Your API plan is active", fresh ? `Thank you. Your ${PLANS[plan].name} plan is active.\nYour API key:\n${fresh}\n\nBase URL: https://api.radarprice.org\nHeader: x-api-key: ${fresh}\n` : `Thank you. Your ${PLANS[plan].name} plan is active. Your existing key stays valid; rotate it from the developers page if you lost it.\n`).catch(() => {});
   }
   // Payment-events ledger (audit H7): idempotency used to be the single
   // provider_ref column, which remembers only the LAST payment — replaying
@@ -363,6 +439,11 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     // Billing state in a second statement (keeps activate()'s shape):
     // period/subscription recorded, dunning + one-shot save discount cleared.
     await db`UPDATE api_clients SET billing_period = ${per}, subscription_id = COALESCE(${subscriptionId || null}, subscription_id), auto_renew = ${!!(subscriptionId || row.auto_renew)}, dunning_since = NULL, save_discount_pct = 0 WHERE id = ${Number(id)}`.catch(() => {});
+    // Phase 10: idempotent invoice per provider event; failure never
+    // un-activates a paid plan (owner can re-issue from the ledger).
+    const inv = await issueInvoice(db, { provider, eventRef, clientId: Number(id), email: row.email, plan, period: per, amount: Number(amount), currency }, env).catch((e) => { console.error("invoice issue failed", e.message || e); return null; });
+    if (inv?.number && row.email) sendMail(row.email, `Your Radar Price invoice ${inv.number}`,
+      `Invoice ${inv.number} for the ${PLANS[plan].name} plan (${per}): ${Number(amount).toFixed(2)} ${currency}.\nDownload it from the developers page with your request id + status token, or reply to this email.\n`).catch(() => {});
     return "activated";
   }
   // Refund / chargeback: take back the time the refunded money bought.
@@ -387,6 +468,8 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     } else {
       await db`UPDATE api_clients SET expires_at = ${new Date(until)}, note = 'partial refund: expiry shortened' WHERE id = ${Number(id)}`;
     }
+    if (Number.isFinite(refunded) && refunded > 0)
+      await issueInvoice(db, { provider, eventRef, clientId: Number(id), email: row.email, plan: row.plan, period: row.billing_period, amount: refunded, currency: currency || "USD", kind: "credit_note" }, env).catch(() => null);
     keyCache.clear(); negCache.clear();
     return "downgraded";
   }
@@ -416,7 +499,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       const prior = (await db`SELECT save_discount_pct FROM api_clients WHERE email = ${email} AND save_discount_pct > 0 ORDER BY id DESC LIMIT 1`.catch(() => []))[0];
       const discountPct = prior?.save_discount_pct || 0;
       const amount = periodPrice(plan, period, discountPct);
-      const r = await db`INSERT INTO api_clients (email, requested_plan, requested_scopes, status, status_token, provider, billing_period, auto_renew, save_discount_pct) VALUES (${email}, ${plan}, ${scopes}, 'awaiting_payment', ${token}, ${provider}, ${period}, ${!!paypalPlanId}, ${discountPct}) RETURNING id`;
+      const r = await db`INSERT INTO api_clients (email, requested_plan, requested_scopes, status, status_token_hash, provider, billing_period, auto_renew, save_discount_pct) VALUES (${email}, ${plan}, ${scopes}, 'awaiting_payment', ${hashStatusToken(token)}, ${provider}, ${period}, ${!!paypalPlanId}, ${discountPct}) RETURNING id`;
       const id = r[0].id;
       let url;
       if (provider === "card") {
@@ -576,7 +659,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (limited(clientIp(req), "churn-save", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
     if (!need(res)) return;
     const id = Number(req.body?.id), token = clean(req.body?.token, 64), action = clean(req.body?.action, 30);
-    const row = id ? (await db`SELECT id, email, status, plan, expires_at, billing_period, auto_renew, subscription_id, save_discount_pct, save_paused_at FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []))[0] : null;
+    const row = id ? (await db`SELECT id, email, status, plan, expires_at, billing_period, auto_renew, subscription_id, save_discount_pct, save_paused_at FROM api_clients WHERE id = ${id} AND (status_token_hash = ${hashStatusToken(token)} OR status_token = ${token})`.catch(() => []))[0] : null;
     if (!row) return res.status(404).json({ ok: false, error: "not found" });
     const fx = churnSaveEffect(row, action);
     if (!fx.ok) return res.status(400).json({ ok: false, error: fx.error });
@@ -709,7 +792,8 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       if (!db) return onDbError(null);
       let row;
       try {
-        const r = await db`SELECT id, plan, scopes, status, expires_at, approved_at FROM api_clients WHERE api_key = ${key}`;
+        const kh = hashApiKey(key);
+        const r = await db`SELECT id, plan, scopes, status, expires_at, approved_at FROM api_clients WHERE api_key_hash = ${kh} OR api_key = ${key} OR (prev_api_key_hash = ${kh} AND prev_expires_at > now())`;
         row = r[0] || null; // query succeeded: absent row is a true negative
       } catch { return onDbError(null); }
       if (!row) {

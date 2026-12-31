@@ -14,6 +14,8 @@
 # variables named below there — never in chat, never in the repo.
 # Exact owner steps: docs/app-mobile-ar.md section 7.
 #
+# Hardened Phase 10: npm ci (lockfile), fail-fast signing/secret checks,
+# version+asset verification, unit tests before build, build cache.
 # Status: template, not yet run. The first owner-triggered build is
 # the verification; expect to fix version pins/signing names to match
 # the accounts as created. Native projects are generated (cap add),
@@ -35,9 +37,19 @@ workflows:
       # Secure vars the owner sets in Codemagic (not here):
       #   GOOGLE_SERVICES_JSON_BASE64  base64 of google-services.json
       #   GCLOUD_SERVICE_ACCOUNT_CREDENTIALS  Play publishing (optional)
+    cache:
+      cache_paths:
+        - $HOME/.gradle/caches
+        - app/node_modules
     scripts:
-      - name: Install app dependencies
-        script: cd app && npm install
+      - name: Fail fast on missing signing inputs
+        script: |
+          test -n "$GOOGLE_SERVICES_JSON_BASE64" || { echo "GOOGLE_SERVICES_JSON_BASE64 not set in Codemagic secure vars"; exit 1; }
+          node -e "const v=require('./app/package.json').version; if(!/^\d+\.\d+\.\d+$/.test(v)) throw new Error('bad app version '+v); console.log('app version', v)"
+      - name: Install app dependencies (lockfile-exact)
+        script: cd app && npm ci --no-audit --no-fund
+      - name: Unit tests (push/admob/native-config guards)
+        script: node --test tests/p5-push-fixes.test.mjs tests/p5-admob-android.test.mjs tests/app-native-config.test.mjs
       - name: Generate Android project and apply native config
         script: |
           cd app
@@ -45,6 +57,7 @@ workflows:
           if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
             echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > android/app/google-services.json
           fi
+          python3 scripts/generate-assets.py || echo "asset generation skipped (python/Pillow unavailable) — committed app/assets used"
           npm run apply-native
           npx cap sync android
       - name: Build signed AAB
@@ -78,9 +91,19 @@ workflows:
         XCODE_SCHEME: "App"
       # Secure vars the owner sets in Codemagic (not here):
       #   GOOGLE_SERVICE_INFO_PLIST_BASE64  base64 of GoogleService-Info.plist
+    cache:
+      cache_paths:
+        - $HOME/Library/Caches/CocoaPods
+        - app/node_modules
     scripts:
-      - name: Install app dependencies
-        script: cd app && npm install
+      - name: Fail fast on missing signing inputs
+        script: |
+          test -n "$GOOGLE_SERVICE_INFO_PLIST_BASE64" || { echo "GOOGLE_SERVICE_INFO_PLIST_BASE64 not set in Codemagic secure vars"; exit 1; }
+          node -e "const v=require('./app/package.json').version; if(!/^\d+\.\d+\.\d+$/.test(v)) throw new Error('bad app version '+v); console.log('app version', v)"
+      - name: Install app dependencies (lockfile-exact)
+        script: cd app && npm ci --no-audit --no-fund
+      - name: Unit tests (iOS/push/native-config guards)
+        script: node --test tests/p5-ios.test.mjs tests/p5-push-fixes.test.mjs tests/app-native-config.test.mjs
       - name: Generate iOS project and apply native config
         script: |
           cd app
@@ -88,6 +111,7 @@ workflows:
           if [ -n "$GOOGLE_SERVICE_INFO_PLIST_BASE64" ]; then
             echo "$GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > ios/App/App/GoogleService-Info.plist
           fi
+          python3 scripts/generate-assets.py || echo "asset generation skipped (python/Pillow unavailable) — committed app/assets used"
           npm run apply-native
           npx cap sync ios
           cd ios/App && pod install
