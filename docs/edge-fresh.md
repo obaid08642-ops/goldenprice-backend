@@ -20,8 +20,10 @@ Baked HTML price is build-time; deploy gate ≤ every 150 min + HTML
   egress is ~1 fetch/colo/30s, never per pageview. 800ms fetch budget,
   fail-open to baked HTML; last good snapshot kept in Cache API
   (stale-if-error, age declared by its own injected timestamps).
-- Phase 4 swap: set `SNAPSHOT_URL` to the R2 latest-snapshot document
-  `{updated, items, rates}` — no code change.
+- Phase 4 swap: set `SNAPSHOT_URL` to the R2 pointer
+  `https://snapshot.radarprice.org/snapshot/latest.json`; the loader
+  follows its `key` to the immutable epoch document
+  `{seq, updated, items, rates}` (Phase 13 slice 6).
 - Injected responses: `s-maxage=60, stale-if-error=86400`, ETag dropped,
   `x-edge-fresh: 1` marker. Kill switch: env `EDGE_FRESH=off`.
 
@@ -42,7 +44,7 @@ request count daily. If it threatens the budget, set `EDGE_FRESH=off`
    `cf-cache-status: HIT`, body price minutes-fresh, `x-edge-fresh: 1`.
 3. Watch Workers/Functions requests for 3 days against the 100k/day
    shared budget; kill switch above if needed.
-4. Phase 4: create R2 snapshot, set `SNAPSHOT_URL` Pages env var
+4. Phase 4: create R2 snapshot, set `SNAPSHOT_URL=https://snapshot.radarprice.org/snapshot/latest.json` Pages env var
    (both projects), redeploy, re-verify step 2.
 No secrets are needed for Phase 2. Rollback = `EDGE_FRESH=off` or revert.
 

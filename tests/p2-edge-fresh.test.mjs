@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   _resetMemoForTests, convertPrice, fmtPrice, injectFresh, isInjectablePath,
   loadSnapshot, normalizeSnapshot, renderTemplate, transformJsonLd,
+  resolveSnapshotPointer, isSnapshotPointer,
 } from "../web/functions/_lib/edge-fresh.js";
 import { onRequest } from "../web/functions/_middleware.js";
 
@@ -170,4 +171,52 @@ test("middleware: kill switch and non-asset paths pass through; snapshot failure
   const out = await onRequest(ctx("https://radarprice.org/ar/eg/gold/", { SNAPSHOT_URL: "https://127.0.0.1:9/x.json" }));
   assert.equal(out.status, 200);
   assert.equal(await out.text(), "<html>baked</html>");
+});
+
+test("pointer: latest.json followed to epoch doc, key resolved relative (slice 6)", async () => {
+  const ptr = { v: 1, seq: 42, updated: T, key: "snapshot/42.json", sha256: "x", bytes: 1 };
+  assert.equal(isSnapshotPointer(ptr), true);
+  assert.equal(isSnapshotPointer(snap), false);
+  // bucket-root key must not double the snapshot/ segment, prefixes kept
+  assert.equal(resolveSnapshotPointer(ptr, "https://snapshot.radarprice.org/snapshot/latest.json"),
+    "https://snapshot.radarprice.org/snapshot/42.json");
+  assert.equal(resolveSnapshotPointer(ptr, "https://cdn.example/bucket/snapshot/latest.json"),
+    "https://cdn.example/bucket/snapshot/42.json");
+  assert.equal(resolveSnapshotPointer(ptr, "https://cdn.example/latest.json"),
+    "https://cdn.example/snapshot/42.json");
+  assert.equal(resolveSnapshotPointer({ key: "42.json" }, "https://cdn.example/snap/latest.json"),
+    "https://cdn.example/snap/42.json");
+  assert.equal(resolveSnapshotPointer({ key: "/snapshot/42.json" }, "https://cdn.example/x/latest.json"),
+    "https://cdn.example/snapshot/42.json");
+  // hostile keys rejected
+  assert.equal(resolveSnapshotPointer({ key: "../secret.json" }, "https://cdn.example/snapshot/latest.json"), null);
+  assert.equal(resolveSnapshotPointer({ key: "https://evil.example/snapshot/42.json" }, "https://cdn.example/snapshot/latest.json"), null);
+  assert.equal(resolveSnapshotPointer({ key: "//evil.example/x.json" }, "https://cdn.example/snapshot/latest.json"), null);
+
+  _resetMemoForTests();
+  const seen = [];
+  const epoch = { seq: 42, updated: T, items: snap.items, rates: { base: "USD", rates: snap.rates, updated: T } };
+  const fetchImpl = async (url) => {
+    seen.push(url);
+    return new Response(JSON.stringify(url.endsWith("latest.json") ? ptr : epoch), { status: 200 });
+  };
+  const s = await loadSnapshot(
+    { SNAPSHOT_URL: "https://snapshot.radarprice.org/snapshot/latest.json" },
+    { fetchImpl, now: 1000, cache: null });
+  assert.deepEqual(seen, [
+    "https://snapshot.radarprice.org/snapshot/latest.json",
+    "https://snapshot.radarprice.org/snapshot/42.json",
+  ]);
+  assert.equal(s.items.GOLD.price, 2600);
+  assert.equal(s.rates.EGP, 50); // nested rates doc unwrapped
+
+  // pointer chain and seq mismatch fail open to baked HTML (null)
+  for (const badEpoch of [{ key: "snapshot/43.json" }, { ...epoch, seq: 99 }]) {
+    _resetMemoForTests();
+    const bad = async (url) => new Response(
+      JSON.stringify(url.endsWith("latest.json") ? ptr : badEpoch), { status: 200 });
+    assert.equal(await loadSnapshot(
+      { SNAPSHOT_URL: "https://snapshot.radarprice.org/snapshot/latest.json" },
+      { fetchImpl: bad, now: 2000, cache: null }), null);
+  }
 });

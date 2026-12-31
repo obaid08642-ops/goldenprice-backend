@@ -8,10 +8,16 @@
 // URL (PUBLIC_SNAPSHOT_URL at build time -> boot.snapshot): with no URL
 // configured the pollers keep today's exact origin behaviour.
 //
-// Contract (same document edge-fresh.js consumes via SNAPSHOT_URL):
-//   { updated: <ms epoch>, items: { SYM: { price, t, ... } },
-//     rates: { EGP: n, ... } }            // rates may nest { rates: {} }
-//   overview may nest under `overview` for forward compatibility.
+// Contract (same source edge-fresh.js consumes via SNAPSHOT_URL): the
+// configured URL serves the pusher's latest.json POINTER
+//   { seq, updated, key: "snapshot/<seq>.json", sha256, bytes }
+// which is followed one hop (key resolved relative to the pointer URL,
+// see resolveSnapshotPointer) to the immutable epoch document
+//   { seq, updated: <ms epoch>, items: { SYM: { price, t, ... } },
+//     rates: { base, rates: { EGP: n, ... } } }
+// A URL already serving the full document is accepted as-is. The
+// pointer's ETag drives 304s; when the pointer moves to a key already
+// held, the epoch body is not re-fetched.
 //
 // Behaviour:
 // - ETag/304: the last ETag is replayed as If-None-Match; a 304 reuses
@@ -56,6 +62,43 @@ export function normalizeSnapshotDoc(doc, now = Date.now()) {
   };
 }
 
+/** Pointer detection + resolution (Phase 13 slice 6). The pusher writes
+ *  snapshot/latest.json as a tiny pointer, NOT the full document both
+ *  consumers originally expected — pointing the snapshot URL at latest.json
+ *  therefore always failed plausibility and silently fell back. A pointer
+ *  is a doc with a string `key` and no `items`. The key is bucket-root
+ *  relative ("snapshot/<seq>.json"), so resolve it against the pointer
+ *  URL's prefix: strip a trailing "/<first-key-segment>/latest.json"
+ *  (or any "/latest.json") before appending, never producing
+ *  ".../snapshot/snapshot/<seq>.json". Absolute keys must stay
+ *  same-origin; ".." / backslash / non-http(s) keys are rejected.
+ *  Returns the epoch URL string, or null when not a usable pointer. */
+export function resolveSnapshotPointer(doc, pointerUrl) {
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) return null;
+  if (doc.items && typeof doc.items === "object") return null; // full doc
+  const key = doc.key;
+  if (typeof key !== "string" || !key || key.length > 512) return null;
+  if (key.includes("\\") || key.split("/").includes("..")) return null;
+  let base;
+  try { base = new URL(pointerUrl); } catch { return null; }
+  if (base.protocol !== "https:" && base.protocol !== "http:") return null;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(key) || key.startsWith("//")) {
+    let abs;
+    try { abs = new URL(key, base); } catch { return null; }
+    return abs.origin === base.origin ? abs.toString() : null;
+  }
+  if (key.startsWith("/")) return new URL(key, base).toString();
+  const clean = key.replace(/^\.\//, "");
+  const dir = base.pathname.replace(/\/[^/]*$/, ""); // "/snapshot" or ""
+  const firstSeg = clean.split("/")[0];
+  const prefix = dir && dir.split("/").pop() === firstSeg
+    ? dir.slice(0, dir.length - firstSeg.length - 1) : dir;
+  return `${base.origin}${prefix}/${clean}`;
+}
+export const isSnapshotPointer = (doc) =>
+  !!doc && typeof doc === "object" && !Array.isArray(doc) &&
+  typeof doc.key === "string" && !(doc.items && typeof doc.items === "object");
+
 export const snapshotAgeMs = (updated, now = Date.now()) =>
   typeof updated === "number" ? Math.max(0, now - updated) : null;
 
@@ -77,8 +120,9 @@ export function createSnapshotFetcher({
   staleMs = SNAPSHOT_STALE_MS,
   fallbackCooldownMs = SNAPSHOT_FALLBACK_COOLDOWN_MS,
 } = {}) {
-  let etag = null;
+  let etag = null; // ETag of the configured URL (pointer or full doc)
   let lastDoc = null;
+  let lastEpochUrl = null; // resolved epoch URL lastDoc came from
   let lastFallbackAt = 0;
   const enabled = typeof url === "string" && /^https:\/\//.test(url);
   return {
@@ -97,6 +141,30 @@ export function createSnapshotFetcher({
         if (!res.ok) throw new Error(`snapshot HTTP ${res.status}`);
         doc = await res.json();
         const nextEtag = res.headers?.get?.("etag");
+        if (isSnapshotPointer(doc)) {
+          const epochUrl = resolveSnapshotPointer(doc, url);
+          if (!epochUrl) throw new Error("snapshot pointer unusable");
+          if (epochUrl === lastEpochUrl && lastDoc) {
+            doc = lastDoc; // pointer unchanged in substance: no re-fetch
+            notModified = true;
+          } else {
+            const pointerSeq = doc.seq;
+            const epochRes = await fetchImpl(epochUrl, {
+              headers: { accept: "application/json" }, cache: "no-cache", signal,
+            });
+            if (!epochRes.ok) throw new Error(`snapshot epoch HTTP ${epochRes.status}`);
+            doc = await epochRes.json();
+            if (isSnapshotPointer(doc)) throw new Error("snapshot pointer chain");
+            if (pointerSeq != null && doc?.seq != null && Number(doc.seq) !== Number(pointerSeq))
+              throw new Error("snapshot pointer/epoch seq mismatch");
+            lastEpochUrl = epochUrl;
+          }
+        } else {
+          lastEpochUrl = null;
+        }
+        // Commit the pointer/doc ETag only after the epoch body is in
+        // hand: committing it first would let a 304 pin the previous
+        // document forever after one failed epoch fetch.
         if (typeof nextEtag === "string" && nextEtag) etag = nextEtag;
       }
       const norm = normalizeSnapshotDoc(doc, now());

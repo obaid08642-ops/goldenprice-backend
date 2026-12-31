@@ -13,11 +13,15 @@
 // second later. Fail-open everywhere: any snapshot/parse/transform error
 // serves the baked HTML untouched.
 //
-// Snapshot source, designed to swap in Phase 4 without code change:
-//   env.SNAPSHOT_URL set  -> one JSON document (R2 latest snapshot):
-//                            { updated, items: {SYM:{price,t,...}},
-//                              rates: {EGP: n, ...} }  (rates may also be
-//                            { rates: {...} } or nested under overview)
+// Snapshot source:
+//   env.SNAPSHOT_URL set  -> the pusher's latest.json POINTER
+//                            { seq, updated, key: "snapshot/<seq>.json",
+//                              sha256, bytes } (snapshot-push.js), followed
+//                            one hop to the immutable epoch document
+//                            { seq, updated, items: {SYM:{price,t,...}},
+//                              rates: { base, rates: {...} } }. A URL that
+//                            already serves the full document (no pointer
+//                            key) is accepted as-is, back-compatible.
 //   unset (today)         -> origin /api/overview + /api/rates, fetched
 //                            through the Cloudflare cache (cf.cacheTtl)
 //                            so origin egress stays ~1 fetch / colo / TTL,
@@ -168,12 +172,49 @@ export function normalizeSnapshot(overview, ratesDoc) {
   return { items, rates, updated: typeof updated === "number" ? updated : null };
 }
 
-async function fetchJsonBounded(url, fetchImpl) {
+/** Pointer detection + resolution (Phase 13 slice 6). The pusher writes
+ *  snapshot/latest.json as a tiny pointer, NOT the full document both
+ *  consumers originally expected — pointing SNAPSHOT_URL at latest.json
+ *  therefore always failed plausibility and silently fell back. A pointer
+ *  is a doc with a string `key` and no `items`. The key is bucket-root
+ *  relative ("snapshot/<seq>.json"), so resolve it against the pointer
+ *  URL's prefix: strip a trailing "/<first-key-segment>/latest.json"
+ *  (or any "/latest.json") before appending, never producing
+ *  ".../snapshot/snapshot/<seq>.json". Absolute keys must stay
+ *  same-origin; ".." / backslash / non-http(s) keys are rejected.
+ *  Returns the epoch URL string, or null when not a usable pointer. */
+export function resolveSnapshotPointer(doc, pointerUrl) {
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) return null;
+  if (doc.items && typeof doc.items === "object") return null; // full doc
+  const key = doc.key;
+  if (typeof key !== "string" || !key || key.length > 512) return null;
+  if (key.includes("\\") || key.split("/").includes("..")) return null;
+  let base;
+  try { base = new URL(pointerUrl); } catch { return null; }
+  if (base.protocol !== "https:" && base.protocol !== "http:") return null;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(key) || key.startsWith("//")) {
+    let abs;
+    try { abs = new URL(key, base); } catch { return null; }
+    return abs.origin === base.origin ? abs.toString() : null;
+  }
+  if (key.startsWith("/")) return new URL(key, base).toString();
+  const clean = key.replace(/^\.\//, "");
+  const dir = base.pathname.replace(/\/[^/]*$/, ""); // "/snapshot" or ""
+  const firstSeg = clean.split("/")[0];
+  const prefix = dir && dir.split("/").pop() === firstSeg
+    ? dir.slice(0, dir.length - firstSeg.length - 1) : dir;
+  return `${base.origin}${prefix}/${clean}`;
+}
+export const isSnapshotPointer = (doc) =>
+  !!doc && typeof doc === "object" && !Array.isArray(doc) &&
+  typeof doc.key === "string" && !(doc.items && typeof doc.items === "object");
+
+async function fetchJsonBounded(url, fetchImpl, cacheTtl = 30) {
   const init = {
     headers: { accept: "application/json" },
     // Cloudflare cache: one origin fetch per colo per TTL window,
     // stale copies may serve while revalidating / on origin error.
-    cf: { cacheEverything: true, cacheTtl: 30, cacheTtlByStatus: { "200-299": 30, "500-599": 0 } },
+    cf: { cacheEverything: true, cacheTtl, cacheTtlByStatus: { "200-299": cacheTtl, "500-599": 0 } },
     signal: typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
       ? AbortSignal.timeout(SNAPSHOT_FETCH_TIMEOUT_MS) : undefined,
   };
@@ -194,8 +235,20 @@ export async function loadSnapshot(env = {}, deps = {}) {
   try {
     let snap;
     if (env.SNAPSHOT_URL) {
-      // Phase 4: R2 latest snapshot, one document, same shape contract.
-      const doc = await fetchJsonBounded(env.SNAPSHOT_URL, fetchImpl);
+      // latest.json pointer -> immutable epoch document (one hop only;
+      // a pointer-to-pointer is rejected, never chased). The epoch URL
+      // is unique per seq, so it may sit in the colo cache far longer
+      // than the pointer.
+      let doc = await fetchJsonBounded(env.SNAPSHOT_URL, fetchImpl);
+      if (isSnapshotPointer(doc)) {
+        const epochUrl = resolveSnapshotPointer(doc, env.SNAPSHOT_URL);
+        if (!epochUrl) throw new Error("snapshot pointer unusable");
+        const pointerSeq = doc.seq;
+        doc = await fetchJsonBounded(epochUrl, fetchImpl, 3600);
+        if (isSnapshotPointer(doc)) throw new Error("snapshot pointer chain");
+        if (pointerSeq != null && doc?.seq != null && Number(doc.seq) !== Number(pointerSeq))
+          throw new Error("snapshot pointer/epoch seq mismatch");
+      }
       snap = normalizeSnapshot(doc, doc);
     } else {
       const origin = (env.SNAPSHOT_ORIGIN || "https://api.radarprice.org").replace(/\/$/, "");

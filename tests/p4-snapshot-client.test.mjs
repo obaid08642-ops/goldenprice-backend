@@ -2,7 +2,7 @@
 // Run: node tests/p4-snapshot-client.test.mjs
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
-import { createSnapshotFetcher, normalizeSnapshotDoc, isSnapshotStale, snapshotAgeMs } from "../web/src/lib/snapshot-client.js";
+import { createSnapshotFetcher, normalizeSnapshotDoc, isSnapshotStale, snapshotAgeMs, resolveSnapshotPointer } from "../web/src/lib/snapshot-client.js";
 
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 const NOW = Date.UTC(2026, 11, 31, 12, 0, 0);
@@ -82,5 +82,71 @@ ok(live.includes("/api/overview") && live.includes("/api/chart/"), "live origin 
 ok(mygold.includes("createSnapshotFetcher({ url: boot.snapshot })"), "mygold poller switched");
 ok(server.includes('s-maxage=300, stale-while-revalidate=600'), "chart/history CDN shared-cache headers");
 ok(server.includes('s-maxage=30, stale-while-revalidate=60'), "ticks CDN shared-cache headers");
+
+// pointer following (Phase 13 slice 6): latest.json -> epoch document
+{
+  const ptr = (seq) => ({ v: 1, seq, updated: NOW, key: `snapshot/${seq}.json`, sha256: "x", bytes: 1 });
+  ok(resolveSnapshotPointer(ptr(7), "https://snapshot.radarprice.org/snapshot/latest.json") ===
+     "https://snapshot.radarprice.org/snapshot/7.json", "key resolved, no doubled segment");
+  ok(resolveSnapshotPointer({ key: "https://evil.example/x.json" },
+     "https://snapshot.radarprice.org/snapshot/latest.json") === null, "cross-origin key rejected");
+  ok(resolveSnapshotPointer({ key: "../x.json" },
+     "https://snapshot.radarprice.org/snapshot/latest.json") === null, "traversal key rejected");
+
+  const seen = [];
+  let pointerSeq = 7, pointerEtag = '"p7"';
+  const f = createSnapshotFetcher({
+    url: "https://snapshot.radarprice.org/snapshot/latest.json", now: () => NOW,
+    fetchImpl: async (u, init) => {
+      seen.push([u, init.headers["if-none-match"] || null]);
+      if (u.endsWith("latest.json")) {
+        if (init.headers["if-none-match"] === pointerEtag) return res(null, { status: 304 });
+        return res(ptr(pointerSeq), { etag: pointerEtag });
+      }
+      return res({ seq: pointerSeq, updated: NOW, items: doc(NOW).items, rates: { base: "USD", rates: { EGP: 50 }, updated: NOW } });
+    },
+  });
+  const a = await f.fetchSnapshot();
+  ok(a.overview.items.GOLD.price === 2600 && a.rates.rates.EGP === 50, "pointer followed to epoch");
+  ok(seen[1][0] === "https://snapshot.radarprice.org/snapshot/7.json", "epoch URL resolved relative");
+  const b = await f.fetchSnapshot(); // pointer 304
+  ok(b.notModified === true && seen.length === 3, "pointer 304 reuses epoch doc");
+  pointerEtag = '"p7b"'; // pointer rewritten, same epoch key: no epoch re-fetch
+  const c = await f.fetchSnapshot();
+  ok(c.notModified === true && seen.length === 4 && seen[3][0].endsWith("latest.json"),
+     "same key: epoch body not re-fetched");
+  pointerSeq = 8; pointerEtag = '"p8"'; // pointer moves: new epoch fetched
+  const d = await f.fetchSnapshot();
+  ok(d.notModified === false && seen.at(-1)[0].endsWith("snapshot/8.json"), "moved pointer fetches new epoch");
+
+  // epoch failure must not commit the pointer ETag (else 304 pins old doc)
+  let failEpoch = true; const sentEtags = [];
+  const g = createSnapshotFetcher({
+    url: "https://snapshot.radarprice.org/snapshot/latest.json", now: () => NOW,
+    fetchImpl: async (u, init) => {
+      if (u.endsWith("latest.json")) {
+        sentEtags.push(init.headers["if-none-match"] || null);
+        return res(ptr(9), { etag: '"p9"' });
+      }
+      return failEpoch ? res(null, { status: 503 })
+        : res({ seq: 9, updated: NOW, items: doc(NOW).items, rates: { rates: { EGP: 50 } } });
+    },
+  });
+  await assert.rejects(() => g.fetchSnapshot(), /epoch HTTP 503/); n++;
+  failEpoch = false;
+  ok((await g.fetchSnapshot()).overview.items.GOLD.price === 2600, "retry after epoch failure succeeds");
+  ok(sentEtags[1] === null, "pointer etag not committed before epoch success");
+
+  // pointer chain / seq mismatch rejected
+  const chain = createSnapshotFetcher({
+    url: "https://snapshot.radarprice.org/snapshot/latest.json", now: () => NOW,
+    fetchImpl: async (u) => res(u.endsWith("latest.json") ? ptr(1) : ptr(2)),
+  });
+  await assert.rejects(() => chain.fetchSnapshot(), /pointer chain/); n++;
+}
+
+// CSP pin: snapshot host allowed in connect-src (report-only policy)
+ok(read("web/public/_headers").includes("connect-src 'self' https://api.radarprice.org https://snapshot.radarprice.org"),
+   "CSP connect-src includes snapshot host");
 
 console.log(`p4-snapshot-client: ${n}/${n} pass`);
