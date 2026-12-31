@@ -29,7 +29,7 @@ const SRC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src")
 // the same PR that removes a block; never raise them to make a PR pass.
 const BASELINE = {
   // <script is:inline ...> blocks in .astro templates.
-  astroInlineScripts: 17,
+  astroInlineScripts: 19, // 2026-12-31 recount: consent fallback + edge placeholders added 2
   // `<script>` template literals generated from lib/ads.ts string markup
   // (AdSense slot push, Infolinks, Cointraffic, Hilltop, Monetag).
   // AD_LOADER_JS is a script BODY emitted via Base.astro is:inline

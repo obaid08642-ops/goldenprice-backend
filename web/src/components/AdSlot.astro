@@ -43,6 +43,11 @@ const strip = name === "rail2"
         : sn === "adcash" ? adcashSlotHtml(n, lang) : "";
     }).join("")
   : "";
+// Recursion (pair1->pair2, bottom->footWide) must go through
+// Astro.self: a component has no binding for its own filename, so
+// the filename tag here compiled but threw "AdSlot is not defined" at build
+// render (2026-12-31, first route /en/eg/rates/). Neither pair2 nor
+// footWide recurses further, so depth is exactly 1.
 // Audit 2026-12-17: an unfilled AdSense slot collapses at 12 s even in
 // view (no empty gap pushing content), but the fill poll runs to 60 s so
 // a late creative un-hides via data-ad-filled; filled is never hidden.
@@ -57,9 +62,9 @@ const strip = name === "rail2"
   </div>
 )}
 {name === "pair1" ? (
-  <div class="adpair"><Fragment set:html={rotated} /><AdSlot name="pair2" lang={lang} /></div>
+  <div class="adpair"><Fragment set:html={rotated} /><Astro.self name="pair2" lang={lang} /></div>
 ) : name === "bottom" ? (
-  <><AdSlot name="footWide" lang={lang} />{net === "adsense" ? null : <Fragment set:html={rotated} />}</>
+  <><Astro.self name="footWide" lang={lang} />{net === "adsense" ? null : <Fragment set:html={rotated} />}</>
 ) : (
   <Fragment set:html={rotated} />
 )}
