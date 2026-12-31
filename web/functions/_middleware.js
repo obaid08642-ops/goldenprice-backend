@@ -40,6 +40,7 @@ export async function onRequest(context) {
     const headers = new Headers(out.headers);
     headers.set("cache-control", "public, max-age=0, s-maxage=60, stale-if-error=86400");
     headers.set("x-edge-fresh", "1");
+    if (snap.updated) headers.set("x-snapshot-age-sec", String(Math.max(0, Math.round((Date.now()-snap.updated)/1000))));
     // Body is transformed: validators/length of the baked form no longer
     // describe it. ETag dropped rather than risk a 304 for stale price.
     headers.delete("content-length");

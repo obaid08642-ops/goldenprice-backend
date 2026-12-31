@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { edgeSwipe, keyboardState, progressStep, longPressDue, orientationClass, notificationSettingsUrl, fontScaleFromRoot } from "../web/src/lib/app-feel2-core.js";
+
+assert.equal(edgeSwipe({ startX: 5, dx: 90, dy: 5, width: 390 }), "back");
+assert.equal(edgeSwipe({ startX: 100, dx: 90, dy: 5, width: 390 }), "ignore");
+assert.equal(edgeSwipe({ startX: 5, dx: 20, dy: 60, width: 390 }), "ignore");
+assert.equal(edgeSwipe({ startX: 385, dx: -90, dy: 5, width: 390, rtl: true }), "back");
+assert.equal(edgeSwipe({ startX: 5, dx: 40, dy: 2, width: 390, velocity: 0.6 }), "back");
+assert.deepEqual(keyboardState({ innerHeight: 800, visualHeight: 500 }), { open: true, height: 300 });
+assert.deepEqual(keyboardState({ innerHeight: 800, visualHeight: 790 }), { open: false, height: 0 });
+assert.ok(progressStep(10) > 10 && progressStep(95) <= 92 && progressStep(10, true) === 100);
+assert.equal(longPressDue({ downAt: 0, now: 500, movedPx: 2 }), true);
+assert.equal(longPressDue({ downAt: 0, now: 500, movedPx: 30 }), false);
+assert.equal(orientationClass(800, 360), "landscape-compact");
+assert.equal(orientationClass(390, 800), "portrait");
+assert.equal(notificationSettingsUrl("ios"), "app-settings:");
+assert.ok(notificationSettingsUrl("android").includes("APP_NOTIFICATION_SETTINGS"));
+assert.equal(notificationSettingsUrl("web"), null);
+assert.equal(fontScaleFromRoot(16), 1);
+assert.ok(fontScaleFromRoot(24) <= 1.3 && fontScaleFromRoot(8) >= 0.85);
+
+const css = readFileSync(new URL("../web/src/styles/global.css", import.meta.url), "utf8");
+for (const pin of ["pinch-zoom", "#rp-loadbar", "rp-page-enter", "rp-kb-open", "landscape-compact", "-webkit-overflow-scrolling", "data-rp-notif-settings"]) assert.ok(css.includes(pin), pin);
+assert.ok(!/html\.rp-app\{[^}]*touch-action:pan-x pan-y;/.test(css), "pinch must not be blocked");
+const shell = readFileSync(new URL("../web/src/scripts/app-shell.ts", import.meta.url), "utf8");
+assert.ok(shell.includes("app-feel2.ts"));
+const feel2 = readFileSync(new URL("../web/src/scripts/app-feel2.ts", import.meta.url), "utf8");
+for (const pin of ["visualViewport", "Keyboard", "edgeSwipe", "__rpOpenNotificationSettings", "contextmenu", "Haptics"]) assert.ok(feel2.includes(pin), pin);
+const cfg = readFileSync(new URL("../app/capacitor.config.ts", import.meta.url), "utf8");
+assert.ok(cfg.includes("Keyboard"));
+console.log("p11-appfeel2 OK");
