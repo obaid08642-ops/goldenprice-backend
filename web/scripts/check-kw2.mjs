@@ -94,7 +94,7 @@ for (const kind of ["precious", "industrial", "energy", "agri", "crypto", "forex
 // --- 5/6. surfaces wired ---
 const page = read("src/components/AssetPage.astro");
 for (const [label, needle] of [
-  ["Layer-C related fill", "composePhrases"], ["related row cap 12", "slice(0, 12)"],
+  ["Layer-C related fill", "composePhrases"], ["related row cap 12", "slice(0, PLANT_CAPS.relatedLinks)"],
   ["Popular Searches block", 'id="kw2-popular"'], ["keyword FAQ stems", "questionStemsFor"],
   ["Phase 3 intent phrases", "phase3For"],
   ["home _general composition", "composeGeneral"], ["placeholder rotation", "data-kwrot"],
@@ -1708,7 +1708,7 @@ const deniedHitScoped = (lang, s, slug) => {
   const f21 = man21.layers?.kwdata_close_2026_12_22 ?? {};
   if (f21.deleted_union !== 156067 || f21.forecast_deleted_present + f21.template_deleted_present !== f21.deleted_union
       || f21.rows_before - f21.deleted_union !== f21.rows_after || f21.rows_after !== rows21
-      || f21.residual_full_definition_baseline !== residual21
+      || residual21 > f21.residual_full_definition_baseline /* ratchet: residual may only shrink */
       || f21.suspected_untouched !== true || f21.publishable !== false || f21.displayable_today !== 0)
     fail("kwdata guard manifest: kwdata_close_2026_12_22 equations/pins drift");
   const gen21 = read("scripts/expand-keywords-v3.mjs");

@@ -1,0 +1,742 @@
+{
+ "generatedAt": "2026-12-31T00:10:17.063Z",
+ "sources": [
+  "google",
+  "bing",
+  "youtube"
+ ],
+ "assets": [
+  "gold",
+  "silver",
+  "platinum",
+  "palladium",
+  "copper",
+  "wti-oil",
+  "brent-oil",
+  "natural-gas",
+  "gasoline",
+  "wheat",
+  "corn",
+  "coffee",
+  "bitcoin",
+  "ethereum",
+  "bnb",
+  "xrp",
+  "solana",
+  "dogecoin",
+  "sp500",
+  "nasdaq"
+ ],
+ "stats": {
+  "requests": 3527,
+  "cacheHits": 2647,
+  "errors": {},
+  "empty": {
+   "bing": 925,
+   "youtube": 1022,
+   "google": 823
+  },
+  "skippedLangSource": [
+   "am:bing",
+   "az:bing",
+   "da:youtube",
+   "el:youtube",
+   "he:youtube",
+   "km:youtube",
+   "ml:bing",
+   "ne:bing",
+   "my:youtube",
+   "ps:google",
+   "ps:bing",
+   "ps:youtube",
+   "sw:bing",
+   "zh-tw:youtube",
+   "zh:youtube",
+   "as:bing",
+   "as:youtube",
+   "bal:bing",
+   "ceb:bing",
+   "ceb:youtube",
+   "ckb:bing",
+   "ckb:youtube",
+   "et:youtube",
+   "gn:google",
+   "gn:bing",
+   "gn:youtube",
+   "ha:google",
+   "ha:bing",
+   "ha:youtube",
+   "ht:bing",
+   "hil:bing",
+   "hil:youtube",
+   "hy:bing",
+   "hy:youtube",
+   "ig:google",
+   "ig:bing",
+   "ilo:google",
+   "ilo:bing",
+   "ilo:youtube",
+   "ka:bing",
+   "kn:bing",
+   "ku:google",
+   "ku:bing",
+   "ku:youtube",
+   "lo:google",
+   "lo:youtube",
+   "lt:youtube",
+   "mad:google",
+   "mad:youtube",
+   "lv:youtube",
+   "mg:bing",
+   "mg:youtube",
+   "mr:bing",
+   "ny:google",
+   "ny:bing",
+   "ny:youtube",
+   "or:google",
+   "or:bing",
+   "or:youtube",
+   "om:bing",
+   "om:youtube",
+   "pa:bing",
+   "pa:youtube",
+   "qu:google",
+   "qu:bing",
+   "qu:youtube",
+   "rw:bing",
+   "sn:google",
+   "sn:bing",
+   "sn:youtube",
+   "te:bing",
+   "ti:google",
+   "tg:bing",
+   "ti:bing",
+   "tg:youtube",
+   "tk:bing",
+   "tk:youtube",
+   "tt:bing",
+   "xh:google",
+   "xh:bing",
+   "xh:youtube",
+   "yo:google",
+   "yo:bing",
+   "yo:youtube",
+   "zu:google",
+   "zu:bing",
+   "zu:youtube"
+  ],
+  "circuitBroken": []
+ },
+ "coverage": {
+  "langs": 97,
+  "assets": 20,
+  "cells": 1940,
+  "filled": 941,
+  "perAsset": {
+   "gold": {
+    "filled": 83,
+    "total": 97,
+    "phrases": 1752
+   },
+   "silver": {
+    "filled": 71,
+    "total": 97,
+    "phrases": 1092
+   },
+   "platinum": {
+    "filled": 50,
+    "total": 97,
+    "phrases": 445
+   },
+   "palladium": {
+    "filled": 35,
+    "total": 97,
+    "phrases": 270
+   },
+   "copper": {
+    "filled": 56,
+    "total": 97,
+    "phrases": 644
+   },
+   "wti-oil": {
+    "filled": 20,
+    "total": 97,
+    "phrases": 130
+   },
+   "brent-oil": {
+    "filled": 24,
+    "total": 97,
+    "phrases": 198
+   },
+   "natural-gas": {
+    "filled": 44,
+    "total": 97,
+    "phrases": 342
+   },
+   "gasoline": {
+    "filled": 58,
+    "total": 97,
+    "phrases": 786
+   },
+   "wheat": {
+    "filled": 54,
+    "total": 97,
+    "phrases": 571
+   },
+   "corn": {
+    "filled": 56,
+    "total": 97,
+    "phrases": 548
+   },
+   "coffee": {
+    "filled": 67,
+    "total": 97,
+    "phrases": 684
+   },
+   "bitcoin": {
+    "filled": 52,
+    "total": 97,
+    "phrases": 926
+   },
+   "ethereum": {
+    "filled": 39,
+    "total": 97,
+    "phrases": 377
+   },
+   "bnb": {
+    "filled": 41,
+    "total": 97,
+    "phrases": 250
+   },
+   "xrp": {
+    "filled": 50,
+    "total": 97,
+    "phrases": 412
+   },
+   "solana": {
+    "filled": 39,
+    "total": 97,
+    "phrases": 337
+   },
+   "dogecoin": {
+    "filled": 33,
+    "total": 97,
+    "phrases": 229
+   },
+   "sp500": {
+    "filled": 54,
+    "total": 97,
+    "phrases": 461
+   },
+   "nasdaq": {
+    "filled": 15,
+    "total": 97,
+    "phrases": 51
+   }
+  },
+  "perLang": {
+   "am": {
+    "filled": 3,
+    "total": 20,
+    "phrases": 29
+   },
+   "ar": {
+    "filled": 18,
+    "total": 20,
+    "phrases": 261
+   },
+   "az": {
+    "filled": 14,
+    "total": 20,
+    "phrases": 94
+   },
+   "bg": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 214
+   },
+   "bn": {
+    "filled": 13,
+    "total": 20,
+    "phrases": 136
+   },
+   "cs": {
+    "filled": 19,
+    "total": 20,
+    "phrases": 196
+   },
+   "da": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 230
+   },
+   "de": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 363
+   },
+   "el": {
+    "filled": 9,
+    "total": 20,
+    "phrases": 60
+   },
+   "en": {
+    "filled": 20,
+    "total": 20,
+    "phrases": 537
+   },
+   "es": {
+    "filled": 20,
+    "total": 20,
+    "phrases": 373
+   },
+   "fa": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 240
+   },
+   "fi": {
+    "filled": 15,
+    "total": 20,
+    "phrases": 189
+   },
+   "fil": {
+    "filled": 8,
+    "total": 20,
+    "phrases": 83
+   },
+   "fr": {
+    "filled": 20,
+    "total": 20,
+    "phrases": 291
+   },
+   "he": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 165
+   },
+   "hi": {
+    "filled": 12,
+    "total": 20,
+    "phrases": 142
+   },
+   "hr": {
+    "filled": 14,
+    "total": 20,
+    "phrases": 135
+   },
+   "hu": {
+    "filled": 18,
+    "total": 20,
+    "phrases": 129
+   },
+   "id": {
+    "filled": 19,
+    "total": 20,
+    "phrases": 385
+   },
+   "it": {
+    "filled": 20,
+    "total": 20,
+    "phrases": 320
+   },
+   "ja": {
+    "filled": 18,
+    "total": 20,
+    "phrases": 112
+   },
+   "km": {
+    "filled": 5,
+    "total": 20,
+    "phrases": 31
+   },
+   "ko": {
+    "filled": 9,
+    "total": 20,
+    "phrases": 34
+   },
+   "ml": {
+    "filled": 7,
+    "total": 20,
+    "phrases": 44
+   },
+   "ms": {
+    "filled": 19,
+    "total": 20,
+    "phrases": 368
+   },
+   "my": {
+    "filled": 3,
+    "total": 20,
+    "phrases": 4
+   },
+   "ne": {
+    "filled": 5,
+    "total": 20,
+    "phrases": 32
+   },
+   "nl": {
+    "filled": 16,
+    "total": 20,
+    "phrases": 233
+   },
+   "no": {
+    "filled": 16,
+    "total": 20,
+    "phrases": 226
+   },
+   "pl": {
+    "filled": 19,
+    "total": 20,
+    "phrases": 213
+   },
+   "ps": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "pt": {
+    "filled": 18,
+    "total": 20,
+    "phrases": 236
+   },
+   "ro": {
+    "filled": 15,
+    "total": 20,
+    "phrases": 140
+   },
+   "ru": {
+    "filled": 19,
+    "total": 20,
+    "phrases": 284
+   },
+   "si": {
+    "filled": 8,
+    "total": 20,
+    "phrases": 47
+   },
+   "sk": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 189
+   },
+   "sr": {
+    "filled": 16,
+    "total": 20,
+    "phrases": 152
+   },
+   "sv": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 250
+   },
+   "sw": {
+    "filled": 14,
+    "total": 20,
+    "phrases": 149
+   },
+   "ta": {
+    "filled": 11,
+    "total": 20,
+    "phrases": 117
+   },
+   "th": {
+    "filled": 18,
+    "total": 20,
+    "phrases": 221
+   },
+   "tr": {
+    "filled": 18,
+    "total": 20,
+    "phrases": 207
+   },
+   "uk": {
+    "filled": 18,
+    "total": 20,
+    "phrases": 191
+   },
+   "ur": {
+    "filled": 7,
+    "total": 20,
+    "phrases": 73
+   },
+   "uz": {
+    "filled": 15,
+    "total": 20,
+    "phrases": 156
+   },
+   "vi": {
+    "filled": 18,
+    "total": 20,
+    "phrases": 246
+   },
+   "zh-tw": {
+    "filled": 6,
+    "total": 20,
+    "phrases": 11
+   },
+   "zh": {
+    "filled": 9,
+    "total": 20,
+    "phrases": 14
+   },
+   "as": {
+    "filled": 5,
+    "total": 20,
+    "phrases": 8
+   },
+   "bal": {
+    "filled": 6,
+    "total": 20,
+    "phrases": 36
+   },
+   "ca": {
+    "filled": 11,
+    "total": 20,
+    "phrases": 87
+   },
+   "ceb": {
+    "filled": 6,
+    "total": 20,
+    "phrases": 40
+   },
+   "ckb": {
+    "filled": 6,
+    "total": 20,
+    "phrases": 26
+   },
+   "et": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 147
+   },
+   "gn": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "gu": {
+    "filled": 5,
+    "total": 20,
+    "phrases": 71
+   },
+   "ha": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "hil": {
+    "filled": 6,
+    "total": 20,
+    "phrases": 40
+   },
+   "ht": {
+    "filled": 13,
+    "total": 20,
+    "phrases": 128
+   },
+   "hy": {
+    "filled": 6,
+    "total": 20,
+    "phrases": 36
+   },
+   "ig": {
+    "filled": 6,
+    "total": 20,
+    "phrases": 12
+   },
+   "ilo": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "jv": {
+    "filled": 11,
+    "total": 20,
+    "phrases": 86
+   },
+   "ka": {
+    "filled": 8,
+    "total": 20,
+    "phrases": 46
+   },
+   "kk": {
+    "filled": 9,
+    "total": 20,
+    "phrases": 70
+   },
+   "kn": {
+    "filled": 6,
+    "total": 20,
+    "phrases": 48
+   },
+   "ku": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "ky": {
+    "filled": 9,
+    "total": 20,
+    "phrases": 61
+   },
+   "lo": {
+    "filled": 1,
+    "total": 20,
+    "phrases": 3
+   },
+   "lt": {
+    "filled": 13,
+    "total": 20,
+    "phrases": 88
+   },
+   "lv": {
+    "filled": 14,
+    "total": 20,
+    "phrases": 125
+   },
+   "mad": {
+    "filled": 1,
+    "total": 20,
+    "phrases": 1
+   },
+   "mg": {
+    "filled": 1,
+    "total": 20,
+    "phrases": 1
+   },
+   "min": {
+    "filled": 3,
+    "total": 20,
+    "phrases": 27
+   },
+   "mn": {
+    "filled": 5,
+    "total": 20,
+    "phrases": 57
+   },
+   "mr": {
+    "filled": 8,
+    "total": 20,
+    "phrases": 67
+   },
+   "ny": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "om": {
+    "filled": 2,
+    "total": 20,
+    "phrases": 15
+   },
+   "or": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "pa": {
+    "filled": 1,
+    "total": 20,
+    "phrases": 1
+   },
+   "qu": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "rw": {
+    "filled": 3,
+    "total": 20,
+    "phrases": 5
+   },
+   "sd": {
+    "filled": 9,
+    "total": 20,
+    "phrases": 40
+   },
+   "sl": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 185
+   },
+   "sn": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "so": {
+    "filled": 2,
+    "total": 20,
+    "phrases": 21
+   },
+   "sq": {
+    "filled": 6,
+    "total": 20,
+    "phrases": 39
+   },
+   "su": {
+    "filled": 17,
+    "total": 20,
+    "phrases": 279
+   },
+   "te": {
+    "filled": 8,
+    "total": 20,
+    "phrases": 31
+   },
+   "tg": {
+    "filled": 2,
+    "total": 20,
+    "phrases": 2
+   },
+   "ti": {
+    "filled": 1,
+    "total": 20,
+    "phrases": 1
+   },
+   "tk": {
+    "filled": 4,
+    "total": 20,
+    "phrases": 8
+   },
+   "tt": {
+    "filled": 5,
+    "total": 20,
+    "phrases": 15
+   },
+   "xh": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "yo": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   },
+   "zu": {
+    "filled": 0,
+    "total": 20,
+    "phrases": 0
+   }
+  },
+  "perSource": {
+   "google": {
+    "filled": 877,
+    "total": 1940,
+    "phrases": 6721
+   },
+   "bing": {
+    "filled": 460,
+    "total": 1940,
+    "phrases": 3087
+   },
+   "youtube": {
+    "filled": 408,
+    "total": 1940,
+    "phrases": 2050
+   }
+  }
+ }
+}
