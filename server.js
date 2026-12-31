@@ -1540,7 +1540,9 @@ app.get("/api/health", (req, res) => {
     const m = priceModel(sym, v, t);
     majors[sym] = { ageSec: v?.t ? Math.round((t - v.t) / 1000) : null, stale: m.stale, status: m.dataStatus };
   }
-  res.json({ ok: true, ts: t, data: { degraded: majors.BTC.stale || majors.ETH.stale, majors } });
+  const rates = { ready: !!RATES.updated, ageSec: RATES.updated ? Math.round((t - RATES.updated) / 1000) : null,
+    currencies: Object.keys(RATES.rates || {}).length };
+  res.json({ ok: true, ts: t, data: { degraded: majors.BTC.stale || majors.ETH.stale || !rates.ready, majors, rates } });
 });
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
@@ -1692,11 +1694,38 @@ if (cache.fxRates?.rates) {
       receivedAt: cache.fxRates.receivedAt || 0, source: cache.fxRates.source || "cache" };
   }
 }
+// Durable restore: cache.json lives on Render's ephemeral disk, so a
+// restart/deploy loses it (live 2026-12-31). The accepted table is also
+// kept in app_kv (Neon) and restored from there when newer than cache.
+const FX_KV_KEY = "fx_rates_table";
+async function loadFxFromKv() {
+  try {
+    const raw = await kvGet(FX_KV_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!saved?.rates || !(saved.updated > (RATES.updated || 0))) return;
+    const restored = validateFxTable(saved.rates, null);
+    if (!restored.ok) return;
+    RATES = { base: "USD", rates: restored.rates, updated: saved.updated,
+      receivedAt: saved.receivedAt || 0, source: saved.source || "kv" };
+    cache.fxRates = { rates: RATES.rates, updated: RATES.updated, receivedAt: RATES.receivedAt, source: RATES.source };
+    saveCache();
+    console.log(`[fx] restored ${Object.keys(RATES.rates).length} rates from durable KV, source age ${Math.round((Date.now()-RATES.updated)/3600000)}h`);
+  } catch (e) { console.warn("[fx] KV restore failed:", e.message || e); }
+}
 let heldFxTable = null; // deviating candidate awaiting confirmation
 async function updateRates() {
   const sources = [
     ["open.er-api.com", async () => getJSON("https://open.er-api.com/v6/latest/USD")],
     ["exchangerate-api.com", async () => getJSON("https://api.exchangerate-api.com/v4/latest/USD")],
+    // Independent CDN mirror (daily): lowercase codes incl. crypto;
+    // keep only 3-letter codes, gate still validates the whole table.
+    ["currency-api-cdn", async () => {
+      const j = await getJSON("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json");
+      const rates = {};
+      for (const [k, v] of Object.entries(j?.usd || {})) if (/^[a-z]{3}$/.test(k)) rates[k.toUpperCase()] = v;
+      return { rates, date: j?.date };
+    }],
   ];
   for (const [name, fn] of sources) {
     try {
@@ -1729,18 +1758,35 @@ async function updateRates() {
       cache.fxRates = { rates: RATES.rates, updated: RATES.updated,
         receivedAt: RATES.receivedAt, source: RATES.source };
       saveCache();
+      kvSet(FX_KV_KEY, JSON.stringify(cache.fxRates)).catch((e) => console.warn("[fx] KV persist failed:", e.message || e));
+      if (verdict.dropped?.length) console.warn(`[fx-gate] dropped ${verdict.dropped.join(", ")}`);
+      fxRetryAttempt = 0;
       if (verdict.rates.EGP) put("FX_USD_EGP", verdict.rates.EGP, "egp", name);
       checkFxTripwire(verdict.rates).catch(() => {}); // reference cross-check on the accepted table
       return;
     } catch (e) { console.warn(`rates from ${name} failed: ${e.message || e}`); }
   }
 }
-updateRates().then(() => updateIndustrial());
+let fxRetryAttempt = 0;
+// While no table has been accepted (cold cache + source/gate failure),
+// retry with backoff 1m→2m→5m→10m cap instead of leaving /api/rates at
+// 503 until the 8h cadence tick. Also re-check hourly when the table is
+// >12h old (daily source, so 12h stale means fetches are failing).
+function scheduleFxRetry() {
+  const delays = [60e3, 120e3, 300e3, 600e3];
+  const timer = setTimeout(async () => {
+    if (!RATES.updated || Date.now() - RATES.updated > 12 * 3600e3) {
+      fxRetryAttempt++;
+      await loadFxFromKv().catch(() => {});
+      if (!RATES.updated || Date.now() - RATES.updated > 12 * 3600e3) await updateRates().catch(() => {});
+    }
+    scheduleFxRetry();
+  }, RATES.updated ? 3600e3 : delays[Math.min(fxRetryAttempt, delays.length - 1)]);
+  if (timer.unref) timer.unref();
+}
+setImmediate(() => loadFxFromKv().then(() => updateRates()).then(() => updateIndustrial()));
 setInterval(() => updateRates(), CADENCE_B["fx-table"].fetchMs); // 3x/day; source table is daily
-// While no table has ever been accepted (cold cache + source/gate failure),
-// retry every 5 minutes instead of leaving /api/rates at 503 for 8 hours.
-const fxRetry = setInterval(() => { if (!RATES.updated) updateRates(); }, 5 * 60 * 1000);
-if (fxRetry.unref) fxRetry.unref();
+scheduleFxRetry();
 // ---------- data-integrity: FX deviation tripwire ----------
 // The FX table multiplies into every local price and the paid /v1 API.
 // Acceptance is gated BEFORE publish in updateRates() (fx-table.js:
