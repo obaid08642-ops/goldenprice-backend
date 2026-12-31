@@ -9,18 +9,18 @@
     "test": "node --test tests/*.test.mjs *.test.mjs clients/npm/test/*.test.mjs clients/npm/test/*.test.js gateway/test/*.test.mjs web/scripts/*.test.mjs"
   },
   "dependencies": {
-    "@neon/config": "^1.14.8",
-    "@neon/env": "^2.1.11",
-    "@neondatabase/serverless": "^1.2.1",
+    "@neon/config": "^1.20.0",
+    "@neon/env": "^2.2.1",
+    "@neondatabase/serverless": "^1.2.2",
     "@resvg/resvg-js": "2.6.2",
     "cheerio": "^1.0.0-rc.12",
     "cors": "^2.8.5",
     "express": "^4.18.2",
     "node-fetch": "^3.3.2",
     "pg": "^8.13.0",
-    "satori": "0.64.3",
+    "satori": "0.67.1",
     "web-push": "^3.6.7",
-    "ws": "^8.17.0"
+    "ws": "^8.23.4"
   },
   "engines": {
     "node": ">=20"
