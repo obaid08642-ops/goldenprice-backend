@@ -9,6 +9,18 @@
 import { ICON_SPRITE } from "./icon-map";
 const found = Object.keys(import.meta.glob("../../public/icons3d/*.{png,webp}")).map((f) => f.split("/").pop()!);
 const have = new Map(found.map((f) => [f.replace(/\.(png|webp)$/, ""), f]));
+// File-cap sprite (2027-01-01): the 55 icons3d files ship as ONE vertical
+// sprite (scripts/resize-icons3d.mjs composites dist/icons3d/sprite.webp
+// in this same sorted-slug order and deletes the individual files),
+// freeing 55 dist files with zero page/SEO change. Cell order = sorted
+// slugs; CSS .ic3d background-size must match the count (55 -> 5500%).
+const ICON3D_ORDER = [...have.keys()].sort();
+const icon3dSpan = (slug: string, sizePx: number, px?: number) => {
+  const idx = ICON3D_ORDER.indexOf(slug); const n = ICON3D_ORDER.length;
+  const pos = n > 1 ? (idx / (n - 1)) * 100 : 0;
+  const size = typeof px === "number" && Number.isFinite(px) && px > 0 ? `width:${sizePx}px;height:${sizePx}px;` : "";
+  return `<span class="ic3d" aria-hidden="true" style="${size}--bp:${pos.toFixed(2)}%"></span>`;
+};
 const VEC_BY_SLUG: Record<string, string> = { silver: "silver", platinum: "jewelry", palladium: "jewelry" };
 const VEC_BY_KIND: Record<string, string> = { precious: "precious", industrial: "industrial", energy: "energy", agri: "agri", crypto: "crypto", index: "index", stock: "stock", forex: "forex", construction: "construction" };
 // Own-property lookup only: these maps are plain objects, so a prototype
@@ -25,7 +37,7 @@ const kindOf = (a: { slug: string; kind: string } | null | undefined) =>
 export const iconFor = (a: { slug: string; kind: string }) => {
   const slug = slugOf(a), kind = kindOf(a);
   const own = have.get(slug) ?? have.get(kind);
-  return own ? `/icons3d/${own}` : `/icons-vec/${ownOf(VEC_BY_SLUG, slug) ?? ownOf(VEC_BY_KIND, kind) ?? "industrial"}.svg`;
+  return own ? `/icons3d/sprite.webp` : `/icons-vec/${ownOf(VEC_BY_SLUG, slug) ?? ownOf(VEC_BY_KIND, kind) ?? "industrial"}.svg`;
 };
 // Full inner tag for an asset icon: an <img> for 3D artwork, or a sprite
 // <span> positioned on the asset's own cell. px, when given, fixes the box
@@ -36,8 +48,8 @@ export const iconTag = (a: { slug: string; kind: string }, px?: number) => {
   // NaN/Infinity rendered as width="NaN", a string broke out of the tag.
   const sizePx = typeof px === "number" && Number.isFinite(px) && px > 0
     ? Math.min(512, Math.max(1, Math.round(px))) : 42;
-  const own3d = have.get(slugOf(a));
-  if (own3d) return `<img src="/icons3d/${own3d}" alt="" width="${sizePx}" height="${sizePx}" loading="lazy" decoding="async">`;
+  const own3d = have.get(slugOf(a)) ? slugOf(a) : have.get(kindOf(a)) ? kindOf(a) : null;
+  if (own3d) return icon3dSpan(own3d, sizePx, px);
   const cell = ownOf(ICON_SPRITE, slugOf(a));
   if (Array.isArray(cell) && typeof cell[0] === "string" && /^[a-z][a-z-]*$/.test(cell[0])
     && Number.isFinite(cell[1]) && Number.isFinite(cell[2])) {
