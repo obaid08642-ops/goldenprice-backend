@@ -1,7 +1,9 @@
 # Radar Price API gateway. Deploy steps (Arabic, owner-gated): DEPLOY-AR.md
-# NOTHING here deploys on merge: route + KV id + R2 bucket + secret are
-# owner steps. Until the KV id below is replaced the Worker fails closed
-# (503 gateway_unconfigured) rather than serving unauthenticated.
+# Shadow-deployed 2026-12-31 via CF API (workers.dev only, NO route,
+# NO cron): KV radarprice-keys + R2 radarprice-snapshot bound. Still
+# owner steps before any route: GATEWAY_SECRET (same value on Render +
+# Worker) and the api.radarprice.org routes below. Without the secret
+# the Worker fails closed (503 gateway_unconfigured).
 name = "radarprice-api-gateway"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
@@ -19,20 +21,18 @@ SNAPSHOT_KEY = "snapshot/latest.json"
 STALE_MAX_SEC = "21600"
 DAILY_REQUEST_BUDGET = "80000"
 
-# Key directory. Create: npx wrangler kv namespace create KEYS
-# then paste the returned id (and preview_id) here. Placeholder = undeployed.
+# Key directory: KV namespace radarprice-keys (created 2026-12-31).
 [[kv_namespaces]]
 binding = "KEYS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "87611aca96814115bd12eb8e2f923ebe"
 # preview_id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
 
-# Pushed snapshot (Render -> R2 every ~15s). Create the bucket, then
-# uncomment. Without this binding the Worker falls back to signed origin
-# snapshot fetch-through, which must NOT be the steady state (Render
-# free egress). Bucket name must match the pusher's R2_BUCKET.
-# [[r2_buckets]]
-# binding = "SNAPSHOT"
-# bucket_name = "REPLACE_WITH_R2_BUCKET_NAME"
+# Pushed snapshot (Render -> R2 every ~15s). Bucket radarprice-snapshot
+# created 2026-12-31; name must match the pusher's R2_BUCKET. Without
+# this binding the Worker falls back to signed origin fetch-through.
+[[r2_buckets]]
+binding = "SNAPSHOT"
+bucket_name = "radarprice-snapshot"
 
 [[durable_objects.bindings]]
 name = "LIMITER"
