@@ -1208,7 +1208,7 @@ tbody tr.hl td,tbody tr.hl th{background:var(--accbg);font-weight:700;box-shadow
   .geo{bottom:calc(66px + env(safe-area-inset-bottom))}
   .pwa{bottom:calc(66px + env(safe-area-inset-bottom))}
 }
-html.rp-app .bnav{display:none}
+html.rp-app .bnav{display:flex;bottom:var(--rp-admob-h,0px)} /* Phase 9: in-app tab bar, above AdMob strip */
 /* AdMob anchored banner reserve (Phase 5A): --rp-admob-h is set from the
    native bannerAdSizeChanged event; 0px until a banner actually loads,
    so empty/unfilled = no dead space and the banner never covers content */

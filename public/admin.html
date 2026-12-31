@@ -46,7 +46,7 @@
 </div>
 
 <div class="bar" id="sessbar" hidden>
-  <span class="muted">Signed in on this device — no token needed here for 30 days.</span>
+  <span class="muted">Signed in on this device — no token needed here until the session expires (default 7 days).</span>
   <button type="button" onclick="signOut()">Sign out</button>
 </div>
 
@@ -56,10 +56,15 @@
   <span class="muted">Passkey = this device's fingerprint / Face ID. Registering needs a token sign-in first; afterwards the passkey signs you in on this device instead of the token.</span>
 </div>
 
+<nav class="bar" aria-label="Dashboard sections">
+  <a href="#overview">Overview</a><a href="#clients-sec">Subscribers</a><a href="#budget-sec">Budget &amp; health</a><a href="#quality-sec">Data quality</a><a href="#privacy-sec">Privacy</a><a href="#audit-sec">Audit log</a><a href="#partners-sec">Partners</a>
+</nav>
+<h3 id="overview">Overview</h3>
+<div class="grid" id="overview-cards"><div class="card muted">Press Load — counts for prices, subscribers, budget, privacy, audit and data quality appear here.</div></div>
 <div id="attn"></div>
 <div class="grid" id="cards"></div>
 
-<h3>API clients</h3>
+<h3 id="clients-sec">API clients / subscribers</h3>
 <div class="bar"><select id="cl-st" class="sel"><option value="all">all</option><option value="pending_verification">pending verification</option><option value="pending">pending</option><option value="approved">approved</option><option value="expired">expired</option><option value="awaiting_payment">awaiting payment</option><option value="rejected">rejected</option><option value="disabled">disabled</option><option value="all">all</option></select><button onclick="loadClients()">Load</button></div>
 <div id="cl-sum" class="muted"></div>
 <div class="bar"><input id="issue-email" placeholder="email for manual key" type="email"><select id="issue-plan" class="sel"><option>free</option><option>starter</option><option>pro</option><option>business</option><option>local</option></select><input id="issue-days" placeholder="days (optional)"><label><input type="checkbox" id="issue-send" checked> email key</label><button onclick="issueKey()">Issue key manually</button></div>
@@ -71,7 +76,18 @@
 <div id="visits" class="muted">Load to see visits, top pages, sources and countries.</div>
 
 
-<h3>Partners (affiliate placements)</h3>
+<h3 id="budget-sec">Budget, snapshot &amp; observability</h3>
+<div id="budget" class="muted">Load to see Render egress, snapshot push, error tracking and alert webhook state.</div>
+<h3 id="quality-sec">Data quality</h3>
+<div class="bar"><button onclick="loadQuality()">Load data quality</button></div>
+<div id="quality" class="muted">Per-symbol history depth, gaps and grades.</div>
+<h3 id="privacy-sec">Privacy requests</h3>
+<div class="bar"><button onclick="loadPrivacy()">Load privacy requests</button></div>
+<div id="privacy" class="muted">Deletion/export requests and retention schedule.</div>
+<h3 id="audit-sec">Admin audit log</h3>
+<div class="bar"><button onclick="loadAudit()">Load audit log</button></div>
+<div id="audit" class="muted">Hash-chained record of admin mutations (success and failure).</div>
+<h3 id="partners-sec">Partners (affiliate placements)</h3>
 <div class="muted">Ships OFF. Nothing renders on the site until you paste a real partner link, enable that partner, and turn the master switch on. One primary card under the chart + one small secondary button per page; never next to an ad slot. Disclosure shows beside every link.</div>
 <div class="bar"><label><input type="checkbox" id="pt-master"> Master switch (show partner cards)</label>
 <button onclick="loadPartners()">Load partners</button><button onclick="savePartners()">Save partners</button>
@@ -92,7 +108,7 @@
 <script>
 const $ = (s) => document.querySelector(s);
 const log = (m) => { const el = $("#log"); el.textContent += m + "\n"; el.scrollTop = el.scrollHeight; };
-try { $("#tok").value = localStorage.getItem("adm") || ""; } catch {}
+try { localStorage.removeItem("adm"); } catch {} // Phase 9: token never persisted (session cookie only)
 
 // Device session: a valid rp_admin cookie (minted by a past token sign-in)
 // means this browser needs no token at all. Probe before asking for one.
@@ -160,7 +176,7 @@ async function api(path, opts = {}) {
   const r = await fetch(path, { ...opts, headers, credentials: "same-origin" });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(j.error || "HTTP " + r.status); e.status = r.status; e.body = j; throw e; }
-  try { if (tok) localStorage.setItem("adm", tok); } catch {}
+  try { localStorage.removeItem("adm"); } catch {}
   // First successful call with a typed token: mint the device cookie once
   // per page load, so the next visit on this device needs no typing.
   if (tok && !sessionMinted) {
@@ -192,9 +208,55 @@ async function loadAll() {
     c.appendChild(d);
   }
   c.querySelectorAll("button[data-set]").forEach((b) => b.onclick = () => setManual(b.dataset.set, b.previousElementSibling.value));
-  loadReports();
+  loadReports(); loadOverview(j); loadBudget(); loadQuality(); loadPrivacy(); loadAudit(); loadClients();
 }
 
+function overviewCard(title, value, note) {
+  return `<div class="card"><div class="muted">${esc(title)}</div><div style="font-size:24px"><b>${esc(value)}</b></div><div class="muted">${esc(note || "")}</div></div>`;
+}
+async function loadOverview(status) {
+  const cards = [];
+  if (status) cards.push(overviewCard("Prices needing attention", status.items.filter((i) => i.state !== "ok").length, `${status.items.length} symbols · database ${status.db ? "on" : "OFF"}`));
+  const jobs = [
+    ["/api/admin/clients?status=all", (j) => overviewCard("Active subscribers", j.summary?.totalSubscribers ?? "—", `free ${j.summary?.activeFree ?? "—"} · paid ${j.summary?.activePaid ?? "—"} · pending ${j.summary?.pending ?? "—"}`)],
+    ["/api/admin/privacy/requests", (j) => overviewCard("Privacy requests", (j.requests || []).length, `${(j.requests || []).filter((r) => r.status !== "completed" && r.status !== "rejected").length} open`)],
+    ["/api/admin/audit?limit=20", (j) => overviewCard("Audit entries shown", (j.entries || []).length, `MFA required: ${j.mfaRequired ? "yes" : "no"}`)],
+    ["/api/admin/data-quality", (j) => overviewCard("Data-quality attention", (j.attention || []).length, `${j.counts?.total ?? j.total ?? "—"} symbols graded`)],
+  ];
+  for (const [path, render] of jobs) {
+    try { cards.push(render(await api(path))); }
+    catch (e) { cards.push(overviewCard(path, "unavailable", e.message)); }
+  }
+  $("#overview-cards").innerHTML = cards.join("");
+}
+async function loadBudget() {
+  try {
+    const h = await api("/api/admin/health");
+    const e = h.egress || {}, sp = h.snapshotPush || {}, o = h.observability || {};
+    $("#budget").textContent = `Render egress: ${JSON.stringify(e)} · snapshot push: enabled=${!!sp.enabled} cadence=${sp.cadenceSec ?? "-"}s seq=${sp.seq ?? "-"} failures=${sp.failures ?? "-"} last=${sp.lastSuccessAt || "-"} · error tracking=${JSON.stringify(o.errorTracking || {})} alert webhook=${o.alertWebhook ? "on" : "off"} log=${o.logFormat || "-"}`;
+  } catch (err) { $("#budget").textContent = "budget error: " + err.message; }
+}
+async function loadQuality() {
+  try {
+    const j = await api("/api/admin/data-quality");
+    const att = (j.attention || []).slice(0, 30).map((a) => `${a.symbol || a.sym || "?"} (${a.grade || a.reason || "attention"})`).join(", ");
+    $("#quality").textContent = `counts: ${JSON.stringify(j.counts || {})} · attention: ${att || "none"}`;
+  } catch (err) { $("#quality").textContent = "data-quality error: " + err.message; }
+}
+async function loadPrivacy() {
+  try {
+    const j = await api("/api/admin/privacy/requests");
+    const rows = (j.requests || []).slice(0, 30).map((r) => `#${r.id} ${r.kind} ${r.status} ${r.email || "(anonymised)"}`).join(" · ");
+    $("#privacy").textContent = `retention: ${JSON.stringify(j.retention || {})} · requests: ${rows || "none"}`;
+  } catch (err) { $("#privacy").textContent = "privacy error: " + err.message; }
+}
+async function loadAudit() {
+  try {
+    const j = await api("/api/admin/audit?limit=50");
+    const rows = (j.entries || []).slice(0, 30).map((r) => `${r.at || r.created_at || ""} ${r.actor || ""} ${r.method || ""} ${r.path || ""} ${r.status ?? ""}`).join("\n");
+    $("#audit").innerHTML = `<div class="muted">MFA required: ${j.mfaRequired ? "yes" : "no"} · stats: ${esc(JSON.stringify(j.stats || {}))}</div><pre class="log">${esc(rows || "no entries")}</pre>`;
+  } catch (err) { $("#audit").textContent = "audit error: " + err.message; }
+}
 async function loadReports() {
   try {
     const h = await api("/api/admin/health");

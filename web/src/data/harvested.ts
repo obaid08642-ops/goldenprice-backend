@@ -4,6 +4,7 @@
 // composed phrases live elsewhere (__structured, kw2 compose, local vocab)
 // and are only ever used as fill AFTER harvested phrases, within PLANT_CAPS.
 import { topLangPhrasesFor } from "./kw2/toplangs";
+import { round2PhrasesFor } from "./kw2/round2";
 
 // Slice A: top-20 assets x 97 languages (keywords-top/<lang>.json:
 // slug -> { google: [], bing: [], youtube: [] }).
@@ -40,5 +41,8 @@ export function harvestedPhrasesFor(lang: string, slug: string): string[] {
     }
   [...counts.values()].sort((a, b) => b.n - a.n || a.first - b.first).forEach((r) => push(r.text));
   for (const row of topLangPhrasesFor(lang, slug)) push(row.p);
+  // Round 2 (phase 9): most-evidenced first; allocator caps still bound
+  // how many reach any surface (PLANT_CAPS), so depth here is safe.
+  for (const row of [...round2PhrasesFor(lang, slug)].sort((a, b) => (b.ev ?? 1) - (a.ev ?? 1))) push(row.p);
   return out;
 }

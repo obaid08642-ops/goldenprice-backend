@@ -48,3 +48,24 @@ services:
         sync: false
       - key: VIDEO_PUBLIC_BASE_URL
         sync: false
+      # Phase 4/6/7 feature env (names only; owner plants values, sync:false)
+      - key: GATEWAY_SECRET
+        sync: false
+      - key: SNAPSHOT_R2_BUCKET
+        sync: false
+      - key: SNAPSHOT_R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: SNAPSHOT_SIGNING_SECRET
+        sync: false
+      - key: ADMIN_MFA_REQUIRED
+        sync: false
+      - key: ERROR_WEBHOOK_URL
+        sync: false
+      - key: OPS_ALERT_WEBHOOK_URL
+        sync: false
+      - key: LOG_FORMAT
+        value: "json"

@@ -12,6 +12,7 @@ import { SnapshotCache, serveSnapshot } from "./snapshot-cache.js";
 import { isDisposableEmail, canonicalEmail, emailDomain, newVerifyCode, hashCode, codeMatches, ipHash, gatewayBudget, issuanceDecision } from "./instant-key.js";
 import { periodOf, periodPrice, periodDays, paypalPlanEnvName, lifecycleAction, lifecycleEmail, churnSaveEffect } from "./retention.js";
 import { validateWebhookUrl, newWebhookSecret, deliverWebhook, crossed } from "./webhook-alerts.js";
+import { isGatewayProxied } from "./gateway/backend/gateway-sync.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
@@ -745,6 +746,14 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const row = c.row;
     if (!row || row.status !== "approved" || (row.expires_at && new Date(row.expires_at) < new Date())) return apiKeyUnauthorized(res, "api_key_not_active", "key not active (pending, expired or disabled)");
     const p = effectiveLimits(row.plan, row.approved_at, creditEffectiveAt);
+    // Edge gateway already authenticated + debited this proxied request
+    // (signed X-Gateway-Proxy-Sig): serve without double-counting.
+    if (isGatewayProxied(req, process.env.GATEWAY_SECRET)) {
+      req.apiClient = { ...row, p, used: 0 };
+      req.onApiBytes = () => {};
+      res.set({ "X-Plan": p.name, "X-Gateway-Proxied": "1", "Cache-Control": `private, max-age=${p.freshnessSec}` });
+      return next();
+    }
     // Grandfathered paid keys keep legacy 1-per-request counting until
     // renewal (plans.js) — weighted credits must not downgrade them.
     const cost = p.grandfathered ? 1 : creditCostFor(req.path, req.body);

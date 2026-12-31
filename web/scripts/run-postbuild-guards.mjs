@@ -90,6 +90,8 @@ const PARALLEL_GUARDS = [
   // Visibility surfaces (2026-12-26): llms.txt staged-noindex/foreign
   // links, robots sitemap host, manifest scope/package, on dist.
   "check-visibility-surfaces.mjs",
+  // Phase 9 re-audit: was unwired (closure failure); synthetic+dist similarity.
+  "check-duplicate-similarity.mjs",
 ];
 
 // Guard-wiring closure: every scripts/check-*.mjs must be accounted for

@@ -540,7 +540,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       var t0 = Date.now(), done = false;
       function hide() {
         if (done) return; done = true;
-        var wait = Math.max(0, 700 - (Date.now() - t0));
+        var wait = 0; // Phase 9: no artificial splash floor
         setTimeout(function () { el.classList.add("rp-hide"); setTimeout(function () { el.remove(); }, 500); }, wait);
       }
       window.addEventListener("rp:boot", hide);
