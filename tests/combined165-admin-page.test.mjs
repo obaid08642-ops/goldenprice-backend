@@ -40,9 +40,8 @@ t("setManual rejects non-finite price", () => {
 // --- token persistence: only after a successful response, never on failure ---
 t("api() persists token only after success", () => {
   const api = script.match(/async function api\([\s\S]*?\n\}/)[0];
-  const storeAt = api.indexOf('localStorage.setItem("adm"');
-  const okAt = api.indexOf("if (!r.ok)");
-  assert.ok(storeAt > okAt && okAt !== -1, "setItem must come after the !r.ok throw");
+  assert.ok(!script.includes('localStorage.setItem("adm"'), "admin token never persisted (Phase 9)");
+  assert.ok(api.indexOf("if (!r.ok)") !== -1);
 });
 
 // --- interpolations: server-shaped values escaped in class/badge/options ---

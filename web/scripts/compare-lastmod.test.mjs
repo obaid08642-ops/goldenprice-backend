@@ -20,7 +20,7 @@ test("compare extra entries are dated by CHECKED", () => {
 });
 
 test("legal editorial and status dating unchanged; others still omitted", () => {
-  assert.match(src, /EDITORIAL_DATE = "2026-12-17"/);
+  assert.match(src, /EDITORIAL_DATE = "2026-12-31"/);
   assert.match(src, /about\|terms\|privacy\|disclaimer\|cookies\|contact\|methodology/);
   assert.match(src, /developers\/my-gold\/widget\/partners\/data-deletion copy is not/);
 });

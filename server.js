@@ -1595,8 +1595,10 @@ app.get("/api/status", (req, res) => {
   // Owner rule: feed ids are upstream provider names — emit neutral
   // numbered labels only (the status page already renumbers rows).
   const feeds = [...bySrc.values()].sort((a, b) => a - b).map((ageSec, i) => ({ name: `feed-${i + 1}`, ageSec }));
+  const worstAgeSec = feeds.length ? feeds[feeds.length - 1].ageSec : null;
   res.json({
-    ok: true, ts: Date.now(), generatedAt: new Date().toISOString(), feeds, lastUpdate: cache.lastUpdate,
+    ok: feeds.length > 0, degraded: !feeds.length || (worstAgeSec != null && worstAgeSec > 86400),
+    worstFeedAgeSec: worstAgeSec, ts: Date.now(), generatedAt: new Date().toISOString(), feeds, lastUpdate: cache.lastUpdate,
     cacheAgeMs: stamps.length ? Date.now() - Math.max(...stamps) : null,
     dbEnabled, symbols: Object.keys(cache.prices || {}).length,
   });
