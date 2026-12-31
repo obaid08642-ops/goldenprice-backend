@@ -40,11 +40,15 @@ export function GET() {
       cities += 1 + cityList(cc).length;
     }
     // Global data pages (5) + TAIL asset pages; editorial = developers,
-    // my-gold, the 7 legal pages, plus the en/ar-only extras.
+    // my-gold, history, the 7 legal pages, plus the en/ar-only extras:
+    // compare index + COMPARISONS pages, data-deletion, widget, status,
+    // karat-converter, gold-savings, partners = COMPARISONS + 7.
+    // (Was +6: apex totalUrls read 19,861 vs 19,863 actual <loc>s —
+    // one short each for en and ar; world unaffected, en/ar not owned.)
     const global = ownHost ? 5 + TAIL.length : 0;
     const editorial = ownHost
       ? 3 + 7
-        + (lang === "en" || lang === "ar" ? COMPARISONS.length + 6 : 0)
+        + (lang === "en" || lang === "ar" ? COMPARISONS.length + 7 : 0)
       : 0;
     const total = country + cities + global + editorial;
     // cityOnly: the language's canonical host is the other host and the

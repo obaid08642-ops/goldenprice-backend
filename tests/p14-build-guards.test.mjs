@@ -16,5 +16,5 @@ test("feature tables labelled",()=>{
 });
 test("sitemap counter includes history+tools",()=>{
  const t=read("web/src/pages/sitemap-langs.json.ts");
- assert.match(t,/\? 3 \+ 7/); assert.match(t,/COMPARISONS\.length \+ 6/);
+ assert.match(t,/\? 3 \+ 7/); assert.match(t,/COMPARISONS\.length \+ 7/);
 });
