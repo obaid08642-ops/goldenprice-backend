@@ -1,0 +1,95 @@
+---
+import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
+import "../../i18n/load";
+import { COUNTRIES } from "../../data/countries";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
+import { absLangUrl } from "../../data/languages";
+import { toolsStrings } from "../../data/tools";
+import { savingsPlan } from "../../lib/tools-math.js";
+export function getStaticPaths() {
+  return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: "en" | "ar" };
+const s = toolsStrings(lang).savings;
+const alternates = [
+  { hreflang: "en", href: `/en/gold-savings/` },
+  { hreflang: "ar", href: `/ar/gold-savings/` },
+  { hreflang: "x-default", href: `/en/gold-savings/` },
+];
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!;
+// Server-rendered worked example (50 g target at an entered 100/gram,
+// 250/month) matching the FAQ example; the visitor's figures replace it
+// client-side. The 100 is an illustration, labelled as entered, never a
+// live price.
+const initial = savingsPlan({ targetGrams: 50, currentGrams: 0, pricePerGram: 100, monthlyAmount: 250 })!;
+const fmt = new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en", { maximumFractionDigits: 2 });
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: s.title, description: s.desc, inLanguage: lang, url: absLangUrl(lang, `/${lang}/gold-savings/`) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: s.title, item: absLangUrl(lang, `/${lang}/gold-savings/`) }] },
+  { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+];
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/gold-savings/`} alternates={alternates} title={`${s.title} – ${SITE_NAME}`} description={s.desc} jsonld={jsonld}>
+  <main class="m" id="main" tabindex="-1" data-lang={lang} data-done={s.done}>
+    <div class="withrail"><div class="railmain">
+    <section class="card prose">
+      <h1>{s.title}</h1>
+      <p>{s.intro}</p>
+      <form class="form" id="gs-form">
+        <div class="conv">
+          <label>{s.target}<input id="gs-target" type="number" inputmode="decimal" value="50" min="0" step="any" /></label>
+          <label>{s.current}<input id="gs-current" type="number" inputmode="decimal" value="0" min="0" step="any" /></label>
+          <label>{s.price}<input id="gs-price" type="number" inputmode="decimal" value="100" min="0" step="any" /></label>
+          <label>{s.monthly}<input id="gs-monthly" type="number" inputmode="decimal" value="250" min="0" step="any" /></label>
+          <label>{s.monthsWanted}<input id="gs-wanted" type="number" inputmode="numeric" min="1" step="1" placeholder="12" /></label>
+        </div>
+        <p class="k small">{s.priceHint}</p>
+        <div class="row"><span>{s.remaining}</span><b class="n" id="gs-remaining">{fmt.format(initial.remainingGrams)} g</b></div>
+        <div class="row"><span>{s.remainingCost}</span><b class="n" id="gs-cost">{fmt.format(initial.remainingCost)}</b></div>
+        <div class="row"><span>{s.months}</span><b class="n" id="gs-months">{initial.months}</b></div>
+        <div class="row"><span>{s.gramsPerMonth}</span><b class="n" id="gs-gpm">{fmt.format(initial.gramsPerMonth ?? 0)} g</b></div>
+        <div class="row" id="gs-req-row" hidden><span>{s.requiredMonthly}</span><b class="n" id="gs-req"></b></div>
+        <p class="k" id="gs-done" hidden>{s.done}</p>
+        <h2>{s.scenarioH}</h2>
+        <div class="tbl" tabindex="0" role="region"><table id="gs-table">
+          <thead><tr><th scope="col">{s.colScenario}</th><th scope="col">{s.colPrice}</th><th scope="col">{s.colCost}</th><th scope="col">{s.colMonths}</th></tr></thead>
+          <tbody>{initial.scenarios.map((x) => <tr><td class="n">{x.pct > 0 ? `+${x.pct}%` : `${x.pct}%`}</td><td class="n">{fmt.format(x.pricePerGram)}</td><td class="n">{fmt.format(x.remainingCost)}</td><td class="n">{x.months ?? "—"}</td></tr>)}</tbody></table></div>
+        <p class="k small">{s.note}</p>
+      </form>
+      <h2>{s.parasH}</h2>
+      {s.paras.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{lang === "ar" ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a> · <a href={`/${lang}/${s.otherHref}/`}>{s.otherTool}</a></p>
+      {s.faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    </section>
+    <AdSlot name="feed" lang={lang} />
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
+    <AdSlot name="sec1" lang={lang} /><AdSlot name="small1" lang={lang} /><AdSlot name="bottom" lang={lang} />
+  </main>
+  <script>
+    import { savingsPlan } from "../../lib/tools-math.js";
+    const main = document.getElementById("main")!;
+    const lang = main.dataset.lang || "en";
+    const fmt = new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en", { maximumFractionDigits: 2 });
+    const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const [target, current, price, monthly, wanted] = ["gs-target", "gs-current", "gs-price", "gs-monthly", "gs-wanted"].map(el);
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const update = () => {
+      const r = savingsPlan({ targetGrams: target.value, currentGrams: current.value || 0, pricePerGram: price.value, monthlyAmount: monthly.value, monthsWanted: wanted.value });
+      const done = document.getElementById("gs-done")!;
+      const reqRow = document.getElementById("gs-req-row")!;
+      if (!r) { ["gs-remaining", "gs-cost", "gs-months", "gs-gpm"].forEach((id) => set(id, "—")); done.hidden = true; reqRow.hidden = true; return; }
+      set("gs-remaining", `${fmt.format(r.remainingGrams)} g`);
+      set("gs-cost", fmt.format(r.remainingCost));
+      set("gs-months", r.months == null ? "—" : fmt.format(r.months));
+      set("gs-gpm", r.gramsPerMonth == null ? "—" : `${fmt.format(r.gramsPerMonth)} g`);
+      done.hidden = r.remainingGrams !== 0;
+      reqRow.hidden = r.requiredMonthly == null;
+      if (r.requiredMonthly != null) set("gs-req", fmt.format(r.requiredMonthly));
+      const tbody = document.querySelector("#gs-table tbody")!;
+      tbody.innerHTML = r.scenarios.map((x) => `<tr><td class="n">${x.pct > 0 ? `+${x.pct}%` : `${x.pct}%`}</td><td class="n">${fmt.format(x.pricePerGram)}</td><td class="n">${fmt.format(x.remainingCost)}</td><td class="n">${x.months == null ? "—" : fmt.format(x.months)}</td></tr>`).join("");
+    };
+    [target, current, price, monthly, wanted].forEach((e) => e.addEventListener("input", update));
+    update();
+  </script>
+</Base>

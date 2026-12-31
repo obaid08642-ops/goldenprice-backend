@@ -113,7 +113,7 @@ export async function GET({ params }: { params: { lang: string } }) {
   // global pages (stocks, extra crypto, currency pairs, more commodities) + legal pages exist once per language
   const cmpExtra = lang === "en" || lang === "ar" ? [`/${lang}/compare/`, ...COMPARISONS.map((c) => `/${lang}/compare/radar-price-vs-${c.slug}/`)] : [];
   const delExtra = lang === "en" || lang === "ar" ? [`/${lang}/data-deletion/`] : [];
-  const svcExtra = lang === "en" || lang === "ar" ? [`/${lang}/widget/`, `/${lang}/status/`] : [];
+  const svcExtra = lang === "en" || lang === "ar" ? [`/${lang}/widget/`, `/${lang}/status/`, `/${lang}/karat-converter/`, `/${lang}/gold-savings/`] : [];
   const ptnExtra = lang === "en" || lang === "ar" ? [`/${lang}/partners/`] : [];
   // Data-driven global pages follow the data pages' lastmod rule; TAIL asset
   // pages use their own asset date, like the country asset pages above.

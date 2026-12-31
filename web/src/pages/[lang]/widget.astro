@@ -123,6 +123,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
             </select>
           </label>
         </div>
+        <label class="chk"><input type="checkbox" id="wg-chart" /> {lang === "ar" ? "رسم بياني مصغر لاتجاه السعر اليومي" : "Mini price-trend chart"}</label>
         <label class="chk"><input type="checkbox" id="wg-attr" checked /> {w.attrLabel}</label>
         <p class="k small">{w.attrNote}</p>
         <p>{w.demoNote}</p>
@@ -235,6 +236,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
     };
     const sym = document.getElementById("wg-sym") as HTMLSelectElement;
     const attr = document.getElementById("wg-attr") as HTMLInputElement;
+    const chart = document.getElementById("wg-chart") as HTMLInputElement;
     const slugs = JSON.parse(page.dataset.badgeSlugs || "{}");
     const method = document.getElementById("wg-method") as HTMLSelectElement;
     const code = document.getElementById("wg-code") as HTMLTextAreaElement;
@@ -242,8 +244,8 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
     const build = () => {
       const s = sym.value;
       const embed = method.value === "script"
-        ? `<div data-gp-widget="${s}"></div>\n<script async src="${api}/widget.js"><\/script>`
-        : `<iframe src="${api}/embed/${s}" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="${(names[s] || s).replace(/"/g, "&quot;")} — Radar Price"></iframe>`;
+        ? `<div data-gp-widget="${s}"${chart.checked ? ` data-chart="1"` : ""}></div>\n<script async src="${api}/widget.js"><\/script>`
+        : `<iframe src="${api}/embed/${s}${chart.checked ? "?chart=1" : ""}" width="300" height="${chart.checked ? 180 : 118}" style="border:0;border-radius:12px" loading="lazy" title="${(names[s] || s).replace(/"/g, "&quot;")} — Radar Price"></iframe>`;
       // Optional attribution (links-assets 2026-12-24): a plain,
       // crawlable text link under the widget to the asset's own page
       // (tail assets live under /p/, the rest under the home country),
@@ -263,7 +265,8 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
       }
       // 0134: build() runs on load with the demo already pointing at GOLD;
       // re-setting src to the same URL reloads the iframe for nothing.
-      const demoUrl = `${api}/embed/${s}`;
+      const demoUrl = `${api}/embed/${s}${chart.checked ? "?chart=1" : ""}`;
+      demo.height = chart.checked ? "180" : "118";
       if (demo.src !== demoUrl) demo.src = demoUrl;
       // 0250: the demo iframe title follows the chosen symbol in the page
       // language (it stayed "Radar Price widget demo" on the ar page).
@@ -273,6 +276,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
     sym.addEventListener("change", build);
     method.addEventListener("change", build);
     attr.addEventListener("change", build);
+    chart.addEventListener("change", build);
     build();
     document.querySelectorAll(".wg-use").forEach((b) => b.addEventListener("click", () => {
       sym.value = (b as HTMLButtonElement).dataset.sym!;
