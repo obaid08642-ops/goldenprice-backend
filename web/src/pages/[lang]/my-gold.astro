@@ -145,6 +145,7 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
       <h2>{t(lang, "alerts_title")}</h2>
       <p class="k">{t(lang, "alerts_desc")}</p>
       <p class="k" id="nt-status" role="status"></p>
+      <p class="k"><button type="button" class="btn" data-rp-notif-settings hidden>{lang === "ar" ? "إعدادات إشعارات النظام" : "System notification settings"}</button></p>
       <form class="form" id="nt-form">
         <label class="chk"><input type="checkbox" id="nt-master" /> <span>{t(lang, "push_btn")}</span></label>
         <label class="chk"><input type="checkbox" id="nt-alerts" /> <span>{t(lang, "alerts_title")} · {t(lang, "wl_title")}</span></label>

@@ -1183,3 +1183,23 @@ export type MonetagFormat = "inPagePush";
 export const monetagHtml = (_format: MonetagFormat): string => "";
 // Notification format cancelled 2026-12-24 (see kill switch above);
 // loader intentionally empty so no zone script can ever load.
+
+// ---------------------------------------------------------------------------
+// Phase 11 candidate networks (research 2026-12-31, docs/ADS-VERIFY-PHASE11.md).
+// Fixed banner/native ONLY; every entry gated OFF with empty owner ids —
+// verification meta/file/widget values are owner-supplied, never invented.
+// Join recommendation: MGID native (if traffic >=3k uniques/day), Coinzilla
+// banner (crypto/finance fit, KYC), A-ADS iframe banner (easy, low yield),
+// Media.net (invite/contextual). Reject: Ezoic (250k MAU + removes other
+// codes + anchor/vignette), Taboola/Outbrain (scale + clickbait risk),
+// any pop/push/social-bar network.
+export const CANDIDATE_NETWORKS = {
+  mgid: { enabled: false, verificationMeta: "", widgetId: "", formats: ["native"] },
+  coinzilla: { enabled: false, verificationMeta: "", zoneIds: {} as Record<string, string>, formats: ["300x250", "728x90", "320x50", "native"] },
+  aads: { enabled: false, verificationFile: "", unitIds: {} as Record<string, string>, formats: ["300x250", "728x90", "320x50"] },
+  medianet: { enabled: false, verificationMeta: "", unitIds: {} as Record<string, string>, formats: ["300x250", "728x90", "320x50"] },
+} as const;
+export const candidateReady = (n: keyof typeof CANDIDATE_NETWORKS): boolean => {
+  const c = CANDIDATE_NETWORKS[n] as { enabled: boolean };
+  return c.enabled === true;
+};

@@ -39,6 +39,7 @@ const config: CapacitorConfig = {
     SplashScreen: { launchShowDuration: 400, backgroundColor: "#12131c", showSpinner: false },
     StatusBar: { style: "DARK", backgroundColor: "#12131c" },
     PushNotifications: { presentationOptions: ["badge", "sound", "alert"] },
+    Keyboard: { resize: "body", resizeOnFullScreen: true },
   },
 };
 

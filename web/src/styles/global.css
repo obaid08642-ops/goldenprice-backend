@@ -577,7 +577,7 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
    - inputs at 16px so iOS never auto-zooms on focus;
    - the page background paints the app colour immediately, hiding the
      WebView white flash between documents. */
-html.rp-app{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y;overscroll-behavior:none;background:#12131c}
+html.rp-app{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:none;background:#12131c}
 html.rp-app body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 html.rp-app input,html.rp-app select,html.rp-app textarea{font-size:16px}
 html.rp-app .hd,html.rp-app .ft,html.rp-app button,html.rp-app a{-webkit-user-select:none;user-select:none}
@@ -1255,3 +1255,31 @@ table thead th{white-space:normal;overflow-wrap:break-word}
 @media(max-width:767px){.card{padding:16px}.bnav a{font-size:11px}}
 @media (prefers-color-scheme:dark){html.rp-app:not([data-theme="light"]) #rp-splash{background:linear-gradient(180deg,#0c1120,#151c30);color:#f0ead8}}
 html.rp-app[data-theme="dark"] #rp-splash{background:linear-gradient(180deg,#0c1120,#151c30);color:#f0ead8}
+
+/* Native-feel round 2 (app only): pinch zoom allowed (touch-action must
+   include pinch-zoom or Phase-3 unlock is dead), no tap flash anywhere,
+   momentum scroll, hidden scrollbars, page-enter + loading bar,
+   keyboard-aware tab bar, landscape-compact, selection/callout split. */
+html.rp-app{touch-action:pan-x pan-y pinch-zoom;scroll-behavior:smooth}
+html.rp-app *{-webkit-tap-highlight-color:transparent}
+html.rp-app body{transition:transform .18s ease-out}
+html.rp-app ::-webkit-scrollbar{width:0;height:0}
+html.rp-app .tbl,html.rp-app [class*="scroll"]{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+html.rp-app main,html.rp-app .card,html.rp-app td,html.rp-app th{-webkit-touch-callout:default}
+html.rp-app .hd,html.rp-app .ft,html.rp-app .bnav,html.rp-app button,html.rp-app a,html.rp-app img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+html.rp-app a:active,html.rp-app button:active{transform:scale(.98)}
+html.rp-app :focus-visible{outline:2px solid var(--acc,#b8860b);outline-offset:2px}
+html.rp-app input,html.rp-app select,html.rp-app textarea{font-size:max(16px,1em)}
+#rp-loadbar{display:none}
+html.rp-app #rp-loadbar{display:block;position:fixed;top:0;inset-inline:0;height:3px;z-index:2100;background:linear-gradient(90deg,#f5c542,#e8a33d);transform-origin:left;transform:scaleX(0);opacity:0;transition:transform .2s ease,opacity .2s}
+html.rp-app[dir="rtl"] #rp-loadbar{transform-origin:right}
+html.rp-app #rp-loadbar.on{opacity:1}
+@keyframes rp-page-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.rp-app.rp-page-enter main{animation:rp-page-enter .28s ease-out}
+html.rp-app.rp-kb-open .bnav{display:none}
+html.rp-app.rp-kb-open body{padding-bottom:calc(var(--rp-kb,0px) + 12px)}
+html.rp-app[data-rp-orient="landscape-compact"] .hd-in{padding-block:4px}
+html.rp-app[data-rp-orient="landscape-compact"] .bnav{height:48px}
+html.rp-app[data-rp-orient="landscape-compact"] main{padding-top:8px}
+@media (prefers-reduced-motion:reduce){html.rp-app{scroll-behavior:auto}html.rp-app.rp-page-enter main{animation:none}html.rp-app body{transition:none}#rp-loadbar{transition:none}}
+html.rp-app [data-rp-notif-settings]{display:inline-flex;min-height:48px;align-items:center}

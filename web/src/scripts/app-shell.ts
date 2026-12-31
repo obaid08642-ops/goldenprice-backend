@@ -147,6 +147,7 @@ export function initAppShell(): void {
     replayPending();
     maybeReviewPrompt(cap);
     import("./app-feel.ts").then((m) => m.initAppFeel(cap as never)).catch(() => {});
+    import("./app-feel2.ts").then((m) => m.initAppFeel2(cap as never)).catch(() => {});
 
     // Zoom unlocked (Phase 3 slice C accessibility): the 2026-12-25
     // gesture-event swallow is removed — pinch zoom must work in the
