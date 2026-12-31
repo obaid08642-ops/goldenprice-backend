@@ -84,9 +84,9 @@ if (!/export const MAX_NETWORKS_PER_PAGE = [1-5];/.test(ads))
 
 // Registry entries: one object literal per network, name first.
 const entries = [...ads.matchAll(
-  /\{ name: "(\w+)", enabled: ([^,]+), configured: (\w+),\s*slots: \[([^\]]*)\],\s*sizes: \[([^\]]*)\], weight: (\d+) \}/g,
+  /\{ name: "(\w+)", enabled: ([^,]+), configured: ([^,]+),\s*slots: \[([^\]]*)\],\s*sizes: \[([^\]]*)\], weight: (\d+) \}/g,
 )].map((m) => ({
-  name: m[1], enabled: m[2].trim(), configured: m[3] === "true",
+  name: m[1], enabled: m[2].trim(), configured: m[3].trim() === "true", configuredExpr: m[3].trim(),
   slots: m[4], sizes: m[5], weight: +m[6],
 }));
 const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
@@ -104,7 +104,14 @@ for (const e of entries) {
   for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
     if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
   // Only networks with real owner codes may be enabled+configured.
-  if (!["adsense", "adsterra", "adcash", "infolinks", "hilltopads", "cointraffic", "monetag"].includes(e.name) &&
+  // Phase 15 owner-snippet networks derive enabled/configured from a
+  // valid pasted snippet (empty snippet = off); anything else literal
+  // true/weighted without codes still fails.
+  const ownerSnippet = ["clickadu", "mondiad", "bitmedia", "coinzilla", "medianet", "revcontent"];
+  if (ownerSnippet.includes(e.name)) {
+    if (e.enabled !== `ownerNetReady("${e.name}")` || e.configuredExpr !== `ownerNetReady("${e.name}")`)
+      bad(`${e.name}: enabled/configured must derive from ownerNetReady (empty snippet = off)`);
+  } else if (!["adsense", "adsterra", "adcash", "infolinks", "hilltopads", "cointraffic", "monetag"].includes(e.name) &&
       (e.configured || e.enabled !== "false" || e.weight !== 0))
     bad(`${e.name}: enabled/configured/weighted without owner codes`);
 }
@@ -375,13 +382,13 @@ if (!/export const COINTRAFFIC_ENABLED = false;/.test(ads))
   bad("COINTRAFFIC_ENABLED must stay false until placements approved and format proven pop-free");
 for (const marker of ["cointrafficHtml", "__rpCointraffic", "COINTRAFFIC_ENABLED"])
   if (!ads.includes(marker)) bad(`cointraffic loader lost ${marker}`);
-if (!/export const BITMEDIA_ENABLED = false;/.test(ads))
-  bad("BITMEDIA_ENABLED must stay false until approval + banner codes");
+if (!/export const BITMEDIA_ENABLED = true;/.test(ads) || !ads.includes("OWNER_ZONE_SNIPPETS"))
+  bad("BITMEDIA_ENABLED is snippet-gated (Phase 15): true + empty snippet = off");
 // Mondiad + RollerAds contract (owner verification 2026-12-13):
 // verification only until approval + zone codes; RollerAds ownership
 // file must stay at the site root with its exact id content.
-if (!/export const MONDIAD_ENABLED = false;/.test(ads))
-  bad("MONDIAD_ENABLED must stay false until verification + zone codes");
+if (!/export const MONDIAD_ENABLED = true;/.test(ads) || !ads.includes("ownerSnippetOk"))
+  bad("MONDIAD_ENABLED is snippet-gated (Phase 15): true + empty snippet = off");
 if (!/export const ROLLERADS_ENABLED = false;/.test(ads))
   bad("ROLLERADS_ENABLED must stay false until moderation + placement codes");
 if (!existsSync(new URL("public/3619259.txt", root)) ||
@@ -502,8 +509,8 @@ if (!csp.includes("https://troubled-entertainment.com"))
 // for the creative (no onload+400 advance), filled never hidden,
 // second column zone-gated distinct inventory only.
 if (ads.includes("setTimeout(fin,400)")) bad("loader regained onload+400 queue advance (atOptions overwrite race)");
-if (!ads.includes('if (slot === "railL") return CLICKADU_RAILL_ZONE ? "clickadu" : null;'))
-  bad("railL must stay distinct-inventory gated (no duplicate-key blank)");
+if (!ads.includes('ownerSnippetFor(n, slot)) return n;'))
+  bad("railL must stay distinct-inventory gated (owner snippet only, no duplicate-key blank)");
 if (!/export const CLICKADU_RAILL_ZONE = "";/.test(ads))
   bad("CLICKADU_RAILL_ZONE must stay empty until owner supplies Clickadu 160x600 zone + no-sexual confirmation");
 const clickadu = entries.find((e) => e.name === "clickadu");
@@ -555,7 +562,7 @@ if (ads.includes('rootMargin:"1200px"'))
   bad("loader regained 1200px approach range (fills behind fast scrollers)");
 const nativeMarkup = ads.slice(ads.indexOf('if (plan.sizes === "native")'),
   ads.indexOf("const sizes = plan.sizes"));
-if (!nativeMarkup.includes('const pb = `300x250:'))
+if (!nativeMarkup.includes("300x250:${ADSTERRA_BANNERS"))
   bad("native bottom fallback must be 300x250");
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
@@ -808,8 +815,6 @@ if (css.includes("@media(max-width:380px)"))
     bad(".geo regained a top anchor covering header/search/chart");
 }
 
-if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
-console.log("check-ads OK");
 
 // Contain v6 negative pin: element pinning must never return. It froze
 // first-party markets table / partner card / header as fixed overlays
@@ -832,3 +837,14 @@ if (!css.includes(".adpair{")) bad("pair side-by-side CSS missing");
 if (!existsSync(new URL("public/app-ads.txt", root)) ||
     !read("public/app-ads.txt").includes("google.com, pub-3802691403744261, DIRECT"))
   bad("app-ads.txt missing Google DIRECT line");
+
+// Phase 15: owner-snippet wiring + extra-inventory flow contracts.
+for (const marker of ["OWNER_ZONE_SNIPPETS", "ownerSnippetOk", "ownerSlotHtml",
+  "activateOwner", "data-owner-snippet", "cashSizeAttr", "extraIds(ADSTERRA_EXTRA_KEYS",
+  "extraIds(ADCASH_EXTRA_ZONES", 'ADSTERRA_EXTRA_KEYS["native#2"]',
+  "if(MOBILE509)return mobileOpts(el)"])
+  if (!ads.includes(marker)) bad(`Phase 15 ads wiring lost ${marker}`);
+if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")[1].split("isOwnerSnippetNetwork")[0].replace(/"\d+x\d+(#\d+)?":/g, "").replace(/"(clickadu|mondiad|bitmedia|coinzilla|medianet|revcontent|native)":/g, "")))
+  bad("owner snippet pasted without review: add ads.txt line + CSP host in same PR and update this guard");
+if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
+console.log("check-ads OK");

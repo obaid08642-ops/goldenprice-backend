@@ -41,8 +41,10 @@ test("UMP consent gate fails closed before initialize/show", () => {
   assert.match(admob, /__rpAdmobPrivacyOptions/);
 });
 
-test("android-only, guarded, wired from app-shell", () => {
-  assert.match(admob, /getPlatform\?\.\(\) !== "android"/);
+test("android+ios, guarded, wired from app-shell (Phase 15)", () => {
+  assert.match(cfg, /iosBannerUnitId: ""/);
+  assert.match(admob, /platform !== "android" && platform !== "ios"/);
+  assert.match(admob, /admobUnitFor\(platform\)/);
   assert.match(admob, /registerPlugin\("AdMob"\)/);
   assert.match(shell, /import\("\.\/admob\.ts"\)/);
 });

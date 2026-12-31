@@ -16,6 +16,10 @@
 export const ADMOB_CONFIG = {
   // ca-app-pub-XXXXXXXXXXXXXXXX/NNNNNNNNNN banner unit (Android).
   androidBannerUnitId: "",
+  // Phase 15: iOS banner unit (separate AdMob iOS app/unit). Empty =
+  // iOS app ships ad-free; the iOS app id itself goes via the
+  // ADMOB_IOS_APP_ID env in app/scripts/apply-native-config.mjs.
+  iosBannerUnitId: "",
   // Reserved, NOT rendered: @capacitor-community/admob has no native
   // advanced format, and native ad views cannot flow inside the remote
   // WebView layout (audit 03 §6). A native unit needs a dedicated
@@ -26,8 +30,14 @@ export const ADMOB_CONFIG = {
   isTesting: false,
 } as const;
 
-export function admobReady(cfg: { androidBannerUnitId: string } = ADMOB_CONFIG): boolean {
-  return /^ca-app-pub-\d{16}\/\d+$/.test(cfg.androidBannerUnitId.trim());
+export function admobUnitFor(platform: string | null | undefined,
+  cfg: { androidBannerUnitId: string; iosBannerUnitId?: string } = ADMOB_CONFIG): string {
+  const id = platform === "ios" ? (cfg.iosBannerUnitId ?? "")
+    : platform === "android" ? cfg.androidBannerUnitId : "";
+  return /^ca-app-pub-\d{16}\/\d+$/.test(id.trim()) ? id.trim() : "";
+}
+export function admobReady(cfg: { androidBannerUnitId: string; iosBannerUnitId?: string } = ADMOB_CONFIG): boolean {
+  return !!admobUnitFor("android", cfg) || !!admobUnitFor("ios", cfg);
 }
 
 // UMP consent gate: ads may request only when consent is obtained or

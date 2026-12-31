@@ -16,4 +16,4 @@ for(const[f,dim]of[["icon.png",1024],["splash.png",2732],["splash-dark.png",2732
  assert.ok(fs.statSync(u).size>10000,f+" size");}
 assert.ok(fs.existsSync(new URL("../app/scripts/generate-assets.py",import.meta.url)),"generator exists");
 assert.ok(fs.existsSync(new URL("../web/public/logo.png",import.meta.url)),"source logo exists");});
-test("extra placements wired as candidates",()=>{const a=read("web/src/lib/ads.ts");assert.match(a,/ADSTERRA_EXTRA_KEYS\)\.filter/);assert.match(a,/ADCASH_EXTRA_ZONES\)\.filter/);});
+test("extra placements wired as candidates",()=>{const a=read("web/src/lib/ads.ts");assert.match(a,/extraIds\(ADSTERRA_EXTRA_KEYS/);assert.match(a,/extraIds\(ADCASH_EXTRA_ZONES/);});

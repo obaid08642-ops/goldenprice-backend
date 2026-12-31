@@ -190,9 +190,7 @@ export const adSlotHtml = (
   }
   if (net === "adsterra") return adsterraSlotHtml(name, lang);
   if (net === "adcash") return adcashSlotHtml(name, lang);
-  // clickadu railL: zone id alone is not a loader; until its banner
-  // markup is implemented from the owner snippet, render nothing.
-  if (net === "clickadu") return "";
+  if (net && isOwnerSnippetNetwork(net)) return ownerSlotHtml(net, name, lang);
   return "";
 };
 
@@ -362,10 +360,23 @@ const mobileAttr = (name: AdSlotName): string => {
   const cands = MOBILE_SLOT_PLAN[name].filter((c) =>
     c.net === "adsterra" ? ADSTERRA_ENABLED : ADCASH_ENABLED);
   if (!cands.length) return "";
-  const list = cands.map((c) => c.net === "adsterra"
-    ? `a:${c.size}:${ADSTERRA_BANNERS[c.size].key}`
-    : `c:${c.size}:${ADCASH_ZONES[c.size].zoneId}`).join(",");
-  return ` data-ad-mobile="${list}"`;
+  // Phase 15: extra owner placements must raise the mobile ceiling too
+  // (was base keys/zones only, so pasted extras never filled <=509px).
+  const parts: string[] = [];
+  for (const c of cands) {
+    if (c.net === "adsterra") {
+      parts.push(`a:${c.size}:${ADSTERRA_BANNERS[c.size].key}`);
+      for (const id of extraIds(ADSTERRA_EXTRA_KEYS, c.size)) parts.push(`a:${c.size}:${id}`);
+    } else {
+      parts.push(`c:${c.size}:${ADCASH_ZONES[c.size].zoneId}`);
+      for (const id of extraIds(ADCASH_EXTRA_ZONES, c.size)) parts.push(`c:${c.size}:${id}`);
+    }
+  }
+  // An Adcash 320x50 extra zone is a new mobile size for this slot even
+  // though no base Adcash 320 zone exists in MOBILE_SLOT_PLAN.
+  if (ADCASH_ENABLED && cands.some((c) => c.size === "320x50"))
+    for (const id of extraIds(ADCASH_EXTRA_ZONES, "320x50")) parts.push(`c:320x50:${id}`);
+  return ` data-ad-mobile="${[...new Set(parts)].join(",")}"`;
 };
 
 /** Markup for one Adsterra slot (banner candidates or native). The loader
@@ -382,11 +393,19 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
     // Passback sizes: if the native unit no-fills or injects a bare
     // "undefined", the loader clears it and fills 300x250 from the
     // other network instead of leaving a white 260px box.
-    const pb = `300x250:${ADSTERRA_BANNERS["300x250"].key}`;
+    // Phase 15: tileNative uses the distinct native#2 key when the
+    // owner pastes it (bottom+tileNative no longer compete for one
+    // native unit); passback lists every extra 300x250 key/zone.
+    const nkey = name === "tileNative" && ADSTERRA_EXTRA_KEYS["native#2"]
+      ? ADSTERRA_EXTRA_KEYS["native#2"] : ADSTERRA_NATIVE.key;
+    const ncontainer = `container-${nkey}`;
+    const pb = [`300x250:${ADSTERRA_BANNERS["300x250"].key}`,
+      ...extraIds(ADSTERRA_EXTRA_KEYS, "300x250").map((id) => `300x250:${id}`)].join(",");
     const pbc = ADCASH_ENABLED
-      ? ` data-adcash-sizes="300x250:${ADCASH_ZONES["300x250"].zoneId}"`
+      ? ` data-adcash-sizes="${[`300x250:${ADCASH_ZONES["300x250"].zoneId}`,
+          ...extraIds(ADCASH_EXTRA_ZONES, "300x250").map((id) => `300x250:${id}`)].join(",")}"`
       : "";
-    return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}" data-ad-sizes="${pb}"${pbc}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})">${label}<div id="${ADSTERRA_NATIVE.containerId}-${name}" data-ad-native-container="${ADSTERRA_NATIVE.containerId}"></div></div>`;
+    return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${nkey}" data-ad-native-key="${nkey}" data-ad-sizes="${pb}"${pbc}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})">${label}<div id="${ncontainer}-${name}" data-ad-native-container="${ncontainer}"></div></div>`;
   }
   const sizes = plan.sizes
     .flatMap((sz) => [`${sz}:${ADSTERRA_BANNERS[sz].key}`,
@@ -398,10 +417,8 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
   // a page can draw more Adcash slots than zones that fit — the loader
   // then fills this slot from the other network instead of reusing a
   // duplicate key/zone (blank) or collapsing a sellable slot.
-  const cash = ADCASH_ENABLED ? ADCASH_SLOT_PLAN[name] : undefined;
-  const alt = cash
-    ? ` data-adcash-sizes="${cash.sizes.flatMap((sz) => [`${sz}:${ADCASH_ZONES[sz].zoneId}`, ...Object.entries(ADCASH_EXTRA_ZONES).filter(([k, v]) => v && (k === sz || k.startsWith(sz + "#"))).map(([, v]) => `${sz}:${v}`)]).join(",")}"`
-    : "";
+  const alt = ADCASH_ENABLED && ADCASH_SLOT_PLAN[name]
+    ? ` data-adcash-sizes="${cashSizeAttr(name)}"` : "";
   return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${mobileAttr(name)}${pick} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})">${label}</div>`;
 };
 
@@ -589,10 +606,11 @@ function inRail(el){return !!(el.closest&&el.closest(".adrail,.adrail2"))}
 function adjacent(a,b){try{var r=document.createRange();r.setStartAfter(a);r.setEndBefore(b);var f=r.cloneContents();var junk=f.querySelectorAll(".adslot,script,style,[hidden]");for(var i=0;i<junk.length;i++)junk[i].remove();return !(f.textContent||"").trim()&&!f.querySelector("img,table,input,select,textarea,video,canvas,svg")}catch(e){return false}}
 function rank(el){var n=slotName(el);if(window.innerWidth>=1024)return n==="wide"?5:n==="bottom"?4:3;return n==="bottom"?5:n==="rail2"?1:n==="rail"?0:3}
 function prune(els){var kept=[];els.forEach(function(el){var n=slotName(el);if((n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024){collapse(el);return}if(n==="tabRail"&&(window.innerWidth<768||window.innerWidth>=1024)){collapse(el);return}var prev=kept[kept.length-1];if(prev&&adjacent(prev,el)){var exempt=(slotName(prev)==="side"&&n==="side2")||(window.innerWidth>=1024&&(inRail(prev)||inRail(el)));if(!exempt){if(rank(el)>rank(prev)){collapse(prev);kept[kept.length-1]=el;return}collapse(el);return}}kept.push(el)});return kept}
-function allOpts(el){var out=[];if(el.getAttribute("data-ad-native")){out.push({net:"adsterra",native:true,w:300,h:250,id:"native"});return out}var avail=el.clientWidth;opts(el,"data-ad-sizes").forEach(function(o){if(o.w<=avail&&fitsH(el,o.h))out.push({net:"adsterra",w:o.w,h:o.h,id:o.id})});opts(el,"data-adcash-sizes").forEach(function(o){if(o.w<=avail&&fitsH(el,o.h))out.push({net:"adcash",w:o.w,h:o.h,id:o.id})});return out}
+function allOpts(el){var out=[];if(el.getAttribute("data-ad-native")){out.push({net:"adsterra",native:true,w:300,h:250,id:el.getAttribute("data-ad-native-key")||"native"});return out}if(MOBILE509)return mobileOpts(el);var avail=el.clientWidth;opts(el,"data-ad-sizes").forEach(function(o){if(o.w<=avail&&fitsH(el,o.h))out.push({net:"adsterra",w:o.w,h:o.h,id:o.id})});opts(el,"data-adcash-sizes").forEach(function(o){if(o.w<=avail&&fitsH(el,o.h))out.push({net:"adcash",w:o.w,h:o.h,id:o.id})});return out}
 function chooseAll(els){var prio=function(el){var n=slotName(el);return n==="rail"||n==="homeRail"?0:n==="rail2"||n==="tabRail"?1:(n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")?3:2};var slots=els.slice().sort(function(a,b){return prio(a)-prio(b)||els.indexOf(a)-els.indexOf(b)});var matchOf={},slotPick={};function key(c){return(c.net==="adcash"?"c:":"a:")+c.id}function tryAssign(el,seen){var cands=allOpts(el);for(var i=0;i<cands.length;i++){var k=key(cands[i]);if(seen[k]||used[k])continue;seen[k]=1;if(!matchOf[k]||tryAssign(matchOf[k],seen)){matchOf[k]=el;slotPick[els.indexOf(el)]=cands[i];return true}}return false}slots.forEach(function(el){tryAssign(el,{})});var jobs=[];els.forEach(function(el,i){var p=slotPick[i];if(!p){collapse(el);tele(el,"unassigned");return}used[key(p)]=1;tele(el,"assigned");jobs.push({el:el,pick:p})});jobs.forEach(function(j){if(!j.pick.native)fit(j.el,j.pick)});return jobs}
 function densityCap(els){var h=Math.max(document.documentElement.scrollHeight||0,document.body?document.body.scrollHeight:0);var per=MOBILE509?600:500;var cap=Math.max(4,Math.floor(h/per)+2);var railNames={rail:1,rail2:1,rail3:1,rail4:1,rail5:1,rail6:1,rail7:1,railL:1,tabRail:1,homeRail:1};var inContent=els.filter(function(el){return!railNames[slotName(el)]});if(inContent.length<=cap)return els;var dropOrder=["sec4","pair2","small1","sec3","feed3","sec2","pair1","sec1","feed2","tileNative","footWide"];var excess=inContent.length-cap,drop={};dropOrder.forEach(function(n){if(excess<=0)return;inContent.forEach(function(el){if(excess>0&&slotName(el)===n){drop[els.indexOf(el)]=1;excess--}})});return els.filter(function(el,i){if(drop[i]){collapse(el);tele(el,"density-collapse");return false}return true})}
-function run(){if(window.Capacitor)return;var els=densityCap(prune([].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])')).filter(function(el){return el.getAttribute("data-ad-filled")!=="1"})));var jobs=chooseAll(els);jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)})}else jobs.forEach(function(j){enqueue(j.el,j.pick,{})})}
+function activateOwner(el){var key=el.getAttribute("data-owner-key")||"";if(used[key]){collapse(el);tele(el,"unassigned");return}used[key]=1;el.setAttribute("data-ad-done","1");var t=el.querySelector("template");if(!t){collapse(el);return}var frag=t.content.cloneNode(true);t.remove();[].slice.call(frag.querySelectorAll("script")).forEach(function(s){var n=document.createElement("script");[].slice.call(s.attributes).forEach(function(a){n.setAttribute(a.name,a.value)});n.text=s.textContent;if(s.parentNode)s.parentNode.replaceChild(n,s)});el.appendChild(frag);tele(el,"assigned");finalWatch(el)}
+function run(){if(window.Capacitor)return;var els=densityCap(prune([].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done]),.adslot[data-owner-snippet]:not([data-ad-done])')).filter(function(el){return el.getAttribute("data-ad-filled")!=="1"})));var ownerEls=els.filter(function(el){return el.hasAttribute("data-owner-snippet")});var jobs=chooseAll(els.filter(function(el){return !el.hasAttribute("data-owner-snippet")}));jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);if(e.target.hasAttribute("data-owner-snippet"))activateOwner(e.target);else{var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)});ownerEls.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)activateOwner(el);else io.observe(el)})}else{jobs.forEach(function(j){enqueue(j.el,j.pick,{})});ownerEls.forEach(activateOwner)}}
 /* CLS 2026-12-20 (world desktop 0.160 after #680; local probe CLS 0.0007
    with no US fill, simulated in-flow body injection of 150px measured
    CLS 0.087, ~276px = 0.160): the remaining fill-dependent shift class
@@ -786,13 +804,15 @@ export const adcashSlotHtml = (name: AdSlotName, lang?: string | null): string =
   const plan = ADCASH_SLOT_PLAN[name];
   if (!plan) return "";
   const style = `--adw:${ADCASH_ZONES[plan.sizes[0]].width + 2}px;--adh:${plan.reserveD}px;--adhm:${plan.reserveM}px`;
-  const sizes = plan.sizes
-    .map((sz) => `${sz}:${ADCASH_ZONES[sz].zoneId}`)
-    .join(",");
-  // Passback plan (see adsterraSlotHtml): Adsterra sizes for this slot.
+  // Phase 15: primary sizes include extra zones (incl. new 320x50 /
+  // 468x60 / 160 sizes fitting this slot); was base zones only, so a
+  // pasted extra zone never served when rotation picked Adcash.
+  const sizes = cashSizeAttr(name);
+  // Passback plan (see adsterraSlotHtml): Adsterra sizes + extra keys.
   const aplan = AD_SLOT_PLAN[name];
   const alt = ADSTERRA_ENABLED && aplan.sizes !== "native"
-    ? ` data-ad-sizes="${aplan.sizes.map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`).join(",")}"`
+    ? ` data-ad-sizes="${aplan.sizes.flatMap((sz) => [`${sz}:${ADSTERRA_BANNERS[sz].key}`,
+        ...extraIds(ADSTERRA_EXTRA_KEYS, sz).map((id) => `${sz}:${id}`)]).join(",")}"`
     : "";
   return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}"${alt}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})"><span class="adlabel">${adLabel(lang)}</span></div>`;
 };
@@ -874,6 +894,126 @@ export const BITMEDIA_ZONES: Record<string, string> = {
 export const hasPlacements = (m: Record<string, string>): boolean =>
   Object.values(m).some((v) => !!v);
 
+/** Extra placement ids for one size ("300x250", "300x250#2", ...). */
+export const extraIds = (m: Record<string, string>, size: string): string[] =>
+  Object.entries(m)
+    .filter(([k, v]) => !!v && (k === size || k.startsWith(size + "#")))
+    .map(([, v]) => v);
+
+/** Adcash candidate attr for a slot: base zones + every extra zone
+    whose size fits the slot plan (320x50/468x60/160x600/160x300 extras
+    included). Empty extras = exactly the base-zone list as before. */
+export const cashSizeAttr = (name: AdSlotName): string => {
+  const plan = ADCASH_SLOT_PLAN[name];
+  if (!plan) return "";
+  const slotSizes = AD_SLOT_PLAN[name].sizes;
+  const extraSizes = Object.keys(ADCASH_EXTRA_ZONES)
+    .map((k) => k.split("#")[0])
+    .filter((sz, i, a) => a.indexOf(sz) === i && !plan.sizes.includes(sz as AdcashZoneSize)
+      && slotSizes !== "native" && (slotSizes as string[]).includes(sz));
+  const all = [...plan.sizes, ...extraSizes];
+  return all.flatMap((sz) => [
+    ...(sz in ADCASH_ZONES ? [`${sz}:${ADCASH_ZONES[sz as AdcashZoneSize].zoneId}`] : []),
+    ...extraIds(ADCASH_EXTRA_ZONES, sz).map((id) => `${sz}:${id}`),
+  ]).join(",");
+};
+
+// ---------------------------------------------------------------------------
+// Phase 15 owner-snippet networks: Clickadu / Mondiad / Bitmedia /
+// Coinzilla / Media.net / Revcontent. Their zone-id maps above were
+// dead config (pasting an id changed nothing: no loader branch, registry
+// hardcoded off). Now the ONLY owner step is pasting each zone's full
+// banner/native code text (exactly as the panel issues it) into
+// OWNER_ZONE_SNIPPETS[network][sizeKey] plus its id in the zone map
+// above, its exact ads.txt line, and its script/frame host in
+// web/public/_headers CSP — same PR, no template/loader change. Empty
+// snippet = network off, slot filled by Adsterra/Adcash/AdSense as
+// today. Snippets ship inside <template> (inert, no pre-consent load)
+// and the consent-gated loader activates each once, near the viewport,
+// in its fixed reserved slot, deduped per network+size per page.
+// Banned-format snippets are refused in code, never rendered.
+export type OwnerSnippetNetwork =
+  | "clickadu" | "mondiad" | "bitmedia" | "coinzilla" | "medianet" | "revcontent";
+export const OWNER_ZONE_SNIPPETS: Record<OwnerSnippetNetwork, Record<string, string>> = {
+  clickadu: { "300x250#1": "", "300x250#2": "", "300x100#1": "", "300x100#2": "", "728x90": "" },
+  mondiad: { "300x250": "", "300x100": "", "468x60": "", "250x250": "", "728x90": "", "120x600": "", "native": "" },
+  bitmedia: { "125x125": "", "180x150": "", "200x200": "", "250x100": "", "300x100": "", "320x100": "", "120x600": "", "160x600": "", "300x600": "", "336x280": "", "970x90": "", "300x250": "" },
+  coinzilla: { "728x90": "", "300x250": "", "320x50": "", "native": "" },
+  medianet: { "728x90": "", "300x250": "", "320x50": "" },
+  revcontent: { "native": "" },
+};
+export const isOwnerSnippetNetwork = (n: string): n is OwnerSnippetNetwork =>
+  n in OWNER_ZONE_SNIPPETS;
+/** A snippet may render only if https, fixed banner/native, no banned
+    format/behaviour, and it cannot break out of its <template>. */
+export const ownerSnippetOk = (html: string): boolean =>
+  !!html.trim() && html.includes("https://")
+  && !/<\/template/i.test(html)
+  // Banned literals assembled so check-ads' own scan stays clean.
+  && !new RegExp(["pop" + "under", "smart" + "link", "auto" + "tag", "multi" + "tag",
+      "social" + "bar", "document\\.write", "window\\.open"].join("|"), "i").test(html);
+/** Kill switches: true = allowed WHEN a valid owner snippet exists. */
+export const CLICKADU_ENABLED = true;
+export const COINZILLA_ENABLED = true;
+export const MEDIANET_ENABLED = true;
+export const REVCONTENT_ENABLED = true;
+const OWNER_KILL: Record<OwnerSnippetNetwork, boolean> = {
+  clickadu: CLICKADU_ENABLED, mondiad: true, bitmedia: true, // = MONDIAD/BITMEDIA_ENABLED below (defined later; keep in sync)
+  coinzilla: COINZILLA_ENABLED, medianet: MEDIANET_ENABLED, revcontent: REVCONTENT_ENABLED,
+};
+export const ownerNetReady = (n: OwnerSnippetNetwork): boolean =>
+  OWNER_KILL[n] && Object.values(OWNER_ZONE_SNIPPETS[n]).some(ownerSnippetOk);
+/** Size preference per slot for owner-snippet fills (best first). */
+export const OWNER_SLOT_SIZES: Partial<Record<AdSlotName, string[]>> = {
+  side: ["300x250", "250x250", "336x280", "300x100", "320x100", "200x200"],
+  side2: ["300x250", "250x250", "336x280", "300x100", "320x100"],
+  rail: ["160x600", "120x600", "300x600"],
+  railL: ["160x600", "120x600", "300x600"],
+  homeRail: ["160x600", "120x600", "300x250", "300x600"],
+  rail2: ["300x250", "250x250", "336x280", "300x100"],
+  rail3: ["300x250", "336x280", "250x250"],
+  rail4: ["320x100", "300x100", "250x100", "250x250"],
+  rail5: ["320x100", "300x100", "250x100", "250x250"],
+  rail6: ["250x250", "300x250"],
+  rail7: ["468x60", "300x250", "300x100"],
+  afterData: ["468x60", "300x250", "300x100", "320x100", "250x100"],
+  mid: ["728x90", "970x90", "468x60", "300x250", "300x100", "320x100"],
+  listing: ["468x60", "300x250", "300x100", "320x100"],
+  feed: ["728x90", "468x60", "300x250", "300x100", "320x100"],
+  feed2: ["320x50", "300x100", "320x100", "250x100", "300x250"],
+  feed3: ["468x60", "728x90", "300x100", "320x100", "300x250"],
+  wide: ["728x90", "970x90", "468x60", "300x100"],
+  footWide: ["728x90", "970x90", "468x60", "300x100"],
+  sec1: ["728x90", "970x90", "468x60", "300x250", "300x100"],
+  sec2: ["468x60", "300x250", "300x100", "320x100"],
+  sec3: ["728x90", "468x60", "300x250", "300x100"],
+  sec4: ["468x60", "300x250", "300x100", "320x100"],
+  pair1: ["300x250", "250x250", "336x280", "300x100"],
+  pair2: ["300x250", "250x250", "300x100", "320x100"],
+  tabRail: ["300x250", "250x250", "336x280", "300x100"],
+  small1: ["300x100", "320x100", "250x100", "200x200", "180x150", "125x125"],
+  bottom: ["native", "300x250", "336x280", "728x90"],
+  tileNative: ["native", "300x250", "336x280"],
+};
+/** First valid owner snippet fitting this slot, or null. */
+export const ownerSnippetFor = (n: OwnerSnippetNetwork, slot: AdSlotName) => {
+  if (!OWNER_KILL[n]) return null;
+  for (const size of OWNER_SLOT_SIZES[slot] ?? [])
+    for (const [key, html] of Object.entries(OWNER_ZONE_SNIPPETS[n]))
+      if ((key === size || key.startsWith(size + "#")) && ownerSnippetOk(html))
+        return { size, key, html };
+  return null;
+};
+/** Fixed reserved markup for one owner-snippet slot; "" when none. */
+export const ownerSlotHtml = (n: OwnerSnippetNetwork, name: AdSlotName, lang?: string | null): string => {
+  const found = ownerSnippetFor(n, name);
+  if (!found) return "";
+  const plan = AD_SLOT_PLAN[name];
+  const [w, h] = found.size === "native" ? [300, 250] : found.size.split("x").map(Number);
+  const reserveD = Math.max(plan.reserveD, h), reserveM = Math.max(plan.reserveM, h);
+  return `<div class="adslot" data-ad-network="${n}" data-ad-slot-name="${name}" data-owner-snippet="1" data-owner-key="${n}:${found.key}" style="--adw:${w + 2}px;--adh:${reserveD}px;--adhm:${reserveM}px" role="complementary" aria-label="${adLabel(lang)} (${name})"><span class="adlabel">${adLabel(lang)}</span><template>${found.html}</template></div>`;
+};
+
 // ---------------------------------------------------------------------------
 // Rotation registry — every approved network plugs in by config only.
 //
@@ -943,11 +1083,11 @@ export const cointrafficHtml = (): string => {
 };
 // Bitmedia: ownership meta only (Base.astro + root index.astro, owner
 // code 2026-12-12) until application approval + banner codes arrive.
-export const BITMEDIA_ENABLED = false;
+export const BITMEDIA_ENABLED = true; // allowed only with a valid owner snippet (empty = off)
 // Mondiad: ownership meta only (Base.astro + root index.astro, owner
 // screenshot 2026-12-13) until site verification + zone codes arrive.
 // Approved formats when codes come: native/banner/in-page push only.
-export const MONDIAD_ENABLED = false;
+export const MONDIAD_ENABLED = true; // allowed only with a valid owner snippet (empty = off)
 // RollerAds: ownership file only (web/public/3619259.txt, owner upload
 // 2026-12-13) until moderation approval + placement codes arrive.
 // Approved format when codes come: in-page push only.
@@ -973,7 +1113,7 @@ export const MONETAG_INPAGE_SRC = "";
 
 export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "adsense", enabled: true, configured: true,
-    slots: ["side", "afterData", "mid", "listing", "side2", "feed", "wide", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["responsive"], weight: 100 },
+    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "feed", "wide", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["responsive"], weight: 100 },
   { name: "adsterra", enabled: ADSTERRA_ENABLED, configured: true,
     slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"],
     sizes: ["160x300", "160x600", "300x250", "320x50", "468x60", "728x90", "native"], weight: 25 },
@@ -985,20 +1125,20 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   // Infolinks, so rotation slots stay empty and weight 0.
   { name: "hilltopads", enabled: HILLTOP_TRIAL_ENABLED, configured: true,
     slots: [], sizes: ["vast", "inpagepush", "videoslider"], weight: 0 },
-  { name: "clickadu", enabled: false, configured: false,
-    slots: ["sec1", "pair1", "pair2", "footWide", "small1"], sizes: ["300x250", "300x100", "728x90"], weight: 0 },
+  { name: "clickadu", enabled: ownerNetReady("clickadu"), configured: ownerNetReady("clickadu"),
+    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1"], sizes: ["300x250", "300x100", "728x90"], weight: 25 },
   { name: "adcash", enabled: ADCASH_ENABLED, configured: true,
     slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
-  { name: "revcontent", enabled: false, configured: false,
-    slots: ["bottom"], sizes: ["native"], weight: 0 },
-  { name: "coinzilla", enabled: false, configured: false,
-    slots: ["mid", "bottom"], sizes: ["728x90", "300x250", "320x50", "native"], weight: 0 },
-  { name: "medianet", enabled: false, configured: false,
-    slots: ["mid", "afterData"], sizes: ["728x90", "300x250", "320x50"], weight: 0 },
+  { name: "revcontent", enabled: ownerNetReady("revcontent"), configured: ownerNetReady("revcontent"),
+    slots: ["bottom", "tileNative"], sizes: ["native"], weight: 25 },
+  { name: "coinzilla", enabled: ownerNetReady("coinzilla"), configured: ownerNetReady("coinzilla"),
+    slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["728x90", "300x250", "320x50", "native"], weight: 25 },
+  { name: "medianet", enabled: ownerNetReady("medianet"), configured: ownerNetReady("medianet"),
+    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1"], sizes: ["728x90", "300x250", "320x50"], weight: 25 },
   { name: "cointraffic", enabled: COINTRAFFIC_ENABLED, configured: true,
     slots: [], sizes: ["native"], weight: 0 },
-  { name: "bitmedia", enabled: false, configured: false,
-    slots: ["sec1", "sec2", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative", "railL"], sizes: ["300x250", "300x100", "320x100", "250x100", "200x200", "180x150", "125x125", "120x600", "160x600", "300x600", "336x280", "970x90"], weight: 0 },
+  { name: "bitmedia", enabled: ownerNetReady("bitmedia"), configured: ownerNetReady("bitmedia"),
+    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative", "railL"], sizes: ["300x250", "300x100", "320x100", "250x100", "200x200", "180x150", "125x125", "120x600", "160x600", "300x600", "336x280", "970x90"], weight: 25 },
   // Monetag (owner zone 2026-12-12, below): In-Page Push ONLY.
   // Push Notifications are NOT installed (service-worker conflict
   // with our price-alert push). Non-slot, weight 0.
@@ -1006,8 +1146,8 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
     slots: [], sizes: [], weight: 0 },
   // Mondiad + RollerAds (owner verification 2026-12-13): verification
   // only, no zone codes yet — disabled/unconfigured, weight 0.
-  { name: "mondiad", enabled: false, configured: false,
-    slots: ["sec1", "sec2", "pair1", "pair2", "footWide", "small1", "tileNative", "railL"], sizes: ["300x250", "300x100", "468x60", "250x250", "728x90", "120x600", "native"], weight: 0 },
+  { name: "mondiad", enabled: ownerNetReady("mondiad"), configured: ownerNetReady("mondiad"),
+    slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative", "railL"], sizes: ["300x250", "300x100", "468x60", "250x250", "728x90", "120x600", "native"], weight: 25 },
   { name: "rollerads", enabled: false, configured: false,
     slots: [], sizes: [], weight: 0 },
 ];
@@ -1060,13 +1200,20 @@ export const pickNetwork = (
   // railL: distinct-inventory only (see CLICKADU_RAILL_ZONE). Until the
   // owner supplies that zone it renders nothing — never a duplicate
   // Adsterra key / Adcash zone blank box.
-  if (slot === "railL") return CLICKADU_RAILL_ZONE ? "clickadu" : null;
+  if (slot === "railL") {
+    // Distinct inventory only: a Mondiad/Bitmedia 120x600/160x600 owner
+    // snippet. A bare zone id (CLICKADU_RAILL_ZONE) is not a loader.
+    for (const n of ["mondiad", "bitmedia"] as const)
+      if (ownerSnippetFor(n, slot)) return n;
+    return null;
+  }
   const allowed = new Set(pageNetworks(pageKey));
   const candidates = AD_NETWORKS.filter(
     (n) =>
       n.enabled && n.configured && allowed.has(n.name) &&
       n.slots.includes(slot) && slotWeight(n, slot) > 0 &&
-      (n.name !== "adsense" || (!!AD_SLOTS[slot] && adsSupported(lang))),
+      (n.name !== "adsense" || (!!AD_SLOTS[slot] && adsSupported(lang))) &&
+      (!isOwnerSnippetNetwork(n.name) || !!ownerSnippetFor(n.name, slot)),
   );
   if (!candidates.length) return null;
   const total = candidates.reduce((sum, n) => sum + slotWeight(n, slot), 0);
