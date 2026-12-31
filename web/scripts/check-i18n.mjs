@@ -43,27 +43,36 @@ const SAME_OK = new Set(["ui.conv_result", "assets.tasi", "ui.dv_crypto", "ui.lg
 // docs/ops/legal-mt-review.md. No blanket stale baseline remains: any
 // numbers/links mismatch in those paragraphs now fails the check.
 const LEGAL_STALE_ALL = new Set();
+// Phase 15 translation review (2026-12-31): the xh/zu ku-/no- and he
+// prefix-attached emails/domains (ku-support@radarprice.org) were fixed
+// to keep the address verbatim, and legalNums now compares dates by
+// day+year (month component dropped in every form), so numeric-month dates
+// (2026-12-31 in ja/ko/vi/zh/zh-tw and 24 further languages whose MT had
+// left "December" untranslated) no longer need baselining. Remaining
+// baseline: 3 cells, all verified false positives.
 const LEGAL_BASELINE = {
   "legal.methodology[4]": new Set(["fi"]), // fi adds the 215-country figure
-  // xh/zu attach the ku- locative prefix to domains/emails (ku-radarprice.org);
-  // he attaches the l- prefix to the support email in about[3]
-  "legal.about[0]": new Set(["xh","zu"]),
-  "legal.about[3]": new Set(["he","xh","zu"]),
-  "legal.methodology[6]": new Set(["xh","zu"]),
-  "legal.contact[0]": new Set(["zu"]),
-  // ja/ko/vi/zh/zh-tw write the December date with a numeric month
-  // (2026-12-11), adding a "12" en spells out; xh/zu as above
-  "legal.privacy[1]": new Set(["ja","ko","vi","xh","zh","zh-tw","zu"]),
-  "legal.terms[0]": new Set(["ja","ko","vi","zh","zh-tw"]),
-  "legal.cookies[1]": new Set(["ko","xh","zu"]),
+  // ko writes "third-party" as 제3자, adding a "3" en spells out
+  "legal.privacy[1]": new Set(["ko"]),
+  "legal.cookies[1]": new Set(["ko"]),
 };
 const DIGIT_MAP = {};
 "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹०१२३४५६७८९০১২৩৪৫৬৭৮৯".split("").forEach((c, i) => { DIGIT_MAP[c] = String(i % 10); });
 const legalNums = (s) => {
+  // Dates compare by day+year: drop the month component in every form
+  // (en "31 December 2026", ISO "2026-12-31", CJK "2026年12月31日",
+  // vi "31 tháng 12 năm 2026"); spelled-out months in other languages
+  // carry no digit, so they already reduce to day+year.
   const t = String(s).split("").map((c) => DIGIT_MAP[c] ?? c).join("")
+    .replace(/\b(January|February|April|June|July|August|September|October|November|December)\b/gi, " ")
+    .replace(/(\d{4})-\d{1,2}-(\d{1,2})\b/g, "$1 $2")
+    .replace(/\d{1,2}\s*[月월]/g, " ")
+    .replace(/tháng\s*\d{1,2}\b/gi, " ")
     .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|org|net|info|io)/gi, " ")
     .replace(/(?:[a-z0-9]+(?:-[a-z0-9]+)*\.)+(?:com|org|net|info|io)/gi, " ");
-  return (t.match(/\d+(?:[.,\u00a0 ]\d+)?/g) || []).map((tok) =>
+  // Space/NBSP only joins a thousands group (exactly 3 digits), so a
+  // normalised "11 12 2026" stays three numbers, not "11 12" + 2026.
+  return (t.match(/\d+(?:[.,]\d+|[ \u00a0]\d{3}\b)?/g) || []).map((tok) =>
     /^\d{1,3}[.,\u00a0 ]\d{3}$/.test(tok) ? tok.replace(/[.,\u00a0 ]/g, "")
     : /^\d+[.,]\d+$/.test(tok) ? tok.replace(",", ".") : tok).sort().join(",");
 };
