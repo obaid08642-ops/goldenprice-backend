@@ -32,3 +32,27 @@ fails the build).
 - `docs/store/listings.json`: added 6 locales, machine-translated,
   within store character limits (test-enforced). **Needs native
   review** before submitting those locales; en/ar can ship first.
+
+## Phase 13 content gaps (2026-12-31)
+- **Legal network list — 95 languages × 2 paragraphs:** the stale list
+  "Google AdSense, Adsterra, Adcash, HilltopAds, Monetag" in
+  `legal.privacy[1]`/`legal.cookies[1]` of all 95 non-en/ar dicts now
+  reads "Adsterra, Adcash, HilltopAds, Google AdSense", matching the
+  en/ar authored wording (Monetag was cancelled 2026-12-24). Only the
+  network list changed; surrounding MT prose still needs native/legal
+  review, and the en/ar qualifiers ("where its units are configured",
+  fixed placements, no pop-ups) are not yet in the 95 — full legal
+  retranslation remains owed.
+- **Editorial next 8 — ru/id/zh/ja/ko/vi/th/it:** same 7-view,
+  2-paragraph packs as the top-8 module, machine-translated, FLAGGED
+  for native review. Coverage now 16/97 languages (en/ar deep inline
+  + 14 packs); 81/97 still have no editorial section.
+- **ASO +8 locales — vi/th/ms/pl/uk/bn/fa/sw (24 total):**
+  machine-translated, within store limits (test-enforced), FLAGGED
+  for native review before submission. Keywords are generic category
+  terms, not harvested search data — do not claim otherwise.
+- **History page — 97/97 languages:** en/ar authored copy unchanged;
+  other 95 compose labels from existing dictionary keys
+  (hist_title/hist_date/history_note/p_1y/p_5y/search_btn, present in
+  97/97 dicts). Dictionary-true but not native-authored prose;
+  flagged for native review.

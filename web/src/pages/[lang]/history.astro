@@ -1,46 +1,61 @@
 ---
 import Base from "../../layouts/Base.astro";
 import "../../i18n/load";
+import { ALL_LANGS, LANG_CODES, type Lang } from "../../data/languages";
 import { COUNTRIES } from "../../data/countries";
 import { SITE_NAME, langHomeCountry } from "../../lib/paths";
+import { t, assetLabel } from "../../i18n/ui";
+// Phase 13 content gaps: history page for all 97 languages (was en/ar
+// only). en/ar keep their authored copy; the other 95 compose every
+// string from existing dictionary keys present in 97/97 dicts
+// (hist_title, hist_date, history_note, p_1y, p_5y, search_btn) — no
+// new untranslated keys, no English leakage. The 10-year label derives
+// from the localized p_5y ("5 years" -> "10 years"; Burmese digit ၅ ->
+// ၁၀). Flagged for native review in docs/ops/legal-mt-review.md: the
+// composed labels are dictionary-true but not native-authored prose.
 export function getStaticPaths() {
-  return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+  return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } }));
 }
-const { lang } = Astro.props as { lang: "en" | "ar" };
-const ar = lang === "ar";
+const { lang } = Astro.props as { lang: Lang };
 const alternates = [
-  { hreflang: "en", href: `/en/history/` },
-  { hreflang: "ar", href: `/ar/history/` },
+  ...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/history/` })),
   { hreflang: "x-default", href: `/en/history/` },
 ];
 const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!;
 const api = import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org";
-const t = ar ? {
+const years10 = t(lang, "p_5y").replace("5", "10").replace("၅", "၁၀");
+const t9 = lang === "ar" ? {
   title: "التاريخ الطويل للأسعار — حتى 10 سنوات",
   desc: "ابحث عن سعر أي أصل في تاريخ محدد، واعرض تغطية التاريخ حتى 10 سنوات حيث توجد بيانات، ونزّل CSV. الفجوات معلنة ولا تُملأ بالتخمين.",
   sym: "الرمز (مثال GOLD)", date: "التاريخ", lookup: "ابحث عن السعر في التاريخ",
   years: "السنوات", csv: "تنزيل CSV", coverage: "التغطية الفعلية",
-} : {
+} : lang === "en" ? {
   title: "Long price history — up to 10 years",
   desc: "Look up any asset's price on a specific date, see actual history coverage up to 10 years where data exists, and download CSV. Gaps are stated, never interpolated.",
   sym: "Symbol (e.g. GOLD)", date: "Date", lookup: "Look up price on date",
   years: "Years", csv: "Download CSV", coverage: "Actual coverage",
+} : {
+  title: `${t(lang, "hist_title")} — ${years10}`,
+  desc: t(lang, "history_note"),
+  sym: `${assetLabel(lang, "gold")} (GOLD)`, date: t(lang, "hist_date"), lookup: t(lang, "search_btn"),
+  years: years10, csv: "CSV", coverage: t(lang, "hist_title"),
 };
+const y1 = t(lang, "p_1y"), y5 = t(lang, "p_5y");
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/history/`} alternates={alternates} title={`${t.title} – ${SITE_NAME}`} description={t.desc}>
+<Base lang={lang} country={country} slug="" path={`/${lang}/history/`} alternates={alternates} title={`${t9.title} – ${SITE_NAME}`} description={t9.desc}>
   <main id="main">
-    <h1>{t.title}</h1>
-    <p>{t.desc}</p>
+    <h1>{t9.title}</h1>
+    <p>{t9.desc}</p>
     <form id="hist-form">
-      <label>{t.sym} <input name="symbol" value="GOLD" required pattern="[A-Za-z0-9_]+" /></label>
-      <label>{t.date} <input name="date" type="date" required /></label>
-      <label>{t.years}
-        <select name="years"><option>1</option><option>5</option><option selected>10</option></select>
+      <label>{t9.sym} <input name="symbol" value="GOLD" required pattern="[A-Za-z0-9_]+" /></label>
+      <label>{t9.date} <input name="date" type="date" required /></label>
+      <label>{t9.years}
+        <select name="years"><option value="1">{y1}</option><option value="5">{y5}</option><option value="10" selected>{years10}</option></select>
       </label>
-      <button type="submit">{t.lookup}</button>
-      <a id="hist-csv" href="#" download>{t.csv}</a>
+      <button type="submit">{t9.lookup}</button>
+      <a id="hist-csv" href="#" download>{t9.csv}</a>
     </form>
-    <section aria-live="polite"><h2>{t.coverage}</h2><pre id="hist-out"></pre></section>
+    <section aria-live="polite"><h2>{t9.coverage}</h2><pre id="hist-out"></pre></section>
   </main>
   <script define:vars={{ api }}>
     const form = document.getElementById("hist-form");
