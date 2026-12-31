@@ -54,7 +54,7 @@ const jsonld = [
         <h2>{s.scenarioH}</h2>
         <div class="tbl" tabindex="0" role="region" aria-label={s.title}><table id="gs-table">
           <thead><tr><th scope="col">{s.colScenario}</th><th scope="col">{s.colPrice}</th><th scope="col">{s.colCost}</th><th scope="col">{s.colMonths}</th></tr></thead>
-          <tbody>{initial.scenarios.map((x) => <tr><td class="n">{x.pct > 0 ? `+${x.pct}%` : `${x.pct}%`}</td><td class="n">{fmt.format(x.pricePerGram)}</td><td class="n">{fmt.format(x.remainingCost)}</td><td class="n">{x.months ?? "—"}</td></tr>)}</tbody></table></div>
+          <tbody>{initial.scenarios.map((x) => <tr><th scope="row" class="n">{x.pct > 0 ? `+${x.pct}%` : `${x.pct}%`}</th><td class="n">{fmt.format(x.pricePerGram)}</td><td class="n">{fmt.format(x.remainingCost)}</td><td class="n">{x.months ?? "—"}</td></tr>)}</tbody></table></div>
         <p class="k small">{s.note}</p>
       </form>
       <h2>{s.parasH}</h2>
@@ -87,7 +87,7 @@ const jsonld = [
       reqRow.hidden = r.requiredMonthly == null;
       if (r.requiredMonthly != null) set("gs-req", fmt.format(r.requiredMonthly));
       const tbody = document.querySelector("#gs-table tbody")!;
-      tbody.innerHTML = r.scenarios.map((x) => `<tr><td class="n">${x.pct > 0 ? `+${x.pct}%` : `${x.pct}%`}</td><td class="n">${fmt.format(x.pricePerGram)}</td><td class="n">${fmt.format(x.remainingCost)}</td><td class="n">${x.months == null ? "—" : fmt.format(x.months)}</td></tr>`).join("");
+      tbody.innerHTML = r.scenarios.map((x) => `<tr><th scope="row" class="n">${x.pct > 0 ? `+${x.pct}%` : `${x.pct}%`}</th><td class="n">${fmt.format(x.pricePerGram)}</td><td class="n">${fmt.format(x.remainingCost)}</td><td class="n">${x.months == null ? "—" : fmt.format(x.months)}</td></tr>`).join("");
     };
     [target, current, price, monthly, wanted].forEach((e) => e.addEventListener("input", update));
     update();

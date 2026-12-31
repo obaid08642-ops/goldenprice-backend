@@ -47,7 +47,7 @@ const jsonld = [
         <h2>{s.equivH}</h2>
         <div class="tbl" tabindex="0" role="region" aria-label={s.title}><table id="kc-table">
           <thead><tr><th scope="col">{s.colKarat}</th><th scope="col">{s.colPermille}</th><th scope="col">{s.colGrams}</th></tr></thead>
-          <tbody>{initial.equivalents.map((e) => <tr><td>{e.karat}K</td><td class="n">{fmt.format(e.finenessPermille)}‰</td><td class="n">{fmt.format(e.grams)}</td></tr>)}</tbody></table></div>
+          <tbody>{initial.equivalents.map((e) => <tr><th scope="row">{e.karat}K</th><td class="n">{fmt.format(e.finenessPermille)}‰</td><td class="n">{fmt.format(e.grams)}</td></tr>)}</tbody></table></div>
         <p class="k small">{s.note}</p>
       </form>
       <h2>{s.parasH}</h2>
@@ -74,7 +74,7 @@ const jsonld = [
       set("kc-alloy", `${fmt.format(r.alloyGrams)} g`);
       set("kc-fine", `${fmt.format(r.finenessPermille)}‰ · ${fmt.format(r.karat)}K`);
       const tbody = document.querySelector("#kc-table tbody")!;
-      tbody.innerHTML = r.equivalents.map((e) => `<tr><td>${e.karat}K</td><td class="n">${fmt.format(e.finenessPermille)}‰</td><td class="n">${fmt.format(e.grams)}</td></tr>`).join("");
+      tbody.innerHTML = r.equivalents.map((e) => `<tr><th scope="row">${e.karat}K</th><td class="n">${fmt.format(e.finenessPermille)}‰</td><td class="n">${fmt.format(e.grams)}</td></tr>`).join("");
     };
     [g, k, p].forEach((el) => el.addEventListener("input", update));
     update();
