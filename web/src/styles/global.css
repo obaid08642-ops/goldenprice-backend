@@ -1212,7 +1212,7 @@ html.rp-app .bnav{display:flex;bottom:var(--rp-admob-h,0px)} /* Phase 9: in-app 
 /* AdMob anchored banner reserve (Phase 5A): --rp-admob-h is set from the
    native bannerAdSizeChanged event; 0px until a banner actually loads,
    so empty/unfilled = no dead space and the banner never covers content */
-html.rp-app body{padding-bottom:calc(var(--rp-admob-h,0px) + env(safe-area-inset-bottom))}
+html.rp-app body{padding-bottom:calc(var(--rp-admob-h,0px) + 56px + env(safe-area-inset-bottom))} /* tab bar + AdMob reserve: neither covers content */
 /* Phase 3 max-fill slots: fixed reserved places only, never overlay/sticky */
 .adpair{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .adpair .adslot{margin:0}
@@ -1223,3 +1223,35 @@ html.rp-app body{padding-bottom:calc(var(--rp-admob-h,0px) + env(safe-area-inset
 .adslot[data-ad-slot-name="footWide"]{margin-top:22px}
 .adslot[data-ad-slot-name="small1"]{max-width:302px}
 html.rp-app .adpair{display:none}
+
+/* Phase 10: share intents + chart text alternative */
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.share-intent{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600}
+.chart-alt{font-size:13px;color:var(--mut)}
+.chart-alt summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+progress{width:100%;height:14px}
+/* Phase 10 app-feel: offline/update/lock/toast chrome, app only */
+#rp-offline,#rp-update{position:fixed;inset-inline:12px;z-index:2100;background:#141d33;color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 8px 24px rgb(0 0 0/.35)}
+#rp-offline{top:calc(8px + env(safe-area-inset-top));text-align:center}
+#rp-update{bottom:calc(64px + env(safe-area-inset-bottom) + var(--rp-admob-h,0px));display:flex;gap:12px;align-items:center;justify-content:space-between}
+#rp-update a{color:#f5c542;font-weight:700}
+#rp-lock{position:fixed;inset:0;z-index:3000;background:#12131c;color:#f5c542;display:grid;place-items:center;font-size:22px;font-weight:700}
+#rp-exit-toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(72px + env(safe-area-inset-bottom));z-index:2100;background:#141d33;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}
+#rp-exit-toast.on{opacity:1;transform:translate(-50%,0)}
+html.rp-app body{padding-bottom:calc(56px + env(safe-area-inset-bottom) + var(--rp-admob-h,0px))}
+html.rp-app .bnav a.on{color:#f5c542}
+html.rp-app .bnav a:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){#rp-exit-toast{transition:none}html.rp-app .bnav a:active{transform:none}}
+/* ===== Design V3 completeness (Phase 10): long labels de/ru, 200% zoom, dark splash =====
+   Same approved V3 shape/tokens; only overflow/zoom robustness. Applies to
+   every template via Base.astro (single layout) and therefore to BOTH
+   builds (apex main + world BUILD_SET share this stylesheet). */
+h1,h2,h3,.card h2{overflow-wrap:break-word}
+.hd-in{height:auto;min-height:58px;flex-wrap:wrap}
+table thead th{white-space:normal;overflow-wrap:break-word}
+.bnav a{min-width:0;overflow-wrap:anywhere;hyphens:auto;line-height:1.15}
+.btn,.chip,.nav a{overflow-wrap:break-word}
+.p{overflow-wrap:anywhere}
+@media(max-width:767px){.card{padding:16px}.bnav a{font-size:11px}}
+@media (prefers-color-scheme:dark){html.rp-app:not([data-theme="light"]) #rp-splash{background:linear-gradient(180deg,#0c1120,#151c30);color:#f0ead8}}
+html.rp-app[data-theme="dark"] #rp-splash{background:linear-gradient(180deg,#0c1120,#151c30);color:#f0ead8}

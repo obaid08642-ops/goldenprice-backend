@@ -62,12 +62,12 @@ function harness({ fetchImpl } = {}) {
       const row = addRow({ email: vals[0], requested_plan: vals[1], requested_scopes: vals[2], status_token: vals[3], provider: vals[4] });
       return Promise.resolve([{ id: row.id }]);
     }
-    if (q.includes("AND status_token")) {
+    if (q.includes("status_token_hash")) {
       const row = rows.get(vals[0]);
-      return Promise.resolve(row && row.status_token === vals[1] ? [row] : []);
+      return Promise.resolve(row && row.status_token === vals[2] || row.status_token === vals[1] ? [row] : []);
     }
-    if (q.includes("WHERE api_key")) {
-      const row = [...rows.values()].find((r) => r.api_key === vals[0]);
+    if (q.includes("WHERE api_key_hash")) {
+      const row = [...rows.values()].find((r) => r.api_key_hash === vals[0] || r.api_key === vals[1] || r.prev_api_key_hash === vals[0]);
       return Promise.resolve(row ? [{ id: row.id, plan: row.plan, scopes: row.scopes, status: row.status, expires_at: row.expires_at, approved_at: row.approved_at }] : []);
     }
     if (q.includes("api_hits")) return Promise.resolve([{ d: 0, m: 0, b: 0 }]);
@@ -76,11 +76,11 @@ function harness({ fetchImpl } = {}) {
       return Promise.resolve(row ? [row] : []);
     }
     if (q.includes("status = 'approved'") && q.includes("provider_ref")) {
-      const [plan, until, provider, ref, newKey, id] = vals;
+      const [plan, until, provider, ref, keyHash, keyPrefix, id] = vals;
       const row = rows.get(id);
       if (!row) return Promise.resolve([]);
-      Object.assign(row, { status: "approved", plan, scopes: row.requested_scopes, expires_at: until, provider, provider_ref: ref, api_key: row.api_key || newKey });
-      return Promise.resolve([{ email: row.email, api_key: row.api_key }]);
+      Object.assign(row, { status: "approved", plan, scopes: row.requested_scopes, expires_at: until, provider, provider_ref: ref, api_key: null, api_key_hash: row.api_key_hash || keyHash, api_key_prefix: keyPrefix });
+      return Promise.resolve([{ email: row.email }]);
     }
     if (q.includes("status = 'disabled'")) {
       const row = rows.get(vals[1]);
@@ -330,7 +330,7 @@ test("/api/keys/status is rate limited", async () => {
   const row = h.addRow({ status: "approved", plan: "pro", api_key: "gp_" + "e".repeat(36) });
   let last;
   for (let i = 0; i < 31; i++) {
-    last = await h.call("GET", "/api/keys/status", { query: { id: String(row.id), token: row.status_token } });
+    last = await h.call("POST", "/api/keys/status", { body: { id: row.id, token: row.status_token } });
     if (i < 30) assert.equal(last.statusCode, 200);
   }
   assert.equal(last.statusCode, 429);

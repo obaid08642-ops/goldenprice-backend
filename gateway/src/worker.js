@@ -1,4 +1,4 @@
-// Radar Price API gateway — Cloudflare Worker in front of api.radarprice.org/v1/*
+// Radar Price API gateway — Cloudflare Worker in front of api.radarprice.org/v1/* + /mcp
 //
 // Render (free, permanent) collects prices and PUSHES one bundled snapshot
 // to R2 every ~15s; this Worker only distributes: auth from the KV key
@@ -9,7 +9,7 @@
 // symbols=5, rates=2, single=1 (grandfathered 1/request), charged ONLY
 // on delivered success (2xx/304) via reserve -> commit/release, plus
 // monthly bandwidth (response bytes) cap. See README.md / DEPLOY-AR.md.
-import { KEY_RE, keyIdFor, signInternal, inScope, recordUsable } from "./auth.js";
+import { KEY_RE, keyIdFor, legacyKeyIdFor, signInternal, inScope, recordUsable } from "./auth.js";
 import { emptyState, seed, check, reserve, commit, release, normalizePending,
   beginFlush, completeFlush, validInflight } from "./ratelimit.js";
 import { overviewFor, priceFor, symbolsFor, etagFor, etagMatches, catalogEntry,
@@ -159,7 +159,7 @@ async function getSnapshot(env, maxAgeMs) {
 }
 
 // ---------- origin proxy (chart/local/conversions/future) ----------
-async function proxy(env, request, url, { cacheTtlSec = 0 } = {}) {
+async function proxy(env, request, url, { cacheTtlSec = 0, bodyText = null } = {}) {
   const cache = globalThis.caches?.default;
   const cacheKey = cacheTtlSec && cache
     ? new Request(`https://gateway.internal/proxy${url.pathname}${url.search}`) : null;
@@ -176,7 +176,8 @@ async function proxy(env, request, url, { cacheTtlSec = 0 } = {}) {
   let r;
   try {
     r = await fetch(`${env.ORIGIN_URL}${url.pathname}${url.search}`, {
-      method: "GET", headers, signal: originSignal(15000),
+      method: bodyText == null ? "GET" : request.method, headers,
+      body: bodyText == null ? undefined : bodyText, signal: originSignal(15000),
     });
   } catch { return json({ error: "upstream unavailable" }, 502); }
   // Buffer JSON bodies so bandwidth bytes are exact and cacheable.
@@ -310,7 +311,8 @@ export default {
     const finish = (res) => head
       ? new Response(null, { status: res.status, headers: res.headers }) : res;
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-    if (!path.startsWith("/v1/")) return finish(json({ error: "not found" }, 404));
+    const isMcp = path === "/mcp";
+    if (!path.startsWith("/v1/") && !isMcp) return finish(json({ error: "not found" }, 404));
     if (path === "/v1/gateway-health") {
       // No KV read: health must not burn the quota it reports on.
       return finish(json({ ok: true, configured: !!(env.KEYS && env.GATEWAY_SECRET),
@@ -322,7 +324,18 @@ export default {
     }
     if (path === "/v1/plans" && (request.method === "GET" || head))
       return finish(await proxy(env, request, url, { cacheTtlSec: 300 }));
-    if (request.method !== "GET" && !head)
+    // MCP is JSON-RPC over POST: edge-authenticated + credit-reserved
+    // here, answered by the origin tool handlers (signed proxy, origin
+    // skips double-counting). Body is read once for cost pricing.
+    let mcpBodyText = null, mcpBody = null;
+    if (isMcp) {
+      if (request.method !== "POST")
+        return finish(json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "method not allowed" } }, 405, { Allow: "POST, OPTIONS" }));
+      mcpBodyText = await request.text().catch(() => "");
+      if (mcpBodyText.length > 262144)
+        return finish(json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "payload too large" } }, 413));
+      try { mcpBody = JSON.parse(mcpBodyText); } catch { mcpBody = null; }
+    } else if (request.method !== "GET" && !head)
       return finish(json({ error: "method not allowed" }, 405, { Allow: "GET, HEAD, OPTIONS" }));
     if (!env.KEYS || !env.GATEWAY_SECRET || !env.LIMITER)
       return finish(json({ error: "gateway not configured", code: "gateway_unconfigured", docs: API_DOCS_URL }, 503));
@@ -334,7 +347,11 @@ export default {
     const ip = request.headers.get("cf-connecting-ip") || "unknown";
     const keyId = await keyIdFor(env.GATEWAY_SECRET, key);
     if (negHit(keyId, now)) { budget.authFail++; return finish(unauthorized("api_key_not_active", "key not active (pending, expired or disabled)")); }
-    const rec = await env.KEYS.get(`key:${keyId}`, "json", { cacheTtl: 60 });
+    let rec = await env.KEYS.get(`key:${keyId}`, "json", { cacheTtl: 60 });
+    if (!rec) { // pre-Phase-10 KV ids (plaintext-derived) until first sync
+      const legacyId = await legacyKeyIdFor(env.GATEWAY_SECRET, key);
+      if (legacyId !== keyId) rec = await env.KEYS.get(`key:${legacyId}`, "json", { cacheTtl: 60 });
+    }
     if (!recordUsable(rec, now)) {
       budget.authFail++;
       if (!rec) {
@@ -358,7 +375,7 @@ export default {
     }
 
     // --- reserve credits (commit only on delivered success) ---
-    const cost = costForRecord(rec, path);
+    const cost = costForRecord(rec, path, mcpBody);
     const ipCap = Math.max(300, (rec.limits?.perMin || 0) * 3);
     if (!ipWindow(ipCredits, ip, now, cost, ipCap))
       return finish(json({ error: `rate limit: ${ipCap} credits per minute per IP address`, limitScope: "ip-minute" }, 429));
@@ -394,11 +411,14 @@ export default {
 
     let response;
     try {
-      response = await serve(env, request, url, { rec, stub, sym, priceM, chartM, rateHeaders, lim, cost });
+      response = await serve(env, request, url, { rec, stub, sym, priceM, chartM, rateHeaders, lim, cost, mcpBodyText });
     } catch {
       response = json({ error: "gateway error" }, 502, rateHeaders);
     }
-    const success = (response.status >= 200 && response.status < 300) || response.status === 304;
+    let success = (response.status >= 200 && response.status < 300) || response.status === 304;
+    if (success && isMcp) {
+      try { const j = await response.clone().json(); if (j && j.error) success = false; } catch { /* non-JSON: status decides */ }
+    }
     if (success) {
       const bytes = Number(response.headers.get("content-length")) ||
         (head || response.status === 304 ? 0 : (await response.clone().arrayBuffer().catch(() => new ArrayBuffer(0))).byteLength);
@@ -416,13 +436,18 @@ export default {
   },
 };
 
-async function serve(env, request, url, { rec, stub, sym, priceM, chartM, rateHeaders, lim, cost }) {
+async function serve(env, request, url, { rec, stub, sym, priceM, chartM, rateHeaders, lim, cost, mcpBodyText = null }) {
   const path = url.pathname;
   const freshnessMs = Math.max(10, rec.freshnessSec || 60) * 1000;
   const ttlMs = Math.min(Number(env.SNAPSHOT_TTL_SEC || 15) * 1000, freshnessMs);
   const snapshotRoutes = ["/v1/overview", "/v1/rates", "/v1/currencies", "/v1/symbols"];
   const plainPrice = priceM && !url.searchParams.get("unit") && !url.searchParams.get("currency");
 
+  if (path === "/mcp") {
+    const r = await proxy(env, request, url, { bodyText: mcpBodyText ?? "" });
+    for (const [k, v] of Object.entries(rateHeaders)) r.headers.set(k, v);
+    return r;
+  }
   if (path === "/v1/usage") {
     const peek = await (await stub.fetch("https://limiter/peek")).json();
     return json({ plan: rec.plan, scopes: rec.scopes, unit: "credits",

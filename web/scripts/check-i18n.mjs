@@ -37,11 +37,12 @@ const SAME_OK = new Set(["ui.conv_result", "assets.tasi", "ui.dv_crypto", "ui.lg
 // false positives, baselined explicitly per language below, not hidden:
 // baselined mismatches print as warnings with counts, and any NEW
 // mismatch (a key or language not in the baseline) fails the check.
-// Phase 6 legal rewrite landed en+ar only; these 3 paragraphs are KNOWN
-// STALE in the other 95 languages (retention numbers/inventory not yet
-// retranslated). Baselined as warnings with counts so the build is not
-// blocked, never hidden: remove each entry as its retranslation lands.
-const LEGAL_STALE_ALL = new Set(["legal.privacy[2]","legal.privacy[4]","legal.cookies[0]"]);
+// Phase 6 legal rewrite landed en+ar only; Phase 10 retranslated the 3
+// stale paragraphs (privacy[2]/privacy[4]/cookies[0]) into the other 95
+// languages, machine-translated and flagged for native/legal review in
+// docs/ops/legal-mt-review.md. No blanket stale baseline remains: any
+// numbers/links mismatch in those paragraphs now fails the check.
+const LEGAL_STALE_ALL = new Set();
 const LEGAL_BASELINE = {
   "legal.methodology[4]": new Set(["fi"]), // fi adds the 215-country figure
   // xh/zu attach the ku- locative prefix to domains/emails (ku-radarprice.org);

@@ -16,7 +16,7 @@
 // Safe to re-run: every patch checks for its own marker first and
 // changes nothing when already applied. Missing native folders are
 // reported, not fatal — an Android-only build machine has no ios/.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -87,6 +87,59 @@ export function patchAndroidManifest(xml, admobAppId = "") {
     out = `${out.slice(0, close)}${androidIntentFilter()}\n        ${out.slice(close)}`;
     notes.push("added App Links intent-filter (autoVerify, both hosts)");
   }
+  // radarprice:// custom scheme (shortcuts/quick actions/widgets).
+  if (!out.includes('android:scheme="radarprice"')) {
+    const launcher = out.indexOf("android.intent.category.LAUNCHER");
+    const close = launcher === -1 ? -1 : out.indexOf("</activity>", launcher);
+    if (close === -1) throw new Error("AndroidManifest.xml: launcher </activity> not found for scheme filter");
+    out = `${out.slice(0, close)}            <!-- Radar Price scheme (apply-native-config.mjs) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="radarprice" />
+            </intent-filter>
+        ${out.slice(close)}`;
+    notes.push("added radarprice:// scheme intent-filter");
+  }
+  if (!out.includes("android.app.shortcuts")) {
+    const close = out.indexOf("</activity>", out.indexOf("android.intent.category.LAUNCHER"));
+    if (close === -1) throw new Error("AndroidManifest.xml: launcher </activity> not found for shortcuts meta-data");
+    out = `${out.slice(0, close)}            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        ${out.slice(close)}`;
+    notes.push("added android.app.shortcuts meta-data (@xml/shortcuts)");
+  }
+  return { xml: out, notes };
+}
+
+export const APP_SHORTCUTS = [
+  { id: "gold", title: "Gold price", url: "radarprice://gold" },
+  { id: "rates", title: "Currency rates", url: "radarprice://rates" },
+  { id: "calc", title: "Calculator", url: "radarprice://calculators" },
+  { id: "mine", title: "My gold", url: "radarprice://my-gold" },
+];
+
+export function androidShortcutsXml() {
+  const items = APP_SHORTCUTS.map((s) => `    <shortcut android:shortcutId="${s.id}" android:enabled="true" android:shortcutShortLabel="${s.title}" android:shortcutLongLabel="${s.title}">
+        <intent android:action="android.intent.action.VIEW" android:data="${s.url}" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>`).join("\n");
+  return `<?xml version="1.0" encoding="utf-8"?>\n<!-- Radar Price App Shortcuts (apply-native-config.mjs) -->\n<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">\n${items}\n</shortcuts>\n`;
+}
+
+/** Status/navigation bar colours in the generated Android theme. */
+export function patchAndroidTheme(xml) {
+  let out = String(xml); const notes = [];
+  const add = (name, value) => {
+    if (out.includes(`name="${name}"`)) return;
+    if (!out.includes("</style>")) throw new Error("styles.xml: no </style> for bar colours");
+    out = out.replace("</style>", `        <item name="${name}">${value}</item>\n    </style>`);
+    notes.push(`set ${name}=${value}`);
+  };
+  add("android:statusBarColor", "#141d33");
+  add("android:navigationBarColor", "#141d33");
+  add("android:windowLightStatusBar", "false");
+  add("android:windowLightNavigationBar", "false");
   return { xml: out, notes };
 }
 
@@ -187,6 +240,19 @@ export function patchInfoPlist(plist, env = {}) {
         "added NSUserTrackingUsageDescription (ATT, AdMob only)");
     }
   }
+  if (!out.includes("UIApplicationShortcutItems")) {
+    const items = APP_SHORTCUTS.map((s) => `\t\t\t<dict>\n\t\t\t\t<key>UIApplicationShortcutItemType</key>\n\t\t\t\t<string>${s.id}</string>\n\t\t\t\t<key>UIApplicationShortcutItemTitle</key>\n\t\t\t\t<string>${s.title}</string>\n\t\t\t\t<key>UIApplicationShortcutItemUserInfo</key>\n\t\t\t\t<dict><key>url</key><string>${s.url}</string></dict>\n\t\t\t</dict>`).join("\n");
+    insert(`\t<key>UIApplicationShortcutItems</key>\n\t<array>\n${items}\n\t</array>`,
+      "added UIApplicationShortcutItems (quick actions)");
+  }
+  if (!out.includes("<string>radarprice</string>")) {
+    insert("\t<key>CFBundleURLTypes</key>\n\t<array><dict>\n\t\t<key>CFBundleURLSchemes</key>\n\t\t<array><string>radarprice</string></array>\n\t</dict></array>",
+      "added radarprice:// URL scheme");
+  }
+  if (!out.includes("NSFaceIDUsageDescription")) {
+    insert("\t<key>NSFaceIDUsageDescription</key>\n\t<string>Radar Price uses Face ID only if you enable the optional app lock.</string>",
+      "added NSFaceIDUsageDescription (optional biometric lock)");
+  }
   return { plist: out, notes };
 }
 
@@ -285,6 +351,12 @@ export function applyNativeConfig(appDir) {
     patchFile(join(android, "app/src/main/AndroidManifest.xml"), patchAndroidManifest, "xml", admobAppId);
     patchFile(join(android, "build.gradle"), patchRootBuildGradle, "gradle");
     patchFile(join(android, "app/build.gradle"), patchAppBuildGradle, "gradle");
+    try {
+      mkdirSync(join(android, "app/src/main/res/xml"), { recursive: true });
+      writeFileSync(join(android, "app/src/main/res/xml/shortcuts.xml"), androidShortcutsXml());
+      console.log("ok: wrote res/xml/shortcuts.xml (App Shortcuts)");
+    } catch { console.log("skip shortcuts.xml write"); }
+    patchFile(join(android, "app/src/main/res/values/styles.xml"), patchAndroidTheme, "xml");
     if (!existsSync(join(android, "app/google-services.json"))) {
       console.log("OWNER: app/android/app/google-services.json missing — download it from Firebase (docs/app-mobile-ar.md) before building, or FCM registration fails.");
     }

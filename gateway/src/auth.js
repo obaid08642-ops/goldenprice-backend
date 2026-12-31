@@ -12,8 +12,17 @@ async function hmacHex(secret, msg) {
   return hex(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
 }
 
-/** Domain-separated derivations from the one shared GATEWAY_SECRET. */
-export const keyIdFor = async (secret, apiKey) => hmacHex(await hmacHex(secret, "radar-gateway:key-pepper:v1"), apiKey);
+/** Domain-separated derivations from the one shared GATEWAY_SECRET.
+ * Phase 10: keys are hashed at rest on the origin, so the directory id
+ * derives from the stored hash: HMAC(pepper, sha256("radar:api-key:v1:"+key)).
+ * Backend keyIdFor(secret, api_key_hash) produces the identical id without
+ * ever seeing plaintext. legacyKeyIdFor is the pre-Phase-10 derivation,
+ * tried as a fallback until the first post-deploy key sync replaces KV. */
+export const apiKeyHash = async (apiKey) => sha256Hex(`radar:api-key:v1:${apiKey}`);
+export const keyIdFor = async (secret, apiKey) =>
+  hmacHex(await hmacHex(secret, "radar-gateway:key-pepper:v1"), await apiKeyHash(apiKey));
+export const legacyKeyIdFor = async (secret, apiKey) =>
+  hmacHex(await hmacHex(secret, "radar-gateway:key-pepper:v1"), apiKey);
 
 /** Signature for worker -> backend internal calls: HMAC over ts.method.path.bodyHash */
 export async function signInternal(secret, ts, method, path, bodyText = "") {

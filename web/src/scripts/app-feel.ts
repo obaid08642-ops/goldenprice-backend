@@ -1,0 +1,136 @@
+// Native-feel layer for the Capacitor shell (Phase 10): status/nav bar
+// theming follows the page theme, lifecycle resume refresh, tab-bar
+// active state, native share sheet, optional biometric lock, update
+// prompt, in-app review, offline banner + deep-link replay. Every
+// plugin is reached via registerPlugin and guarded: an older store
+// build without a plugin degrades to today's behaviour, never breaks.
+import { activeTab, resumeAction, reviewDue, updateDecision } from "../lib/app-feel-core.js";
+
+type Plugin = Record<string, ((...a: never[]) => unknown) | undefined>;
+const store = {
+  get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+};
+
+export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPlatform?: () => string }): void {
+  const plugin = (name: string): Plugin | null => {
+    try { return cap.registerPlugin?.(name) ?? null; } catch { return null; }
+  };
+  const platform = cap.getPlatform?.() || "";
+
+  // --- Status bar + Android navigation bar follow light/dark theme ---
+  const paintBars = () => {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark"
+      || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    const bg = dark ? "#12131c" : "#141d33"; // header navy in both themes
+    try { plugin("StatusBar")?.setStyle?.({ style: "DARK" } as never); } catch { /* optional */ }
+    try { plugin("StatusBar")?.setBackgroundColor?.({ color: bg } as never); } catch { /* iOS: no-op */ }
+    try { plugin("NavigationBar")?.setColor?.({ color: bg, darkButtons: false } as never); } catch { /* plugin optional */ }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg);
+  };
+  paintBars();
+  new MutationObserver(paintBars).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", paintBars);
+
+  // --- Tab bar active state (markup in Base.astro .bnav) ---
+  const tab = activeTab(window.location.pathname);
+  document.querySelectorAll(".bnav a").forEach((a) => {
+    const on = (a as HTMLElement).dataset.tab === tab;
+    a.classList.toggle("on", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+
+  // --- Lifecycle: resume refresh (soft via event, reload when stale) ---
+  let hiddenAt = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    const action = resumeAction(hiddenAt ? Date.now() - hiddenAt : 0);
+    hiddenAt = 0;
+    if (action === "reload") window.location.reload();
+    else if (action === "soft-refresh") document.dispatchEvent(new CustomEvent("rp:pull-refresh", { cancelable: true }));
+    void maybeBiometricLock();
+  });
+
+  // --- Offline banner + deep-link replay on reconnect ---
+  const banner = () => {
+    let el = document.getElementById("rp-offline");
+    if (navigator.onLine) { el?.remove(); return; }
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "rp-offline"; el.setAttribute("role", "status");
+      el.textContent = document.documentElement.lang === "ar" ? "لا يوجد اتصال — الأسعار المعروضة قديمة" : "Offline — prices shown may be stale";
+      document.body.appendChild(el);
+    }
+  };
+  window.addEventListener("offline", banner);
+  window.addEventListener("online", () => {
+    banner();
+    const pending = store.get("rp_pending_deeplink");
+    if (pending) { store.set("rp_pending_deeplink", ""); if (window.location.href !== pending) window.location.href = pending; }
+    else document.dispatchEvent(new CustomEvent("rp:pull-refresh", { cancelable: true }));
+  });
+  banner();
+
+  // --- Native share sheet (Share plugin -> Web Share -> clipboard) ---
+  (window as unknown as { __rpShare?: unknown }).__rpShare = async (title: string, url: string) => {
+    try { await plugin("Share")?.share?.({ title, url, dialogTitle: title } as never); return true; } catch { /* fall through */ }
+    try { await navigator.share({ title, url }); return true; } catch { /* fall through */ }
+    try { await navigator.clipboard.writeText(url); return true; } catch { return false; }
+  };
+
+  // --- Optional biometric lock (opt-in flag; plugin-gated, fail-open
+  // when the shell lacks the plugin so nobody is locked out) ---
+  async function maybeBiometricLock(): Promise<void> {
+    if (store.get("rp_biometric_lock") !== "1") return;
+    const bio = plugin("BiometricAuth");
+    if (!bio?.authenticate) return;
+    if (document.getElementById("rp-lock")) return;
+    const veil = document.createElement("div");
+    veil.id = "rp-lock"; veil.setAttribute("role", "dialog");
+    veil.innerHTML = "<div>Radar Price</div>";
+    document.body.appendChild(veil);
+    try {
+      await bio.authenticate({ reason: "Unlock Radar Price" } as never);
+      veil.remove();
+    } catch { /* stays veiled; next resume retries */ }
+  }
+  void maybeBiometricLock();
+
+  // --- Update prompt + in-app review (both plugin/config gated) ---
+  void (async () => {
+    try {
+      const App = plugin("App");
+      const info = await (App?.getInfo?.() as Promise<{ version?: string }> | undefined);
+      const res = await fetch("/app-version.json", { cache: "no-store" });
+      if (info?.version && res.ok) {
+        const decision = updateDecision(info.version, await res.json());
+        const snoozed = Number(store.get("rp_update_snooze") || 0);
+        if (decision !== "none" && (decision === "required" || Date.now() - snoozed > 7 * 86400000)) {
+          const bar = document.createElement("div");
+          bar.id = "rp-update"; bar.setAttribute("role", "alertdialog");
+          const storeUrl = platform === "ios"
+            ? "https://apps.apple.com/app/radar-price/id0000000000"
+            : "https://play.google.com/store/apps/details?id=com.radarprice.app";
+          bar.innerHTML = `<span>${document.documentElement.lang === "ar" ? "يتوفر تحديث للتطبيق" : "An app update is available"}</span> <a href="${storeUrl}" target="_blank" rel="noopener">${document.documentElement.lang === "ar" ? "تحديث" : "Update"}</a>`;
+          if (decision === "optional") {
+            const x = document.createElement("button");
+            x.textContent = "×"; x.setAttribute("aria-label", "Dismiss");
+            x.onclick = () => { store.set("rp_update_snooze", String(Date.now())); bar.remove(); };
+            bar.appendChild(x);
+          }
+          document.body.appendChild(bar);
+        }
+      }
+    } catch { /* update check is best-effort */ }
+    try {
+      const now = Date.now();
+      const visits = Number(store.get("rp_visits") || 0) + 1;
+      store.set("rp_visits", String(visits));
+      if (!store.get("rp_first_seen")) store.set("rp_first_seen", String(now));
+      if (reviewDue({ visits, firstSeenAt: Number(store.get("rp_first_seen")), lastPromptAt: Number(store.get("rp_review_at") || 0), now })) {
+        const review = plugin("InAppReview");
+        if (review?.requestReview) { store.set("rp_review_at", String(now)); await review.requestReview(); }
+      }
+    } catch { /* review is best-effort */ }
+  })();
+}

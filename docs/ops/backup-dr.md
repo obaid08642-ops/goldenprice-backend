@@ -38,3 +38,9 @@
   + upload; set a calendar reminder for the monthly drill.
 - Confirm Neon PITR/backup settings on the current plan and note the
   retention window here once known.
+
+## Automated cycle (Phase 10)
+`node scripts/backup-cycle.mjs` = backup + verify drill + report
+(`last-cycle.json`) + webhook alert on failure. Schedule daily on the
+same host/cron that uploads off-host; exit 1 = page the owner. The
+monthly manual drill (real restore into a throwaway DB) still applies.

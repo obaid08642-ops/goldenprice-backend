@@ -19,6 +19,8 @@
 // (missing, relative, foreign host, http, lookalike subdomain) is
 // ignored and the app simply stays where it is.
 
+import { backAction, routeDeepLink } from "../lib/app-feel-core.js";
+
 type AppPlugin = {
   addListener: (event: string, cb: (data: never) => void) => unknown;
   exitApp?: () => unknown;
@@ -28,17 +30,52 @@ type AppPlugin = {
 let started = false;
 
 export function radarTarget(raw: unknown): string | null {
-  if (typeof raw !== "string" || !raw) return null;
-  let target: URL;
-  try { target = new URL(raw); } catch { return null; }
-  if (target.protocol !== "https:") return null;
-  if (target.hostname !== "radarprice.org" && target.hostname !== "world.radarprice.org") return null;
-  return target.href;
+  // https App/Universal Links + radarprice:// shortcuts/quick actions.
+  const lang = typeof document !== "undefined" ? document.documentElement?.lang || "en" : "en";
+  const cc = typeof window !== "undefined" ? window.location?.pathname?.split("/")[2] || "us" : "us";
+  return routeDeepLink(raw, lang, /^[a-z]{2}$/.test(cc) ? cc : "us");
 }
 
+const PENDING_KEY = "rp-pending-deeplink";
 function openTarget(raw: unknown): void {
   const target = radarTarget(raw);
+  if (!target || window.location.href === target) return;
+  // Offline deep-link preservation: navigating while offline lands on
+  // the bundled offline page and loses the asset the link pointed at.
+  // Park the target and replay it when connectivity returns.
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    try { localStorage.setItem(PENDING_KEY, target); localStorage.setItem("rp_pending_deeplink", target); } catch { /* private mode */ }
+    return;
+  }
+  window.location.href = target;
+}
+function replayPending(): void {
+  let pending: string | null = null;
+  try { pending = localStorage.getItem(PENDING_KEY); if (pending) localStorage.removeItem(PENDING_KEY); } catch { return; }
+  const target = radarTarget(pending);
   if (target && window.location.href !== target) window.location.href = target;
+}
+// Review prompt: rare, only after real use (>=5 visits, >=3 days,
+// once/90d). Native plugin is optional/guarded — older store builds
+// without it simply never prompt. Decision logic mirrors p10-ui.js.
+function maybeReviewPrompt(cap: { registerPlugin?: (n: string) => unknown }): void {
+  try {
+    const KEY = "rp-review-state";
+    const now = Date.now();
+    const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+    st.visits = (Number(st.visits) || 0) + 1;
+    if (!st.firstSeen) st.firstSeen = now;
+    const eligible = st.visits >= 5 && now - st.firstSeen >= 3 * 864e5 &&
+      (!st.lastPrompt || now - st.lastPrompt >= 90 * 864e5);
+    if (eligible && typeof cap.registerPlugin === "function") {
+      const Review = cap.registerPlugin("InAppReview") as { requestReview?: () => unknown } | null;
+      if (Review && typeof Review.requestReview === "function") {
+        st.lastPrompt = now;
+        try { Review.requestReview(); } catch { /* prompt is optional */ }
+      }
+    }
+    localStorage.setItem(KEY, JSON.stringify(st));
+  } catch { /* storage unavailable: never prompt, never break boot */ }
 }
 
 export function initAppShell(): void {
@@ -60,9 +97,32 @@ export function initAppShell(): void {
     // asset page threw the user out instead of returning to the page
     // they came from. Walk WebView history while there is history;
     // exit only at the root of the stack (canGoBack === false).
+    let lastRootBackAt = 0;
     App.addListener("backButton", (data: { canGoBack?: unknown } | null) => {
-      if (data?.canGoBack) window.history.back();
-      else App.exitApp?.();
+      const overlay = document.querySelector?.<HTMLElement>(
+        ".rp-sheet-open, dialog[open], #mnav-panel:not([hidden]), .dd-open");
+      const action = backAction({
+        overlayOpen: !!overlay, canGoBack: !!data?.canGoBack,
+        lastRootBackAt, now: Date.now(),
+      });
+      if (action === "close-overlay") {
+        overlay?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+        if (overlay?.id === "mnav-panel") document.getElementById("mnav-btn")?.click();
+      } else if (action === "history") window.history.back();
+      else if (action === "exit") App.exitApp?.();
+      else { // confirm-exit: native double-press convention + toast
+        lastRootBackAt = Date.now();
+        let toast = document.getElementById?.("rp-exit-toast");
+        if (!toast && document.createElement) {
+          toast = document.createElement("div");
+          toast.id = "rp-exit-toast"; toast.setAttribute("role", "status");
+          toast.textContent = document.documentElement?.lang === "ar"
+            ? "اضغط رجوع مرة أخرى للخروج" : "Press back again to exit";
+          document.body.appendChild(toast);
+        }
+        toast?.classList.add("on");
+        setTimeout(() => toast?.classList.remove("on"), 2000);
+      }
     });
 
     // App Link (Android) / Universal Link (iOS) tapped while the app
@@ -83,6 +143,10 @@ export function initAppShell(): void {
     // AdMob anchored banner (Android, fixed reserved strip only).
     // Dynamic import: inert with empty unit id / older store builds.
     import("./admob.ts").then((m) => m.initAdMob()).catch(() => {});
+    if (typeof window.addEventListener === "function") window.addEventListener("online", replayPending);
+    replayPending();
+    maybeReviewPrompt(cap);
+    import("./app-feel.ts").then((m) => m.initAppFeel(cap as never)).catch(() => {});
 
     // Zoom unlocked (Phase 3 slice C accessibility): the 2026-12-25
     // gesture-event swallow is removed — pinch zoom must work in the
@@ -144,7 +208,7 @@ export function initAppShell(): void {
       let dest: URL;
       try { dest = new URL(a.href, window.location.href); } catch { return; }
       if (dest.hostname !== "radarprice.org" && dest.hostname !== "world.radarprice.org") return;
-      if (dest.pathname === window.location.pathname && dest.hash) return; // in-page jump
+      if (dest.pathname === window.location?.pathname && dest.hash) return; // in-page jump
       const skel = document.getElementById("rp-skel-nav");
       if (!skel) return;
       skel.hidden = false;

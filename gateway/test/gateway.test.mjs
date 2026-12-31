@@ -8,7 +8,7 @@ import { keyIdFor, inScope, recordUsable } from "../src/auth.js";
 import { emptyState, seed, check, drainPending, requeuePending, beginFlush, completeFlush } from "../src/ratelimit.js";
 import { overviewFor, priceFor } from "../src/snapshot.js";
 import { diffKeys } from "../src/sync.js";
-import { keyIdFor as backendKeyId, verifyInternal } from "../backend/gateway-sync.js";
+import { keyIdFor as backendKeyId, apiKeyHashOf, verifyInternal } from "../backend/gateway-sync.js";
 
 const SECRET = "test-secret";
 const KEY = "gp_" + "a".repeat(36);
@@ -67,7 +67,7 @@ const req = (path, headers = {}) =>
   new Request(`https://api.radarprice.org${path}`, { headers: { "x-api-key": KEY, ...headers } });
 
 test("key id derivation matches backend (node) and worker (webcrypto)", async () => {
-  assert.equal(await keyIdFor(SECRET, KEY), backendKeyId(SECRET, KEY));
+  assert.equal(await keyIdFor(SECRET, KEY), backendKeyId(SECRET, apiKeyHashOf(KEY))); // backend syncs from stored hash only
 });
 
 test("scope + record usability", () => {

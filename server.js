@@ -25,6 +25,8 @@ import * as cheerio from "cheerio";
 import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
 import { mountPrivacyRights } from "./privacy-rights.js";
+import { mountAdTelemetry } from "./ad-telemetry.js";
+import { mountEmailSuppression, isSuppressed } from "./email-suppression.js";
 import { PARTNER_REGISTRY, PAGE_TYPES, defaultPartnerConfig, sanitizePartnerConfig, publicPartnerConfig } from "./partners.js";
 import { ingestLocalHistory } from "./local-history.js";
 import { localGapGlobalInput } from "./local-gap-snapshots.js";
@@ -167,6 +169,7 @@ app.options("*", pickCors);
 // Page-view beacon sends text/plain (simple request, no CORS preflight —
 // application/json beacon failed preflight on every page, PageSpeed 2026-12-16).
 app.use("/api/hit", express.text({ type: "text/plain", limit: "4kb" }));
+app.use("/api/email/resend-webhook", express.text({ type: "application/json", limit: "64kb" })); // Svix signs the raw body
 app.use(express.json({ limit: "256kb", verify: (req, _res, buf) => { if (String(req.url).startsWith("/api/billing/")) req.rawBody = buf; } }));
 // Baseline security headers, scoped: the documented embed surfaces must stay
 // loadable from third-party sites — /widget.js is included via <script src> and
@@ -3256,7 +3259,7 @@ app.post("/api/contact", async (req, res) => {
 });
 
 let mailGuardLogged = false;
-async function sendMail(to, subject, text) {
+async function sendMail(to, subject, text, opts = {}) {
   if (!RESEND_API_KEY) return false;
   // Sandbox-sender guard (retention.js): onboarding@resend.dev only
   // delivers to the account owner; customer mail from it silently
@@ -3264,7 +3267,13 @@ async function sendMail(to, subject, text) {
   // (docs/email-auth-owner.md), or MAIL_ALLOW_SANDBOX=1 for dev.
   const from = mailFrom(process.env);
   if (!from) { if (!mailGuardLogged) { mailGuardLogged = true; console.error("mail: MAIL_FROM unset/sandbox — refusing to send (set verified MAIL_FROM, see docs/email-auth-owner.md)"); } return false; }
-  const r = await fetch("https://api.resend.com/emails", { method: "POST", signal: AbortSignal.timeout(10000), headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [to], subject, text }) });
+  // Phase 10: never mail a hard-bounced/complained address again.
+  if (await isSuppressed(dbSql, to)) return false;
+  const headers = opts.listUnsubscribeUrl ? {
+    "List-Unsubscribe": `<${opts.listUnsubscribeUrl}>`,
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  } : undefined;
+  const r = await fetch("https://api.resend.com/emails", { method: "POST", signal: AbortSignal.timeout(10000), headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [to], subject, text, ...(headers ? { headers } : {}) }) });
   return r.ok;
 }
 // ---- app push tokens: the bundled store apps register their FCM/APNs token here;
@@ -3609,6 +3618,8 @@ async function checkPushDigests() {
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
 // Phase 6: privacy rights (deletion/export requests + admin execution).
 mountPrivacyRights({ app, sql: dbSql, okAdmin, okAdminPost, limited, clientIp, sendMail, clean, EMAIL_RE });
+mountAdTelemetry({ app, sql: dbSql, okAdmin, limited, clientIp });
+mountEmailSuppression({ app, sql: dbSql, okAdmin, expressText: (req, res, next) => next() }); // raw text parsed above
 // Phase 4: edge gateway internal sync endpoints (keys/snapshot/usage),
 // HMAC-signed, env-gated: without GATEWAY_SECRET nothing is mounted
 // (fail closed) and origin behaviour is unchanged. Rates source is
@@ -3654,7 +3665,8 @@ app.post("/api/newsletter/subscribe", async (req, res) => {
   } catch { return res.status(500).json({ ok: false, error: "failed" }); }
   const confirmUrl = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/newsletter/confirm?token=${token}`;
   const m = optInEmail("newsletter", confirmUrl, lang);
-  if (RESEND_API_KEY) sendMail(email, m.subject, m.text).catch(() => {});
+  const unsubUrl = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/newsletter/unsubscribe?token=${token}`;
+  if (RESEND_API_KEY) sendMail(email, m.subject, m.text + `\nUnsubscribe: ${unsubUrl}\n`, { listUnsubscribeUrl: unsubUrl }).catch(() => {});
   res.json({ ok: true, delivery: "confirm-email" });
 });
 app.get("/api/newsletter/confirm", async (req, res) => {
@@ -3668,6 +3680,14 @@ app.get("/api/newsletter/unsubscribe", async (req, res) => {
   res.type("text").send(n ? "Unsubscribed. You will not receive the newsletter." : "Link not found.");
 });
 app.get("/api/alerts/cancel", async (req, res) => { const n = await cancelAlert(clean(req.query.token, 64)).catch(() => 0); res.type("text").send(n ? "Alert cancelled." : "Alert not found or already sent."); });
+// RFC 8058 one-click unsubscribe (mail clients POST List-Unsubscribe-Post).
+app.post("/api/newsletter/unsubscribe", async (req, res) => {
+  if (!dbSql) return res.status(503).json({ ok: false });
+  const tok = clean(req.query.token || req.body?.token, 64);
+  await dbSql`UPDATE email_subscriptions SET unsubscribed_at = COALESCE(unsubscribed_at, now()) WHERE token = ${tok}`.catch(() => {});
+  res.json({ ok: true });
+});
+app.post("/api/alerts/cancel", async (req, res) => { await cancelAlert(clean(req.query.token || req.body?.token, 64)).catch(() => 0); res.json({ ok: true }); });
 const alertAttempts = new Map(); // alert id -> failed delivery attempts (in-memory; resets on deploy)
 async function checkPriceAlerts() {
   if (!RESEND_API_KEY) return;
@@ -3686,7 +3706,7 @@ async function checkPriceAlerts() {
     const body = ar
       ? `${name} تجاوز هدفك (${a.label || a.target}).\n\nلن يتكرر هذا التنبيه. للإلغاء: ${cancel}\n${site}`
       : `${name} has crossed your target (${a.label || a.target}).\n\nThis alert will not repeat. Cancel/ignore: ${cancel}\n${site}`;
-    const ok = await sendMail(a.email, subject, body).catch((e) => { console.error("alert mail error", a.id, e?.message || e); return false; });
+    const ok = await sendMail(a.email, subject, body, { listUnsubscribeUrl: cancel }).catch((e) => { console.error("alert mail error", a.id, e?.message || e); return false; });
     if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
     else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }

@@ -13,6 +13,7 @@ import crypto from "node:crypto";
 import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv, egressSaverFromEnv, clampIntRange } from "./db-cadence.js";
 import { publicSrc } from "./data-quality.js";
 import { runRetention, ensurePrivacyTable } from "./privacy-rights.js";
+import { hashApiKey, hashStatusToken, keyPrefix } from "./api-key-hash.js";
 
 const URL = process.env.DATABASE_URL || "";
 const rawSql = URL ? makeSql(createPool(URL)) : null;
@@ -310,6 +311,35 @@ export async function initDb() {
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS key_shown_at TIMESTAMPTZ`;
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS signup_ip_hash TEXT`;
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS canonical_email TEXT`;
+  // Phase 10: api_key + status_token hashed at rest (api-key-hash.js).
+  // Backward-compatible migration: add hash columns, backfill from any
+  // legacy plaintext, then NULL the plaintext. Lookups in clients.js
+  // accept hash or legacy plaintext, so old/new code can overlap a deploy.
+  // status_token was NOT NULL; new rows store only its hash.
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS api_key_hash TEXT`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS api_key_prefix TEXT`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS prev_api_key_hash TEXT`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS prev_expires_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS key_rotated_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS status_token_hash TEXT`;
+  await sql`ALTER TABLE api_clients ALTER COLUMN status_token DROP NOT NULL`;
+  await sql`CREATE UNIQUE INDEX IF NOT EXISTS api_clients_key_hash ON api_clients (api_key_hash) WHERE api_key_hash IS NOT NULL`;
+  await sql`CREATE INDEX IF NOT EXISTS api_clients_prev_key_hash ON api_clients (prev_api_key_hash) WHERE prev_api_key_hash IS NOT NULL`;
+  const legacyKeys = await sql`SELECT id, api_key, status_token FROM api_clients WHERE api_key IS NOT NULL OR status_token IS NOT NULL`;
+  for (const r of legacyKeys)
+    await sql`UPDATE api_clients SET api_key_hash = COALESCE(api_key_hash, ${r.api_key ? hashApiKey(r.api_key) : null}),
+      api_key_prefix = COALESCE(api_key_prefix, ${r.api_key ? keyPrefix(r.api_key) : null}),
+      status_token_hash = COALESCE(status_token_hash, ${r.status_token ? hashStatusToken(r.status_token) : null}),
+      api_key = NULL, status_token = NULL WHERE id = ${r.id}`;
+  // Legacy api_keys table: same treatment (key column holds the hash now
+  // for new rows; old plaintext rows backfilled + nulled via key_hash).
+  await sql`ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS key_hash TEXT`;
+  await sql`ALTER TABLE api_keys ALTER COLUMN key DROP NOT NULL`;
+  const legacyApiKeys = await sql`SELECT key FROM api_keys WHERE key IS NOT NULL AND key_hash IS NULL`;
+  for (const r of legacyApiKeys)
+    await sql`UPDATE api_keys SET key_hash = ${hashApiKey(r.key)}, key = NULL WHERE key = ${r.key}`;
+  await sql`CREATE TABLE IF NOT EXISTS email_suppressions (email TEXT PRIMARY KEY, reason TEXT NOT NULL, source TEXT NOT NULL DEFAULT 'resend', created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`CREATE TABLE IF NOT EXISTS ad_telemetry_daily (day DATE NOT NULL, event TEXT NOT NULL, slot TEXT NOT NULL, network TEXT NOT NULL DEFAULT '', page TEXT NOT NULL DEFAULT 'home', lang TEXT NOT NULL DEFAULT '', n BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (day, event, slot, network, page, lang))`;
   await sql`CREATE TABLE IF NOT EXISTS retention_events (id SERIAL PRIMARY KEY, client_id INT NOT NULL, kind TEXT NOT NULL, cycle TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (client_id, kind, cycle))`;
   // Webhook price alerts (Phase 7): subscriber-owned, secret shown once.
   await sql`CREATE TABLE IF NOT EXISTS webhook_alerts (id BIGSERIAL PRIMARY KEY, client_id INT NOT NULL REFERENCES api_clients(id) ON DELETE CASCADE, url TEXT NOT NULL, secret TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL CHECK (dir IN ('above','below')), target DOUBLE PRECISION NOT NULL CHECK (target > 0), repeat BOOLEAN NOT NULL DEFAULT false, active BOOLEAN NOT NULL DEFAULT true, last_fired_at TIMESTAMPTZ, fail_count INT NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
@@ -332,6 +362,15 @@ export async function initDb() {
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (provider, event_ref))`;
   // History-backfill automation: one row per scheduler/manual pass, so the
   // admin status surface can show what the healer did and when.
+  // Invoices (Phase 10, invoices.js): one per provider event, credit
+  // notes for refunds; seller/VAT snapshot at issue time.
+  await sql`CREATE TABLE IF NOT EXISTS invoices (
+    id SERIAL PRIMARY KEY, number TEXT UNIQUE, client_id INT, kind TEXT NOT NULL DEFAULT 'invoice',
+    provider TEXT NOT NULL, event_ref TEXT NOT NULL, plan TEXT, period TEXT,
+    email TEXT, amount NUMERIC NOT NULL, currency TEXT NOT NULL DEFAULT 'USD',
+    net NUMERIC NOT NULL, vat NUMERIC NOT NULL DEFAULT 0, vat_rate_pct NUMERIC NOT NULL DEFAULT 0,
+    vat_mode TEXT NOT NULL DEFAULT 'none', seller_name TEXT, tax_id TEXT,
+    issued_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (provider, event_ref, kind))`;
   await sql`CREATE TABLE IF NOT EXISTS backfill_runs (
     id SERIAL PRIMARY KEY, ts TIMESTAMPTZ NOT NULL DEFAULT now(), trigger TEXT NOT NULL, summary JSONB NOT NULL DEFAULT '{}')`;
   // Admin passkeys (WebAuthn): only PUBLIC keys are stored (as JWK) plus
@@ -517,8 +556,8 @@ async function loadOverviewStats() {
 
 // ---- contact, API keys, alerts ----
 export async function saveContact(name, email, message, ip) { if (!sql) return false; await sql`INSERT INTO contact_messages (name, email, message, ip) VALUES (${name}, ${email}, ${message}, ${ip})`; return true; }
-export async function createKey(key, email, purpose) { if (!sql) return false; await sql`INSERT INTO api_keys (key, email, purpose) VALUES (${key}, ${email}, ${purpose})`; return true; }
-export async function keyActive(key) { if (!sql) return false; const r = await sql`SELECT 1 FROM api_keys WHERE key = ${key} AND NOT disabled`; return r.length > 0; }
+export async function createKey(key, email, purpose) { if (!sql) return false; await sql`INSERT INTO api_keys (key_hash, email, purpose) VALUES (${hashApiKey(key)}, ${email}, ${purpose})`; return true; }
+export async function keyActive(key) { if (!sql) return false; const r = await sql`SELECT 1 FROM api_keys WHERE (key_hash = ${hashApiKey(key)} OR key = ${key}) AND NOT disabled`; return r.length > 0; }
 // Alert lists are snapshots refreshed once per cadence window; evaluation
 // still runs every 5 minutes against live in-memory prices, and every
 // mutation below updates/invalidates its snapshot immediately, so a new

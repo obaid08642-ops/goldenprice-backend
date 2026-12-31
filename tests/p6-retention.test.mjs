@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import { periodPrice, periodDays, mailFrom, lifecycleAction, lifecycleEmail, churnSaveEffect, optInEmail } from "../retention.js";
 import { mountClients } from "../clients.js";
+import { hashStatusToken } from "../api-key-hash.js";
 
 process.env.PAYPAL_CLIENT_ID = "cid"; process.env.PAYPAL_CLIENT_SECRET = "sec";
 process.env.PAYPAL_WEBHOOK_ID = "wh"; process.env.RESEND_API_KEY = "rk";
@@ -69,10 +70,10 @@ function harness() {
     if (q.includes("INSERT INTO api_clients")) { const row = addRow({ email: vals[0], requested_plan: vals[1], requested_scopes: vals[2], status_token: vals[3], provider: vals[4], billing_period: vals[5], auto_renew: vals[6], save_discount_pct: vals[7] }); return Promise.resolve([{ id: row.id }]); }
     if (q.includes("save_discount_pct > 0")) { const r = [...rows.values()].filter((x) => x.email === vals[0] && x.save_discount_pct > 0).pop(); return Promise.resolve(r ? [{ save_discount_pct: r.save_discount_pct }] : []); }
     if (q.includes("WHERE subscription_id")) { const r = [...rows.values()].filter((x) => x.subscription_id === vals[0]).pop(); return Promise.resolve(r ? [r] : []); }
-    if (q.includes("AND status_token")) { const r = rows.get(vals[0]); return Promise.resolve(r && r.status_token === vals[1] ? [r] : []); }
+    if (q.includes("status_token_hash")) { const r = rows.get(vals[0]); return Promise.resolve(r && (hashStatusToken(r.status_token) === vals[1] || r.status_token === vals[2]) ? [r] : []); }
     if (q.includes("plan <> 'free'")) return Promise.resolve([...rows.values()].filter((r) => r.plan !== "free" && r.expires_at));
     if (q.includes("FROM api_clients WHERE id")) { const r = rows.get(vals[0]); return Promise.resolve(r ? [r] : []); }
-    if (q.includes("status = 'approved'") && q.includes("provider_ref")) { const [plan, until, provider, ref, newKey, id] = vals; const r = rows.get(id); Object.assign(r, { status: "approved", plan, expires_at: until, provider, provider_ref: ref, api_key: r.api_key || newKey }); return Promise.resolve([{ email: r.email, api_key: r.api_key }]); }
+    if (q.includes("status = 'approved'") && q.includes("provider_ref")) { const [plan, until, provider, ref, keyHash, keyPrefix, id] = vals; const r = rows.get(id); Object.assign(r, { status: "approved", plan, expires_at: until, provider, provider_ref: ref, api_key: null, api_key_hash: r.api_key_hash || keyHash, api_key_prefix: keyPrefix }); return Promise.resolve([{ email: r.email }]); }
     if (q.includes("billing_period = ?")) { const r = rows.get(vals[5]); if (r) Object.assign(r, { billing_period: vals[0], subscription_id: vals[1] ?? r.subscription_id, auto_renew: vals[2], dunning_since: null, save_discount_pct: 0 }); return Promise.resolve([]); }
     if (q.includes("SET subscription_id")) { const r = rows.get(vals[1]); if (r) r.subscription_id = vals[0]; return Promise.resolve([]); }
     if (q.includes("dunning_since = COALESCE")) { const r = rows.get(vals[0]); if (r) r.dunning_since ??= new Date(); return Promise.resolve([]); }

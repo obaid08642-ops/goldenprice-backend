@@ -6,9 +6,10 @@ name = "radarprice-api-gateway"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
-# Only /v1/* goes through the gateway; rollback = delete this route.
+# /v1/* + /mcp go through the gateway; rollback = delete these routes.
 routes = [
   { pattern = "api.radarprice.org/v1/*", zone_name = "radarprice.org" },
+  { pattern = "api.radarprice.org/mcp*", zone_name = "radarprice.org" },
 ]
 
 [vars]
