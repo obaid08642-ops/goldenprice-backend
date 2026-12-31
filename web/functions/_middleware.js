@@ -13,6 +13,14 @@ export async function onRequest(context) {
     if (env?.EDGE_FRESH === "off") return next();
     if (request.method !== "GET" && request.method !== "HEAD") return next();
     const url = new URL(request.url);
+    // Phase 8 indexing audit: uppercase and duplicate-slash variants
+    // served 404/200-duplicate (GSC 404 + duplicate-canonical buckets).
+    // All routes/assets are lowercase single-slash; one 301 to canonical.
+    const canonicalPath = url.pathname.replace(/\/{2,}/g, "/").toLowerCase();
+    if (canonicalPath !== url.pathname) {
+      url.pathname = canonicalPath;
+      return Response.redirect(url.toString(), 301);
+    }
     if (!isInjectablePath(url.pathname)) return next();
     // Query variants (?q= search etc.) are the same baked document;
     // injecting them too keeps one canonical fresh figure everywhere.

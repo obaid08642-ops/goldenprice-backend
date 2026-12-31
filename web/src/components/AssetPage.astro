@@ -14,10 +14,13 @@ import { goldPremiumFor } from "../data/gold-premium";
 import { adminNoticeFor } from "../data/admin-notices";
 import { disclosureFor } from "../data/disclosures";
 import { keywordsFor } from "../data/keywords";
+import { PLANT_CAPS, allocatePhrases, plantTitle } from "../lib/keyword-planting";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor, phase3For, phase3bFor, cond43For, cond48For } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
 import { kwOf, t } from "../i18n/ui";
 import { arGoldTitleSuffix, arLocalFaq } from "../data/ar-local-terms";
+import { localIntentFor } from "../data/country-local-intent";
+import { harvestedPhrasesFor } from "../data/harvested";
 import { countryName, currencyName, fmt, pct } from "../lib/format";
 import { API, getData } from "../lib/api";
 import { CATALOG } from "../../../catalog.js";
@@ -160,6 +163,13 @@ if (view === "asset" && tail && isFx) {
     if (names.every((n, i) => n && n !== pair[i + 1].toUpperCase() && !title.includes(n)))
       title += ` | ${names[0]} / ${names[1]}`;
   }
+}
+// Phase 8 planting: one harvested phrase may join a SHORT title only when
+// it fits the display budget and adds a token the title lacks (plantTitle
+// enforces both; long dict titles above are returned untouched).
+if (view === "asset" && title.length < 40) {
+  const kwT = keywordsFor(lang, country.code);
+  title = plantTitle(title, [...harvestedPhrasesFor(lang, a.slug), ...(kwT?.[a.slug] ?? [])], { isDenied: (s) => isDenied(lang, s) });
 }
 // Full-review pages close-out 2026-12-22: precious meta was a1_fast+desc
 // (>350 chars); Base caps meta at 160 and cut the delayed/indicative
@@ -551,7 +561,7 @@ if (view === "asset" && kw) {
     if (ax && ph?.[0] && href && !seen.has(k) && !isDenied(lang, ph[0])) { relFill.push({ text: ph[0], href, slug: k }); seen.add(k); }
   }
   for (const ax of ASSETS) {
-    if (relFill.length >= 12) break;
+    if (relFill.length >= PLANT_CAPS.relatedLinks) break;
     if (ax.slug === a.slug || seen.has(ax.slug)) continue;
     const ph = kw[`${ax.slug}__structured`];
     const href = hasPrice(data, ax) ? assetHref(lang, country, ax, pricedCoreSlugs) : null;
@@ -562,7 +572,7 @@ if (view === "asset" && kw) {
   // tail assets stop dropping off. Fill order is A -> B -> C by construction.
   const seenText = new Set(relFill.map((r) => r.text.toLowerCase()));
   for (const ax of ASSETS) {
-    if (relFill.length >= 12) break;
+    if (relFill.length >= PLANT_CAPS.relatedLinks) break;
     if (ax.slug === a.slug || seen.has(ax.slug) || !hasPrice(data, ax)) continue;
     const href = assetHref(lang, country, ax, pricedCoreSlugs);
     const ph = href ? composePhrases(lang, country, ax, { limit: 1, exclude: seenText })[0] : undefined;
@@ -574,7 +584,7 @@ if (view === "asset" && !kw) {
   // is composed entirely from Layer C.
   const seenText = new Set<string>();
   for (const ax of ASSETS) {
-    if (relFill.length >= 12) break;
+    if (relFill.length >= PLANT_CAPS.relatedLinks) break;
     if (ax.slug === a.slug || !hasPrice(data, ax)) continue;
     const href = assetHref(lang, country, ax, pricedCoreSlugs);
     const ph = href ? composePhrases(lang, country, ax, { limit: 1, exclude: seenText })[0] : undefined;
@@ -591,10 +601,12 @@ const generalC: { text: string; href: string }[] = view === "home"
 // past the 12 cap. Stable sort keeps harvested order inside each group.
 const kindOfSlug = new Map(ASSETS.map((x) => [x.slug, x.kind]));
 const related: { text: string; href: string }[] = (view === "asset"
-  ? [...relFill].sort((x, y) => Number(kindOfSlug.get(y.slug) === a.kind) - Number(kindOfSlug.get(x.slug) === a.kind)).slice(0, 12)
+  ? [...relFill].sort((x, y) => Number(kindOfSlug.get(y.slug) === a.kind) - Number(kindOfSlug.get(x.slug) === a.kind)).slice(0, PLANT_CAPS.relatedLinks)
   : kw?._general?.length ? kw._general.slice(0, 10).map((text) => ({ text, href: url(lang, country.code) })) : generalC)
   .filter((r) => r.text?.trim() && r.href);
-const kwSearch = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? [])].find((s) => !isDenied(lang, s)) : undefined;
+// Capsule H2 planting (Phase 8): exactly one phrase via the shared
+// allocator — capped, deny-checked, never a near-duplicate of the title.
+const kwSearch = view === "asset" ? allocatePhrases([...harvestedPhrasesFor(lang, a.slug), ...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? [])], { cap: PLANT_CAPS.h2, exclude: [title], isDenied: (s) => isDenied(lang, s) })[0] : undefined;
 // Popular Searches block (Layer C): this asset's own composed phrases,
 // deduped against its harvested/structured phrases. Links stay on this page
 // (weights/karat anchors where the page renders them) — never a 404.
@@ -621,13 +633,22 @@ const phase3Href = (anchor: string): string => {
   if (anchor === "side" && isIdx) return pagePath + "#hero";
   return pagePath + "#" + anchor;
 };
+// Country-local intent (Phase 8 slice C): ar pages lead Popular Searches
+// with source-tagged local phrases (corpus-mined + structured local vocab:
+// جنيه ذهب/ليرة/مثقال/لويز/سبيكة أوزان/كسر (المستعمل)/مدن), inside the 12 cap.
+const localIntent: { text: string; href: string }[] = view === "asset" && lang === "ar"
+  ? localIntentFor(country.code, a.slug, 6).map((p) => ({ text: p.text, href: pagePath + (weightsHtml ? "#weights" : "#hero") }))
+  : [];
 const phase3: { text: string; href: string }[] = view === "asset"
-  ? [...phase3For(lang, a.slug), ...phase3bFor(lang, a.slug), ...cond43For(lang, a.slug), ...cond48For(lang, a.slug)].slice(0, 12).map((p) => ({ text: p.text, href: phase3Href(p.anchor) }))
+  ? [...localIntent, ...[...phase3For(lang, a.slug), ...phase3bFor(lang, a.slug), ...cond43For(lang, a.slug), ...cond48For(lang, a.slug)].map((p) => ({ text: p.text, href: phase3Href(p.anchor) }))].slice(0, PLANT_CAPS.popularLinks)
   : [];
 for (const p of phase3) ownSeen.add(p.text.toLowerCase().replace(/\s+/g, " ").trim());
-const popularFill: string[] = view === "asset" ? [...new Map(composePhrases(lang, country, a, { limit: Math.max(0, 12 - phase3.length), exclude: ownSeen }).map((s) => s.trim()).filter(Boolean).map((s) => [s.toLowerCase(), s] as const)).values()] : [];
+const popularHarvested: string[] = view === "asset" ? allocatePhrases(harvestedPhrasesFor(lang, a.slug), { cap: Math.max(0, PLANT_CAPS.popularLinks - phase3.length), exclude: [...ownSeen, ...phase3.map((p) => p.text)], isDenied: (s) => isDenied(lang, s) }) : [];
+for (const p of popularHarvested) ownSeen.add(p.toLowerCase().replace(/\s+/g, " ").trim());
+const popularComposed: string[] = view === "asset" ? [...new Map(composePhrases(lang, country, a, { limit: Math.max(0, PLANT_CAPS.popularLinks - phase3.length - popularHarvested.length), exclude: ownSeen }).map((s) => s.trim()).filter(Boolean).map((s) => [s.toLowerCase(), s] as const)).values()] : [];
+const popularFill: string[] = [...popularHarvested, ...popularComposed];
 const popularHref = pagePath + (a.kind === "precious" && weightsHtml ? "#weights" : "#hero");
-const popular: { text: string; href: string }[] = [...phase3, ...popularFill.map((text) => ({ text, href: popularHref }))].slice(0, 12);
+const popular: { text: string; href: string }[] = [...phase3, ...popularFill.map((text) => ({ text, href: popularHref }))].slice(0, PLANT_CAPS.popularLinks);
 // Sister-country links (visibility fix 2026-12-23): the asset page linked
 // only its own country (other languages) and other assets — never the same
 // asset in other countries, so indexed pages could not pass authority to
@@ -646,7 +667,7 @@ const sisters: { text: string; href: string }[] = view === "asset" && !tail && l
   : [];
 // Search placeholder rotation: the asset's top-3 phrases (harvested first,
 // composed as fill), cycled client-side by the inline script below.
-const kwRot: string[] = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? []), ...popular.map((p) => p.text)].filter((s) => !isDenied(lang, s)).slice(0, 3) : [];
+const kwRot: string[] = view === "asset" ? [...harvestedPhrasesFor(lang, a.slug), ...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? []), ...popular.map((p) => p.text)].filter((s) => !isDenied(lang, s)).slice(0, 3) : [];
 
 
 // Original analysis block + «how was this number calculated?» (AdSense
