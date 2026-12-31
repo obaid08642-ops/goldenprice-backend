@@ -294,9 +294,13 @@ if (ads.includes('src.indexOf("javascript:")!==0)return true'))
 if (ads.includes('if(d.querySelector("iframe")){d.setAttribute("data-ad-filled"') ||
     slot.includes('if(d.querySelector("iframe")){d.setAttribute("data-ad-filled"'))
   bad("AdSense inline regained iframe-presence-is-filled");
-for (const marker of ["loadAt=Date.now()", "Date.now()-loadAt>=700"])
-  if (!ads.includes(marker) || !slot.includes(marker))
-    bad(`AdSense inline lost load+settle verdict ${marker}`);
+// Phase 15: AdSense push/watch moved from AdSlot inline scripts to the
+// shared loader activateAdsense (CSP guard); same load+settle verdict.
+for (const marker of ["function activateAdsense", "loadAt=Date.now()", "Date.now()-loadAt>=700"])
+  if (!ads.includes(marker))
+    bad(`AdSense loader lost load+settle verdict ${marker}`);
+if (slot.includes("loadAt=Date.now()"))
+  bad("AdSlot regained inline AdSense script (CSP surface)");
 for (const marker of ['.adslot:not([data-ad-filled="1"]){pointer-events:none}',
     '.adslot:not([data-ad-filled="1"]) iframe'])
   if (!css.includes(marker)) bad(`global.css lost hide-unverified-creative rule ${marker}`);
@@ -614,8 +618,8 @@ if (/top>window\.innerHeight\)/.test(ads))
   if (!base.includes('document.querySelector("script[data-mnav-json]")'))
     bad("mnav hydration lost document-wide JSON lookup");
 }
-if (!slot.includes('setAttribute("data-ad-empty","1")'))
-  bad("AdSense slot lost no-fill collapse (blank reserve forever)");
+if (!ads.includes('function activateAdsense') || !ads.slice(ads.indexOf('function activateAdsense')).includes('setAttribute("data-ad-empty","1")'))
+  bad("AdSense loader lost no-fill collapse (blank reserve forever)");
 
 // Ad-free surfaces (AdSense reapply gate 6, 2026-12-12): the 404 and
 // the data-deletion page carry no ad code at all — no AdSlot units and
