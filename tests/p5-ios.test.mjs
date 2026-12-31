@@ -1,13 +1,13 @@
 // Phase 5 iOS: token-kind classification (raw APNs never enters FCM),
 // native-config patches (entitlements/Info.plist/AppDelegate/version),
 // privacy manifest, generated assets, client Firebase path wiring.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import { classifyTokenKind, isFcmSendable, looksLikeRawApnsToken } from "../push-token-kind.js";
 import {
   iosEntitlements, patchInfoPlist, patchAppDelegate, patchPbxprojVersion, privacyManifest,
 } from "../app/scripts/apply-native-config.mjs";
 
-let pass = 0, fail = 0;
+let pass = 0, fail = 0, skip = 0;
 const ok = (name, cond) => { if (cond) pass++; else { fail++; console.log(`FAIL ${name}`); } };
 
 const APNS = "a1b2c3d4".repeat(8); // 64 hex = raw APNs device token shape
@@ -72,14 +72,32 @@ ok("privacy device id declared", manifest.includes("NSPrivacyCollectedDataTypeDe
 ok("privacy required-reason apis", ["CA92.1", "C617.1", "E174.1", "35F9.1"].every((r) => manifest.includes(r)));
 
 // --- assets + client wiring ---
-for (const f of ["app/assets/icon.png", "app/assets/splash.png", "app/assets/splash-dark.png"]) {
-  ok(`asset exists ${f}`, existsSync(new URL(`../${f}`, import.meta.url)));
+// Binary assets cannot cross the GitHub App text channel used for PRs, so
+// they are generated, not committed (app/assets/README.md). When present
+// they must be real PNGs of the exact store sizes; when absent the check
+// is an explicit SKIP (counted below, never a silent pass) and the
+// generator + source logo must exist so absence is always recoverable:
+//   python3 app/scripts/generate-assets.py
+const ASSET_SIZES = { "app/assets/icon.png": 1024, "app/assets/splash.png": 2732, "app/assets/splash-dark.png": 2732 };
+for (const [f, dim] of Object.entries(ASSET_SIZES)) {
+  const url = new URL(`../${f}`, import.meta.url);
+  if (!existsSync(url)) {
+    skip++;
+    console.log(`SKIP asset ${f}: binary not in repo (text channel) — run python3 app/scripts/generate-assets.py`);
+    continue;
+  }
+  const head = readFileSync(url).subarray(0, 24);
+  const png = head.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  ok(`asset ${f} is ${dim}x${dim} PNG >10KB`,
+    png && head.readUInt32BE(16) === dim && head.readUInt32BE(20) === dim && statSync(url).size > 10000);
 }
+ok("asset generator exists", existsSync(new URL("../app/scripts/generate-assets.py", import.meta.url)));
+ok("asset source logo exists", existsSync(new URL("../web/public/logo.png", import.meta.url)));
 const pushTs = readFileSync(new URL("../web/src/scripts/push.ts", import.meta.url), "utf8");
 ok("client ios firebase path", pushTs.includes("FirebaseMessaging") && pushTs.includes('nativePlatform() === "ios"'));
 ok("client sends tokenKind fcm", pushTs.includes('tokenKind: "fcm"'));
 const pkg = JSON.parse(readFileSync(new URL("../app/package.json", import.meta.url), "utf8"));
 ok("shell bundles firebase messaging", Boolean(pkg.dependencies["@capacitor-firebase/messaging"]));
 
-console.log(`p5-ios ${pass}/${pass + fail}`);
+console.log(`p5-ios ${pass}/${pass + fail} passed, ${skip} skipped (binary assets absent)`);
 process.exit(fail ? 1 : 0);
