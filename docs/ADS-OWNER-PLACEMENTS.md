@@ -18,3 +18,7 @@ Confirm adult/sexual categories blocked in writing.
 RollerAds (no banner/native), Monetag, pop/popunder/vignette/interstitial/in-page-push/social-bar/smartlink/floating/sticky-covering.
 ## ads.txt / app-ads.txt
 Paste ONLY exact lines each panel issues. Google line present; others pending owner panels.
+## Phase 15: how owner codes plug in (config only)
+Clickadu/Mondiad/Bitmedia/Coinzilla/Media.net/Revcontent: paste each zone's FULL banner/native code text into OWNER_ZONE_SNIPPETS[network][size] in web/src/lib/ads.ts + its id in the zone map above + exact ads.txt line + script/frame host in web/public/_headers CSP, same PR. Empty snippet = network off. No pop/push/social/smartlink code — refused in code.
+AdMob iOS: banner unit id -> iosBannerUnitId in web/src/lib/admob-config.ts; iOS app id via ADMOB_IOS_APP_ID env (apply-native-config). Android ids as in docs/ADMOB-ANDROID-OWNER.md.
+Audit + denominators: docs/ADS-PHASE15-FILL.md.

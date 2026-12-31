@@ -1,7 +1,7 @@
 ---
 import {
   ADSENSE_CLIENT, AD_SLOTS, AD_SLOT_PLAN, adLabel, adcashSlotHtml, adsterraSlotHtml,
-  pickNetwork, type AdSlotName,
+  isOwnerSnippetNetwork, ownerSlotHtml, pickNetwork, type AdSlotName,
 } from "../lib/ads";
 
 // One choke point for every manual ad slot on the site. The rotation
@@ -19,6 +19,7 @@ const net = pickNetwork(name, lang, Astro.url.pathname);
 const rotated =
   net === "adsterra" ? adsterraSlotHtml(name, lang)
   : net === "adcash" ? adcashSlotHtml(name, lang)
+  : net && isOwnerSnippetNetwork(net) ? ownerSlotHtml(net, name, lang)
   : "";
 // Approved end-rail strip (2026-12-12 mockup; audit fix same day):
 // the rail2 slot also renders the stacked varied units under
@@ -40,7 +41,8 @@ const strip = name === "rail2"
   ? (["rail3", "rail4", "rail5", "rail6", "rail7"] as const).map((n) => {
       const sn = pickNetwork(n, lang, Astro.url.pathname);
       return sn === "adsterra" ? adsterraSlotHtml(n, lang)
-        : sn === "adcash" ? adcashSlotHtml(n, lang) : "";
+        : sn === "adcash" ? adcashSlotHtml(n, lang)
+        : sn && isOwnerSnippetNetwork(sn) ? ownerSlotHtml(sn, n, lang) : "";
     }).join("")
   : "";
 // Recursion (pair1->pair2, bottom->footWide) must go through
@@ -54,7 +56,7 @@ const strip = name === "rail2"
 // The shared banner loader is emitted once per page by Base.astro
 // (PageSpeed 2026-12-16); slot markup carries no script.
 ---
-{net === "adsense" && (
+{net === "adsense" && name !== "pair1" && (
   <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
     <span class="adlabel">{adLabel(lang)}</span>
     <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -62,7 +64,13 @@ const strip = name === "rail2"
   </div>
 )}
 {name === "pair1" ? (
-  <div class="adpair"><Fragment set:html={rotated} /><Astro.self name="pair2" lang={lang} /></div>
+  <div class="adpair">{net === "adsense" ? (
+    <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
+      <span class="adlabel">{adLabel(lang)}</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});(function(d){var loadAt=0,seen=null;var iv=setInterval(function(){var f=d.querySelector("iframe");if(f&&!f.title)f.title=d.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){d.removeAttribute("data-ad-empty");d.setAttribute("data-ad-filled","1");clearInterval(iv)}},250);setTimeout(function(){var cw=setInterval(function(){if(d.getAttribute("data-ad-filled")==="1"){clearInterval(cw);return}if(d.getBoundingClientRect().top>window.innerHeight+600){d.setAttribute("data-ad-empty","1");clearInterval(cw)}},1000)},12000);setTimeout(function(){clearInterval(iv)},60000)})(document.currentScript.parentElement);</script>
+    </div>
+  ) : <Fragment set:html={rotated} />}<Astro.self name="pair2" lang={lang} /></div>
 ) : name === "bottom" ? (
   <><Astro.self name="footWide" lang={lang} />{net === "adsense" ? null : <Fragment set:html={rotated} />}</>
 ) : (

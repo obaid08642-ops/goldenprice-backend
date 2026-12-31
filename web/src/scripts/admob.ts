@@ -1,4 +1,4 @@
-// AdMob anchored adaptive banner for the Android store app (Phase 5A).
+// AdMob anchored adaptive banner for the Android/iOS store apps (Phase 5A/15).
 //
 // Fixed place only (owner rule): the banner sits in a reserved strip at
 // the bottom of the screen; the web layout reserves exactly its height
@@ -15,7 +15,7 @@
 // as app-shell.ts: the web layer must keep building/publishing without
 // the native dependency set; app/package.json carries
 // @capacitor-community/admob ^7 for the shell.
-import { ADMOB_CONFIG, admobReady, consentAllowsAds } from "../lib/admob-config";
+import { ADMOB_CONFIG, admobReady, admobUnitFor, consentAllowsAds } from "../lib/admob-config";
 
 type AdMobPlugin = {
   initialize: (opts?: Record<string, unknown>) => Promise<void>;
@@ -49,7 +49,10 @@ export function initAdMob(): void {
         registerPlugin?: (name: string) => AdMobPlugin;
       };
     }).Capacitor;
-    if (!cap?.isNativePlatform?.() || cap.getPlatform?.() !== "android") return;
+    const platform = cap?.getPlatform?.();
+    if (!cap?.isNativePlatform?.() || (platform !== "android" && platform !== "ios")) return;
+    const unitId = admobUnitFor(platform);
+    if (!unitId) return; // this platform's unit id empty = ad-free
     if (typeof cap.registerPlugin !== "function") return;
     const AdMob = cap.registerPlugin("AdMob");
     if (!AdMob || typeof AdMob.initialize !== "function") return;
@@ -68,7 +71,7 @@ export function initAdMob(): void {
 
     const show = async (): Promise<void> => {
       await AdMob.showBanner({
-        adId: ADMOB_CONFIG.androidBannerUnitId,
+        adId: unitId,
         adSize: "ADAPTIVE_BANNER",
         position: "BOTTOM_CENTER",
         margin: 0,

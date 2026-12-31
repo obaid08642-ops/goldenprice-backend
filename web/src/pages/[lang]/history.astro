@@ -5,6 +5,7 @@ import { ALL_LANGS, LANG_CODES, type Lang } from "../../data/languages";
 import { COUNTRIES } from "../../data/countries";
 import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { t, assetLabel } from "../../i18n/ui";
+import AdSlot from "../../components/AdSlot.astro";
 // Phase 13 content gaps: history page for all 97 languages (was en/ar
 // only). en/ar keep their authored copy; the other 95 compose every
 // string from existing dictionary keys present in 97/97 dicts
@@ -46,6 +47,7 @@ const y1 = t(lang, "p_1y"), y5 = t(lang, "p_5y");
   <main id="main">
     <h1>{t9.title}</h1>
     <p>{t9.desc}</p>
+    <AdSlot name="mid" lang={lang} />
     <form id="hist-form">
       <label>{t9.sym} <input name="symbol" value="GOLD" required pattern="[A-Za-z0-9_]+" /></label>
       <label>{t9.date} <input name="date" type="date" required /></label>
@@ -56,6 +58,7 @@ const y1 = t(lang, "p_1y"), y5 = t(lang, "p_5y");
       <a id="hist-csv" href="#" download>{t9.csv}</a>
     </form>
     <section aria-live="polite"><h2>{t9.coverage}</h2><pre id="hist-out"></pre></section>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <script define:vars={{ api }}>
     const form = document.getElementById("hist-form");

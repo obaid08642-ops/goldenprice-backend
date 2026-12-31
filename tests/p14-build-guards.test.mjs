@@ -4,7 +4,7 @@ import fs from "node:fs";
 const read=(p)=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("native container ids unique per slot, loader renames to exact",()=>{
  const t=read("web/src/lib/ads.ts");
- assert.match(t,/containerId\}-\$\{name\}/);
+ assert.match(t,/ncontainer\}-\$\{name\}/);
  assert.match(t,/data-ad-native-container/);
  assert.match(t,/nc\.id=nc\.getAttribute/);
 });
