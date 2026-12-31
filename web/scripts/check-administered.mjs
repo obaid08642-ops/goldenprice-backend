@@ -89,7 +89,7 @@ const checkCoins = (rel, html, lang, cc) => {
   const title = decodeEntities(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
   if (!title) fail(rel, "coins page has no <title>");
   const nodes = [];
-  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try { const v = JSON.parse(m[1]); nodes.push(...(Array.isArray(v) ? v : [v])); }
     catch { fail(rel, "coins page carries an unparseable JSON-LD block"); }
   }

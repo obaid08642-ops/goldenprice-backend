@@ -129,7 +129,7 @@ walkCss(DIST);
 
 let pages = 0, buttons = 0, links = 0, fields = 0;
 for (const file of walk(DIST)) {
-  const html = fs.readFileSync(file, "utf8");
+  const html = fs.readFileSync(file, "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (m) => m.startsWith('<script type="application/ld+json"') ? m : ""); // script string markup (consent banner) is labelled at runtime, not static DOM
   if (!hiddenRuleFound && html.includes("[hidden]")) hiddenRuleFound = hasHiddenRule(html);
   // 0340: inline <style> selectors join the CSS census; the live-attr
   // evidence is the page with <style> blocks stripped, so a dead

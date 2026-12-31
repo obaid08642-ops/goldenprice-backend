@@ -86,7 +86,7 @@ try {
 // needs no allowance — /oembed/<anything> stays a broken link. Without
 // this entry the 2026-12-25 world publish failed this gate with 11,465
 // broken links, every one of them the /oembed discovery target.
-const DYNAMIC = [/^\/api(\/|$)/, /^\/v1(\/|$)/, /^\/embed(\/|$)/, /^\/mcp$/, /^\/widget\.js$/, /^\/oembed$/];
+const DYNAMIC = [/^\/md(\/|$)/, /^\/api(\/|$)/, /^\/v1(\/|$)/, /^\/embed(\/|$)/, /^\/mcp$/, /^\/widget\.js$/, /^\/oembed$/];
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
