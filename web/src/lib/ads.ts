@@ -117,11 +117,11 @@ export type AdSlotName = keyof typeof AD_SLOTS;
 /** Languages Google Publisher Policies allow as a page's primary language
     for AdSense (support.google.com/publisherpolicies/answer/10436912,
     checked 2026-12-11), intersected with this site's 97 language codes:
-    49 supported (39 of the 49 main-set languages, 10 world-set languages).
+    49 supported (39 of the 47 main-set languages, 10 world-set languages).
     Placing Google ad code on a page primarily in an unsupported language
     is not permitted, so the loader and every unit are gated on this set.
-    Unsupported site languages include fa, sw, az, uz, ne, si, ps, am, my,
-    km (main) and ka, hy, as, gn, ha, ht, ig, jv, su, ceb, mad, min, ilo,
+    Unsupported site languages include fa, sw, az, ne, si, ps, am, my
+    (main) and ka, hy, km, uz, as, gn, ha, ht, ig, jv, su, ceb, mad, min, ilo,
     hil, tt, bal, kk, ky, lo, mg, mn, or, qu, rw, sd, so, sq, tg, ti, tk,
     yo, om, ku, ckb, zu, ny, sn, xh (world). */
 export const ADSENSE_LANGS = new Set([

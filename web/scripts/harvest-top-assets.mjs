@@ -30,7 +30,7 @@ const outDir = path.resolve(root, args["out-dir"] || "src/data/keywords-top");
 fs.mkdirSync(cacheDir, { recursive: true });
 fs.mkdirSync(outDir, { recursive: true });
 
-// Languages: 49 main (i18n/lang) + 48 world (i18n/lang-world) = 97.
+// Languages: 47 main (i18n/lang) + 50 world (i18n/lang-world) = 97.
 const langDirs = [["lang", "main"], ["lang-world", "world"]];
 const allLangs = [];
 for (const [dir, set] of langDirs) {
