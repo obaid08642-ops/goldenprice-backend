@@ -30,6 +30,7 @@ export type NotifPrefs = {
   favorites: string[];
 };
 
+import { pushRoute } from "../lib/app-feel-core.js";
 export const PREFS_KEY = "rp_notif_prefs";
 
 export function readNotifPrefs(): NotifPrefs | null {
@@ -171,14 +172,19 @@ async function attachListeners(PushNotifications: any): Promise<void> {
     // is never trusted blindly: exact Radar Price hosts over https
     // only, same allow-list as web/public/sw.js notificationclick.
     PushNotifications.addListener("pushNotificationActionPerformed", (action: any) => {
-      const raw = (action as { notification?: { data?: { url?: unknown } } } | null)?.notification?.data?.url;
-      if (typeof raw !== "string" || !raw) return;
-      let target: URL;
-      try { target = new URL(raw); } catch { return; }
-      if (target.protocol !== "https:") return;
-      if (target.hostname !== "radarprice.org" && target.hostname !== "world.radarprice.org") return;
+      // All payload types route: explicit url, else type/sym/lang/cc
+      // construct the page (alert/daily/news). Foreign URLs rejected.
+      const data = (action as { notification?: { data?: Record<string, unknown> } } | null)?.notification?.data;
+      const lang = typeof document !== "undefined" ? document.documentElement?.lang || "en" : "en";
+      const cc = typeof window !== "undefined" ? window.location?.pathname?.split("/")[2] || "us" : "us";
+      const target = pushRoute(data, lang, /^[a-z]{2}$/.test(cc) ? cc : "us");
+      if (!target) return;
       void clearDelivered(PushNotifications);
-      if (window.location.href !== target.href) window.location.href = target.href;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        try { localStorage.setItem("rp_pending_deeplink", target); } catch { /* ignore */ }
+        return;
+      }
+      if (window.location.href !== target) window.location.href = target;
     });
   }
 }

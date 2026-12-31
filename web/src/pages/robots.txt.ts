@@ -91,6 +91,6 @@ export function GET({ site }: { site?: URL }) {
   // Sitemap must be an absolute URL; with no site configured a relative
   // "Sitemap: /sitemap.xml" is invalid and can be dropped/misread, so the
   // line is omitted rather than emitted broken.
-  const sitemap = base ? `\n\nSitemap: ${base}/sitemap.xml\n` : "\n";
+  const sitemap = base ? `\n\nSitemap: ${base}/sitemap.xml\nSitemap: ${base}/news-sitemap.xml\n` : "\n";
   return new Response(`${rules}${sitemap}`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

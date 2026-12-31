@@ -44,7 +44,7 @@ const faq: [string, string][] = [1, 2, 3, 4, 5, 6].map((i) => [t(lang, `dv_faq${
 const ui = {
   reqFree: t(lang, "dv_req_free"), cont: t(lang, "dv_continue"), approved: t(lang, "dv_approved"),
   pending: t(lang, "dv_pending"), awaiting: t(lang, "dv_awaiting"), rejected: t(lang, "dv_rejected"),
-  status: t(lang, "dv_status"), notfound: t(lang, "dv_notfound"), received: t(lang, "dv_received"), wrong: t(lang, "dv_wrong"),
+  status: t(lang, "dv_status"), notfound: t(lang, "dv_notfound"), received: t(lang, "dv_received"), wrong: t(lang, "dv_wrong"), check: t(lang, "dv_check"), usage: t(lang, "dv_ep_usage"),
 };
 const goldAsset = ASSETS.find((a) => a.sym === "GOLD")!;
 const cc = country.code.toLowerCase();
@@ -145,6 +145,8 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
       <form class="form" id="req-form" novalidate>
         <div class="conv"><label>{t(lang, "dv_email")}<input name="email" type="email" required autocomplete="email" /></label>
           <label>{t(lang, "dv_plan_label")}<select name="plan" id="plan">{Object.entries(PLANS).map(([k, p]: [string, any]) => <option value={k}>{p.name} {p.price ? `($${p.price}/mo)` : t(lang, "dv_free_approval")}</option>)}</select></label>
+          <label id="period-row" hidden>{t(lang, "dv_plan_label")}<select name="period"><option value="monthly">Monthly</option><option value="annual">Annual (-17%)</option></select></label>
+          <label id="renew-row" hidden><input type="checkbox" name="autoRenew" /> Auto-renew</label>
           <label id="pay-row" hidden>{t(lang, "dv_paywith")}<select name="provider"><option value="card">{t(lang, "dv_card")}</option><option value="crypto">{t(lang, "dv_crypto")}</option></select></label></div>
         <fieldset class="scopes"><legend>{t(lang, "dv_need")}</legend>
           <div class="cats">{KINDS.map((k) => <label class="chk"><input type="checkbox" name="kind" value={k} /> {catNames[k]} <span class="k">({counts[k]})</span></label>)}<label class="chk" id="all-row" hidden><input type="checkbox" name="kind" value="all" /> {t(lang, "dv_everything")}</label></div>
@@ -154,9 +156,14 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
         <button class="btn" type="submit" id="req-btn">{t(lang, "dv_req_free")}</button><div class="msg" id="req-msg" role="status"></div></form>
       <div class="k" id="app-note" hidden><p>{t(lang, "dv_app_note")}</p><p><a class="btn" href={`https://radarprice.org/${lang}/developers/`} target="_system" rel="noopener">{t(lang, "dv_app_btn")}</a></p></div>
       <div id="status-box" hidden><h3>{t(lang, "dv_your_request")}</h3><div id="status-text" class="msg"></div><pre id="key-out" hidden></pre></div>
+      <form class="form" id="verify-form" hidden><h3>{t(lang, "dv_getkey")}</h3><div class="conv"><label>{t(lang, "dv_status_code")}<input name="code" inputmode="numeric" autocomplete="one-time-code" required /></label></div><button class="btn" type="submit">{t(lang, "dv_check")}</button><div class="msg" id="verify-msg" role="status"></div></form>
       <form class="form" id="chk-form"><div class="conv"><label>{t(lang, "dv_req_id")}<input name="id" inputmode="numeric" required autocomplete="off" /></label><label>{t(lang, "dv_status_code")}<input name="token" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" /></label></div><button class="btn" type="submit">{t(lang, "dv_check")}</button></form>
     </section>
 
+    <section class="card"><h2>{t(lang, "dv_ep_usage")}</h2>
+      <form class="form" id="usage-form"><div class="conv"><label>API key<input name="key" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" /></label></div><button class="btn" type="submit">{t(lang, "dv_check")}</button><div class="msg" id="usage-msg" role="status"></div><div id="usage-out" hidden><div class="k" id="usage-text"></div><progress id="usage-day" max="100" value="0" aria-label="day"></progress><progress id="usage-month" max="100" value="0" aria-label="month"></progress></div></form></section>
+    <section class="card"><h2>{t(lang, "dv_plans")}</h2>
+      <form class="form" id="churn-form"><div class="conv"><label>{t(lang, "dv_req_id")}<input name="id" inputmode="numeric" required /></label><label>{t(lang, "dv_status_code")}<input name="token" required autocomplete="off" /></label><label>{t(lang, "dv_plan_label")}<select name="action"><option value="pause">Pause 30d</option><option value="discount">-30%</option><option value="annual">Annual</option><option value="downgrade">Free</option><option value="cancel-auto-renew">{t(lang, "mg_cancel")}</option></select></label></div><button class="btn" type="submit">{t(lang, "dv_check")}</button><div class="msg" id="churn-msg" role="status"></div></form></section>
     <section class="card"><h2>{t(lang, "dv_quick")}</h2>
       <pre>{`curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/overview
 curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/price/GOLD
@@ -213,7 +220,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
     const ui = boot.ui || {};
     const $ = (id: string) => document.getElementById(id)!;
     const plan = $("plan") as HTMLSelectElement;
-    const sync = () => { const free = plan.value === "free"; $("pay-row").hidden = free; $("all-row").hidden = !(plan.value === "pro" || plan.value === "business"); $("req-btn").textContent = free ? ui.reqFree : ui.cont; };
+    const sync = () => { const free = plan.value === "free"; $("pay-row").hidden = free; $("period-row").hidden = free; $("renew-row").hidden = free; $("all-row").hidden = !(plan.value === "pro" || plan.value === "business"); $("req-btn").textContent = free ? ui.reqFree : ui.cont; };
     plan.addEventListener("change", sync); sync();
     // Store apps (owner decision 2026-12-02): no payments inside the app — paid
     // plans leave the select entirely, the free plan stays fully usable, and a
@@ -253,7 +260,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
       if (checking) return;
       checking = true;
       const ps = timed();
-      try { const r = await fetch(`${boot.api}/api/keys/status?id=${encodeURIComponent(id)}&token=${encodeURIComponent(token)}`, { signal: ps.signal }); const j = await r.json(); if (!r.ok) throw 0; showStatus(j, Number(id), token, focus); } catch { $("status-box").hidden = false; $("status-text").className = "msg err"; $("status-text").textContent = ui.notfound; if (focus) { $("status-text").setAttribute("tabindex", "-1"); $("status-text").focus(); } } finally { ps.done(); checking = false; }
+      try { const r = await fetch(`${boot.api}/api/keys/status`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ id: Number(id), token }) }); const j = await r.json(); if (!r.ok) throw 0; showStatus(j, Number(id), token, focus); } catch { $("status-box").hidden = false; $("status-text").className = "msg err"; $("status-text").textContent = ui.notfound; if (focus) { $("status-text").setAttribute("tabindex", "-1"); $("status-text").focus(); } } finally { ps.done(); checking = false; }
     };
     let requesting = false; // 0134: double-submit guard (duplicate key/checkout requests)
     $("req-form").addEventListener("submit", async (e) => {
@@ -267,7 +274,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
       const ps = timed();
       try {
         const free = fd.get("plan") === "free";
-        const r = await fetch(boot.api + (free ? "/api/keys" : "/api/billing/checkout"), { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ email: fd.get("email"), plan: fd.get("plan"), provider: fd.get("provider"), purpose: fd.get("purpose"), scopes, website: fd.get("website") }) });
+        const r = await fetch(boot.api + (free ? "/api/keys" : "/api/billing/checkout"), { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ email: fd.get("email"), plan: fd.get("plan"), provider: fd.get("provider"), period: fd.get("period"), autoRenew: fd.get("autoRenew") === "on", purpose: fd.get("purpose"), scopes, website: fd.get("website") }) });
         const j = await r.json();
         if (!r.ok || !j.ok) throw new Error(j.error || "failed");
         try { (window as any).gtag && (window as any).gtag("event", free ? "key_signup" : "checkout_start", { plan: String(fd.get("plan") || ""), method: "developers_page" }); } catch {}
@@ -278,10 +285,14 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
         // (0134/0153), userinfo rejected so the visible host is the
         // real one; a bad URL lands in the existing error message.
         if (!free) { if (!/^https:\/\/[^/?#@\s\\]+(?:[/?#][^\s\\]*)?$/i.test(String(j.url || ""))) throw new Error(ui.wrong); stashCheckout(j.id, j.statusToken); location.href = j.url; return; }
-        msg.className = "msg ok"; msg.textContent = ui.received; showStatus({ status: "pending" }, j.id, j.statusToken, true);
+        if (j.status === "pending_verification") { stashCheckout(j.id, j.statusToken); $("verify-form").hidden = false; ($("verify-form").querySelector('input[name="code"]') as HTMLInputElement)?.focus(); msg.className = "msg ok"; msg.textContent = ui.received; }
+        else { msg.className = "msg ok"; msg.textContent = ui.received; showStatus({ status: "pending" }, j.id, j.statusToken, true); }
       } catch (err: any) { msg.className = "msg err"; msg.textContent = err?.message || ui.wrong; }
       finally { ps.done(); requesting = false; }
     });
+    $("verify-form").addEventListener("submit", async (e) => { e.preventDefault(); const fd = new FormData(e.target as HTMLFormElement), stash = readStash(), m = $("verify-msg"); if (!stash) { m.textContent = ui.wrong; return; } const ps = timed(); try { const r = await fetch(`${boot.api}/api/keys/verify`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ id: stash.id, token: stash.statusToken, code: fd.get("code") }) }); const j = await r.json(); if (!r.ok || !j.ok) throw new Error(j.error || ui.wrong); $("verify-form").hidden = true; showStatus({ status: "approved", key: j.key }, stash.id, stash.statusToken, true); } catch (err: any) { m.className = "msg err"; m.textContent = err?.message || ui.wrong; } finally { ps.done(); } });
+    $("usage-form").addEventListener("submit", async (e) => { e.preventDefault(); const fd = new FormData(e.target as HTMLFormElement), m = $("usage-msg"); const ps = timed(); try { const r = await fetch(`${boot.api}/v1/usage`, { headers: { "x-api-key": String(fd.get("key") || "") }, signal: ps.signal }); const j = await r.json(); if (!r.ok) throw new Error(j.error || ui.wrong); const pct = (a: any, b: any) => b > 0 ? Math.min(100, Math.round((a / b) * 100)) : 0; $("usage-out").hidden = false; $("usage-text").textContent = `${j.plan} · ${j.usedToday}/${j.dailyBurstLimit} · ${j.usedThisMonth}/${j.monthlyLimit ?? "∞"} · ${(j.scopes || []).join(", ")}`; ($("usage-day") as HTMLProgressElement).value = pct(j.usedToday, j.dailyBurstLimit); ($("usage-month") as HTMLProgressElement).value = pct(j.usedThisMonth, j.monthlyLimit); m.textContent = ""; } catch (err: any) { m.className = "msg err"; m.textContent = err?.message || ui.wrong; } finally { ps.done(); } });
+    $("churn-form").addEventListener("submit", async (e) => { e.preventDefault(); const fd = new FormData(e.target as HTMLFormElement), m = $("churn-msg"); const ps = timed(); try { const r = await fetch(`${boot.api}/api/billing/churn-save`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ id: Number(fd.get("id")), token: fd.get("token"), action: fd.get("action") }) }); const j = await r.json(); if (!r.ok || !j.ok) throw new Error(j.error || ui.wrong); m.className = "msg ok"; m.textContent = ui.approved + ": " + j.action; } catch (err: any) { m.className = "msg err"; m.textContent = err?.message || ui.wrong; } finally { ps.done(); } });
     $("chk-form").addEventListener("submit", (e) => { e.preventDefault(); const fd = new FormData(e.target as HTMLFormElement); check(String(fd.get("id")), String(fd.get("token")), true); });
     const q = new URLSearchParams(location.search);
     if (q.get("client") && q.get("token")) check(q.get("client")!, q.get("token")!);
