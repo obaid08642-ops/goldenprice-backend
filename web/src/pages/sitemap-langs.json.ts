@@ -43,8 +43,8 @@ export function GET() {
     // my-gold, the 7 legal pages, plus the en/ar-only extras.
     const global = ownHost ? 5 + TAIL.length : 0;
     const editorial = ownHost
-      ? 2 + 7
-        + (lang === "en" || lang === "ar" ? 1 + COMPARISONS.length + 1 + 2 + 1 : 0)
+      ? 3 + 7
+        + (lang === "en" || lang === "ar" ? COMPARISONS.length + 6 : 0)
       : 0;
     const total = country + cities + global + editorial;
     // cityOnly: the language's canonical host is the other host and the

@@ -26,7 +26,7 @@ const initial = savingsPlan({ targetGrams: 50, currentGrams: 0, pricePerGram: 10
 const fmt = new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en", { maximumFractionDigits: 2 });
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: s.title, description: s.desc, inLanguage: lang, url: absLangUrl(lang, `/${lang}/gold-savings/`) },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: s.title, item: absLangUrl(lang, `/${lang}/gold-savings/`) }] },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/${country.code.toLowerCase()}/`) }, { "@type": "ListItem", position: 2, name: s.title, item: absLangUrl(lang, `/${lang}/gold-savings/`) }] },
   { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
 ];
 ---
@@ -52,7 +52,7 @@ const jsonld = [
         <div class="row" id="gs-req-row" hidden><span>{s.requiredMonthly}</span><b class="n" id="gs-req"></b></div>
         <p class="k" id="gs-done" hidden>{s.done}</p>
         <h2>{s.scenarioH}</h2>
-        <div class="tbl" tabindex="0" role="region"><table id="gs-table">
+        <div class="tbl" tabindex="0" role="region" aria-label={s.title}><table id="gs-table">
           <thead><tr><th scope="col">{s.colScenario}</th><th scope="col">{s.colPrice}</th><th scope="col">{s.colCost}</th><th scope="col">{s.colMonths}</th></tr></thead>
           <tbody>{initial.scenarios.map((x) => <tr><td class="n">{x.pct > 0 ? `+${x.pct}%` : `${x.pct}%`}</td><td class="n">{fmt.format(x.pricePerGram)}</td><td class="n">{fmt.format(x.remainingCost)}</td><td class="n">{x.months ?? "—"}</td></tr>)}</tbody></table></div>
         <p class="k small">{s.note}</p>
