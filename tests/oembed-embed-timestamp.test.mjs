@@ -124,7 +124,7 @@ console.log("ok oEmbed proxy (canonical query, allowlisted headers, error no-sto
 // ---------- server.js wiring (source pins; server boots on import) ----------
 const server = readFileSync(join(ROOT, "server.js"), "utf8");
 for (const marker of ['app.get("/oembed"', 'p === "/oembed"', "asOfOf(v.t)", "asOfOf(item.t)",
-                      "if (!Number.isFinite(chg)) chg = null;", "${perGram}${asOfLine}"])
+                      "if (!Number.isFinite(chg)) chg = null;", "${perGram}${chartSvg}${asOfLine}", "sparklineSvg((cache.history && cache.history[sym])"])
   assert.ok(server.includes(marker), `server.js missing ${marker}`);
 console.log("ok server.js wiring (/oembed route, CORS open, legacy-card as-of)");
 console.log("ALL PASS");

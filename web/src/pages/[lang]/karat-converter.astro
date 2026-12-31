@@ -1,0 +1,82 @@
+---
+import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
+import "../../i18n/load";
+import { COUNTRIES } from "../../data/countries";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
+import { absLangUrl } from "../../data/languages";
+import { toolsStrings } from "../../data/tools";
+import { KARATS, karatConvert } from "../../lib/tools-math.js";
+export function getStaticPaths() {
+  return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: "en" | "ar" };
+const s = toolsStrings(lang).karat;
+const alternates = [
+  { hreflang: "en", href: `/en/karat-converter/` },
+  { hreflang: "ar", href: `/ar/karat-converter/` },
+  { hreflang: "x-default", href: `/en/karat-converter/` },
+];
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!;
+// Server-rendered default (10 g, 21K) so the table is real content before
+// any script runs; the client script recomputes from the same math lib.
+const initial = karatConvert({ grams: 10, fromKarat: 21 })!;
+const fmt = new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en", { maximumFractionDigits: 3 });
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: s.title, description: s.desc, inLanguage: lang, url: absLangUrl(lang, `/${lang}/karat-converter/`) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: s.title, item: absLangUrl(lang, `/${lang}/karat-converter/`) }] },
+  { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+];
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/karat-converter/`} alternates={alternates} title={`${s.title} – ${SITE_NAME}`} description={s.desc} jsonld={jsonld}>
+  <main class="m" id="main" tabindex="-1" data-lang={lang}>
+    <div class="withrail"><div class="railmain">
+    <section class="card prose">
+      <h1>{s.title}</h1>
+      <p>{s.intro}</p>
+      <form class="form" id="kc-form">
+        <div class="conv">
+          <label>{s.weight}<input id="kc-g" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
+          <label>{s.fromKarat}<select id="kc-k">{KARATS.map((k) => <option value={k} selected={k === 21}>{k}K</option>)}</select></label>
+          <label>{s.customPermille}<input id="kc-p" type="number" inputmode="decimal" min="0" max="1000" step="any" placeholder="875" /></label>
+        </div>
+        <p class="k small">{s.customHint}</p>
+        <div class="row"><span>{s.pure}</span><b class="n" id="kc-pure">{fmt.format(initial.pureGrams)} g</b></div>
+        <div class="row"><span>{s.alloy}</span><b class="n" id="kc-alloy">{fmt.format(initial.alloyGrams)} g</b></div>
+        <div class="row"><span>{s.fineness}</span><b class="n" id="kc-fine">{fmt.format(initial.finenessPermille)}‰ · {fmt.format(initial.karat)}K</b></div>
+        <h2>{s.equivH}</h2>
+        <div class="tbl" tabindex="0" role="region"><table id="kc-table">
+          <thead><tr><th scope="col">{s.colKarat}</th><th scope="col">{s.colPermille}</th><th scope="col">{s.colGrams}</th></tr></thead>
+          <tbody>{initial.equivalents.map((e) => <tr><td>{e.karat}K</td><td class="n">{fmt.format(e.finenessPermille)}‰</td><td class="n">{fmt.format(e.grams)}</td></tr>)}</tbody></table></div>
+        <p class="k small">{s.note}</p>
+      </form>
+      <h2>{s.parasH}</h2>
+      {s.paras.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{lang === "ar" ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a> · <a href={`/${lang}/${s.otherHref}/`}>{s.otherTool}</a></p>
+      {s.faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    </section>
+    <AdSlot name="feed" lang={lang} />
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
+    <AdSlot name="sec1" lang={lang} /><AdSlot name="small1" lang={lang} /><AdSlot name="bottom" lang={lang} />
+  </main>
+  <script>
+    import { karatConvert } from "../../lib/tools-math.js";
+    const lang = document.getElementById("main")!.dataset.lang || "en";
+    const fmt = new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en", { maximumFractionDigits: 3 });
+    const g = document.getElementById("kc-g") as HTMLInputElement;
+    const k = document.getElementById("kc-k") as HTMLSelectElement;
+    const p = document.getElementById("kc-p") as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const update = () => {
+      const r = karatConvert({ grams: g.value, fromKarat: k.value, fromFinenessPermille: p.value });
+      if (!r) { set("kc-pure", "—"); set("kc-alloy", "—"); set("kc-fine", "—"); return; }
+      set("kc-pure", `${fmt.format(r.pureGrams)} g`);
+      set("kc-alloy", `${fmt.format(r.alloyGrams)} g`);
+      set("kc-fine", `${fmt.format(r.finenessPermille)}‰ · ${fmt.format(r.karat)}K`);
+      const tbody = document.querySelector("#kc-table tbody")!;
+      tbody.innerHTML = r.equivalents.map((e) => `<tr><td>${e.karat}K</td><td class="n">${fmt.format(e.finenessPermille)}‰</td><td class="n">${fmt.format(e.grams)}</td></tr>`).join("");
+    };
+    [g, k, p].forEach((el) => el.addEventListener("input", update));
+    update();
+  </script>
+</Base>

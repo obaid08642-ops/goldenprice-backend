@@ -34,6 +34,7 @@ import { mountTelegram, buildBriefTexts, buildVideoCaption, sendChannelVideo } f
 import { mountCard, mountBriefCard } from "./card.js";
 import { mountEmbedBadges, defaultBadgeConfig, sanitizeBadgeConfig, asOfOf } from "./embed-badge.js";
 import { buildOEmbed } from "./oembed.js";
+import { sparklineSvg } from "./embed-chart.js";
 import { signSession, verifySession, verifySessionKind, SESSION_COOKIE, SESSION_TTL_SEC } from "./admin-session.js";
 import { createAuditLog, auditAdminMutations, adminOriginGuard } from "./admin-audit.js";
 import { b64url as waB64url, fromB64url as waFromB64url, verifyRegistration, verifyAssertion, createChallengeStore } from "./webauthn.js";
@@ -3838,14 +3839,14 @@ app.get("/widget.js", (req, res) => {
     if(el.getAttribute("data-gp-widget-init")==="1"&&el.querySelector("iframe[data-gp-widget-frame]"))return;
     var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();
     var q=new URLSearchParams();
-    ["variant","cc","lang","karat","theme","size"].forEach(function(k){var v=el.getAttribute("data-"+k);if(v)q.set(k,v);});
+    ["variant","cc","lang","karat","theme","size","chart"].forEach(function(k){var v=el.getAttribute("data-"+k);if(v)q.set(k,v);});
     var qs=q.toString();
     var f=document.createElement("iframe");
     f.src=base+"/embed/"+encodeURIComponent(sym)+(qs?"?"+qs:"");
-    var compact=el.getAttribute("data-size")==="compact";f.width=compact?"240":"300";f.height=compact?"84":"118";
+    var compact=el.getAttribute("data-size")==="compact";var chart=el.getAttribute("data-chart")==="1";f.width=compact?"240":"300";f.height=chart?(compact?"140":"180"):(compact?"84":"118");
     f.setAttribute("data-gp-widget-frame","1");
     f.style.border="0";f.style.borderRadius="12px";
-    f.style.display="block";f.style.maxWidth="100%";f.style.height="auto";f.style.aspectRatio=compact?"240 / 84":"300 / 118";
+    f.style.display="block";f.style.maxWidth="100%";f.style.height="auto";f.style.aspectRatio=chart?(compact?"240 / 140":"300 / 180"):(compact?"240 / 84":"300 / 118");
     f.loading="lazy";f.title=sym+" price";
     el.setAttribute("data-gp-widget-init","1");
     el.appendChild(f);
@@ -3923,11 +3924,15 @@ app.get("/embed/:symbol", async (req, res) => {
   };
   if (!Number.isFinite(chg)) chg = null;
   const asOfLine = asOf ? `<div class="sub"><time datetime="${asOf.iso}">as of ${asOf.text} UTC</time></div>` : "";
+  // ?chart=1 adds a sparkline of the cached daily history (<=30 points,
+  // embed-chart.js). Fewer than two points -> "" and the card is byte-
+  // identical to the legacy card; no interpolated or invented trend.
+  const chartSvg = req.query.chart === "1" ? sparklineSvg((cache.history && cache.history[sym]) || [], { width: req.query.size === "compact" ? 212 : 268 }) : "";
   const site = process.env.SITE_URL || "https://radarprice.org";
   const light = req.query.theme === "light";
   const compact = req.query.size === "compact";
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:${light ? "#ffffff" : "#0f1420"};color:${light ? "#14202e" : "#eef2f7"}} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:${compact ? "20px" : "28px"};font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${fmtPrice(v.price)}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}${asOfLine}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
+  res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:${light ? "#ffffff" : "#0f1420"};color:${light ? "#14202e" : "#eef2f7"}} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:${compact ? "20px" : "28px"};font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${fmtPrice(v.price)}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}${chartSvg}${asOfLine}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
 });
 
 // oEmbed provider (oembed.js): consumers (WordPress, Notion, chat
