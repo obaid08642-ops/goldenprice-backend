@@ -23,24 +23,32 @@
 export const FX_PEG_REFERENCE = { SAR: 3.75, AED: 3.6725, KWD: 0.3094 };
 const FX_MAJORS = new Set(["EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "CNY", "EGP"]);
 const RATE_MIN = 0.0001; // strongest currency per USD is ~0.31 (KWD)
-const RATE_MAX = 1_000_000; // weakest quoted units per USD are ~1e5
+const RATE_MAX = 100_000_000; // IRR crossed 1e6/USD in 2026; a 1e6 cap rejected the whole table
+const FX_CRITICAL = new Set(["USD", "EUR", "EGP"]); // a bad critical rate holds the table
 
 export function validateFxTable(candidate, previous = null) {
   const reasons = [];
   const breaches = [];
+  const dropped = [];
   if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
-    return { ok: false, rates: null, reasons: ["not-an-object"], breaches };
+    return { ok: false, rates: null, reasons: ["not-an-object"], breaches, dropped };
   }
   const keys = Object.keys(candidate);
   if (keys.length <= 100) reasons.push(`too-few-currencies:${keys.length}`);
   for (const must of ["EUR", "EGP"]) if (!(must in candidate)) reasons.push(`missing:${must}`);
   const rates = {};
+  // One corrupt/odd currency must not kill the whole 166-currency table
+  // (live 2026-12-31: IRR > 1e6 made every source fail the gate and
+  // /api/rates sat at 503, breaking Pages builds). Non-critical bad
+  // entries are dropped and reported; critical ones still hold.
   for (const [cur, raw] of Object.entries(candidate)) {
-    if (!/^[A-Z]{3}$/.test(cur)) { reasons.push(`bad-code:${cur}`); continue; }
-    if (typeof raw !== "number" || !Number.isFinite(raw) || raw <= 0) { reasons.push(`bad-rate:${cur}`); continue; }
-    if (raw < RATE_MIN || raw > RATE_MAX) { reasons.push(`out-of-band:${cur}`); continue; }
+    const bad = !/^[A-Z]{3}$/.test(cur) ? `bad-code:${cur}`
+      : (typeof raw !== "number" || !Number.isFinite(raw) || raw <= 0) ? `bad-rate:${cur}`
+      : (raw < RATE_MIN || raw > RATE_MAX) ? `out-of-band:${cur}` : null;
+    if (bad) { (FX_CRITICAL.has(cur) ? reasons : dropped).push(bad); continue; }
     rates[cur] = raw;
   }
+  if (keys.length && dropped.length / keys.length > 0.1) reasons.push(`too-many-dropped:${dropped.length}/${keys.length}`);
   if (rates.USD != null && Math.abs(rates.USD - 1) > 1e-9) reasons.push("usd-not-one");
   rates.USD = 1;
   for (const [cur, peg] of Object.entries(FX_PEG_REFERENCE)) {
@@ -63,7 +71,7 @@ export function validateFxTable(candidate, previous = null) {
     }
   }
   const ok = reasons.length === 0 && breaches.length === 0;
-  return { ok, rates: reasons.length ? null : rates, reasons, breaches };
+  return { ok, rates: reasons.length ? null : rates, reasons, breaches, dropped };
 }
 
 // Two tables agree when every currency present in both is within 1% —

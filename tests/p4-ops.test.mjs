@@ -45,7 +45,7 @@ test("rates table persists across restart and retries while empty", () => {
   assert.match(src, /cache\.fxRates\?\.rates/);
   assert.match(src, /validateFxTable\(cache\.fxRates\.rates, null\)/);
   assert.match(src, /cache\.fxRates = \{ rates: RATES\.rates/);
-  assert.match(src, /if \(!RATES\.updated\) updateRates\(\)/);
+  assert.match(src, /scheduleFxRetry\(\)/); // Phase 12: backoff retry while empty
 });
 
 test("ops scripts are env-gated, dry-run default, local-only sim", () => {
