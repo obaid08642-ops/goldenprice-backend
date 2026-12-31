@@ -389,7 +389,8 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
     return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}" data-ad-sizes="${pb}"${pbc}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})">${label}<div id="${ADSTERRA_NATIVE.containerId}"></div></div>`;
   }
   const sizes = plan.sizes
-    .map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`)
+    .flatMap((sz) => [`${sz}:${ADSTERRA_BANNERS[sz].key}`,
+      ...Object.entries(ADSTERRA_EXTRA_KEYS).filter(([k, v]) => v && k.startsWith(sz + "#")).map(([, v]) => `${sz}:${v}`)])
     .join(",");
   const pick = name === "rail" ? ` data-ad-pick="viewport"` : "";
   // Passback plan: rotation assigns networks per slot blind to each
@@ -399,7 +400,7 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
   // duplicate key/zone (blank) or collapsing a sellable slot.
   const cash = ADCASH_ENABLED ? ADCASH_SLOT_PLAN[name] : undefined;
   const alt = cash
-    ? ` data-adcash-sizes="${cash.sizes.map((sz) => `${sz}:${ADCASH_ZONES[sz].zoneId}`).join(",")}"`
+    ? ` data-adcash-sizes="${cash.sizes.flatMap((sz) => [`${sz}:${ADCASH_ZONES[sz].zoneId}`, ...Object.entries(ADCASH_EXTRA_ZONES).filter(([k, v]) => v && (k === sz || k.startsWith(sz + "#"))).map(([, v]) => `${sz}:${v}`)]).join(",")}"`
     : "";
   return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${mobileAttr(name)}${pick} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})">${label}</div>`;
 };
