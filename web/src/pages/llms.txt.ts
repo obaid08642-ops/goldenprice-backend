@@ -25,7 +25,7 @@ export function GET({ site }: { site?: URL }) {
   // each build serves its own sitemap and its own /mcp Function.
   // Phase 1: the world copy leads with its own languages. AI crawlers
   // landing on world/llms.txt previously met 215 country links mostly
-  // pointing at the apex, with the 48 world-host languages nowhere
+  // pointing at the apex, with the 50 world-host languages nowhere
   // listed — the exact pages this host exists to serve.
   if (base.includes("world.")) {
     lines.push("## Languages on this host (world.radarprice.org)", "");

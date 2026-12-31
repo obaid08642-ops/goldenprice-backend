@@ -1,6 +1,6 @@
 // Copy-truth gate: catalogue/language/currency counts in shipped copy must
 // match the measured product (323 price records = 157 asset slugs + 166
-// currencies; 215 countries; 97 languages = 49 on radarprice.org + 48
+// currencies; 215 countries; 97 languages = 47 on radarprice.org + 50
 // more on world.radarprice.org; 166 currencies = the live /api/rates feed keys,
 // USD included — 149 country currencies from countries.ts plus 17
 // feed-only codes such as CLF/CNH/XDR; verified 2026-12-10; 201 local-
@@ -163,7 +163,7 @@ if (failures.length) {
 // Required truth phrases (2026-12-10): every dict carries the 30-second
 // check wording on fast surfaces, the 15-second BTC/ETH wording in the
 // FAQ/developers answers, no interval on slow surfaces, and the full
-// 323 = 157 + 166 / 215 / 97 = 49 + 48 breakdown with the world link.
+// 323 = 157 + 166 / 215 / 97 = 47 + 50 breakdown with the world link.
 const dictDirs = [path.join(ROOT, "web", "src", "i18n", "lang"), path.join(ROOT, "web", "src", "i18n", "lang-world")];
 let dictCount = 0;
 for (const dir of dictDirs) {
@@ -182,7 +182,7 @@ for (const dir of dictDirs) {
     for (const k of ["a1", "tail_desc", "rates_sub", "rt_faq3_a", "dv_ep_rates", "cs_faq4_a", "costs_note"])
       if (/(30|٣٠|15|١٥)/.test((u[k] || "").replace(/166/g, ""))) failures.push(`${rel}: ui.${k} is a slow surface but claims a seconds interval`);
     for (const [where, text] of [["ui.list_desc", u.list_desc], ["ui.dv_desc", u.dv_desc], ["legal.about[0]", (d.legal?.about || [])[0]]]) {
-      for (const n of ["323", "157", "166", "215", "97", "49", "48", "world.radarprice.org"])
+      for (const n of ["323", "157", "166", "215", "97", "47", "50", "world.radarprice.org"])
         if (!(text || "").includes(n)) failures.push(`${rel}: ${where} lacks "${n}" of the 323/215/97 breakdown`);
     }
     if (!/(30|٣٠)/.test((d.legal?.methodology || [])[5] || "")) failures.push(`${rel}: legal.methodology[5] lacks the 30-second check wording`);
@@ -207,10 +207,10 @@ for (const rel of ["web/src/pages/llms.txt.ts", "web/src/pages/llms-full.txt.ts"
   const derived = {
     "323": /\$\{total\}/.test(text) && /const total = ASSETS\.length \+ CUR/.test(text) && /const CUR = 166\b/.test(text),
     "97": /ALL_LANGS\.length/.test(text),
-    "49": /\$\{mainLangs\}/.test(text) && /const mainLangs = ALL_LANGS\.filter\(\(l\) => l\.host === "main"\)\.length/.test(text),
-    "48": /\$\{worldLangs\}/.test(text) && /const worldLangs = ALL_LANGS\.length - mainLangs/.test(text),
+    "47": /\$\{mainLangs\}/.test(text) && /const mainLangs = ALL_LANGS\.filter\(\(l\) => l\.host === "main"\)\.length/.test(text),
+    "50": /\$\{worldLangs\}/.test(text) && /const worldLangs = ALL_LANGS\.length - mainLangs/.test(text),
   };
-  for (const n of ["323", "166", "97", "49", "48", "world.radarprice.org", "20 seconds", "15 seconds"])
+  for (const n of ["323", "166", "97", "47", "50", "world.radarprice.org", "20 seconds", "15 seconds"])
     if (!text.includes(n) && !derived[n]) failures.push(`${rel}: lacks "${n}" of the description/update truth`);
 }
 // The static English developers page shadows [lang]/developers for en, so

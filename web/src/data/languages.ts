@@ -2,9 +2,15 @@
 // dictionaries live in i18n/lang-world/<code>.json. RTL (main): ar, fa, ur, he. RTL (world): sd, ckb.
 // BUILD_SET is injected at build time by astro.config.mjs (vite define):
 // "world" builds the world.radarprice.org set (English + the reserve/new
-// languages below); anything else builds the main radarprice.org set (the 49
-// launch languages — Georgian and Armenian moved to the world set; ka is
-// WORLD_FULL_LANGS, hy is home-country (AM) on world).
+// languages below); anything else builds the main radarprice.org set (the 47
+// launch languages — Georgian, Armenian, Khmer and Uzbek moved to the world
+// set; ka is WORLD_FULL_LANGS, hy/km/uz are home-country (AM/KH/UZ) on world.
+// km+uz moved 2027-01-01: the apex build measured 20,053 dist files against
+// Cloudflare Pages' 20,000 cap, and their 120+119 apex files (plus one boot
+// file each) are the headroom; both are AdSense-unsupported lite-home
+// languages, so no ad surface or content is lost — the world build
+// regenerates their full tail/editorial/country set and the apex
+// 301-handovers /km/* and /uz/* there (scripts/world-redirects.mjs).
 // Routes, sitemaps and data endpoints are all gated by
 // LANG_CODES, so each build ships exactly its own set.
 //
@@ -40,7 +46,6 @@ const MAIN_LANGS = [
   { code: "no", native: "Norsk", dir: "ltr", bcp: "nb", host: "main" },
   { code: "fi", native: "Suomi", dir: "ltr", bcp: "fi", host: "main" },
   { code: "az", native: "Azərbaycanca", dir: "ltr", bcp: "az", host: "main" },
-  { code: "uz", native: "Oʻzbekcha", dir: "ltr", bcp: "uz", host: "main" },
   { code: "ne", native: "नेपाली", dir: "ltr", bcp: "ne", host: "main" },
   { code: "si", native: "සිංහල", dir: "ltr", bcp: "si", host: "main" },
   { code: "fil", native: "Filipino", dir: "ltr", bcp: "fil", host: "main" },
@@ -48,7 +53,6 @@ const MAIN_LANGS = [
   { code: "am", native: "አማርኛ", dir: "ltr", bcp: "am", host: "main" },
   { code: "my", native: "မြန်မာ", dir: "ltr", bcp: "my", host: "main" },
   { code: "ml", native: "മലയാളം", dir: "ltr", bcp: "ml", host: "main" },
-  { code: "km", native: "ខ្មែរ", dir: "ltr", bcp: "km", host: "main" },
   { code: "ta", native: "தமிழ்", dir: "ltr", bcp: "ta", host: "main" },
 ] as const;
 // World set: English (the universal fallback every country publishes; its
@@ -79,6 +83,8 @@ const WORLD_LANGS = [
   { code: "ku", native: "Kurdî (Kurmanji)", dir: "ltr", bcp: "ku", host: "world" }, { code: "ckb", native: "کوردی (سۆرانی)", dir: "rtl", bcp: "ckb", host: "world" },
   { code: "zu", native: "isiZulu", dir: "ltr", bcp: "zu", host: "world" }, { code: "ny", native: "Chichewa", dir: "ltr", bcp: "ny", host: "world" },
   { code: "sn", native: "chiShona", dir: "ltr", bcp: "sn", host: "world" }, { code: "xh", native: "isiXhosa", dir: "ltr", bcp: "xh", host: "world" },
+  { code: "uz", native: "Oʻzbekcha", dir: "ltr", bcp: "uz", host: "world" },
+  { code: "km", native: "ខ្មែរ", dir: "ltr", bcp: "km", host: "world" },
 ] as const;
 export type Lang = (typeof MAIN_LANGS)[number]["code"] | (typeof WORLD_LANGS)[number]["code"];
 export type Host = "main" | "world";

@@ -55,7 +55,7 @@ export function GET() {
     // only pages this host publishes for it are world city pages
     // (English on world: host "main", 46 city URLs, no country/global/
     // editorial pages). Naming it per entry stops the bare count below
-    // reading as "49 languages published here" on world.
+    // reading as "47 languages published here" on world.
     const cityOnly = !ownHost && cities > 0 && total === cities;
     languages[lang] = { host: hostOf(lang), country, cities, global, editorial, total, published: total > 0, cityOnly };
     totalUrls += total;
@@ -78,8 +78,8 @@ export function GET() {
     sitemapIndex: `${HOST_BASE[CURRENT_HOST]}/sitemap.xml`,
     sitemapChunks: SITEMAP_CHUNKS,
     // Semantics (audit 2026-12-22): languageCount alone read as the
-    // number of languages this host publishes — 49 on world, whose
-    // canonical set is 48 plus English city pages only. It stays as a
+    // number of languages this host publishes — 51 on world, whose
+    // canonical set is 50 plus English city pages only. It stays as a
     // compatibility alias of publishedLanguageCount (entries with at
     // least one URL on this host, city-only included); the split below
     // is the honest reading. No in-repo consumer parses the field
