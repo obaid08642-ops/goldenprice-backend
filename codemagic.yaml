@@ -57,7 +57,8 @@ workflows:
           if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
             echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > android/app/google-services.json
           fi
-          python3 scripts/generate-assets.py || echo "asset generation skipped (python/Pillow unavailable) — committed app/assets used"
+          python3 scripts/generate-assets.py || pip3 install --quiet pillow && python3 scripts/generate-assets.py
+          for f in assets/icon.png assets/splash.png assets/splash-dark.png; do test -s "$f" || { echo "MISSING $f after generation — no committed fallback exists (see app/assets/README.md)"; exit 1; }; done
           npm run apply-native
           npx cap sync android
       - name: Build signed AAB
@@ -102,6 +103,11 @@ workflows:
           node -e "const v=require('./app/package.json').version; if(!/^\d+\.\d+\.\d+$/.test(v)) throw new Error('bad app version '+v); console.log('app version', v)"
       - name: Install app dependencies (lockfile-exact)
         script: cd app && npm ci --no-audit --no-fund
+      - name: Generate store assets (binaries are generated, not committed)
+        script: |
+          cd app
+          python3 scripts/generate-assets.py || pip3 install --quiet pillow && python3 scripts/generate-assets.py
+          for f in assets/icon.png assets/splash.png assets/splash-dark.png; do test -s "$f" || { echo "MISSING $f after generation — see app/assets/README.md"; exit 1; }; done
       - name: Unit tests (iOS/push/native-config guards)
         script: node --test tests/p5-ios.test.mjs tests/p5-push-fixes.test.mjs tests/app-native-config.test.mjs
       - name: Generate iOS project and apply native config
@@ -111,7 +117,8 @@ workflows:
           if [ -n "$GOOGLE_SERVICE_INFO_PLIST_BASE64" ]; then
             echo "$GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > ios/App/App/GoogleService-Info.plist
           fi
-          python3 scripts/generate-assets.py || echo "asset generation skipped (python/Pillow unavailable) — committed app/assets used"
+          python3 scripts/generate-assets.py || pip3 install --quiet pillow && python3 scripts/generate-assets.py
+          for f in assets/icon.png assets/splash.png assets/splash-dark.png; do test -s "$f" || { echo "MISSING $f after generation — no committed fallback exists (see app/assets/README.md)"; exit 1; }; done
           npm run apply-native
           npx cap sync ios
           cd ios/App && pod install

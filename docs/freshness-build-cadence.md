@@ -34,8 +34,15 @@ CME open ≈119h/week. Both projects deploy together (2 builds/fire).
 Owner's estimate (250/project ≈ every 2.5h) is right for flat cadence;
 weighting buys 90-minute peak freshness inside the same budget.
 Reserve covers manual dispatches/failures. Note workflow file changes
-cannot cross the GitHub App channel — owner applies rebuild.yml change
-or it lands with next manual workflow sync; gate logic is in-repo.
+cannot cross the GitHub App channel, so until the owner applies it the
+live workflow still runs the flat 150m window (431 builds/mo, safe but
+not peak-weighted). The exact change is ready as a patch — apply with:
+
+    git apply docs/ops/rebuild-weighted-window.patch
+
+then commit/push `.github/workflows/rebuild.yml` directly (or it lands
+with the next manual workflow sync). `tests/p11-freshness.test.mjs`
+accepts exactly these two states and fails on anything else.
 
 ## Owner verification after deploy
 `curl -sI -A Googlebot https://radarprice.org/ar/eg/gold/` twice:

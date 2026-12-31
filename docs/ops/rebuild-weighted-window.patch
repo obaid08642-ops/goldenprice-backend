@@ -1,0 +1,29 @@
+diff --git a/.github/workflows/rebuild.yml b/.github/workflows/rebuild.yml
+index b604d01..8c7b5e2 100644
+--- a/.github/workflows/rebuild.yml
++++ b/.github/workflows/rebuild.yml
+@@ -14,7 +14,7 @@ on:
+     # grid is therefore DENSE — hourly — and every scheduled run first
+     # passes a freshness gate: it replays this workflow's recent run
+     # history through the GitHub API, and if a deploy already fired
+-    # within the freshness window (150 minutes) it exits WITHOUT
++    # within the freshness window (weighted: 90m peak ET weekdays 08-17, 240m other open hours; see docs/freshness-build-cadence.md) it exits WITHOUT
+     # calling the hooks. A skipped run costs no Cloudflare build, so
+     # density is free; the window, not the grid, sets the deploy rate.
+     # Missed slots self-heal: the first surviving slot after the window
+@@ -106,7 +106,14 @@ jobs:
+           # EARLIER, never miss a deploy; see ANALYSIS.md).
+           # Fail-open: any API/CLI failure fires anyway — a broken
+           # freshness check must never become a deploy outage.
+-          WINDOW_MIN=150
++          # Weighted window (Phase 11, docs/freshness-build-cadence.md):
++          # 90m in peak ET weekday hours, 240m in other open hours.
++          # ~421 builds/mo for both projects vs the 500/mo free cap.
++          if [ "$DOW" -ge 1 ] && [ "$DOW" -le 5 ] && [ "$HOUR" -ge 8 ] && [ "$HOUR" -lt 17 ]; then
++            WINDOW_MIN=90
++          else
++            WINDOW_MIN=240
++          fi
+           if [ "$FIRE" = 1 ] && [ "$CLASS" != "manual" ]; then
+             LAST_FIRE_EPOCH=0
+             RUNS_JSON=""
