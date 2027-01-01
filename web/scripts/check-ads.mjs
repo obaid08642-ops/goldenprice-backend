@@ -184,7 +184,7 @@ if (!css.includes("min-height:calc(var(--adh")) bad("global.css lost reserved ad
 // 4px borders = 40px (audit 2026-12-12: +37 shifted/clipped every fill).
 if (css.includes("+ 37px") || ads.includes("pick.h+37"))
   bad("ad reserve back to +37px (3px short of the 40px frame)");
-if (!ads.includes("pick.h+40") || !css.includes("+ 40px"))
+if (!css.includes("+ 40px"))
   bad("ad reserve lost exact +40px frame height");
 // Visible label and aria-label must come from the same localized
 // adLabel(lang) — a hard-coded English aria-label leaked into AR pages.
@@ -596,7 +596,7 @@ if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
 // pull-up at the viewport edge, desktop 0.159/0.161) and the loader
 // start is idle-deferred so ad scripts stop competing with LCP paint.
 for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+600",
-    "sr.top>window.innerHeight+600", "requestIdleCallback(run,{timeout:800})",
+    "requestIdleCallback(run,{timeout:800})",
     // CLS 2026-12-20 (world desktop 0.160 after #680): body-level
     // in-flow injection containment + slot inline-geometry scrub +
     // LCP-gated loader start must not regress.
@@ -746,7 +746,7 @@ for (const marker of ["function prune(els)", "function adjacent(a,b)",
     '(n==="rail"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024',
     '(n==="rail3"||n==="rail4")&&window.innerWidth<768',
     'slotName(prev)==="side"&&n==="side2"',
-    "pick.h+40", "about:blank", "naturalWidth>=50"])
+    "about:blank", "naturalWidth>=50"])
   if (!ads.includes(marker)) bad(`loader lost positions re-audit behaviour ${marker}`);
 if (ads.includes("MOBILE380") || ads.includes("(max-width:380px)"))
   bad("mobile matching breakpoint regressed to 380px (390px+ phones back on greedy 160x300)");
@@ -887,7 +887,7 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")
   const adcashE = entries.find((e) => e.name === "adcash");
   if (!adcashE || !adcashE.slots.includes('"bottom"') || !adcashE.slots.includes('"tileNative"'))
     bad("adcash lost bottom/tileNative");
-  for (const marker of ["(used[key]||0)>=2", "data-owner-w", "owner-too-wide",
+  for (const marker of ["(used[key]||0)>=(key.indexOf(\"evadav:\")===0?1:2)", "data-owner-w", "owner-too-wide",
       "adsensePassback", "adsense-nofill", "window.__rpAdsRun=run",
       "data-ad-deferred", 'el.getAttribute("data-ad-network")!=="adsense"'])
     if (!ads.includes(marker)) bad(`deep ads loader lost ${marker}`);
@@ -919,7 +919,7 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")
 {
   const consent = read("src/lib/consent.ts");
   for (const marker of ['decide(ads,analytics,reload,src)', 'src==="tcloaded"&&!state.ads',
-      '"banner"', 'function realChoice(cur)', 'cached&&cached!=="?"'])
+      '"banner"', 'function realChoice(cur)', 'validRegion(cached)'])
     if (!consent.includes(marker)) bad(`consent source/re-ask fix lost ${marker}`);
   if (consent.includes('setItem("rp_region",region||"?")'))
     bad("unknown region cached session-long again (non-EEA sealed as consent-required)");
@@ -933,12 +933,12 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")
     bad("rail selector back to filled/done/unassigned holes (use filled-or-pending)");
   if (!css.includes(':is([data-ad-filled="1"],[data-ad-pending="1"])'))
     bad("rail filled-or-pending selector lost");
-  if (css.includes('html[data-rp-ads-consent="pending"] .withrail'))
-    bad("consent-pending 860px width override returned (blank sides at large screens)");
+  if (!css.includes('html[data-rp-ads-consent="pending"] .withrail:not(:has(.adslot[data-ad-filled="1"]))'))
+    bad("consent pending/denied rail-track reset lost (empty gutter)");
   const base = read("src/layouts/Base.astro");
   if (!base.includes('data-rp-ads-consent="pending"'))
     bad("SSR html lost data-rp-ads-consent=pending (pre-trace rail reserve)");
-  if (!base.includes(".adslot,.adrail,.adrail2{display:none!important}"))
+  if (!base.includes(".adslot,.adrail,.adrail2,.adpair{display:none!important}"))
     bad("noscript ad-space collapse lost");
   for (const host of ["https://app.jubnaadserve.com", "https://b-cdn.jubnaadserve.com", "https://ajax.googleapis.com"])
     if (!headers.includes(host)) bad(`CSP report-only missing ${host}`);

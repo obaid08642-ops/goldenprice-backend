@@ -89,7 +89,7 @@ test("owner widget reserve is the exact nominal size, width-guarded", () => {
 
 test("repeat max 2 everywhere a unit can repeat; native stays 1", () => {
   const loader = ads.AD_LOADER_JS;
-  assert.ok(loader.includes("(used[key]||0)>=2"), "owner widget repeat cap");
+  assert.ok(loader.includes("(used[key]||0)>=(key.indexOf(\"evadav:\")===0?1:2)"), "owner widget repeat cap");
   assert.ok(loader.includes("used[key]=(used[key]||0)+1"), "owner widget count");
   assert.ok(loader.includes("(used[k]||0)<2"), "mobile passback repeat cap");
   assert.ok(loader.includes("(used[idKey+o[j].id]||0)<2"), "desktop pickSize repeat cap");
