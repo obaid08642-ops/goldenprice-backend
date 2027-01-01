@@ -1338,3 +1338,49 @@ tbody tr.hl td:first-child,tbody tr.hl th:first-child{box-shadow:inset 4px 0 0 #
   html.rp-app body{padding-bottom:calc(var(--rp-admob-h,0px) + env(safe-area-inset-bottom))}
 }
 @media(max-width:359px){td,tbody th,table thead th{padding:10px 8px}}
+
+/* ===== Audit A remaining V3 defects (2027-01-01, vs v3.html) =====
+   1) Bottom-nav "More" is a <button>: the V3 card-bar layer recoloured
+      only .bnav a, leaving the button in --hdmut (pale gold, ~1.7:1)
+      on the white card bar. Button + active state share the link rule.
+   2) Price duo: V3 local/global are equal 1fr/1fr boxes (stacked
+      <=900px); flex shrink-to-content made the local box read small
+      beside the navy global box. Equal grid + pale local surface.
+   3) Asset cards: V3 tile value 20px/900, name 13px muted bold,
+      bordered tile (was 14px value, borderless).
+   4) Ticker: a track narrower than the strip left a blank band in
+      the loop on wide screens; each track is at least strip-wide.
+      Non-link items get the same 48px hit/line box as links.
+   5) Mobile top bar: V3 is one row (logo, live, country, language);
+      the hamburger duplicated bottom-nav "More" and, with the full
+      country name, wrapped the sticky header to two rows. <=767px
+      the hamburger hides (More opens the same panel) and the country
+      pill compacts to flag+currency.
+   6) Chart controls: expand button is 48px (touch floor) but the
+      range row reserved only 42px, overlapping the last range pill;
+      range pills get the V3 bordered-pill shape.
+   7) Nav dropdowns are positioned fixed by Base.astro script: the
+      scrollable .nav (overflow-x:auto) clipped the absolute panels. */
+@media(max-width:767px){
+  .bnav a,.bnav button{color:var(--mut)}
+  .bnav a.on,.bnav button.on{color:var(--acc)}
+  .hd .mnav{display:none}
+  .dd-cc .dd-bt{display:none}
+}
+@media(max-width:430px){.hd .lg .lv{display:none}}
+.prices{display:grid;grid-template-columns:1fr;align-items:stretch}
+.prices:has(>:nth-child(2)){grid-template-columns:1fr 1fr}
+.prices>.pwrap{min-width:0}
+.pwrap:not(.globox){background:linear-gradient(180deg,color-mix(in srgb,var(--accbg) 72%,var(--card)),var(--card));padding:16px}
+.globox{padding:16px}
+@media(max-width:900px){.prices,.prices:has(>:nth-child(2)){grid-template-columns:1fr}}
+.tile{border:1px solid var(--line);padding:14px 8px}
+.htile .tn{font-size:var(--fs2);color:var(--mut);font-weight:700}
+.htile .tp{font-size:var(--fs5);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+.htile .tc{font-size:var(--fs2);font-weight:700}
+.tk-in{min-width:100%;justify-content:space-evenly}
+.tk span.tk-i{display:inline-flex;align-items:center;gap:6px;min-height:48px}
+.chartbox .rg{padding-inline-end:56px}
+.rg button{border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:700}
+.rg button.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.nvd.rp-fixed{position:fixed;z-index:70}

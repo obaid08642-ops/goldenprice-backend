@@ -20,7 +20,7 @@
 // The broken-link negative uses a non-language path on purpose: an
 // /en/… path in a world dist is cross-host by design and skipped.
 // Run: node tests/check-links-oembed.test.mjs [path-to-check-links.mjs]
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -64,6 +64,10 @@ const crumb = (home, canon, name) => ({
 const APEX = "https://radarprice.org"; // en's canonical host (registry)
 const WORLD = "https://world.radarprice.org"; // this synthetic build's host
 
+// File-cap singletons the gate pins explicitly (CSS-background sprite +
+// edge-sliced boot map; neither is reachable by the href scan).
+page("icons3d/sprite.webp", "webp");
+page("boot/all.json", "{}");
 page("sitemap.xml", `<?xml version="1.0"?><urlset><url><loc>${WORLD}/</loc></url></urlset>`);
 // my-gold pin: one WebPage (name = full <title>) + one BreadcrumbList.
 page("en/my-gold/index.html", `<!doctype html><html lang="en"><head>
@@ -143,5 +147,16 @@ assert.equal(missingBundle.status, 1, `missing JS bundle must fail:\n${missingBu
 assert.match(missingBundle.out, /broken internal link: \/_astro\/AssetPage\.MISSING\.js/);
 const missingImg = run(`${discovery}<img src="/icons/nope.png" alt="">`);
 assert.equal(missingImg.status, 1, `missing img must fail:\n${missingImg.out}`);
+
+// Negative: a missing file-cap singleton fails even with every href
+// resolving — the sprite is a CSS background and all.json is fetched
+// only by the edge slicer, so the href scan alone cannot see either.
+for (const rel of ["icons3d/sprite.webp", "boot/all.json"]) {
+  rmSync(join(dist, rel));
+  const r = run(discovery);
+  assert.equal(r.status, 1, `missing /${rel} must fail:\n${r.out}`);
+  assert.match(r.out, new RegExp(`missing or empty /${rel.replace("/", "\\/")}`));
+  page(rel, "x");
+}
 
 console.log("check-links-oembed: all checks passed");
