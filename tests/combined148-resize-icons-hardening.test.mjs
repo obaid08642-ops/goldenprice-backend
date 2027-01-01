@@ -15,15 +15,19 @@ const ok = (name, cond, extra = "") => { if (cond) { pass++; } else { fail++; co
 
 const STUB = `
 import fs from "node:fs";
+import path from "node:path";
 export default function sharp(src) {
   let data = null;
-  try { data = JSON.parse(fs.readFileSync(src, "utf8")); } catch {}
+  // sharp({ create }) is the sprite canvas; a string is a fixture file.
+  if (src && typeof src === "object") data = { format: "webp", width: src.create.width, height: src.create.height, pages: 1, canvas: true };
+  else try { data = JSON.parse(fs.readFileSync(src, "utf8")); } catch {}
   const api = {
     async metadata() {
       if (!data || typeof data !== "object") throw new Error("Input file contains unsupported image format");
       return data;
     },
-    resize(w, h) { api._w = w; api._h = h; return api; },
+    resize(w, h, opts) { api._w = w; api._h = h; api._fit = opts?.fit; return api; },
+    composite(list) { api._composite = list.map((c) => path.basename(c.input)); return api; },
     webp() { api._fmt = "webp"; return api; },
     png() { api._fmt = "png"; return api; },
     async toFile(tmp) {
@@ -31,7 +35,11 @@ export default function sharp(src) {
       if (data.failWrite) { fs.writeFileSync(tmp, "partial"); throw new Error("write failed"); }
       const out = data.badOutput
         ? { format: "webp", width: 512, height: 512, pages: 1 }
-        : { format: api._fmt || data.format, width: Math.min(api._w || 128, data.width), height: Math.min(api._h || 128, data.height), pages: 1 };
+        : { format: api._fmt || data.format,
+            // contain pads to the exact cell; inside keeps aspect.
+            width: api._fit === "contain" ? api._w : Math.min(api._w || data.width, data.width),
+            height: api._fit === "contain" ? api._h : Math.min(api._h || data.height, data.height),
+            pages: 1, ...(api._composite ? { composite: api._composite } : {}) };
       fs.writeFileSync(tmp, JSON.stringify(out));
     },
   };
@@ -85,18 +93,35 @@ const cleanFail = async (name, setup) => {
 };
 
 { const r = await run();
-  const m = JSON.parse(r.contents["gold.webp"] || "{}");
-  ok("normal 1024 icon resized to 128, no tmp", r.status === 0 && m.width === 128 && r.listing.length === 1, r.out);
+  const m = JSON.parse(r.contents["sprite.webp"] || "{}");
+  ok("normal 1024 icon -> 1 sprite cell, individual deleted, no tmp",
+    r.status === 0 && m.width === 128 && m.height === 128 && JSON.stringify(r.listing) === '["sprite.webp"]', r.out);
   const lg = JSON.parse(r.logo || "{}");
   ok("normal 1024 logo resized to 512 png", r.status === 0 && lg.format === "png" && lg.width === 512, r.out); }
-{ const small = marker({ width: 64, height: 64 });
-  const r = await run(({ icons }) => fs.writeFileSync(path.join(icons, "gold.webp"), small));
-  ok("small icon untouched", r.status === 0 && r.contents["gold.webp"] === small, r.out); }
+{ const r = await run(({ icons }) => {
+    fs.writeFileSync(path.join(icons, "silver.webp"), marker());
+    fs.writeFileSync(path.join(icons, "gold.webp"), marker());
+  });
+  const m = JSON.parse(r.contents["sprite.webp"] || "{}");
+  ok("sprite cells in sorted-slug order (icons.ts ICON3D_ORDER)",
+    r.status === 0 && m.height === 256 && JSON.stringify(m.composite) === '["gold.webp","silver.webp"]' &&
+    JSON.stringify(r.listing) === '["sprite.webp"]', r.out); }
+{ const r = await run(({ icons }) => fs.writeFileSync(path.join(icons, "gold.webp"), marker({ width: 64, height: 64 })));
+  const m = JSON.parse(r.contents["sprite.webp"] || "{}");
+  ok("small icon padded to exact sprite cell", r.status === 0 && m.width === 128 && m.height === 128, r.out); }
+{ const r = await run(({ icons }) => fs.writeFileSync(path.join(icons, "gold.webp"), marker({ width: 1024, height: 512 })));
+  const m = JSON.parse(r.contents["sprite.webp"] || "{}");
+  ok("non-square icon padded to exact sprite cell", r.status === 0 && m.width === 128 && m.height === 128, r.out); }
 { const r = await run(({ icons }) => {
     fs.writeFileSync(path.join(icons, "gold.webp"), marker());
     fs.writeFileSync(path.join(icons, ".gitkeep"), "");
   });
-  ok(".gitkeep from public/ tolerated", r.status === 0, r.out); }
+  ok(".gitkeep from public/ tolerated and removed",
+    r.status === 0 && JSON.stringify(r.listing) === '["sprite.webp"]', r.out); }
+await cleanFail("reserved sprite.webp source rejected (would delete its own output)", ({ icons }) => {
+  fs.writeFileSync(path.join(icons, "gold.webp"), marker());
+  fs.writeFileSync(path.join(icons, "sprite.webp"), marker());
+});
 await cleanFail("missing dist dir fails cleanly", "missing-dir");
 await cleanFail("empty dist dir fails cleanly", () => {});
 await cleanFail("symlink icon rejected", ({ dir, icons }) => {

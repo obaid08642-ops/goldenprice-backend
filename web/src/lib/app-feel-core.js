@@ -77,8 +77,11 @@ export function reviewDue({ visits = 0, firstSeenAt = 0, lastPromptAt = 0, now =
 export function activeTab(pathname) {
   const p = String(pathname || "");
   if (/\/my-gold\//.test(p)) return "watch";
-  if (/\/(crypto|rates|currencies|calculators|compare|costs|coins)\//.test(p)) return "markets";
-  return "home";
+  // Country home is exactly /{lang}/{cc}/ (or /{lang}/); every deeper
+  // page (asset, rates, calculators, news…) is Markets — the old
+  // default highlighted Home on every asset page.
+  if (/^\/[a-z]{2,3}(-[a-z]{2})?(\/[a-z]{2})?\/?$/.test(p)) return "home";
+  return "markets";
 }
 
 /** Resume refresh: soft-refresh prices after 60s backgrounded;

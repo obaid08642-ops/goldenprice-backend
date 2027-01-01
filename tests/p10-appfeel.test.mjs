@@ -32,7 +32,9 @@ assert.equal(updateDecision("1.2.0", { latestVersion: "1.2.0" }), "none");
 const DAY = 86400000;
 assert.equal(reviewDue({ visits: 5, firstSeenAt: 0, lastPromptAt: 0, now: 4 * DAY }), true);
 assert.equal(reviewDue({ visits: 2, firstSeenAt: 0, lastPromptAt: 0, now: 40 * DAY }), false);
-assert.equal(activeTab("/ar/eg/gold/"), "home");
+assert.equal(activeTab("/ar/eg/gold/"), "markets"); // asset page is Markets, not Home (audit A)
+assert.equal(activeTab("/ar/eg/"), "home");
+assert.equal(activeTab("/zh-tw/tw/"), "home");
 assert.equal(activeTab("/ar/crypto/"), "markets");
 assert.equal(activeTab("/ar/eg/rates/"), "markets");
 assert.equal(activeTab("/ar/my-gold/"), "watch");

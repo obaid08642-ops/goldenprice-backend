@@ -110,6 +110,17 @@ const exists = (p) => {
   return c.some((x) => fs.existsSync(x) && fs.statSync(x).isFile());
 };
 
+// File-cap singletons (2027-01-01): neither target is reachable by the
+// href scan — the icon sprite is a CSS background (spans carry no src)
+// and /boot/all.json is fetched only by the edge slicer — so a missing
+// one passed this gate while every icon / boot payload broke live.
+// Pin both files' existence (and non-emptiness) explicitly.
+for (const rel of ["icons3d/sprite.webp", "boot/all.json"]) {
+  const p = path.join(DIST, rel);
+  if (!fs.existsSync(p) || !fs.statSync(p).isFile() || fs.statSync(p).size === 0)
+    fail("dist", `missing or empty /${rel} — file-cap singleton not in dist`);
+}
+
 // Hosts of this build: learn them from the canonicals/sitemap in dist so the
 // main and world builds each treat only their own host as internal.
 const hosts = new Set();

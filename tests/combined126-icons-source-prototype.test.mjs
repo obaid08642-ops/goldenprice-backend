@@ -17,11 +17,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const dir = mkdtempSync(join(tmpdir(), "icons126-"));
-const iconsSrc = readFileSync(new URL("../web/src/lib/icons.ts", import.meta.url), "utf8")
-  .replace(/^import .*$/m, 'const ICON_SPRITE = { gold: ["precious", 1, 4], silver: ["precious", 0, 4] };')
-  .replace(/const found = .*$/m, 'const found = ["gold.webp"];');
-writeFileSync(join(dir, "icons.mts"), iconsSrc);
-const { iconFor, iconTag, iconHtml } = await import(join(dir, "icons.mts"));
+const loadIcons = async (name, found) => {
+  const src = readFileSync(new URL("../web/src/lib/icons.ts", import.meta.url), "utf8")
+    .replace(/^import .*$/m, 'const ICON_SPRITE = { gold: ["precious", 1, 4], silver: ["precious", 0, 4] };')
+    .replace(/const found = .*$/m, `const found = ${JSON.stringify(found)};`);
+  writeFileSync(join(dir, name), src);
+  return import(join(dir, name));
+};
+const { iconFor, iconTag, iconHtml } = await loadIcons("icons.mts", ["gold.webp"]);
 
 const pathsSrc = readFileSync(new URL("../web/src/lib/paths-core.ts", import.meta.url), "utf8")
   .replace(/^import .*$/gm, "")
@@ -37,12 +40,14 @@ const is = (name, got, want) => {
 const safe = (f) => { try { return f(); } catch (e) { return `THROW:${e.constructor.name}`; } };
 
 // normal paths unchanged
-is("iconFor 3d own", iconFor({ slug: "gold", kind: "precious" }), "/icons3d/gold.webp");
+is("iconFor 3d own (sprite sheet)", iconFor({ slug: "gold", kind: "precious" }), "/icons3d/sprite.webp");
 is("iconFor vec slug", iconFor({ slug: "silver", kind: "precious" }), "/icons-vec/silver.svg");
 is("iconFor vec kind", iconFor({ slug: "copper", kind: "industrial" }), "/icons-vec/industrial.svg");
 is("iconFor unknown kind fallback", iconFor({ slug: "x", kind: "nope" }), "/icons-vec/industrial.svg");
 is("iconTag 3d px", iconTag({ slug: "gold", kind: "precious" }, 22),
-  '<img src="/icons3d/gold.webp" alt="" width="22" height="22" loading="lazy" decoding="async">');
+  '<span class="ic3d" aria-hidden="true" style="width:22px;height:22px;--bp:0.00%"></span>');
+is("iconTag 3d no px (CSS sizes)", iconTag({ slug: "gold", kind: "precious" }),
+  '<span class="ic3d" aria-hidden="true" style="--bp:0.00%"></span>');
 is("iconTag sprite", iconTag({ slug: "silver", kind: "precious" }),
   '<span class="ics k-precious" aria-hidden="true" style="--bp:0.00%"></span>');
 is("iconHtml normal", iconHtml({ slug: "gold", kind: "precious" }).startsWith('<i class="ic3" data-k="precious">'), true);
@@ -65,11 +70,28 @@ is("iconTag null asset", safe(() => iconTag(null)),
   '<img src="/icons-vec/industrial.svg" alt="" width="42" height="42" loading="lazy" decoding="async">');
 for (const px of [NaN, Infinity, -5, 0, '42" onerror="x', null]) {
   is(`iconTag px ${String(px)}`, safe(() => iconTag({ slug: "gold", kind: "precious" }, px)),
-    '<img src="/icons3d/gold.webp" alt="" width="42" height="42" loading="lazy" decoding="async">');
+    '<span class="ic3d" aria-hidden="true" style="width:42px;height:42px;--bp:0.00%"></span>');
 }
 is("iconHtml kind injection", safe(() => iconHtml({ slug: "gold", kind: 'x"><img src=x onerror=y' })).includes("onerror"), false);
 is("source non-string", safe(() => sourceDbName(123)), "Radar Price database");
 is("source null", safe(() => sourceDbName(null)), "Radar Price database");
+
+// Sprite priority (2027-01-01 regression): with per-kind 3D icons
+// present (every kind has one in the real set), an asset's OWN vector
+// sprite cell must still win over the generic kind artwork — checking
+// kind first shadowed all 124 sprite-cell assets. Sorted order here:
+// gold(0) industrial(1) precious(2) -> positions 0/50/100%.
+{
+  const k = await loadIcons("icons-kind.mts", ["precious.webp", "gold.webp", "industrial.webp"]);
+  is("own cell beats kind 3d", k.iconTag({ slug: "silver", kind: "precious" }),
+    '<span class="ics k-precious" aria-hidden="true" style="--bp:0.00%"></span>');
+  is("own 3d beats own cell", k.iconTag({ slug: "gold", kind: "precious" }),
+    '<span class="ic3d" aria-hidden="true" style="--bp:0.00%"></span>');
+  is("kind 3d span when no own icon/cell", k.iconTag({ slug: "copper", kind: "industrial" }, 22),
+    '<span class="ic3d" aria-hidden="true" style="width:22px;height:22px;--bp:50.00%"></span>');
+  is("kind 3d never an img of the sheet", k.iconTag({ slug: "copper", kind: "industrial" }).includes("<img"), false);
+  is("iconFor kind fallback is the sheet", k.iconFor({ slug: "copper", kind: "industrial" }), "/icons3d/sprite.webp");
+}
 
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

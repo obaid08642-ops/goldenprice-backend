@@ -20,8 +20,11 @@ export async function onRequest(context) {
   if (!res.ok) return new Response("boot unavailable", { status: 502 });
   let all;
   try { all = await res.json(); } catch { return new Response("boot unavailable", { status: 502 }); }
-  const payload = all?.[lang];
-  if (!payload) return new Response("not found", { status: 404 });
+  // Own-property only: "constructor" passes the lang regex and would
+  // otherwise read the inherited Object constructor off the parsed map,
+  // returning a 200 with an empty body instead of the 404 above.
+  const payload = all && typeof all === "object" && Object.hasOwn(all, lang) ? all[lang] : null;
+  if (!payload || typeof payload !== "object") return new Response("not found", { status: 404 });
   return new Response(request.method === "HEAD" ? null : JSON.stringify(payload), {
     headers: {
       "content-type": "application/json",

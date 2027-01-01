@@ -227,8 +227,8 @@ function applyTheme() {
     rightPriceScale: { borderColor: p.line },
     leftPriceScale: { borderColor: p.line },
     crosshair: {
-      vertLine: { color: p.mut, labelBackgroundColor: p.mut },
-      horzLine: { color: p.mut, labelBackgroundColor: p.mut },
+      vertLine: { color: p.mut, labelBackgroundColor: "#141d33" /* navy both themes: --mut is pale cream in dark, white label text was ~1.7:1 */ },
+      horzLine: { color: p.mut, labelBackgroundColor: "#141d33" /* navy both themes: --mut is pale cream in dark, white label text was ~1.7:1 */ },
     },
   });
   if (effMode === "candles") {
@@ -328,8 +328,8 @@ function ensureChart(box: HTMLElement) {
     leftPriceScale: { visible: rtl, borderColor: p.line, entireTextOnly: true },
     timeScale: { borderColor: p.line, timeVisible: false, secondsVisible: false, tickMarkFormatter: tickFormatter, tickMarkMaxCharacterLength: 12 },
     crosshair: {
-      vertLine: { color: p.mut, labelBackgroundColor: p.mut },
-      horzLine: { color: p.mut, labelBackgroundColor: p.mut },
+      vertLine: { color: p.mut, labelBackgroundColor: "#141d33" /* navy both themes: --mut is pale cream in dark, white label text was ~1.7:1 */ },
+      horzLine: { color: p.mut, labelBackgroundColor: "#141d33" /* navy both themes: --mut is pale cream in dark, white label text was ~1.7:1 */ },
     },
     // Wheel zoom + drag pan are the library defaults — enabled, not disabled.
     handleScroll: true,

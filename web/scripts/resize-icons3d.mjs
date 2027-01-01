@@ -57,10 +57,15 @@ async function main() {
   // case-duplicate pair resolves differently per filesystem.
   const seen = new Set();
   const files = [];
+  let gitkeep = false;
   for (const e of entries) {
     // .gitkeep rides along from web/public/icons3d; it is the one
     // non-icon entry the normal build may legitimately emit here.
-    if (e.name === ".gitkeep" && e.isFile()) continue;
+    if (e.name === ".gitkeep" && e.isFile()) { gitkeep = true; continue; }
+    // sprite.webp is this script's OUTPUT name: a source icon with that
+    // slug would be composited, renamed over, then deleted with the
+    // individual files — shipping no sprite at all, silently.
+    if (e.name === "sprite.webp" || e.name === "sprite.tmp.webp") fail(`reserved sprite output name in dist/icons3d: ${e.name}`);
     if (!/^[a-z0-9][a-z0-9-]*\.webp$/.test(e.name)) fail(`unexpected entry in dist/icons3d: ${e.name}`);
     if (!e.isFile()) fail(`not a regular file: ${e.name}`);
     const id = e.name.toLowerCase();
@@ -98,11 +103,15 @@ async function main() {
     if (meta.width > MAX_DIM || meta.height > MAX_DIM) {
       fail(`icon dimensions out of bounds: ${f} (${meta.width}x${meta.height})`);
     }
-    if (meta.width <= SIZE && meta.height <= SIZE) { after += size; continue; }
+    // Every icon must end as an exact SIZE x SIZE sprite cell: a small
+    // or non-square source composited as-is would sit top-left in its
+    // cell at the wrong size/offset. contain+withoutEnlargement pads
+    // with transparency to the exact cell without upscaling artwork.
+    if (meta.width === SIZE && meta.height === SIZE) { after += size; continue; }
 
     try {
       await sharp(src)
-        .resize(SIZE, SIZE, { fit: "inside", withoutEnlargement: true })
+        .resize(SIZE, SIZE, { fit: "contain", withoutEnlargement: true, background: { r: 0, g: 0, b: 0, alpha: 0 } })
         .webp({ quality: QUALITY, effort: 6 })
         .toFile(tmp);
       // Verify the tmp output before it replaces the original: a bad
@@ -110,8 +119,7 @@ async function main() {
       // .tmp behind in dist (+1 file against the cap).
       const out = await sharp(tmp).metadata();
       if (out.format !== "webp" || (out.pages ?? 1) !== 1 ||
-          !Number.isFinite(out.width) || !Number.isFinite(out.height) ||
-          out.width <= 0 || out.height <= 0 || out.width > SIZE || out.height > SIZE) {
+          out.width !== SIZE || out.height !== SIZE) {
         fail(`bad resize output for ${f} (${out.format} ${out.width}x${out.height})`);
       }
       await rename(tmp, src); // same filename, webp in -> webp out
@@ -183,15 +191,17 @@ async function main() {
       .composite(files.map((f, i) => ({ input: path.join(DIST_ICONS, f), top: i * SIZE, left: 0 })))
       .webp({ quality: QUALITY, effort: 6 }).toFile(spriteTmp);
     const sm = await sharp(spriteTmp).metadata();
-    if (sm.format !== "webp" || sm.width !== SIZE || sm.height !== SIZE * files.length) fail(`bad sprite output ${sm.format} ${sm.width}x${sm.height}`);
+    if (sm.format !== "webp" || (sm.pages ?? 1) !== 1 || sm.width !== SIZE || sm.height !== SIZE * files.length) fail(`bad sprite output ${sm.format} ${sm.width}x${sm.height}`);
     await rename(spriteTmp, path.join(DIST_ICONS, "sprite.webp"));
   } catch (err) { await rm(spriteTmp, { force: true }).catch(() => {}); if (err instanceof Fail) throw err; fail("sprite composite failed"); }
   for (const f of files) await rm(path.join(DIST_ICONS, f));
   await rm(path.join(DIST_ICONS, ".gitkeep"), { force: true });
+  const spriteSize = (await stat(path.join(DIST_ICONS, "sprite.webp"))).size;
   console.log(
-    `resize-icons3d: ${files.length} icons -> 1 sprite,  ${(before / 1024).toFixed(0)} KiB -> ` +
-    `${(after / 1024).toFixed(0)} KiB, logo.png ${(logoBefore / 1024).toFixed(0)} KiB -> ` +
-    `${(logoAfter / 1024).toFixed(0)} KiB in dist (same filenames, +0 files)`,
+    `resize-icons3d: ${files.length} icons -> 1 sprite (${files.length - 1 + (gitkeep ? 1 : 0)} dist files freed), ` +
+    `${(before / 1024).toFixed(0)} KiB -> ${(spriteSize / 1024).toFixed(0)} KiB sprite ` +
+    `(resized cells ${(after / 1024).toFixed(0)} KiB), logo.png ${(logoBefore / 1024).toFixed(0)} KiB -> ` +
+    `${(logoAfter / 1024).toFixed(0)} KiB in dist`,
   );
 }
 
