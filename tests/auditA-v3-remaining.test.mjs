@@ -3,11 +3,12 @@ import { activeTab } from "../web/src/lib/app-feel-core.js";
 const css = fs.readFileSync("web/src/styles/global.css", "utf8");
 const base = fs.readFileSync("web/src/layouts/Base.astro", "utf8");
 const chart = fs.readFileSync("web/src/scripts/chart.ts", "utf8");
+const bnavLabels = fs.readFileSync("web/src/lib/bnav-labels.ts", "utf8");
 
 test("bottom nav: More button contrast + SSR active + V3 short labels", () => {
   assert.match(css, /\.bnav a,\.bnav button\{color:var\(--mut\)\}/);
   assert.match(base, /data-tab="home" class:list=\{\{ on: slug === "" && !tail \}\}/);
-  assert.match(base, /مراقبتي/); assert.match(base, /"تنبيهات"/);
+  assert.match(bnavLabels, /مراقبتي/); assert.match(bnavLabels, /"تنبيهات"/);
   assert.equal(activeTab("/ar/eg/"), "home");
   assert.equal(activeTab("/ar/eg/gold/"), "markets");
   assert.equal(activeTab("/zh-tw/tw/"), "home");
