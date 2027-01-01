@@ -968,7 +968,7 @@ export const cashSizeAttr = (name: AdSlotName): string => {
 // in its fixed reserved slot, deduped per network+size per page.
 // Banned-format snippets are refused in code, never rendered.
 export type OwnerSnippetNetwork =
-  | "clickadu" | "mondiad" | "bitmedia" | "coinzilla" | "medianet" | "revcontent" | "jubna";
+  | "clickadu" | "mondiad" | "bitmedia" | "coinzilla" | "medianet" | "revcontent" | "jubna" | "evadav";
 export const OWNER_ZONE_SNIPPETS: Record<OwnerSnippetNetwork, Record<string, string>> = {
   clickadu: { "300x250#1": "", "300x250#2": "", "300x100#1": "", "300x100#2": "", "728x90": "" },
   mondiad: { "300x250": "", "300x100": "", "468x60": "", "250x250": "", "728x90": "", "120x600": "", "native": "" },
@@ -976,6 +976,11 @@ export const OWNER_ZONE_SNIPPETS: Record<OwnerSnippetNetwork, Record<string, str
   coinzilla: { "728x90": "", "300x250": "", "320x50": "", "native": "" },
   medianet: { "728x90": "", "300x250": "", "320x50": "" },
   revcontent: { "native": "" },
+  // Evadav Native owner widget 2027-01-01 (world.radarprice.org only,
+  // screenshot code; wid 753556): fixed native slot, consent-gated
+  // template. Empty on the main build so the main domain never ships
+  // the world unit. Push/Popunder formats are NOT wired.
+  evadav: { "native": ADSTERRA_IS_WORLD ? '<script async src="https://curoax.com/na/waWQiOjEyNDQxNTEsInNpZCI6MTgzNDUyMywid2lkIjo3NTM1NTYsInNyYyI6Mn0=eyJ.js"></script>' : "" },
   // Jubna owner widget 2027-01-01 (radarprice.org, Banner Two Ads):
   // fixed native slot only, consent-gated template, never overlay/sticky.
   jubna: { "native": '<div class="JC-WIDGET-DMROOT" data-widget-id="881d3b4dcd8d9be94d8c46bef48d9d44"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
@@ -999,9 +1004,10 @@ export const COINZILLA_ENABLED = true;
 export const MEDIANET_ENABLED = true;
 export const REVCONTENT_ENABLED = true;
 export const JUBNA_ENABLED = true; // snippet-gated; widget id owner-supplied
+export const EVADAV_ENABLED = true; // snippet-gated; world native only (empty on main)
 const OWNER_KILL: Record<OwnerSnippetNetwork, boolean> = {
   clickadu: CLICKADU_ENABLED, mondiad: true, bitmedia: true, jubna: JUBNA_ENABLED, // = MONDIAD/BITMEDIA_ENABLED below (defined later; keep in sync)
-  coinzilla: COINZILLA_ENABLED, medianet: MEDIANET_ENABLED, revcontent: REVCONTENT_ENABLED,
+  coinzilla: COINZILLA_ENABLED, medianet: MEDIANET_ENABLED, revcontent: REVCONTENT_ENABLED, evadav: EVADAV_ENABLED,
 };
 export const ownerNetReady = (n: OwnerSnippetNetwork): boolean =>
   OWNER_KILL[n] && Object.values(OWNER_ZONE_SNIPPETS[n]).some(ownerSnippetOk);
@@ -1078,7 +1084,7 @@ export const ownerSlotHtml = (n: OwnerSnippetNetwork, name: AdSlotName, lang?: s
 export type AdNetworkName =
   | "adsense" | "adsterra" | "infolinks" | "hilltopads" | "clickadu"
   | "adcash" | "revcontent" | "coinzilla" | "medianet" | "cointraffic" | "bitmedia" | "monetag"
-  | "mondiad" | "rollerads" | "jubna";
+  | "mondiad" | "rollerads" | "jubna" | "evadav";
 
 export interface AdNetworkConfig {
   name: AdNetworkName;
@@ -1148,6 +1154,8 @@ export const HILLTOP_TRIAL_ENABLED = true;
 // per load, so no cap/position control exists on our side, and the
 // deceptive creatives harm trust/E-E-A-T/AdSense reapply. Format
 // cancelled entirely; check-ads enforces false + no loader/CSP host.
+// Owner world In-Page Push zone offered 2027-01-01: REJECTED, not
+// installed (floating notification format, cancelled 2026-12-24).
 export const MONETAG_ENABLED = false;
 export const MONETAG_INPAGE_ENABLED = false;
 export const MONETAG_INPAGE_ZONE = "";
@@ -1194,6 +1202,10 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
     slots: [], sizes: [], weight: 0 },
   { name: "jubna", enabled: ownerNetReady("jubna"), configured: ownerNetReady("jubna"),
     slots: ["bottom", "tileNative", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "feed", "wide", "footWide"], sizes: ["native", "728x90", "300x100", "300x250"], weight: 25 },
+  // Evadav Native (owner screenshot 2027-01-01): world build only —
+  // ownerNetReady is false on main because the snippet is empty there.
+  { name: "evadav", enabled: ownerNetReady("evadav"), configured: ownerNetReady("evadav"),
+    slots: ["bottom", "tileNative"], sizes: ["native"], weight: 25 },
 ];
 
 /** Rail/bottom are performance/native rotation slots: full weight there,
