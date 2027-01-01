@@ -283,7 +283,9 @@ for (const f of walk("src").filter((f) => /\.(astro|ts)$/.test(f))) {
   if (src.includes("<time>&nbsp;</time>")) fail(`${f} placeholder <time> with no datetime (Nu error)`);
   if (f !== "src/layouts/Base.astro" && src.includes("<noscript><style>#hist")) fail(`${f} noscript style outside <head> (Nu error)`);
 }
-if (!base.includes("<noscript><style>#hist,#khist{display:none}</style></noscript>")) fail("Base.astro head noscript hist rule missing");
+// #936 added the no-JS share-row reveal to the same head noscript block;
+// pin BOTH rules so neither the hist hide nor the share reveal can drop.
+if (!base.includes("<noscript><style>#hist,#khist{display:none}#share-row{display:flex!important}</style></noscript>")) fail("Base.astro head noscript hist/share rule missing");
 if (/clip:rect/.test(read("src/styles/global.css"))) fail("global.css deprecated clip:rect returned (use clip-path)");
 const hdrs = read("public/_headers");
 if (!hdrs.includes("! Access-Control-Allow-Origin")) fail("_headers must detach ACAO:* from static/HTML");

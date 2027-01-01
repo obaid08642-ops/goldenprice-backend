@@ -110,8 +110,7 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
           <select class="sel" id="mg-sym"><option value="GOLD">{boot.metalNames.GOLD}</option><option value="SILVER">{boot.metalNames.SILVER}</option><option value="PLATINUM">{boot.metalNames.PLATINUM}</option><option value="PALLADIUM">{boot.metalNames.PALLADIUM}</option></select></label>
         <label><span>{t(lang, "mg_preset")}</span><select class="sel" id="mg-preset"><option value="">{t(lang, "mg_preset_custom")}</option></select></label>
         <label><span>{t(lang, "mg_weight")}</span>
-          <label class="chk" id="nt-biometric-row" hidden><input type="checkbox" id="nt-biometric" /> <span>{lang === "ar" ? "قفل التطبيق بالبصمة" : "Biometric app lock"}</span></label>
-        <span class="mg-wrow"><input type="number" id="mg-qty" min="0" step="any" inputmode="decimal" required /><select class="sel" id="mg-unit" aria-label={t(lang, "unit_label")}><option value="g">{t(lang, "mg_unit_g")}</option><option value="oz">{t(lang, "mg_unit_oz")}</option></select></span></label>
+        <span class="mg-wrow"><input type="number" id="mg-qty" aria-label={t(lang, "mg_weight")} min="0" step="any" inputmode="decimal" required /><select class="sel" id="mg-unit" aria-label={t(lang, "unit_label")}><option value="g">{t(lang, "mg_unit_g")}</option><option value="oz">{t(lang, "mg_unit_oz")}</option></select></span></label>
         <label id="mg-karat-row"><span>{t(lang, "mg_karat")}</span>
           <select class="sel" id="mg-karat">{KARATS.map((k) => <option value={k}>{k}K</option>)}</select></label>
         <label><span>{t(lang, "mg_buy_price")}</span>
@@ -153,6 +152,7 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
         <label class="chk"><input type="checkbox" id="nt-daily" /> <span>{t(lang, "push_digest")}</span></label>
         <p class="k">{t(lang, "push_digest_note")}</p>
         <label class="chk"><input type="checkbox" id="nt-news" /> <span>{t(lang, "nw_title")}</span></label>
+        <label class="chk" id="nt-biometric-row" hidden><input type="checkbox" id="nt-biometric" /> <span>{lang === "ar" ? "قفل التطبيق بالبصمة" : "Biometric app lock"}</span></label>
         <label class="chk"><input type="checkbox" id="nt-quiet-on" /> <span>{lang === "ar" ? "ساعات الهدوء" : "Quiet hours"}</span></label>
         <span class="mg-wrow">
           <label><span>{lang === "ar" ? "من" : "From"}</span> <input type="time" id="nt-quiet-start" value="22:00" /></label>
