@@ -50,15 +50,12 @@ const tpl = {
     // content under the chart down. When no partner renders, the
     // reserve collapses only while >600px below the viewport
     // (same rule as ad-slot collapse), never in view.
-    const collapseEmpty = (el) => {
-      const tryHide = () => {
-        if (el.getBoundingClientRect().top > window.innerHeight + 600) { el.hidden = true; return true; }
-        return false;
-      };
-      if (tryHide()) return;
-      let n = 0;
-      const iv = setInterval(() => { if (tryHide() || ++n > 60) clearInterval(iv); }, 1000);
-    };
+    // P0 2027-01-01: collapseEmpty only runs on a definitive verdict
+    // (config disabled / no placement / bad link / fetch failed), so
+    // hide at once wherever it sits — the old below-fold-only rule
+    // left a blank reserved box on screen forever when the reader
+    // was already looking at it (same owner rule as ad slots).
+    const collapseEmpty = (el) => { el.hidden = true; };
     const api = els[0].dataset.api;
     (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(api + "/api/partners", { credentials: "omit", signal: ctl.signal }); })() // 0300: hung partner config fetch never settled
       .then((r) => (r.ok ? r.json() : null))
@@ -147,14 +144,14 @@ const tpl = {
   /* Reserved heights (CLS): primary card ~140px desktop, stacked
      ~210px mobile; secondary button+disclosure ~88px. The card
      fills this space; growth beyond it is only the excess. */
-  .partner-slot[data-partner-slot="primary"] { height: 140px; overflow: hidden; }
-  .partner-slot[data-partner-slot="secondary"] { height: 88px; overflow: hidden; }
+  .partner-slot[data-partner-slot="primary"] { min-height: 140px; }
+  .partner-slot[data-partner-slot="secondary"] { min-height: 88px; }
   @media (max-width: 719px) {
-    .partner-slot[data-partner-slot="primary"] { height: 210px; }
+    .partner-slot[data-partner-slot="primary"] { min-height: 210px; }
   }
   .partner-slot[hidden] { display: none; }
   .partner-card {
-    height: 100%; box-sizing: border-box;
+    min-height: inherit; box-sizing: border-box;
     position: relative; overflow: hidden;
     display: grid; grid-template-columns: minmax(0, 1fr) auto;
     align-items: center; gap: 6px 20px;

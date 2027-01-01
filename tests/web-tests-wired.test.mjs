@@ -21,12 +21,12 @@ ok((pkg.scripts?.test || "").includes("web/scripts/*.test.mjs"),
    "root npm test must include web/scripts/*.test.mjs (web tests unwired)");
 
 const cls = readFileSync(join(root, "web/scripts/cls-geo-contain.test.mjs"), "utf8");
-ok(cls.includes('{ height: 140px; overflow: hidden; }'),
-   "cls-geo-contain must pin the primary exact reserve");
-ok(cls.includes('{ height: 88px; overflow: hidden; }'),
-   "cls-geo-contain must pin the secondary exact reserve");
-ok(!cls.includes("min-height: 140px") && !cls.includes("min-height: 88px"),
-   "cls-geo-contain still pins the retired min-height reserve");
+ok(cls.includes('{ min-height: 140px; }'),
+   "cls-geo-contain must pin the primary reserve floor");
+ok(cls.includes('{ min-height: 88px; }'),
+   "cls-geo-contain must pin the secondary reserve floor");
+ok(!cls.includes("height: 140px; overflow: hidden"),
+   "cls-geo-contain still pins the retired exact-clip reserve");
 
 if (fail) { console.error(`web-tests-wired: ${fail} failure(s)`); process.exit(1); }
 console.log("web-tests-wired OK");

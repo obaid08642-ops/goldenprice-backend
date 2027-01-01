@@ -1151,7 +1151,10 @@ if (page) {
     return fullLoading;
   }
 
+  let drawSeq = 0; // P0: stale-draw guard — a slow earlier range/poll must not paint over the range now selected
   async function drawChart() {
+    const seq = ++drawSeq;
+    const wantDays = days;
     const box = $("chart");
     if (!box || !data) return;
     if (boot.view === "compare") return compare();
@@ -1168,6 +1171,7 @@ if (page) {
       // behaviour — no placeholder data is ever drawn.
       void chartNear().then(() => loadChartModule()).catch(() => {}); // CLS/perf 2026-12-19: ~190KB chart chunk only once the chart nears the viewport (600px), beside the data fetches
       const [, j] = await Promise.all([ensureFull(), readJson(`${boot.api}/api/ticks/${asset.sym}?hours=24`).catch(() => null)]);
+      if (seq !== drawSeq || days !== wantDays) return; // superseded while fetching: never touch shared series state
       dayRows = fullRows;
       try {
         if (!j) throw new Error("ticks unavailable");
@@ -1185,6 +1189,7 @@ if (page) {
       }
     } else {
       await ensureFull();
+      if (seq !== drawSeq || days !== wantDays) return;
       dayRows = fullRows;
       tickPts = [];
     }
@@ -1213,30 +1218,31 @@ if (page) {
     return chartNearP;
   }
   async function paintChart(box: HTMLElement, force = false) {
+    const snap = { series, days, dayViewStart, chartMode, plain };
     let mod: typeof import("./chart");
     try { await chartNear(); mod = await loadChartModule(); }
     catch { return; } // chart code unreachable (offline): the reserved pane stays; prices are unaffected
-    if (series.length < 2) { mod.hideChart(box); return; }
+    if (snap.series.length < 2) { mod.hideChart(box); return; }
     chartDrawn = true;
     mod.showChart(box, {
-      points: series,
-      mode: chartMode === "candles" ? "candles" : "area",
+      points: snap.series,
+      mode: snap.chartMode === "candles" ? "candles" : "area",
       forceMode: force,
-      plain,
-      intraday: days === 1,
+      plain: snap.plain,
+      intraday: snap.days === 1,
       lang: boot.lang,
-      unitLabel: !plain && hasFxLocal() ? country.cur : "",
+      unitLabel: !snap.plain && hasFxLocal() ? country.cur : "",
       format: (v: number) => fmt(boot.lang, v),
       // A range switch is a new dataset identity (re-window); a poll, unit
       // switch or type toggle on the same range keeps the identity, so the
       // visitor's zoom — which may sit anywhere in the full history — and
       // the chosen chart type both survive it.
-      viewKey: `${plain ? "cmp" : "a"}:${days}`,
-      visibleDays: !plain && days > 1 && days < 3650 ? days : undefined,
+      viewKey: `${snap.plain ? "cmp" : "a"}:${snap.days}`,
+      visibleDays: !snap.plain && snap.days > 1 && snap.days < 3650 ? snap.days : undefined,
       // 1D only (set by applySeries; 0 elsewhere, and the compare path
       // never calls applySeries): open the window on the first tick —
       // the daily history prepended before it is what zoom-out reveals.
-      windowStartMs: dayViewStart || undefined,
+      windowStartMs: snap.dayViewStart || undefined,
     });
   }
 

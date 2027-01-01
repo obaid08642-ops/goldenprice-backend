@@ -694,7 +694,7 @@ html.rp-app .adslot{display:none}
 html.rp-app .adrail{display:none!important}
 html.rp-app .adrail2{display:none!important}
 html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
-.adslot[data-ad-slot-name="rail3"],.adslot[data-ad-slot-name="rail4"],.adslot[data-ad-slot-name="rail5"]{display:none}
+.adslot[data-ad-slot-name="rail3"],.adslot[data-ad-slot-name="rail4"],.adslot[data-ad-slot-name="rail5"],.adslot[data-ad-slot-name="rail6"],.adslot[data-ad-slot-name="rail7"]{display:none}
 .side .adslot{margin-block:0}
 /* Desktop data-column layout (owner complaints 2026-12-11 tables
    stretched the full 1240px row; 2026-12-12 the compressed tables
@@ -756,7 +756,7 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
    336px track itself goes and content recentres (audit fix — the
    track was reserved even when all units were empty). */
 .withrail{grid-template-columns:minmax(0,860px);justify-content:center;align-items:start}
-.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px;gap:22px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,860px) 336px;gap:22px}
 .withrail>.railmain{order:0}
 .withrail>.adrail{order:1;grid-template-columns:162px 162px;gap:12px}
 .withrail>.adrail2{order:2}
@@ -870,10 +870,10 @@ th.n,td.n{width:1%}
    at 1480px the second column squeezed content by 6px. */
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1486px}
 .withrail{grid-template-columns:minmax(0,1000px)}
-.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 336px;gap:24px}
-.withrail:has(>.adrail2 .adslot){grid-template-columns:minmax(0,900px) 162px;gap:24px}
-.withrail:has(>.adrail .adslot):has(>.adrail2 .adslot){grid-template-columns:minmax(0,900px) 336px 162px;gap:24px}
-.adrail2:has(.adslot){display:grid;gap:14px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 336px;gap:24px}
+.withrail:has(>.adrail2 .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 162px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])):has(>.adrail2 .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 336px 162px;gap:24px}
+.adrail2:has(.adslot:not([data-ad-empty="1"])){display:grid;gap:14px}
 }
 .htiles{align-items:start}
 .htile{height:auto;align-self:start}
@@ -901,16 +901,16 @@ th.n,td.n{width:1%}
 @media(min-width:1600px){
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1634px}
 .withrail{grid-template-columns:minmax(0,1024px)}
-.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 670px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 670px;gap:24px}
 .withrail>.adrail{grid-template-columns:162px 162px 322px;gap:12px}
 .adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{grid-column:3}
 .withrail .two{align-items:start}
-.withrail:has(>.adrail .adslot):has(>.adrail2 .adslot){grid-template-columns:minmax(0,760px) 670px 162px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])):has(>.adrail2 .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,760px) 670px 162px;gap:24px}
 }
 @media(min-width:1900px){
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1834px}
 .withrail{grid-template-columns:minmax(0,1200px)}
-.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,1100px) 670px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,1100px) 670px;gap:24px}
 }
 
 /* PageSpeed/a11y audit 2026-12-16: tap targets >=44px (WCAG 2.5.8 AA is
@@ -1198,7 +1198,7 @@ tbody tr.hl td,tbody tr.hl th{background:var(--accbg);font-weight:700;box-shadow
 @media(min-width:768px) and (max-width:1023px){
   .hd-nav{display:block}.nav{display:flex}
   .top{grid-template-columns:1.5fr 1fr}.two{grid-template-columns:1fr 1fr}
-  .withrail{grid-template-columns:minmax(0,1fr) 302px;gap:20px;align-items:start}
+  .withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,1fr) 302px;gap:20px;align-items:start}
   .withrail>.railmain{order:0}.withrail>.adrail{order:1;display:grid;gap:14px;align-content:start}
   .m{padding:0 20px}
 }
@@ -1385,3 +1385,10 @@ tbody tr.hl td:first-child,tbody tr.hl th:first-child{box-shadow:inset 4px 0 0 #
 .rg button{border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:700}
 .rg button.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
 .nvd.rp-fixed{position:fixed;z-index:70}
+
+/* Ads P0 2027-01-01: a rail whose every unit collapsed leaves no track
+   and no empty grid row; a filled owner widget is never clipped by the
+   banner exact-height cap (native widgets choose their own height
+   inside the fixed reserved slot; reserve already covers 320px). */
+.adrail:not(:has(.adslot:not([data-ad-empty="1"]))),.adrail2:not(:has(.adslot:not([data-ad-empty="1"]))){display:none}
+.adslot[data-owner-snippet][data-ad-filled="1"]{height:auto !important;max-height:none !important}
