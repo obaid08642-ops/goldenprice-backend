@@ -67,21 +67,21 @@ const strip = name === "rail2" && stripProp
 // check-csp-inline on apex build 9f31b181.
 ---
 {net === "adsense" && name !== "pair1" && name !== "bottom" && (
-  <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} data-ad-sizes={pb.sizes} data-adcash-sizes={pb.cash} data-ad-mobile={pb.mobile} data-ad-deferred={deferred ? "1" : undefined} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
+  <div class="adslot" data-ad-pending="1" data-ad-network="adsense" data-ad-slot-name={name} data-ad-sizes={pb.sizes} data-adcash-sizes={pb.cash} data-ad-mobile={pb.mobile} data-ad-deferred={deferred ? "1" : undefined} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
     <span class="adlabel">{adLabel(lang)}</span>
     <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
   </div>
 )}
 {name === "pair1" ? (
   <div class="adpair">{net === "adsense" ? (
-    <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} data-ad-sizes={pb.sizes} data-adcash-sizes={pb.cash} data-ad-mobile={pb.mobile} data-ad-deferred={deferred ? "1" : undefined} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
+    <div class="adslot" data-ad-pending="1" data-ad-network="adsense" data-ad-slot-name={name} data-ad-sizes={pb.sizes} data-adcash-sizes={pb.cash} data-ad-mobile={pb.mobile} data-ad-deferred={deferred ? "1" : undefined} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
       <span class="adlabel">{adLabel(lang)}</span>
       <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>
   ) : <Fragment set:html={rotated} />}<Astro.self name="pair2" lang={lang} /></div>
 ) : name === "bottom" ? (
   <><Astro.self name="footWide" lang={lang} />{net === "adsense" ? (
-    <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} data-ad-sizes={pb.sizes} data-adcash-sizes={pb.cash} data-ad-mobile={pb.mobile} data-ad-deferred={deferred ? "1" : undefined} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
+    <div class="adslot" data-ad-pending="1" data-ad-network="adsense" data-ad-slot-name={name} data-ad-sizes={pb.sizes} data-adcash-sizes={pb.cash} data-ad-mobile={pb.mobile} data-ad-deferred={deferred ? "1" : undefined} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
       <span class="adlabel">{adLabel(lang)}</span>
       <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>

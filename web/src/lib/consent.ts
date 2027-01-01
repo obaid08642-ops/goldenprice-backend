@@ -56,8 +56,10 @@ function flush(kind){
 }
 function apply(reloadIfWithdrawn){
   var wasAds=ran.ads,wasAn=ran.analytics;
-  gtagUpdate();flush("ads");flush("analytics");
+  // Attrs BEFORE flush: pending CSS hides every slot (display:none), so
+  // a loader flushed first measured clientWidth 0 and assigned nothing.
   document.documentElement.setAttribute("data-rp-consent",state.decided?(state.ads||state.analytics?"some":"denied"):"pending");document.documentElement.setAttribute("data-rp-ads-consent",state.decided?(state.ads?"granted":"denied"):"pending");
+  gtagUpdate();flush("ads");flush("analytics");
   try{document.dispatchEvent(new CustomEvent("rp-consent",{detail:{ads:state.ads,analytics:state.analytics,region:state.region}}))}catch(e){}
   // Already-loaded network scripts cannot be unloaded; a withdrawal
   // after they ran only truly takes effect on a clean page.
@@ -68,10 +70,21 @@ window.__rpOnConsent=function(kind,fn){
   if(state.decided&&state[kind]){ran[kind]=true;try{fn()}catch(e){}return}
   queue[kind].push(fn);
 };
-function decide(ads,analytics,reload){
-  state.ads=!!ads;state.analytics=!!analytics;state.decided=true;
-  save();hideBanner();apply(reload);
+// Real source per decision (2027-01-02 no-creative audit): every path
+// used to save src:"user", so a TCF/tcloaded-derived denial (purposes
+// 2-4 false before any choice) persisted as a permanent user rejection
+// and ads never re-asked. Sources: "banner" = fallback-banner click
+// (a real user choice, honoured), "tcf" = Funding Choices
+// useractioncomplete (real choice, honoured), "tcloaded" = CMP load
+// state (NOT a choice: a denial from it is never persisted), "user" =
+// rpConsent grant/withdraw. A stored denial whose src is none of
+// user/banner/tcf (tcloaded-era or legacy no-src) is re-askable.
+function decide(ads,analytics,reload,src){
+  state.ads=!!ads;state.analytics=!!analytics;state.decided=true;state.src=src||"user";
+  if(!(src==="tcloaded"&&!state.ads))save(state.src);
+  hideBanner();apply(reload);
 }
+function realChoice(cur){return !!cur&&(cur.src==="user"||cur.src==="banner"||cur.src==="tcf")}
 // ---- fallback banner (Funding Choices absent/blocked) ----
 var banner=null;
 function strings(){return window.__rpConsentStrings||{}}
@@ -107,10 +120,10 @@ function showBanner(){
   bA.textContent=s.accept||"Accept all";bR.textContent=s.reject||"Reject all";
   bS.textContent=s.settings||"Settings";bSave.textContent=s.save||"Save choices";
   cAds.checked=cur?!!cur.ads:false;cAn.checked=cur?!!cur.analytics:false;
-  bA.onclick=function(){decide(true,true,true)};
-  bR.onclick=function(){decide(false,false,true)};
+  bA.onclick=function(){decide(true,true,true,"banner")};
+  bR.onclick=function(){decide(false,false,true,"banner")};
   bS.onclick=function(){panel.hidden=false;bSave.hidden=false;bS.hidden=true;cAds.focus()};
-  bSave.onclick=function(){decide(cAds.checked,cAn.checked,true)};
+  bSave.onclick=function(){decide(cAds.checked,cAn.checked,true,"banner")};
   document.body.appendChild(banner);
 }
 // ---- Funding Choices / TCF integration ----
@@ -120,7 +133,10 @@ function watchTcf(){
   try{
     window.__tcfapi("addEventListener",2,function(tc,ok){
       if(!ok||!tc)return;
-      if(state.decided)return;
+      // A stored denial may be legacy tcloaded poison saved as "user";
+      // if Funding Choices still presents and the visitor acts, that
+      // useractioncomplete must override it instead of being ignored.
+      if(state.decided&&tc.eventStatus!=="useractioncomplete")return;
       var p=(tc.purpose&&tc.purpose.consents)||{};
       // 2027-01-01 ads-none root cause: "tcloaded" fires on CMP load
       // BEFORE any choice, with every purpose false. Treating it as a
@@ -132,7 +148,7 @@ function watchTcf(){
       // Purpose 1 = store/access info; ads purposes 2-4; analytics is
       // not a TCF purpose, so mirror the storage choice for it.
       var ads=!!(p[1]&&(p[2]||p[3]||p[4]));
-      fcSettled=true;decide(ads,!!p[1],false);
+      fcSettled=true;decide(ads,!!p[1],tc.eventStatus==="useractioncomplete",tc.eventStatus==="tcloaded"?"tcloaded":"tcf");
     });
     return true;
   }catch(e){return false}
@@ -155,10 +171,20 @@ function boot(region){
   // not required, so a known non-EEA region re-grants instead of
   // honouring that stale denial forever; EEA/unknown still honours
   // the stored choice, and GPC below still wins everywhere.
-  if(cur&&cur.src!=="user"&&!state.required&&!gpc){state.ads=true;state.analytics=true;state.decided=true;apply(false);return}
-  if(cur){state.ads=!!cur.ads;state.analytics=!!cur.analytics;state.decided=true;
+  if(cur&&!realChoice(cur)&&!cur.ads&&!state.required&&!gpc){state.ads=true;state.analytics=true;state.decided=true;apply(false);return}
+  if(cur&&!realChoice(cur)&&!cur.ads&&state.required&&!gpc){
+    // Derived/legacy denial in a consent-required region: not a user
+    // rejection, so re-ask (FC first, fallback banner) instead of
+    // sealing the queue forever. GPC below still wins outright.
+    state.ads=false;state.analytics=!!cur.analytics;state.decided=false;
+    apply(false);maybeBanner();return}
+  if(cur){state.ads=!!cur.ads;state.analytics=!!cur.analytics;state.decided=true;state.src=cur.src||null;
     if(gpc){state.ads=false;state.analytics=false}
-    apply(false);return}
+    apply(false);
+    // Stored denial + FC may still present (legacy poison): watch for
+    // a real useractioncomplete override; no banner nag for real choices.
+    if(!state.ads&&state.required&&!gpc)watchTcf();
+    return}
   if(gpc){state.ads=false;state.analytics=false;state.decided=true;apply(false);return}
   if(!state.required){state.ads=true;state.analytics=true;state.decided=true;apply(false);return}
   apply(false);maybeBanner();
@@ -175,12 +201,20 @@ document.addEventListener("click",function(e){
 });
 var cached=null;
 try{cached=sessionStorage.getItem("rp_region")}catch(e){}
-if(cached){boot(cached==="?"?null:cached)}
+// Unknown region is never cached: a "?" cached session-long kept a
+// non-EEA visitor consent-required (no ads) for the whole session
+// after one slow/failed trace. Legacy "?" entries are ignored+retried.
+if(cached&&cached!=="?"){boot(cached)}
 else{
   var done=false;
   var finish=function(region){
-    if(done)return;done=true;
-    try{sessionStorage.setItem("rp_region",region||"?")}catch(e){}
+    if(done){
+      // Late trace after the 2.5s unknown-region boot: upgrade while
+      // still undecided instead of discarding the real region.
+      if(region&&!state.decided&&!state.region)boot(region);
+      return}
+    done=true;
+    if(region)try{sessionStorage.setItem("rp_region",region)}catch(e){}
     boot(region);
   };
   try{

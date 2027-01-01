@@ -35,7 +35,7 @@ test("chart: crosshair label contrast both themes; expand no overlap", () => {
 });
 
 test("empty ads: rail track collapses when all rail units empty, slots collapse", () => {
-  assert.match(css, /:has\(>\.adrail \.adslot:not\(\[data-ad-empty="1"\]\)\)\{/);
+  assert.match(css, /:has\(>\.adrail \.adslot:not\(\[data-ad-empty="1"\]\):is\(\[data-ad-filled="1"\],\[data-ad-pending="1"\]\)\)\{/);
   assert.match(css, /\.adslot\[data-ad-empty="1"\]:not\(\[data-ad-filled="1"\]\)\{display:none\}/);
   assert.doesNotMatch(base + fs.readFileSync("web/src/data/app.ts", "utf8"), /whatsapp\.com|wa\.me/i);
 });

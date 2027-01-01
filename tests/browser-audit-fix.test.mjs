@@ -19,10 +19,10 @@ test("dropdown current row scrolled into panel middle", () => {
   const s = read("web/src/layouts/Base.astro");
   assert.match(s, /curRow\.offsetTop - panel\.clientHeight \/ 2/);
 });
-test("empty ad reserve verdicts fast; rail track ignores deferred slots", () => {
+test("empty ad reserve verdicts patient; rail track filled-or-pending (2027-01-02 no-creative fix)", () => {
   const ads = read("web/src/lib/ads.ts"), css = read("web/src/styles/global.css"), base = read("web/src/layouts/Base.astro");
-  assert.match(ads, /__rpDeadline=Date\.now\(\)\+2400/);
-  assert.match(ads, /swept-skip/);
-  assert.ok(css.includes(':is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))'));
+  assert.match(ads, /__rpDeadline=Date\.now\(\)\+8000/);
+  assert.match(ads, /un-swept/); assert.doesNotMatch(ads, /swept-skip/);
+  assert.ok(css.includes(':is([data-ad-filled="1"],[data-ad-pending="1"])'));
   assert.match(base, /setInterval\(sweep,2000\)\},8000\)/);
 });

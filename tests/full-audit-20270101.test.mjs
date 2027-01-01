@@ -16,7 +16,7 @@ test("FCM messages carry TTL + apns expiration", () => {
 
 test("consent: explicit user choice survives non-EEA, ads state exposed", () => {
   const c = read("web/src/lib/consent.ts");
-  assert.match(c, /cur\.src!=="user"/);
+  assert.match(c, /function realChoice\(cur\)/); // 2027-01-02: user/banner/tcf are real choices
   assert.match(c, /data-rp-ads-consent/);
   assert.match(read("web/src/styles/global.css"), /data-rp-ads-consent="pending"/);
 });
