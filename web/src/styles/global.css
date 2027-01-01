@@ -1507,3 +1507,10 @@ html[data-rp-ads-consent="pending"] .adpair:not(:has(.adslot[data-ad-filled="1"]
 html[data-rp-ads-consent="denied"] .adpair:not(:has(.adslot[data-ad-filled="1"])){display:none}
 .adslot[data-owner-snippet][data-ad-filled="1"]{min-height:0!important}
 @media print{.withrail{grid-template-columns:minmax(0,860px)!important}.adpair,.adrail,.adrail2{display:none!important}}
+
+/* 2027-01-02 transient-gap/ticker audit: ticker strip read as a black
+   band (dark --card) and an empty ticker left a blank strip. Gold-tinted
+   surface in both themes, explicit item ink, no items = no strip. */
+.tk{background:color-mix(in srgb,var(--accbg) 55%,var(--card));color:var(--fg)}
+.tk .tk-i{color:var(--fg)}
+.tk:not(:has(.tk-i)){display:none}

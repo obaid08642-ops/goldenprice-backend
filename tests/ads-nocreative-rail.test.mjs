@@ -43,9 +43,9 @@ test("verdicts: 8s banner / 10s owner budgets; timeout never clears creative", (
   assert.ok(loader.includes('if(r==="timeout"&&el.querySelector("iframe,img,a")){tele(el,"owner-timeout-keep");finalWatch(el);return}'));
   // Suspect no-fill only >=1.5s post-load (was 300ms).
   assert.ok(loader.includes("Date.now()-n.__rpLoadAt>=1500"));
-  // Reserve collapse (7s) separate from verdict; late fill un-hides 60s.
-  assert.ok(loader.includes("el.__rpReserveAt=Date.now()+7000"));
-  assert.ok(loader.includes("collapseAt=el.__rpReserveAt||t0+7000"));
+  // Reserve collapse (3.5s) separate from verdict; late fill un-hides 60s.
+  assert.ok(loader.includes("el.__rpReserveAt=Date.now()+3500"));
+  assert.ok(loader.includes("collapseAt=el.__rpReserveAt||t0+3500"));
   assert.ok(loader.includes("Date.now()-t0>=60000"));
   // Pre-collapse size recorded; filled() judges collapsed creatives.
   assert.ok(loader.includes("el.__rpPreH=el.offsetHeight"));
