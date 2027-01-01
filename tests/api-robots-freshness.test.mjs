@@ -24,13 +24,16 @@ ok(!/Allow: \/api/.test(src), "no /api path may be crawl-allowed");
 // ---------- health: liveness ok + explicit data degradation ----------
 ok(src.includes("degraded: majors.BTC.stale || majors.ETH.stale"), "health data.degraded missing");
 ok(src.includes("const m = priceModel(sym, v, t);"), "health majors must reuse priceModel (one stale window)");
-// Phase 1 M10: public health is liveness + degraded/majors only; stream
-// silence and fallback counters are internals (admin health), so the
-// public handler must NOT carry them (stricter than the old exposure pin).
+// 2027-01-02 (supersedes the Phase 1 M10 no-counters pin): neutral
+// majors stream age + fallback counters ARE public so a stale BTC/ETH
+// is diagnosable from outside; provider names still never leak, and
+// egress/DB/cross-check internals stay admin-gated.
 const healthHandler = src.slice(src.indexOf('app.get("/api/health"'), src.indexOf('app.get("/api/freshness"'));
-ok(healthHandler.length > 0 && !healthHandler.includes("streamLastSeenAgeSec"), "public health must not expose stream silence age");
-ok(!healthHandler.includes("majorsFallback"), "public health must not expose fallback counters");
-ok(!/coingecko|coincap/i.test(healthHandler), "provider names must not leak into health payload");
+ok(healthHandler.includes("majorsStreamAgeSec"), "public health must expose neutral majors stream age");
+ok(healthHandler.includes("majorsFallback"), "public health must expose neutral fallback stats");
+ok(healthHandler.includes("fxHealthState(RATES, t)"), "FX degraded must use the received/source-age rule");
+ok(!healthHandler.includes("6*3600"), "daily-table source age >6h must not degrade health");
+ok(!/coingecko|coincap|kraken|binance/i.test(healthHandler), "provider names must not leak into health payload");
 ok(src.includes("majorsFallbackStats.failures++"), "fallback failures must be counted, not silent");
 ok(src.includes("majors fallback leg ${leg} failed"), "fallback failures must be logged");
 

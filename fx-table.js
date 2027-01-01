@@ -110,3 +110,36 @@ export function fxSourceUpdatedAt(payload, now = Date.now()) {
   }
   return null;
 }
+
+// Public FX health (2027-01-02): the table is a DAILY source, so its
+// source stamp (`updated`) is routinely 12–24 h old on a perfectly
+// healthy fetch — the old health rule degraded on source age > 6 h,
+// i.e. almost always, masking real outages. Degraded now means exactly
+// one of: no accepted table, no accepted fetch for > 12 h (fetches /
+// gate failing — same bound the freshness monitor alarms on), or a
+// source table > 36 h old (a daily table that missed a whole cycle).
+// `ageSec` keeps its long-standing meaning (source age) for existing
+// consumers; received/source ages are also stated separately. A
+// missing receivedAt (pre-field restored table) cannot prove a recent
+// accepted fetch, so it degrades rather than reading fresh.
+export const FX_RECEIVED_MAX_AGE_SEC = 12 * 3600;
+export const FX_SOURCE_MAX_AGE_SEC = 36 * 3600;
+
+export function fxHealthState(ratesState, now = Date.now()) {
+  const ageOf = (stamp) => (typeof stamp === "number" && Number.isFinite(stamp) && stamp > 0
+    ? Math.max(0, Math.round((now - stamp) / 1000)) : null);
+  const sourceAgeSec = ageOf(ratesState?.updated);
+  const receivedAgeSec = ageOf(ratesState?.receivedAt);
+  const ready = !!ratesState?.updated;
+  const degraded = !ready
+    || receivedAgeSec == null || receivedAgeSec > FX_RECEIVED_MAX_AGE_SEC
+    || sourceAgeSec == null || sourceAgeSec > FX_SOURCE_MAX_AGE_SEC;
+  return {
+    ready,
+    ageSec: sourceAgeSec,
+    sourceAgeSec,
+    receivedAgeSec,
+    currencies: Object.keys(ratesState?.rates || {}).length,
+    degraded,
+  };
+}
