@@ -185,7 +185,7 @@ for (const file of walk(DIST)) {
   }
   {
     const seen = new Set(), dup = new Set();
-    for (const m of html.matchAll(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)) { // 0150: single-quoted ids escaped duplicate/aria-target census
+    for (const m of html.matchAll(/(?<![-\w])id\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)) { // 0150: single-quoted ids escaped duplicate/aria-target census
       const idv = m[1] ?? m[2];
       if (seen.has(idv)) dup.add(idv); else seen.add(idv);
     }
@@ -327,7 +327,7 @@ for (const file of walk(DIST)) {
     // with no type defaults to submit inside any form it lands in; an
     // empty href reloads the page; a hidden-attribute interactive input
     // (the my-gold file import) is keyboard-unreachable behind its label.
-    const pageIds = new Set([...html.matchAll(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)].map((x) => x[1] ?? x[2])); // 0153: id='x' made a valid label-for read as dangling
+    const pageIds = new Set([...html.matchAll(/(?<![-\w])id\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)].map((x) => x[1] ?? x[2])); // 0153: id='x' made a valid label-for read as dangling
     for (const m of html.matchAll(/<label\b([^>]*)>/gi)) {
       const forId = attr(m[1], "for"); // 0153: for='x' escaped the dangling-label guard
       if (forId && !pageIds.has(forId)) fail(`label — for="#${forId}" target does not exist on page`, url);
