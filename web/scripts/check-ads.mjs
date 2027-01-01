@@ -205,7 +205,7 @@ for (const marker of [".withrail{grid-template-columns:minmax(0,860px)",
   "@media(min-width:1440px)",
   ".m{max-width:1258px",
   "max-width:1486px",
-  "grid-template-columns:minmax(0,900px) 336px",
+  "grid-template-columns:minmax(0,980px) 336px",
   "minmax(0,900px) 336px 162px",
   ".adrail2{display:none"])
   if (!css.includes(marker)) bad(`global.css lost layout rule ${marker}`);
@@ -225,7 +225,7 @@ if (ads.includes("clientWidth-22")) bad("loader still measures the old padded fr
 // never inline min-height (which beats the CSS max-height cap), and
 // reserved-slot min-height stays !important against network styles.
 if (ads.includes("avail=el.clientWidth-2")) bad("pickSize avail back to clientWidth-2 (exact size rejected)");
-if (!ads.includes("avail=el.clientWidth;")) bad("pickSize lost content-box avail");
+if (!ads.includes("avail=el.clientWidth||el.__rpPreW||0;")) bad("pickSize lost content-box avail (+pre-collapse width fallback)");
 if (ads.includes("style.minHeight")) bad("loader sets inline minHeight again (beats max-height cap)");
 if (!ads.includes('setProperty("--adh",pick.h+"px")')) bad("fit() lost reserve-var growth");
 if (!css.includes("min-height:calc(var(--adh) + 40px) !important")) bad("global.css lost !important reserved min-height");
@@ -253,7 +253,7 @@ for (const [label, slice] of [["adsterra", plan],
 for (const marker of ['rootMargin:"600px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "7000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"',
   // #586 capped every attempt at 3000ms (was 8000 desktop): pin the
   // exact budget function so a silent revert to the slow path fails.
-  "function attemptBudget(el){if(!el.__rpDeadline)return 3000;return Math.max(800,Math.min(2000,el.__rpDeadline-Date.now()))}"])
+  "function attemptBudget(el){if(!el.__rpDeadline)return 8000;return Math.max(800,Math.min(8000,el.__rpDeadline-Date.now()))}"])
   if (!ads.includes(marker)) bad(`loader lost v2 behaviour ${marker}`);
 if (!css.includes('.adslot[data-ad-filled="1"]')) bad("global.css lost filled-only ad frame chrome");
 // Loader v3 contract (2026-12-12 deep defect hunt): sizes/keys are
@@ -287,7 +287,7 @@ for (const marker of ["function nofillText", "function watchFrame",
     "function armWatch", "function suspect", "__rpLoadAt",
     "Date.now()-n.__rpLoadAt>=700", "el.__rpMsg", "sizeOk(el,n)",
     'cb("nofill")', "(tried.__n||0)>=3",
-    'el.setAttribute("data-ad-empty","1");finalWatch(el)'])
+    'collapse(el,true);finalWatch(el)'])
   if (!ads.includes(marker)) bad(`loader lost blank-white guard ${marker}`);
 if (ads.includes('src.indexOf("javascript:")!==0)return true'))
   bad("filled() regained iframe-presence-is-filled (blank white box)");
@@ -554,7 +554,7 @@ if (!/bottom: \[\{ net: "adsterra", size: "300x250" \}, \{ net: "adcash", size: 
   bad("bottom mobile fallback must be 300x250 only");
 if (!/railL: \[\]/.test(mobilePlan)) bad("railL mobile plan must stay empty (distinct inventory only)");
 for (const marker of ["MOBILE509", '"(max-width:509px)"', "chooseMobile",
-    "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+2400",
+    "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+8000",
     "attemptBudget", 'rootMargin:"600px"',
     "getBoundingClientRect().top<window.innerHeight"])
   if (!ads.includes(marker)) bad(`loader lost phase3 mobile behaviour ${marker}`);
@@ -563,8 +563,8 @@ for (const marker of ["MOBILE509", '"(max-width:509px)"', "chooseMobile",
 // late jobs began with the 800ms budget floor and collapsed at once.
 // Passback prefers the other network, then a same-network unused
 // size/key (used{} still prevents duplicate-key blanks).
-for (const marker of ["function fill(el,pick,tried,done){el.__rpDeadline=Date.now()+2400;",
-    "collapseAt=Math.max(el.__rpDeadline||0,t0+2500)",
+for (const marker of ["function fill(el,pick,tried,done){el.__rpDeadline=Date.now()+8000;",
+    "collapseAt=el.__rpReserveAt||t0+7000",
     'var order=tried.adcash&&!tried.adsterra?["adsterra","adcash"]:["adcash","adsterra"]',
     "for(var pass=0;pass<2;pass++)"])
   if (!ads.includes(marker)) bad(`loader lost 2026-12-15 fill fix ${marker}`);
@@ -579,8 +579,8 @@ if (!nativeMarkup.includes("300x250:${ADSTERRA_BANNERS"))
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
 for (const marker of ["@media(max-width:509px)", "@media(max-width:329px)",
-    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,860px) 336px',
-    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,900px) 336px'])
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-pending="1"])){grid-template-columns:minmax(0,860px) 336px',
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-pending="1"])){grid-template-columns:minmax(0,980px) 336px'])
   if (!css.includes(marker)) bad(`global.css lost reserved-rail-track rule ${marker}`);
 // Ads P0 2027-01-01 (owner empty-box order supersedes CLS 2026-12-19
 // markup-presence track): once EVERY rail unit has an empty verdict
@@ -624,7 +624,7 @@ if (/top>window\.innerHeight\)/.test(ads))
   if (!base.includes('document.querySelector("script[data-mnav-json]")'))
     bad("mnav hydration lost document-wide JSON lookup");
 }
-if (!ads.includes('function activateAdsense') || !ads.slice(ads.indexOf('function activateAdsense')).includes('setAttribute("data-ad-empty","1")'))
+if (!ads.includes('function activateAdsense') || !ads.slice(ads.indexOf('function activateAdsense')).includes('collapse(el,true)'))
   bad("AdSense loader lost no-fill collapse (blank reserve forever)");
 
 // Ad-free surfaces (AdSense reapply gate 6, 2026-12-12): the 404 and
@@ -860,7 +860,7 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")
 // Ads P0 2027-01-01 contract: sweep/prune/passback/track/partner fixes.
 {
   const base = read("src/layouts/Base.astro");
-  if (!base.includes(":not([data-ad-done]):not([data-ad-deferred])") || !base.includes("r.top<window.innerHeight+600") || !base.includes("setInterval(sweep,2000)},8000)"))
+  if (!base.includes(":not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred])") || !base.includes("r.top<window.innerHeight+600") || !base.includes("setInterval(sweep,2000)},8000)"))
     bad("8s sweep kills below-fold slots or lost again");
   for (const marker of ["designed={pair1:1,pair2:1,footWide:1,small1:1,sec1:1",
       "function ownerPassback(el)", "__rpNativeOk", 'data-ad-assigned","1"',
@@ -908,6 +908,42 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")
     ["src/pages/[lang]/[legal].astro", ['name="feed"']]])
     for (const m of markers)
       if (!read(file).includes(m)) bad(`${file} lost deep-ads slot ${m}`);
+}
+
+// No-creative + empty-rail contract 2027-01-02 (#939 live, 22 slots/page,
+// no creative): patient verdicts (banner 8s, owner 10s), timeout never
+// clears a creative, reserve collapse 7s separate from verdict with 60s
+// late-fill watch, sweep exempts assigned + pump un-sweeps, Jubna
+// DMF$JB._main rescan, SSR data-ad-pending + filled-or-pending rail
+// selectors, consent source tracking (tcloaded denial never persisted).
+{
+  const consent = read("src/lib/consent.ts");
+  for (const marker of ['decide(ads,analytics,reload,src)', 'src==="tcloaded"&&!state.ads',
+      '"banner"', 'function realChoice(cur)', 'cached&&cached!=="?"'])
+    if (!consent.includes(marker)) bad(`consent source/re-ask fix lost ${marker}`);
+  if (consent.includes('setItem("rp_region",region||"?")'))
+    bad("unknown region cached session-long again (non-EEA sealed as consent-required)");
+  for (const marker of ["__rpDeadline=Date.now()+10000", 'result==="timeout"',
+      "owner-timeout-keep", "Date.now()-n.__rpLoadAt>=1500", "__rpReserveAt",
+      "function jubnaRescan()", "window.DMF$JB._main()", "rp-owner-container",
+      'data-ad-pending="1"', "un-swept"])
+    if (!ads.includes(marker)) bad(`no-creative loader fix lost ${marker}`);
+  if (ads.includes("swept-skip")) bad("pump discards swept queued slots again");
+  if (css.includes(":not([data-ad-assigned])"))
+    bad("rail selector back to filled/done/unassigned holes (use filled-or-pending)");
+  if (!css.includes(':is([data-ad-filled="1"],[data-ad-pending="1"])'))
+    bad("rail filled-or-pending selector lost");
+  if (css.includes('html[data-rp-ads-consent="pending"] .withrail'))
+    bad("consent-pending 860px width override returned (blank sides at large screens)");
+  const base = read("src/layouts/Base.astro");
+  if (!base.includes('data-rp-ads-consent="pending"'))
+    bad("SSR html lost data-rp-ads-consent=pending (pre-trace rail reserve)");
+  if (!base.includes(".adslot,.adrail,.adrail2{display:none!important}"))
+    bad("noscript ad-space collapse lost");
+  for (const host of ["https://app.jubnaadserve.com", "https://b-cdn.jubnaadserve.com", "https://ajax.googleapis.com"])
+    if (!headers.includes(host)) bad(`CSP report-only missing ${host}`);
+  const swV2 = /const V = "pr-v(\d+)"/.exec(swText);
+  if (!swV2 || Number(swV2[1]) < 11) bad("sw.js below pr-v11 (repeat visitors keep old loader)");
 }
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
