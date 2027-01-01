@@ -153,6 +153,22 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
   added(cardSec, row);
   ok(row.parentNode === cardSec, "foreign-link row inside .card must never be relocated");
 
+  // v11 (2027-01-01): cross-host dropdown rows are first-party chrome.
+  // On world most language/country rows carry absolute apex hrefs;
+  // contain() must never steal them into an adslot (menus emptied).
+  delete slot.attrs["data-ad-filled"];
+  const ddPanel = mk("DIV", { cls: "dd-p", h: 400 });
+  main.appendChild(ddPanel);
+  const ddRow = mk("A", { cls: "dd-i", h: 48, href: "https://radarprice.org/ar/eg/gold/" });
+  added(ddPanel, ddRow);
+  ok(ddRow.parentNode === ddPanel, "cross-host dropdown row must stay in its panel (v11)");
+  ok(slot.getAttribute("data-ad-filled") !== "1", "dropdown row must not mark an adslot filled (v11)");
+  const bnav = mk("NAV", { cls: "bnav", h: 56 });
+  body.appendChild(bnav);
+  const bnavLink = mk("A", { h: 48, href: "https://radarprice.org/ar/eg/" });
+  added(bnav, bnavLink);
+  ok(bnavLink.parentNode === bnav, "cross-host bottom-nav link must stay in the nav (v11)");
+
 
   // v9 (a): foreign MEDIA banner inserted INSIDE an initial section
   // (not a direct body/#main child) must relocate; v8 exempted it

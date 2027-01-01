@@ -1372,6 +1372,7 @@ tbody tr.hl td:first-child,tbody tr.hl th:first-child{box-shadow:inset 4px 0 0 #
 .prices:has(>:nth-child(2)){grid-template-columns:1fr 1fr}
 .prices>.pwrap{min-width:0}
 .pwrap:not(.globox){background:linear-gradient(180deg,color-mix(in srgb,var(--accbg) 72%,var(--card)),var(--card));padding:16px}
+.pwrap.globox{background:#141d33}/* 2027-01-01: :1188 .pwrap card bg overrode .globox navy, lime value 1.3:1 on white */
 .globox{padding:16px}
 @media(max-width:900px){.prices,.prices:has(>:nth-child(2)){grid-template-columns:1fr}}
 .tile{border:1px solid var(--line);padding:14px 8px}
