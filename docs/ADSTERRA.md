@@ -25,9 +25,15 @@ among performance networks only and bottom is the native slot.
 4. Confirm no Popunder / Social Bar / Smartlink / Push units exist on
    the account for this site — only the banner + native units below.
 
-## Formats live (verified tags, 2026-12-11)
+## Formats live (verified tags, 2026-12-11; world added 2027-01-01)
 Iframe **banners only** — 160x300, 160x600, 300x250, 320x50, 468x60,
-728x90 — plus one **native banner** (bottom slot). No Popunder, Social
+728x90 — plus one **native banner** (bottom slot). Both domains are
+separate approved Adsterra websites with their own units:
+radarprice.org (6271819) and world.radarprice.org (6333757, native
+layout 2:2 set in the panel). `web/src/lib/ads.ts` selects the unit
+map by build set (= domain), so neither domain ships the other's
+keys. The world Smartlink unit exists in the panel but is **not**
+wired (banned format). No Popunder, Social
 Bar, Smartlink or Push tags were supplied, stored or rendered; the
 `check-ads.mjs` guard fails the build if a banned format ever appears
 as configured behaviour. Google prohibits AdSense on sites that launch

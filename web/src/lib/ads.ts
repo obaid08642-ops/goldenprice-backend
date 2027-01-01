@@ -219,12 +219,24 @@ export const adSlotHtml = (
 // dashboard and update ADSTERRA_TAG_HOST + _headers together.
 // Full notes: docs/ADSTERRA.md
 export const ADSTERRA_ENABLED = true;
-export const ADSTERRA_PUBLISHER_ID = "6271819";
 export const ADSTERRA_TAG_HOST = "https://bauval.org";
 /** Adcash library URL (defined here: interpolated into AD_LOADER_JS). */
 export const ADCASH_LIB_URL = "https://acscdn.com/script/aclib.js";
 
-export const ADSTERRA_BANNERS = {
+// Domain-specific inventory (owner codes 2027-01-01): radarprice.org
+// and world.radarprice.org are separate approved Adsterra websites
+// (6271819 / 6333757), each with its own 6 banners + 1 native. The
+// build set IS the domain (astro.config.mjs pins SITE to BUILD_SET),
+// so keys are selected at build time and a domain never ships the
+// other domain's units. World native layout is 2:2 (owner-set in the
+// panel; layout is a panel setting, not part of the tag). No
+// Smartlink unit is wired on either domain.
+declare const __BUILD_SET__: string;
+const ADSTERRA_IS_WORLD =
+  typeof __BUILD_SET__ !== "undefined" && __BUILD_SET__ === "world";
+export const ADSTERRA_PUBLISHER_ID = ADSTERRA_IS_WORLD ? "6333757" : "6271819";
+
+export const ADSTERRA_BANNERS_MAIN = {
   "160x300": { width: 160, height: 300, key: "0272326d1bb0dd62b9e50c8845a31e8e" },
   "160x600": { width: 160, height: 600, key: "9d2e225c4770ad600cdc472df94e1988" },
   "300x250": { width: 300, height: 250, key: "3ea0108a9393b9fe35a61bd5b66116c0" },
@@ -233,10 +245,32 @@ export const ADSTERRA_BANNERS = {
   "728x90": { width: 728, height: 90, key: "d93423cdf8655c0b55f26f4d4774b9e5" },
 } as const;
 
-export const ADSTERRA_NATIVE = {
+export const ADSTERRA_BANNERS_WORLD = {
+  "160x300": { width: 160, height: 300, key: "da8219e645da54e99bcb21b0c3df5691" },
+  "160x600": { width: 160, height: 600, key: "228032693a10a1ceeace228abb70c17f" },
+  "300x250": { width: 300, height: 250, key: "d80a8af55b80a662db989ef17f03d026" },
+  "320x50": { width: 320, height: 50, key: "66d0e1ddeed91d62ef70e4a02719ea4e" },
+  "468x60": { width: 468, height: 60, key: "0bb6be6bf0d308fd370448185e56fd6e" },
+  "728x90": { width: 728, height: 90, key: "df0a4803a5b14c67e8bbecef94f309c6" },
+} as const;
+
+export const ADSTERRA_BANNERS = ADSTERRA_IS_WORLD
+  ? ADSTERRA_BANNERS_WORLD
+  : ADSTERRA_BANNERS_MAIN;
+
+export const ADSTERRA_NATIVE_MAIN = {
   key: "0f2e802ece2d7171089ed5d07d888f70",
   containerId: "container-0f2e802ece2d7171089ed5d07d888f70",
 } as const;
+
+export const ADSTERRA_NATIVE_WORLD = {
+  key: "8499b4eefb08ef137a9f85f1a76074c4",
+  containerId: "container-8499b4eefb08ef137a9f85f1a76074c4",
+} as const;
+
+export const ADSTERRA_NATIVE = ADSTERRA_IS_WORLD
+  ? ADSTERRA_NATIVE_WORLD
+  : ADSTERRA_NATIVE_MAIN;
 
 export type AdsterraBannerSize = keyof typeof ADSTERRA_BANNERS;
 
