@@ -166,7 +166,7 @@ if (!/bottom: \{ sizes: "native"/.test(plan))
 // aside square, feed the in-column banner, wide the full-row leader.
 for (const marker of [
   'side2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 250',
-  'rail2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 250',
+  'rail2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 300',
   'feed: { sizes: ["728x90", "468x60", "300x250", "320x50"], reserveD: 90',
   'wide: { sizes: ["728x90", "468x60", "320x50"], reserveD: 90'])
   if (!plan.includes(marker)) bad(`slot plan lost empty-space size match: ${marker}`);
@@ -579,19 +579,17 @@ if (!nativeMarkup.includes("300x250:${ADSTERRA_BANNERS"))
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
 for (const marker of ["@media(max-width:509px)", "@media(max-width:329px)",
-    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px",
-    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 336px"])
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,860px) 336px',
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 336px'])
   if (!css.includes(marker)) bad(`global.css lost reserved-rail-track rule ${marker}`);
-// CLS 2026-12-19 (supersedes the 2026-12-12 empty-track audit, and
-// resolves its contradiction with check-space-layout, which made main
-// unpassable): the rail track is reserved by MARKUP presence. Dropping
-// it when every rail unit collapsed widened the content column beside
-// the sticky rail — measured CLS 0.157/0.19 (check-space-layout). The
-// dead-gutter cost of an all-empty rail is cosmetic; the shift is not.
-// The fill-state-dependent form must not return.
-if (css.includes('.adslot:not([data-ad-empty="1"])') &&
-    css.includes(".withrail:has(>.adrail .adslot:not"))
-  bad("rail track depends on fill state again (CLS 0.157/0.19)");
+// Ads P0 2027-01-01 (owner empty-box order supersedes CLS 2026-12-19
+// markup-presence track): once EVERY rail unit has an empty verdict
+// the track collapses — a permanent dead 336/670px gutter beside the
+// content is the defect the owner sees; the one-time widening happens
+// only after all verdicts, never per-slot. The markup-only form (track
+// reserved forever) must not return.
+if (css.includes(".withrail:has(>.adrail .adslot){"))
+  bad("rail track reserved by markup presence again (dead gutter)");
 if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
   bad("filled slot can be hidden again (collapse rule lost filled exemption)");
 // CLS 2026-12-20: collapse requires +600px below-fold margin (grid-row
@@ -810,9 +808,9 @@ if (css.includes("@media(max-width:380px)"))
     if (!ads.includes(marker)) bad(`loader lost contain v10 ${marker}`);
   {
     const partner = read("src/components/PartnerCard.astro");
-    for (const marker of ['.partner-slot[data-partner-slot="primary"] { height: 140px; overflow: hidden; }',
-                          '.partner-slot[data-partner-slot="secondary"] { height: 88px; overflow: hidden; }',
-                          "window.innerHeight + 600"])
+    for (const marker of ['.partner-slot[data-partner-slot="primary"] { min-height: 140px; }',
+                          '.partner-slot[data-partner-slot="secondary"] { min-height: 88px; }',
+                          "const collapseEmpty = (el) => { el.hidden = true; }"])
       if (!partner.includes(marker)) bad(`PartnerCard lost CLS reserve ${marker}`);
     if (/data-tpl-disclosure=\{tpl\.disclosure\} hidden/.test(partner))
       bad("PartnerCard slot ships hidden again (late card pushes content)");
@@ -858,5 +856,21 @@ for (const marker of ["OWNER_ZONE_SNIPPETS", "ownerSnippetOk", "ownerSlotHtml",
   if (!ads.includes(marker)) bad(`Phase 15 ads wiring lost ${marker}`);
 if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")[1].split("isOwnerSnippetNetwork")[0].replace(/"\d+x\d+(#\d+)?":/g, "").replace(/"(clickadu|mondiad|bitmedia|coinzilla|medianet|revcontent|jubna|evadav|native)":/g, "").replace(/evadav: \{[\s\S]*?\},\n  jubna:/,"jubna:").replace(/jubna: \{[\s\S]*?\},\n\};/,"};")))
   bad("owner snippet pasted without review: add ads.txt line + CSP host in same PR and update this guard");
+// Ads P0 2027-01-01 contract: sweep/prune/passback/track/partner fixes.
+{
+  const base = read("src/layouts/Base.astro");
+  if (!base.includes(":not([data-ad-assigned])") || !base.includes("r.top<window.innerHeight+600"))
+    bad("12s sweep kills below-fold/assigned slots again");
+  for (const marker of ["designed={pair1:1,pair2:1,footWide:1,small1:1,sec1:1",
+      "function ownerPassback(el)", "__rpNativeOk", 'data-ad-assigned","1"',
+      'hasAttribute("data-owner-snippet")'])
+    if (!ads.includes(marker)) bad(`ads P0 loader fix lost ${marker}`);
+  if (!css.includes('.adslot[data-ad-slot-name="rail6"],.adslot[data-ad-slot-name="rail7"]{display:none}'))
+    bad("rail6/rail7 visible below desktop again");
+  const partner = read("src/components/PartnerCard.astro");
+  if (!partner.includes("const collapseEmpty = (el) => { el.hidden = true; }")
+      || partner.includes('height: 140px; overflow: hidden'))
+    bad("PartnerCard blank/clipped reserve returned");
+}
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

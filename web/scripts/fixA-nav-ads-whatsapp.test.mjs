@@ -13,7 +13,7 @@ ok(!/whatsapp|wa\.me/i.test(base), "no whatsapp in Base");
 ok(!/whatsapp|wa\.me/i.test(read("../src/data/app.ts")), "no whatsapp channel/sameAs");
 ok(!read("../src/lib/p10-ui.js").includes("wa.me"), "no whatsapp share intent");
 ok(base.includes("data-bnav-more") && base.includes("app hub optional"), "more wired + hub isolated");
-ok(base.includes('querySelectorAll(".adslot:not([data-ad-filled=\\"1\\"])")'), "consent-independent ad sweep");
+ok(base.includes(':not([data-ad-assigned])') && base.includes("r.top<window.innerHeight+600"), "consent-independent ad sweep, below-fold safe");
 const ads = read("../src/lib/ads.ts");
 ok(ads.includes("function collapse(el,force)") && ads.includes("collapse(el,true)"), "force collapse at verdict");
 const css = read("../src/styles/global.css");
