@@ -120,9 +120,15 @@ function watchTcf(){
   try{
     window.__tcfapi("addEventListener",2,function(tc,ok){
       if(!ok||!tc)return;
-      if(tc.eventStatus!=="useractioncomplete"&&tc.eventStatus!=="tcloaded")return;
       if(state.decided)return;
       var p=(tc.purpose&&tc.purpose.consents)||{};
+      // 2027-01-01 ads-none root cause: "tcloaded" fires on CMP load
+      // BEFORE any choice, with every purpose false. Treating it as a
+      // decision denied ads and persisted that denial in localStorage,
+      // so no ad ever loaded again for unknown-region/EEA visitors.
+      // Only a real user action decides; a tcloaded that already
+      // carries granted purposes (returning visitor) may also decide.
+      if(tc.eventStatus!=="useractioncomplete"&&!(tc.eventStatus==="tcloaded"&&p[1]))return;
       // Purpose 1 = store/access info; ads purposes 2-4; analytics is
       // not a TCF purpose, so mirror the storage choice for it.
       var ads=!!(p[1]&&(p[2]||p[3]||p[4]));
@@ -144,6 +150,12 @@ function boot(region){
   state.required=!region||EEA.indexOf(region)>=0;
   var gpc=!!(navigator.globalPrivacyControl);
   var cur=stored();
+  // 2027-01-01: a stored denial may be poisoned by the old tcloaded
+  // bug (written with no user choice). Outside EEA/UK/CH consent is
+  // not required, so a known non-EEA region re-grants instead of
+  // honouring that stale denial forever; EEA/unknown still honours
+  // the stored choice, and GPC below still wins everywhere.
+  if(cur&&!state.required&&!gpc){state.ads=true;state.analytics=true;state.decided=true;apply(false);return}
   if(cur){state.ads=!!cur.ads;state.analytics=!!cur.analytics;state.decided=true;
     if(gpc){state.ads=false;state.analytics=false}
     apply(false);return}

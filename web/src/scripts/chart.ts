@@ -380,12 +380,15 @@ function applyWindow(next: { time: UTCTimestamp }[], visibleDays?: number, windo
     if (ans > 0) { ts.setVisibleLogicalRange({ from: ans, to: next.length + 2 }); return; }
   }
   if (!visibleDays || next.length < 2) { ts.fitContent(); return; }
-  const first = next[0].time as number, last = next[next.length - 1].time as number;
-  const spacing = (last - first) / (next.length - 1);
-  if (!(spacing > 0)) { ts.fitContent(); return; }
-  const bars = Math.ceil((visibleDays * 86_400) / spacing);
-  if (bars >= next.length) { ts.fitContent(); return; }
-  ts.setVisibleLogicalRange({ from: next.length - bars, to: next.length + 2 });
+  // Anchor by TIME, not average bar spacing: histories are non-uniform
+  // (sparse early, daily recent), so spacing math made "1Y" show the
+  // wrong span. First point at/after last-visibleDays opens the window.
+  const last = next[next.length - 1].time as number;
+  const anchor = last - visibleDays * 86_400;
+  let lo = 0, hi = next.length - 1, ans = next.length - 1;
+  while (lo <= hi) { const mid = (lo + hi) >> 1; if ((next[mid].time as number) >= anchor) { ans = mid; hi = mid - 1; } else lo = mid + 1; }
+  if (ans <= 0) { ts.fitContent(); return; }
+  ts.setVisibleLogicalRange({ from: ans, to: next.length + 2 });
 }
 
 let sizeRetries = 0;
@@ -468,8 +471,13 @@ function drawChart(box: HTMLElement, view: ChartView, gen: number) {
       (series as any).setData(next);
       if (vr) chart.timeScale().setVisibleLogicalRange(vr);
     } else {
+      // Poll with a changed series head (sliding history window /
+      // re-thinning): keep the visitor's visible TIME range instead
+      // of snapping back to the range window every refresh.
+      const vr = chart.timeScale().getVisibleRange();
       (series as any).setData(next);
-      applyWindow(next, view.visibleDays, view.windowStartMs);
+      if (vr) { try { chart.timeScale().setVisibleRange(vr); } catch { applyWindow(next, view.visibleDays, view.windowStartMs); } }
+      else applyWindow(next, view.visibleDays, view.windowStartMs);
     }
   }
   curLine = line;
