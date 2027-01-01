@@ -564,7 +564,7 @@ for (const marker of ["MOBILE509", '"(max-width:509px)"', "chooseMobile",
 // Passback prefers the other network, then a same-network unused
 // size/key (used{} still prevents duplicate-key blanks).
 for (const marker of ["function fill(el,pick,tried,done){el.__rpDeadline=Date.now()+8000;",
-    "collapseAt=el.__rpReserveAt||t0+7000",
+    "collapseAt=el.__rpReserveAt||t0+3500",
     'var order=tried.adcash&&!tried.adsterra?["adsterra","adcash"]:["adcash","adsterra"]',
     "for(var pass=0;pass<2;pass++)"])
   if (!ads.includes(marker)) bad(`loader lost 2026-12-15 fill fix ${marker}`);
@@ -596,7 +596,7 @@ if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
 // pull-up at the viewport edge, desktop 0.159/0.161) and the loader
 // start is idle-deferred so ad scripts stop competing with LCP paint.
 for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+600",
-    "requestIdleCallback(run,{timeout:800})",
+    "requestIdleCallback(run,{timeout:300})",
     // CLS 2026-12-20 (world desktop 0.160 after #680): body-level
     // in-flow injection containment + slot inline-geometry scrub +
     // LCP-gated loader start must not regress.
@@ -607,7 +607,7 @@ for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+
     // body/html push-down geometry strip remains.
     "function stripRoot(n)", "rootBad",
     'po.observe({type:"largest-contentful-paint",buffered:true})',
-    "setTimeout(go,2500)", "el.__rpVars",
+    "setTimeout(go,1200)", "el.__rpVars",
     "Pinning is therefore REMOVED entirely"])
   if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);
 if (/top>window\.innerHeight\)/.test(ads))
