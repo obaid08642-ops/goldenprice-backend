@@ -535,7 +535,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
    LTR and RTL alike. .mnavp already anchors to .hd, whose bottom edge and
    full width coincide with .hd-in's on mobile (.hd-nav is display:none), so
    the mobile menu panel is unaffected. */
-@media(max-width:900px){.dd{position:static}.hd-in{position:relative}.dd-p{inset-inline-end:12px}}
+@media(max-width:900px){.dd{position:static}.hd-in{position:relative}.dd-p{position:fixed;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));inset-inline:12px;width:auto;max-width:420px;margin-inline:auto;max-height:min(56dvh,480px);border-radius:20px}}
 /* app download chooser popup: bottom sheet on small screens, centred card
    on desktop; the popup padding carries the safe-area insets */
 .apppop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));background:rgba(9,13,24,.48)}
