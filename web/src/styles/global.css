@@ -310,7 +310,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 
 /* v2 look: warm background, soft colour mesh on the hero, real icons */
 .hd{box-shadow:0 1px 0 var(--hdline),0 8px 24px rgba(46,42,74,.04)}
-.hero{background-image:radial-gradient(520px 230px at 94% -10%,color-mix(in srgb,var(--c1) 26%,transparent),transparent 70%),radial-gradient(480px 230px at -6% -4%,color-mix(in srgb,var(--c3) 24%,transparent),transparent 70%),radial-gradient(440px 210px at 62% 118%,color-mix(in srgb,var(--c2) 26%,transparent),transparent 70%)}
+.hero{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c1) 10%,transparent),transparent 70%)}
 .ic3{display:grid;place-items:center;border-radius:14px}.ic3 img{display:block}.ic3 .ics{display:block;background-repeat:no-repeat}
 .ics{background-repeat:no-repeat;background-position:0 var(--bp,0%)}
 .ic3d{display:block;background-image:url(/icons3d/sprite.webp);background-repeat:no-repeat;background-position:0 var(--bp,0%);background-size:100% 5500%}
@@ -535,7 +535,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
    LTR and RTL alike. .mnavp already anchors to .hd, whose bottom edge and
    full width coincide with .hd-in's on mobile (.hd-nav is display:none), so
    the mobile menu panel is unaffected. */
-@media(max-width:900px){.dd{position:static}.hd-in{position:relative}.dd-p{inset-inline-end:12px}}
+@media(max-width:900px){.dd{position:static}.hd-in{position:relative}.dd-p{top:calc(100% + 8px);inset-inline-end:12px;width:min(300px,calc(100vw - 24px));max-height:min(52dvh,420px);border-radius:16px}}
 /* app download chooser popup: bottom sheet on small screens, centred card
    on desktop; the popup padding carries the safe-area insets */
 .apppop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));background:rgba(9,13,24,.48)}

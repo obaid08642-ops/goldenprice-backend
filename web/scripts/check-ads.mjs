@@ -91,7 +91,7 @@ const entries = [...ads.matchAll(
 }));
 const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
   "clickadu", "adcash", "revcontent", "coinzilla", "medianet", "cointraffic", "bitmedia", "monetag",
-  "mondiad", "rollerads"];
+  "mondiad", "rollerads", "jubna"];
 if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
@@ -107,7 +107,7 @@ for (const e of entries) {
   // Phase 15 owner-snippet networks derive enabled/configured from a
   // valid pasted snippet (empty snippet = off); anything else literal
   // true/weighted without codes still fails.
-  const ownerSnippet = ["clickadu", "mondiad", "bitmedia", "coinzilla", "medianet", "revcontent"];
+  const ownerSnippet = ["clickadu", "mondiad", "bitmedia", "coinzilla", "medianet", "revcontent", "jubna"];
   if (ownerSnippet.includes(e.name)) {
     if (e.enabled !== `ownerNetReady("${e.name}")` || e.configuredExpr !== `ownerNetReady("${e.name}")`)
       bad(`${e.name}: enabled/configured must derive from ownerNetReady (empty snippet = off)`);
@@ -395,9 +395,11 @@ if (!/export const MONDIAD_ENABLED = true;/.test(ads) || !ads.includes("ownerSni
   bad("MONDIAD_ENABLED is snippet-gated (Phase 15): true + empty snippet = off");
 if (!/export const ROLLERADS_ENABLED = false;/.test(ads))
   bad("ROLLERADS_ENABLED must stay false until moderation + placement codes");
-if (!existsSync(new URL("public/3619259.txt", root)) ||
-    read("public/3619259.txt").trim() !== "3619259")
-  bad("public/3619259.txt RollerAds ownership file missing/changed");
+for (const id of ["3619259", "3665599"])
+  if (!existsSync(new URL(`public/${id}.txt`, root)) || read(`public/${id}.txt`).trim() !== id)
+    bad(`public/${id}.txt RollerAds ownership file missing/changed`);
+if (!ads.includes("static.jubnaadserve.com/api/widget.js") || !headers.includes("https://static.jubnaadserve.com"))
+  bad("Jubna widget/CSP host missing");
 // CSP hosts follow the kill switch (2026-12-20, same contract as
 // Infolinks above): while Cointraffic is disabled its loader host
 // must stay OUT of the report-only policy in every directive
@@ -848,7 +850,7 @@ for (const marker of ["OWNER_ZONE_SNIPPETS", "ownerSnippetOk", "ownerSlotHtml",
   "extraIds(ADCASH_EXTRA_ZONES", 'ADSTERRA_EXTRA_KEYS["native#2"]',
   "if(MOBILE509)return mobileOpts(el)"])
   if (!ads.includes(marker)) bad(`Phase 15 ads wiring lost ${marker}`);
-if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")[1].split("isOwnerSnippetNetwork")[0].replace(/"\d+x\d+(#\d+)?":/g, "").replace(/"(clickadu|mondiad|bitmedia|coinzilla|medianet|revcontent|native)":/g, "")))
+if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")[1].split("isOwnerSnippetNetwork")[0].replace(/"\d+x\d+(#\d+)?":/g, "").replace(/"(clickadu|mondiad|bitmedia|coinzilla|medianet|revcontent|jubna|native)":/g, "").replace(/jubna: \{[\s\S]*?\},\n\};/,"};")))
   bad("owner snippet pasted without review: add ads.txt line + CSP host in same PR and update this guard");
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

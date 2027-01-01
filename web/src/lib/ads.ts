@@ -934,7 +934,7 @@ export const cashSizeAttr = (name: AdSlotName): string => {
 // in its fixed reserved slot, deduped per network+size per page.
 // Banned-format snippets are refused in code, never rendered.
 export type OwnerSnippetNetwork =
-  | "clickadu" | "mondiad" | "bitmedia" | "coinzilla" | "medianet" | "revcontent";
+  | "clickadu" | "mondiad" | "bitmedia" | "coinzilla" | "medianet" | "revcontent" | "jubna";
 export const OWNER_ZONE_SNIPPETS: Record<OwnerSnippetNetwork, Record<string, string>> = {
   clickadu: { "300x250#1": "", "300x250#2": "", "300x100#1": "", "300x100#2": "", "728x90": "" },
   mondiad: { "300x250": "", "300x100": "", "468x60": "", "250x250": "", "728x90": "", "120x600": "", "native": "" },
@@ -942,6 +942,12 @@ export const OWNER_ZONE_SNIPPETS: Record<OwnerSnippetNetwork, Record<string, str
   coinzilla: { "728x90": "", "300x250": "", "320x50": "", "native": "" },
   medianet: { "728x90": "", "300x250": "", "320x50": "" },
   revcontent: { "native": "" },
+  // Jubna owner widget 2027-01-01 (radarprice.org, Banner Two Ads):
+  // fixed native slot only, consent-gated template, never overlay/sticky.
+  jubna: { "native": '<div class="JC-WIDGET-DMROOT" data-widget-id="881d3b4dcd8d9be94d8c46bef48d9d44"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "728x90": '<div class="JC-WIDGET-DMROOT" data-widget-id="24b2a3a84592bd5ef7fad924a88f825c"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "300x100": '<div class="JC-WIDGET-DMROOT" data-widget-id="73141587075443bd331fd4ff2a3c5b22"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "300x250": '<div class="JC-WIDGET-DMROOT" data-widget-id="e61404c19b3373274beb7e92b9bec5a6"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>' },
 };
 export const isOwnerSnippetNetwork = (n: string): n is OwnerSnippetNetwork =>
   n in OWNER_ZONE_SNIPPETS;
@@ -958,8 +964,9 @@ export const CLICKADU_ENABLED = true;
 export const COINZILLA_ENABLED = true;
 export const MEDIANET_ENABLED = true;
 export const REVCONTENT_ENABLED = true;
+export const JUBNA_ENABLED = true; // snippet-gated; widget id owner-supplied
 const OWNER_KILL: Record<OwnerSnippetNetwork, boolean> = {
-  clickadu: CLICKADU_ENABLED, mondiad: true, bitmedia: true, // = MONDIAD/BITMEDIA_ENABLED below (defined later; keep in sync)
+  clickadu: CLICKADU_ENABLED, mondiad: true, bitmedia: true, jubna: JUBNA_ENABLED, // = MONDIAD/BITMEDIA_ENABLED below (defined later; keep in sync)
   coinzilla: COINZILLA_ENABLED, medianet: MEDIANET_ENABLED, revcontent: REVCONTENT_ENABLED,
 };
 export const ownerNetReady = (n: OwnerSnippetNetwork): boolean =>
@@ -1037,7 +1044,7 @@ export const ownerSlotHtml = (n: OwnerSnippetNetwork, name: AdSlotName, lang?: s
 export type AdNetworkName =
   | "adsense" | "adsterra" | "infolinks" | "hilltopads" | "clickadu"
   | "adcash" | "revcontent" | "coinzilla" | "medianet" | "cointraffic" | "bitmedia" | "monetag"
-  | "mondiad" | "rollerads";
+  | "mondiad" | "rollerads" | "jubna";
 
 export interface AdNetworkConfig {
   name: AdNetworkName;
@@ -1151,6 +1158,8 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
     slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative", "railL"], sizes: ["300x250", "300x100", "468x60", "250x250", "728x90", "120x600", "native"], weight: 25 },
   { name: "rollerads", enabled: false, configured: false,
     slots: [], sizes: [], weight: 0 },
+  { name: "jubna", enabled: ownerNetReady("jubna"), configured: ownerNetReady("jubna"),
+    slots: ["bottom", "tileNative", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "feed", "wide", "footWide"], sizes: ["native", "728x90", "300x100", "300x250"], weight: 25 },
 ];
 
 /** Rail/bottom are performance/native rotation slots: full weight there,
@@ -1346,7 +1355,7 @@ export const CANDIDATE_NETWORKS = {
   coinzilla: { enabled: false, verificationMeta: "", zoneIds: {} as Record<string, string>, formats: ["300x250", "728x90", "320x50", "native"] },
   aads: { enabled: false, verificationFile: "", unitIds: {} as Record<string, string>, formats: ["300x250", "728x90", "320x50"] },
   medianet: { enabled: false, verificationMeta: "", unitIds: {} as Record<string, string>, formats: ["300x250", "728x90", "320x50"] },
-  jubna: { enabled: false, verificationMeta: "", widgetId: "", formats: ["native", "300x250", "728x90"] },
+  jubna: { enabled: true, verificationMeta: "", widgetId: "881d3b4dcd8d9be94d8c46bef48d9d44", formats: ["native", "300x250", "728x90"] },
 } as const;
 export const candidateReady = (n: keyof typeof CANDIDATE_NETWORKS): boolean => {
   const c = CANDIDATE_NETWORKS[n] as { enabled: boolean };
