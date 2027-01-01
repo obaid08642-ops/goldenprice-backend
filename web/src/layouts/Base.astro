@@ -655,16 +655,21 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     <nav aria-label={t(lang, "footer_nav")}><a href={lh(`/${lang}/about/`)}>{t(lang, "about")}</a><a href={lh(`/${lang}/methodology/`)}>{t(lang, "methodology")}</a><a href={lh(`/${lang}/terms/`)}>{t(lang, "terms")}</a><a href={lh(`/${lang}/privacy/`)}>{t(lang, "privacy")}</a><a href={lh(`/${lang}/disclaimer/`)}>{t(lang, "disclaimer")}</a><a href={lh(`/${lang}/cookies/`)}>{t(lang, "cookies")}</a><a href="#" data-rp-consent-open>{t(lang, "consent_choices")}</a><a href={lh(`/${lang}/developers/`)}>{t(lang, "developers")}</a><a href={lh(`/${lang}/news/`)}>{t(lang, "nw_title")}</a>{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/compare/`)}>{lang === "ar" ? "المقارنات" : "Comparisons"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/partners/`)}>{lang === "ar" ? "الشركاء" : "Partners"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/status/`)}>{lang === "ar" ? "حالة الخدمة" : "Status"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/widget/`)}>{lang === "ar" ? "الودجت" : "Widget"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/karat-converter/`)}>{lang === "ar" ? "محول العيار" : "Karat converter"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/gold-savings/`)}>{lang === "ar" ? "هدف الادخار بالذهب" : "Gold savings goal"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/about/#press`)}>{lang === "ar" ? "للصحافة" : "Press"}</a>}<a href={lh(`/${lang}/my-gold/`)}>{t(lang, "mg_nav")}</a><a href={lh(`/${lang}/contact/`)}>{t(lang, "contact")}</a>{crossLangs.map((l) => <a href={l.href} hreflang={l.code} lang={l.code} dir={l.dir}>{l.native}</a>)}<a href="mailto:support@radarprice.org">support@radarprice.org</a></nav>
     <div class="ft-soc">
       <a href={SOCIAL_LINKS.telegram} target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-      <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.52-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.121 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.893 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.892 0-3.18-1.24-6.167-3.488-8.413"/></svg></a>
       <a href={APP_LINKS.play || "#app"} target="_blank" rel="noopener" aria-label="Google Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg></a>
     </div>
   </footer>
+  {/* Bottom nav = approved V3 five (owner 2027-01-01): home / markets /
+      watchlist / alerts / more. Phase 10 had substituted destination tabs
+      (crypto / currencies / calculators / my-gold) that were never in V3.
+      Watchlist/alerts anchor to the country-home sections that always
+      exist there (#watchlist/#alert in AssetPage); more opens the same
+      menu panel as the header hamburger. */}
   <nav class="bnav" aria-label={t(lang, "nav_main")}>
-    <a data-tab="home" href={lh(url(lang, country.code))}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>{t(lang, "nav_all")}</a>
-    <a data-tab="crypto" href={lh(`/${lang}/crypto/`)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 15c3-6 6 2 9-4 2-4 4-3 7-5"/></svg>{t(lang, "cat_crypto")}</a>
-    {pageExists(lang, country, "rates", allSlugs) ? <a data-tab="rates" href={lh(url(lang, country.code, "rates"))}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4h13l-3-3M17 20H4l3 3"/></svg>{t(lang, "nav_rates")}</a> : <a data-tab="rates" href={lh(`/${lang}/currencies/`)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4h13l-3-3M17 20H4l3 3"/></svg>{t(lang, "curr_title")}</a>}
-    {pageExists(lang, country, "calculators", allSlugs) && <a data-tab="calc" href={lh(url(lang, country.code, "calculators"))}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>{t(lang, "nav_calc")}</a>}
-    <a data-tab="mine" href={lh(`/${lang}/my-gold/`)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>{t(lang, "mg_nav")}</a>
+    <a data-tab="home" href={lh(url(lang, country.code))}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>{lang === "ar" ? "الرئيسية" : "Home"}</a>
+    <a data-tab="markets" href={lh(url(lang, country.code)) + "#cats"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 15c3-6 6 2 9-4 2-4 4-3 7-5"/></svg>{t(lang, "nav_all")}</a>
+    <a data-tab="watch" href={lh(url(lang, country.code)) + "#watchlist"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>{t(lang, "wl_title")}</a>
+    <a data-tab="alerts" href={lh(url(lang, country.code)) + "#alert"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>{t(lang, "alerts_title")}</a>
+    <button data-tab="more" data-bnav-more type="button" aria-expanded="false" aria-controls="mnav-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>{lang === "ar" ? "المزيد" : lang === "en" ? "More" : t(lang, "cat_more")}</button>
   </nav>
   <script>
     // CSP 2026-12-20: apply the preloaded font CSS (see data-rp-fonts in
@@ -714,7 +719,10 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     // is empty the button runs the PWA flow, and once the owner fills the
     // URL in the anchor simply navigates there. iOS has no programmatic
     // install — instructions are all any site can offer there.
-    (() => {
+    // Bottom-nav "more" opens the header menu panel (V3); wired before
+    // the app hub so a hub failure can never kill nav controls.
+    document.querySelector("[data-bnav-more]")?.addEventListener("click", (e) => { const wasHidden = mnavPanel?.hidden; if (wasHidden) mnavBtn?.click(); (e.currentTarget as HTMLElement).setAttribute("aria-expanded", String(!!wasHidden)); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    try { (() => {
       const strip = document.querySelector(".appstrip") as HTMLElement | null;
       const bar = document.getElementById("pwa");
       if ((window as any).Capacitor || matchMedia("(display-mode: standalone)").matches) { if (strip) strip.hidden = true; return; }
@@ -836,7 +844,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
           showPanel(strip?.dataset.android);
         });
       }
-    })();
+    })(); } catch { /* app hub optional; dropdowns/nav below must still bind */ }
     // Skip link: anchor jump alone leaves keyboard focus in the header in
     // some browsers (consumers' <main id="main"> carries no tabindex).
     // Move focus explicitly; scroll-margin-top in global.css clears the
@@ -975,7 +983,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     })();
   </script>
   <script is:inline>
-    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "text/plain" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "text/plain" }, credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {}
+    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "text/plain" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "text/plain" }, credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} /* Empty-ad sweep (owner 2027-01-01): the ad loader is consent-gated, so with no consent / blocked network / loader error nothing ever collapsed the reserved slots and white boxes stayed forever. At 12s every unfilled slot collapses; a later consent+fill un-hides it (markFilled removes data-ad-empty). */ setTimeout(function(){document.querySelectorAll(".adslot:not([data-ad-filled=\"1\"])").forEach(function(el){el.setAttribute("data-ad-empty","1")})},12000);
   </script>
   <div class="pwa" id="pwa" hidden>
     {/* Platform icons replace the old "download the app — tap here" text

@@ -9,7 +9,7 @@ test("V3 single stylesheet via single layout, both builds",()=>{
 });
 test("zoom not locked, long-label and table wrap",()=>{
  assert.doesNotMatch(base,/maximum-scale|user-scalable=no/);
- assert.match(css,/\.bnav a\{min-width:0;overflow-wrap:anywhere/);
+ assert.match(css,/\.bnav a,\.bnav button\{min-width:0;overflow-wrap:anywhere/);
  assert.match(css,/table thead th\{white-space:normal/);
  assert.match(css,/\.hd-in\{height:auto;min-height:58px/);
 });

@@ -73,13 +73,11 @@ export function reviewDue({ visits = 0, firstSeenAt = 0, lastPromptAt = 0, now =
   return visits >= 5 && now - firstSeenAt >= 3 * DAY && (!lastPromptAt || now - lastPromptAt >= 90 * DAY);
 }
 
-/** Tab-bar active tab from pathname (home/crypto/rates/calc/mine). */
+/** Tab-bar active tab from pathname — V3 five (home/markets/watch/alerts/more). */
 export function activeTab(pathname) {
   const p = String(pathname || "");
-  if (/\/crypto\//.test(p)) return "crypto";
-  if (/\/(rates|currencies)\//.test(p)) return "rates";
-  if (/\/calculators\//.test(p)) return "calc";
-  if (/\/my-gold\//.test(p)) return "mine";
+  if (/\/my-gold\//.test(p)) return "watch";
+  if (/\/(crypto|rates|currencies|calculators|compare|costs|coins)\//.test(p)) return "markets";
   return "home";
 }
 

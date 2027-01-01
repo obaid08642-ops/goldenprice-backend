@@ -130,14 +130,20 @@ export const shouldDismissSheet = (dy: number, velocityY: number, height: number
   dy > Math.max(72, height * 0.28) || (dy > 24 && velocityY > 0.55);
 
 let backdrop: HTMLElement | null = null;
-function ensureBackdrop(onTap: () => void): HTMLElement {
+let backdropTap: (() => void) | null = null;
+function ensureBackdrop(): HTMLElement {
   if (!backdrop) {
     backdrop = document.createElement("div");
     backdrop.className = "rp-sheet-backdrop";
     backdrop.hidden = true;
+    // One shared backdrop, but its tap must close the sheet that is
+    // OPEN now — previously each makeSheet overwrote onclick, so the
+    // last-registered panel (language/alert) owned every backdrop tap:
+    // tapping outside the country sheet toggled the language sheet
+    // instead and the open sheet stayed up (top controls looked dead).
+    backdrop.onclick = () => backdropTap?.();
     document.body.appendChild(backdrop);
   }
-  backdrop.onclick = onTap;
   return backdrop;
 }
 
@@ -189,7 +195,8 @@ export function makeSheet(panel: HTMLElement, close: () => void): void {
   // toggles it (Base.astro dropdown code, live.ts bell).
   const sync = () => {
     const open = !panel.hidden && sheetMode();
-    const bd = ensureBackdrop(() => { haptic("tap"); close(); });
+    const bd = ensureBackdrop();
+    if (open) backdropTap = () => { haptic("tap"); close(); };
     bd.hidden = !open;
     document.body.classList.toggle("rp-sheet-open", open);
     if (open && !reducedMotion()) {

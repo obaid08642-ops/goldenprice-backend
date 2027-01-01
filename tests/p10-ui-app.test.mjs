@@ -4,10 +4,10 @@ import { shareIntents, chartTextSummary, usageSummary, reviewPromptDecision, WID
 
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 
-// share intents: 4 networks, encoded, https only
+// share intents: 3 networks (no WhatsApp, owner 2027-01-01), encoded, https only
 const links = shareIntents("https://radarprice.org/ar/eg/gold/", "سعر الذهب اليوم");
-assert.deepEqual(links.map((l) => l.id), ["x", "whatsapp", "telegram", "facebook"]); n++;
-ok(links.every((l) => l.href.startsWith("https://") && l.href.includes(encodeURIComponent("https://radarprice.org/ar/eg/gold/")) || l.id === "whatsapp"), "encoded url");
+assert.deepEqual(links.map((l) => l.id), ["x", "telegram", "facebook"]); n++;
+ok(links.every((l) => l.href.startsWith("https://") && l.href.includes(encodeURIComponent("https://radarprice.org/ar/eg/gold/"))), "encoded url");
 assert.equal(shareIntents("javascript:alert(1)", "x").length, 0); n++;
 assert.equal(shareIntents("http://radarprice.org/", "x").length, 0); n++;
 

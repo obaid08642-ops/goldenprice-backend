@@ -23,18 +23,16 @@ export const APP_LINKS = {
 export const SOCIAL_LINKS = {
   telegram: "https://t.me/RadarPrice",
   telegramBot: "https://t.me/RadarPriceGoldBot",
-  whatsapp: "https://whatsapp.com/channel/0029VbEldZWGE56fMVIpWL1S",
 } as const;
 
 // The ONE Organization sameAs set (visibility fix 2026-12-23): root shell,
 // country-home Organization and asset Dataset creator all read this, so the
 // entity signal is identical wherever a crawler/AI fetcher lands. Real
-// profiles only — Telegram/WhatsApp channels, the Play listing and the
+// profiles only — Telegram channels, the Play listing and the
 // Wikidata item; nothing invented.
 export const ORG_SAME_AS = [
   SOCIAL_LINKS.telegram,
   SOCIAL_LINKS.telegramBot,
-  SOCIAL_LINKS.whatsapp,
   APP_LINKS.play,
   "https://www.wikidata.org/wiki/Q142381375",
 ] as const;

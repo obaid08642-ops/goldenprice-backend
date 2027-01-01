@@ -148,7 +148,10 @@ test("handlers: hero element inner content replaced with fresh figure", () => {
   const attrs = {
     "data-edge-sym": "GOLD", "data-edge-mode": "local", "data-edge-cur": "EGP",
     "data-edge-factor": String(1 / 31.1034768), "data-edge-lang": "ar",
-    "data-edge-suffix": "<small>EGP</small>",
+    // Real HTMLRewriter getAttribute returns raw source, entities undecoded
+    // (lol-html) — the mock must too, or the live "<small>EGP</small>"
+    // literal-text price-box defect (2027-01-01) passes unseen.
+    "data-edge-suffix": "&lt;small&gt;EGP&lt;/small&gt;",
   };
   let inner = null, asof = null;
   handler.element({
@@ -218,5 +221,59 @@ test("pointer: latest.json followed to epoch doc, key resolved relative (slice 6
     assert.equal(await loadSnapshot(
       { SNAPSHOT_URL: "https://snapshot.radarprice.org/snapshot/latest.json" },
       { fetchImpl: bad, now: 2000, cache: null }), null);
+  }
+});
+
+test("entities: raw attribute source decoded once (hero small / tpl / meta)", async () => {
+  const { configFromAttrs, decodeEntities } = await import("../web/functions/_lib/edge-fresh.js");
+  const cfg = configFromAttrs((n) => ({
+    "data-edge-sym": "GOLD", "data-edge-mode": "local", "data-edge-cur": "EGP",
+    "data-edge-factor": "0.03215072258749015", "data-edge-lang": "ar",
+    "data-edge-suffix": "&lt;small&gt;EGP&lt;/small&gt;",
+  }[n] ?? null));
+  assert.equal(cfg.suffix, "<small>EGP</small>");
+  assert.equal(renderTemplate(cfg, { price: 3526.34 }, { EGP: 53.36 }), "6,049.66<small>EGP</small>");
+  assert.equal(decodeEntities("&amp;lt; &quot;x&quot; &#39;y&#x27; &unknown;"), "&lt; \"x\" 'y' &unknown;");
+});
+
+test("chip stamp: snapshot assembly fallback; no stamp leaves baked chip", () => {
+  const cfg = { sym: "GOLD", mode: "raw", factor: 1, lang: "ar", tpl: "تم التحديث {t}", suffix: "", prefix: "" };
+  // Item without t (pusher copies it only when present): assembly stamp.
+  assert.equal(renderTemplate(cfg, { price: 2600 }, {}, T), "تم التحديث 2026-12-31 10:30 UTC");
+  // Neither stamp: refuse, never render the half-label "تم التحديث ".
+  assert.equal(renderTemplate(cfg, { price: 2600 }, {}), null);
+  // Item stamp still wins over the fallback.
+  assert.equal(renderTemplate(cfg, { price: 2600, t: T }, {}, T + 3600e3), "تم التحديث 2026-12-31 10:30 UTC");
+});
+
+test("middleware: uppercase redirect excludes /_astro/ and static assets (live 301->404)", async () => {
+  const baked = () => new Response("<html>baked</html>", { headers: { "content-type": "text/html" } });
+  const ctx = (url, env = {}) => ({ request: new Request(url), env, next: async () => baked(), waitUntil: () => {} });
+  // Case-sensitive hashed Astro asset: must pass through untouched, not
+  // 301 to the lowercase name (which 404s — live both domains 2027-01-01).
+  for (const asset of [
+    "https://radarprice.org/_astro/AssetPage.astro_astro_type_script_index_0_lang.BdIlS287.js",
+    "https://radarprice.org/_astro/Base.XyZ123.css",
+    "https://radarprice.org/fonts/Inter-Bold.WOFF2",
+    "https://radarprice.org/OG.PNG",
+    "https://radarprice.org/.well-known/Security.TXT",
+  ]) {
+    const out = await onRequest(ctx(asset));
+    assert.equal(out.status, 200, asset);
+    assert.equal(out.headers.get("location"), null, asset);
+  }
+  // Duplicate slashes on an asset collapse without touching case.
+  const dup = await onRequest(ctx("https://radarprice.org/_astro//AssetPage.BdIlS287.js"));
+  assert.equal(dup.status, 301);
+  assert.equal(dup.headers.get("location"), "https://radarprice.org/_astro/AssetPage.BdIlS287.js");
+  // Page routes still canonicalize to lowercase (Phase 8 SEO intent).
+  for (const [from, to] of [
+    ["https://radarprice.org/EN/US/GOLD/", "https://radarprice.org/en/us/gold/"],
+    ["https://radarprice.org//AR//EG//", "https://radarprice.org/ar/eg/"],
+    ["https://radarprice.org/EN/US/GOLD.HTML", "https://radarprice.org/en/us/gold.html"],
+  ]) {
+    const out = await onRequest(ctx(from));
+    assert.equal(out.status, 301, from);
+    assert.equal(out.headers.get("location"), to, from);
   }
 });

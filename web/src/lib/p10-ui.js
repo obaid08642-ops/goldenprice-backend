@@ -1,9 +1,9 @@
 // Phase 10 UI/app pure helpers (shared web + app shell, unit-tested).
 // No network, no storage access here: callers own side effects.
 
-export const SHARE_NETWORKS = ["x", "whatsapp", "telegram", "facebook"];
+export const SHARE_NETWORKS = ["x", "telegram", "facebook"];
 
-/** Explicit share intents for 4 networks. Only https Radar Price URLs. */
+/** Explicit share intents (owner 2027-01-01: no WhatsApp share/contact anywhere). Only https Radar Price URLs. */
 export function shareIntents(url, title) {
   let u;
   try { u = new URL(String(url || "")); } catch { return []; }
@@ -12,7 +12,6 @@ export function shareIntents(url, title) {
   const e = encodeURIComponent;
   return [
     { id: "x", label: "X", href: `https://twitter.com/intent/tweet?text=${e(text)}&url=${e(u.href)}` },
-    { id: "whatsapp", label: "WhatsApp", href: `https://wa.me/?text=${e(`${text} ${u.href}`.trim())}` },
     { id: "telegram", label: "Telegram", href: `https://t.me/share/url?url=${e(u.href)}&text=${e(text)}` },
     { id: "facebook", label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${e(u.href)}` },
   ];

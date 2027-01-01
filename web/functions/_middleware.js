@@ -15,8 +15,17 @@ export async function onRequest(context) {
     const url = new URL(request.url);
     // Phase 8 indexing audit: uppercase and duplicate-slash variants
     // served 404/200-duplicate (GSC 404 + duplicate-canonical buckets).
-    // All routes/assets are lowercase single-slash; one 301 to canonical.
-    const canonicalPath = url.pathname.replace(/\/{2,}/g, "/").toLowerCase();
+    // Page routes are lowercase single-slash; one 301 to canonical.
+    // Static assets are NOT: Astro emits case-sensitive hashed filenames
+    // (/_astro/AssetPage...BdIlS287.js), and lowercasing them 301'd every
+    // script/style to a lowercase name that 404s (live both domains
+    // 2027-01-01). Assets keep their case; only duplicate slashes
+    // collapse. .html stays a page route and still canonicalizes.
+    const collapsed = url.pathname.replace(/\/{2,}/g, "/");
+    const lastSeg = collapsed.split("/").pop() || "";
+    const isStaticAsset = collapsed.startsWith("/_astro/")
+      || (/\.[A-Za-z0-9]+$/.test(lastSeg) && !/\.html?$/i.test(lastSeg));
+    const canonicalPath = isStaticAsset ? collapsed : collapsed.toLowerCase();
     if (canonicalPath !== url.pathname) {
       url.pathname = canonicalPath;
       return Response.redirect(url.toString(), 301);
