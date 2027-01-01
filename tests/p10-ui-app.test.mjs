@@ -49,7 +49,8 @@ ok(asset.includes("shareIntents") && asset.includes("chart-alt") && asset.includ
 const admin = read("../public/admin.html");
 ok(admin.includes("renderAudit") && admin.includes("renderPrivacy") && admin.includes("audit-filter"), "admin polish");
 const shell = read("../web/src/scripts/app-shell.ts");
-ok(shell.includes("rp-pending-deeplink") && shell.includes("maybeReviewPrompt") && shell.includes("InAppReview"), "app shell");
+ok(shell.includes("rp-pending-deeplink") && !shell.includes("maybeReviewPrompt"), "app shell (review prompt single-owned by app-feel)");
+ok(read("../web/src/scripts/app-feel.ts").includes("InAppReview"), "app-feel owns in-app review");
 ok(read("../app/www/index.html").includes('get("next")'), "offline next");
 const css = read("../web/src/styles/global.css");
 ok(css.includes("html.rp-app .bnav") && css.includes("var(--rp-admob-h,0px) + 56px"), "tab bar + admob reserve");

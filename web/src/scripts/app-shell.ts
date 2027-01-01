@@ -55,28 +55,10 @@ function replayPending(): void {
   const target = radarTarget(pending);
   if (target && window.location.href !== target) window.location.href = target;
 }
-// Review prompt: rare, only after real use (>=5 visits, >=3 days,
-// once/90d). Native plugin is optional/guarded — older store builds
-// without it simply never prompt. Decision logic mirrors p10-ui.js.
-function maybeReviewPrompt(cap: { registerPlugin?: (n: string) => unknown }): void {
-  try {
-    const KEY = "rp-review-state";
-    const now = Date.now();
-    const st = JSON.parse(localStorage.getItem(KEY) || "{}");
-    st.visits = (Number(st.visits) || 0) + 1;
-    if (!st.firstSeen) st.firstSeen = now;
-    const eligible = st.visits >= 5 && now - st.firstSeen >= 3 * 864e5 &&
-      (!st.lastPrompt || now - st.lastPrompt >= 90 * 864e5);
-    if (eligible && typeof cap.registerPlugin === "function") {
-      const Review = cap.registerPlugin("InAppReview") as { requestReview?: () => unknown } | null;
-      if (Review && typeof Review.requestReview === "function") {
-        st.lastPrompt = now;
-        try { Review.requestReview(); } catch { /* prompt is optional */ }
-      }
-    }
-    localStorage.setItem(KEY, JSON.stringify(st));
-  } catch { /* storage unavailable: never prompt, never break boot */ }
-}
+// In-app review prompt lives in app-feel.ts only (single visit
+// counter + 90-day gate). A second copy here double-counted visits
+// and could double-prompt once @capacitor-community/in-app-review
+// shipped in the shell.
 
 export function initAppShell(): void {
   if (started) return;
@@ -145,7 +127,6 @@ export function initAppShell(): void {
     import("./admob.ts").then((m) => m.initAdMob()).catch(() => {});
     if (typeof window.addEventListener === "function") window.addEventListener("online", replayPending);
     replayPending();
-    maybeReviewPrompt(cap);
     import("./app-feel.ts").then((m) => m.initAppFeel(cap as never)).catch(() => {});
     import("./app-feel2.ts").then((m) => m.initAppFeel2(cap as never)).catch(() => {});
 

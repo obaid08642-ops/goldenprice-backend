@@ -1,6 +1,6 @@
 ---
 import {
-  ADSENSE_CLIENT, AD_SLOTS, AD_SLOT_PLAN, adLabel, adcashSlotHtml, adsterraSlotHtml,
+  ADSENSE_CLIENT, AD_SLOTS, AD_SLOT_PLAN, adLabel, adcashSlotHtml, adsensePassback, adsterraSlotHtml,
   isOwnerSnippetNetwork, ownerSlotHtml, pickNetwork, type AdSlotName,
 } from "../lib/ads";
 
@@ -13,14 +13,20 @@ import {
 // styles/global.css (.adslot/.adlabel) so adSlotHtml() string markup
 // and rail/side contexts share it. Pop/push/social formats do not exist
 // here by design (owner ban; see docs/ADSTERRA.md).
-interface Props { name: AdSlotName; lang: string }
-const { name, lang } = Astro.props;
+interface Props { name: AdSlotName; lang: string; strip?: boolean; deferred?: boolean }
+const { name, lang, strip: stripProp = true, deferred = false } = Astro.props;
+const pb = adsensePassback(name);
 const net = pickNetwork(name, lang, Astro.url.pathname);
-const rotated =
+const rotatedRaw =
   net === "adsterra" ? adsterraSlotHtml(name, lang)
   : net === "adcash" ? adcashSlotHtml(name, lang)
   : net && isOwnerSnippetNetwork(net) ? ownerSlotHtml(net, name, lang)
   : "";
+// Deferred slots (partner fallback) stay out of loader assignment
+// until the partner verdict unhides them and re-runs the loader.
+const rotated = deferred && rotatedRaw
+  ? rotatedRaw.replace('class="adslot"', 'class="adslot" data-ad-deferred="1"')
+  : rotatedRaw;
 // Approved end-rail strip (2026-12-12 mockup; audit fix same day):
 // the rail2 slot also renders the stacked varied units under
 // rail/rail2 (rail3/rail4, each spanning both 160px columns; the old
@@ -37,7 +43,7 @@ const rotated =
 // in-content/top/bottom slots are untouched. Strip stack is
 // desktop-only via CSS (<1024px hidden, loader collapses it there
 // without consuming a key/zone).
-const strip = name === "rail2"
+const strip = name === "rail2" && stripProp
   ? (["rail3", "rail4", "rail5", "rail6", "rail7"] as const).map((n) => {
       const sn = pickNetwork(n, lang, Astro.url.pathname);
       return sn === "adsterra" ? adsterraSlotHtml(n, lang)
@@ -60,21 +66,26 @@ const strip = name === "rail2"
 // pair1 branch, growing the CSP inline surface 19->20 and failing
 // check-csp-inline on apex build 9f31b181.
 ---
-{net === "adsense" && name !== "pair1" && (
-  <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
+{net === "adsense" && name !== "pair1" && name !== "bottom" && (
+  <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} data-ad-sizes={pb.sizes} data-adcash-sizes={pb.cash} data-ad-mobile={pb.mobile} data-ad-deferred={deferred ? "1" : undefined} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
     <span class="adlabel">{adLabel(lang)}</span>
     <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
   </div>
 )}
 {name === "pair1" ? (
   <div class="adpair">{net === "adsense" ? (
-    <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
+    <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} data-ad-sizes={pb.sizes} data-adcash-sizes={pb.cash} data-ad-mobile={pb.mobile} data-ad-deferred={deferred ? "1" : undefined} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
       <span class="adlabel">{adLabel(lang)}</span>
       <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>
   ) : <Fragment set:html={rotated} />}<Astro.self name="pair2" lang={lang} /></div>
 ) : name === "bottom" ? (
-  <><Astro.self name="footWide" lang={lang} />{net === "adsense" ? null : <Fragment set:html={rotated} />}</>
+  <><Astro.self name="footWide" lang={lang} />{net === "adsense" ? (
+    <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} data-ad-sizes={pb.sizes} data-adcash-sizes={pb.cash} data-ad-mobile={pb.mobile} data-ad-deferred={deferred ? "1" : undefined} style={`--adh:${AD_SLOT_PLAN[name].reserveD}px;--adhm:${AD_SLOT_PLAN[name].reserveM}px`} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
+      <span class="adlabel">{adLabel(lang)}</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+  ) : <Fragment set:html={rotated} />}</>
 ) : (
   <Fragment set:html={rotated} />
 )}

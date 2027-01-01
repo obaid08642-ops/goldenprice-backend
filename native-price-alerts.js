@@ -18,6 +18,9 @@ import crypto from "node:crypto";
 import { tokenKindFor } from "./fcm-push.js";
 import { isFcmSendable } from "./push-token-kind.js";
 import { canSend } from "./notification-prefs.js";
+import { attemptDue, recordAttemptFailure, clearAttempts, MAX_SEND_ATTEMPTS } from "./alert-attempts.js";
+
+export { MAX_SEND_ATTEMPTS };
 
 export const NATIVE_ALERTS_DDL = `CREATE TABLE IF NOT EXISTS native_alerts (
   id BIGSERIAL PRIMARY KEY,
@@ -31,13 +34,17 @@ export const NATIVE_ALERTS_DDL = `CREATE TABLE IF NOT EXISTS native_alerts (
   lang TEXT NOT NULL DEFAULT 'en',
   cc TEXT NOT NULL DEFAULT '',
   fired_at TIMESTAMPTZ,
+  crossed_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS native_alerts_token_hash_idx ON native_alerts (token_hash);
 CREATE INDEX IF NOT EXISTS native_alerts_active_idx ON native_alerts (sym) WHERE fired_at IS NULL;`;
 
 export const MAX_NATIVE_ALERTS_PER_TOKEN = 10; // same cap as web-push alerts
-export const MAX_SEND_ATTEMPTS = 10; // same cap as checkPushAlerts()
+// A latched crossing (see checkNativeAlerts) older than this is
+// retired unsent: delivering "gold crossed X" a week later, after a
+// long quiet-hours / alerts-off / config-outage deferral, is noise.
+export const LATCH_MAX_AGE_MS = 7 * 24 * 3600 * 1000;
 
 const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -48,6 +55,26 @@ export const tokenHashOf = (token) =>
   crypto.createHash("sha256").update(String(token)).digest("hex");
 
 export const isTokenHash = (v) => typeof v === "string" && /^[a-f0-9]{64}$/.test(v);
+
+// Token rotation: FCM/APNs rotate device tokens (reinstall, restore,
+// Firebase refresh). Alerts are FK-bound to the old token, so without
+// migration they orphan on a dead token — invisible in the new
+// token's list, then cascade-deleted when the old token is pruned.
+// The client reports its previous token on register; this validates
+// the pair and returns the migration plan (server executes it:
+// upsert new token, move alerts + token_hash, carry prefs, delete
+// the old token row). Knowing the old token is the same credential
+// that already manages its alerts, so no extra auth is invented;
+// platform must match so an Android token cannot absorb iOS alerts.
+export function rotationPlan({ token, previousToken, platform } = {}) {
+  const to = typeof token === "string" ? token.trim() : "";
+  const from = typeof previousToken === "string" ? previousToken.trim() : "";
+  if (platform !== "ios" && platform !== "android") return null;
+  if (to.length < 20 || to.length > 512) return null;
+  if (from.length < 20 || from.length > 512) return null;
+  if (from === to) return null;
+  return { from, to, fromHash: tokenHashOf(from), toHash: tokenHashOf(to), platform };
+}
 
 // Mirrors the server contract push.ts already enforces client-side
 // (token 20..512, platform ios|android) and /api/push/alerts
@@ -109,53 +136,86 @@ export function nativeAlertPayload(alert, name, url, badge) {
 }
 
 // One firing pass. rows: active native_alerts joined with their token
-// ({id, token, sym, dir, target, label, lang, cc}); prices: sym ->
-// {price} (the server cache shape) or sym -> number. send(row,
-// payload) resolves {ok} / {ok:false, invalidToken}; a dead token is
-// pruned (its alerts cascade-delete with the push_tokens row), a
-// transient failure counts toward MAX_SEND_ATTEMPTS and the alert
-// stays active for the next pass. One-shot: markFired runs only after
-// a successful send, so a crash mid-pass cannot lose the alert.
-export async function checkNativeAlerts({ rows, prices, send, markFired, pruneToken, pathFor, site, nameFor, attempts, date = new Date() }) {
-  const stats = { checked: 0, fired: 0, failed: 0, pruned: 0, skipped: 0, deferred: 0 };
-  // Badge = alerts firing for this token in this pass (unread count the
+// ({id, token, sym, dir, target, label, lang, cc, crossed_at}); prices:
+// sym -> {price} (the server cache shape) or sym -> number. send(row,
+// payload) resolves the fcm-push.js result shape {ok} / {ok:false,
+// invalidToken, category, retryAfterMs}.
+//
+// Crossing latch (quiet-hours deferral loss fix): the old pass
+// re-derived "crossed" from the live price every 5 minutes, so an
+// alert that crossed during quiet hours (or alerts-off, token-kind
+// deferral, send backoff) and crossed BACK before delivery was lost
+// forever. Now the first observed crossing is latched via
+// markCrossed(id) (crossed_at column) and a latched alert stays due
+// until it fires or the latch ages past LATCH_MAX_AGE_MS (retireAlert).
+//
+// Failure handling: a dead token is pruned (alerts cascade-delete);
+// other failures go through alert-attempts.js backoff — config/quota
+// failures never count toward the cap, and the cap itself is a 24h
+// cooldown with a fresh budget after, never alert death. One-shot:
+// markFired runs only after a successful send.
+export async function checkNativeAlerts({ rows, prices, send, markFired, pruneToken, markCrossed, retireAlert, pathFor, site, nameFor, attempts, date = new Date() }) {
+  const stats = { checked: 0, fired: 0, failed: 0, pruned: 0, skipped: 0, deferred: 0, latched: 0, expired: 0 };
+  const nowMs = date.getTime();
+  const latchedAt = (a) => {
+    const t = a.crossed_at ? new Date(a.crossed_at).getTime() : NaN;
+    return Number.isFinite(t) ? t : null;
+  };
+  const isDue = (a) => {
+    if (latchedAt(a) !== null) return true;
+    const raw = prices?.[a.sym];
+    return crossed(a.dir, typeof raw === "number" ? raw : raw?.price, a.target);
+  };
+  // Badge = alerts due for this token in this pass (unread count the
   // device shows until the app clears delivered notifications on open).
   const firingByToken = new Map();
   for (const a of Array.isArray(rows) ? rows : []) {
-    const raw = prices?.[a.sym];
-    if (crossed(a.dir, typeof raw === "number" ? raw : raw?.price, a.target)) {
-      firingByToken.set(a.token, (firingByToken.get(a.token) || 0) + 1);
-    }
+    if (isDue(a)) firingByToken.set(a.token, (firingByToken.get(a.token) || 0) + 1);
   }
   const base = String(site || "https://radarprice.org").replace(/\/+$/, "");
   for (const a of Array.isArray(rows) ? rows : []) {
-    const raw = prices?.[a.sym];
-    const price = typeof raw === "number" ? raw : raw?.price;
-    if (!crossed(a.dir, price, a.target)) { stats.skipped++; continue; }
+    if (!isDue(a)) { stats.skipped++; continue; }
+    const latch = latchedAt(a);
+    if (latch !== null && nowMs - latch > LATCH_MAX_AGE_MS) {
+      clearAttempts(attempts, a.id);
+      if (retireAlert) await retireAlert(a.id).catch(() => {});
+      stats.expired++;
+      continue;
+    }
+    // Latch before any gate/send: whatever defers or fails below, the
+    // crossing itself is now durable and cannot be lost to a recross.
+    if (latch === null && markCrossed) {
+      await markCrossed(a.id).catch(() => {});
+      stats.latched++;
+    }
     // Token-kind gate: raw APNs tokens cannot go to FCM. Defer (never
     // mark fired, never prune, no attempt counted) until the device
     // re-registers with an FCM token. Rows without kind are legacy:
     // android = fcm, ios = apns.
     if (!isFcmSendable({ token: a.token, platform: a.platform, token_kind: a.token_kind || a.kind || (a.platform ? undefined : "fcm") })) { stats.deferred++; continue; }
     // Prefs gate incl. quiet hours, enforced here as well as by the
-    // caller so no future caller can bypass it: defer, still one-shot.
+    // caller so no future caller can bypass it: defer, still one-shot,
+    // latch above keeps the crossing alive until quiet hours end.
     if ("prefs" in a && !canSend(a.prefs, "alerts", { legacyWebSubscription: true, date })) { stats.deferred++; continue; }
-    if ((attempts?.get(a.id) || 0) >= MAX_SEND_ATTEMPTS) { stats.skipped++; continue; }
+    if (!attemptDue(attempts, a.id, nowMs)) { stats.skipped++; continue; }
     stats.checked++;
     const lang = /^[a-z-]{2,8}$/.test(a.lang || "") ? a.lang : "en";
     const payload = nativeAlertPayload({ ...a, lang }, nameFor?.(a.sym) || a.sym, `${base}${pathFor(lang, a.cc, a.sym)}`, firingByToken.get(a.token) || 1);
     let out;
-    try { out = await send(a, payload); } catch { out = { ok: false }; }
+    try { out = await send(a, payload); } catch { out = { ok: false, category: "transient" }; }
     if (out?.ok) {
-      attempts?.delete(a.id);
+      clearAttempts(attempts, a.id);
       await markFired(a.id).catch(() => {});
       stats.fired++;
     } else if (out?.invalidToken) {
-      attempts?.delete(a.id);
+      clearAttempts(attempts, a.id);
       await pruneToken(a.token).catch(() => {});
       stats.pruned++;
     } else {
-      attempts?.set(a.id, (attempts.get(a.id) || 0) + 1);
+      // fcm-not-configured carries no category (exact legacy shape):
+      // it is owner config, so it must not count toward the cap.
+      const category = out?.category || (out?.error === "fcm-not-configured" ? "config" : "transient");
+      recordAttemptFailure(attempts, a.id, { nowMs, category, retryAfterMs: out?.retryAfterMs });
       stats.failed++;
     }
   }

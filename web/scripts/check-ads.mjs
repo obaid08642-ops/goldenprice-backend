@@ -237,7 +237,7 @@ if (!css.includes("max-height:calc(var(--adh) + 40px) !important")) bad("global.
 if (!css.includes(".adslot iframe,.adslot img,.adslot ins{max-height:100% !important}")) bad("global.css lost !important creative height cap");
 if (!css.includes(".adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;height:calc(var(--adh,90px) + 40px)")) bad("global.css adslot reserve must be fixed height, not min-height (creative max-height % needs definite height; taller fill grew slot = desktop CLS)");
 if (css.includes(".adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;min-height:")) bad("global.css adslot min-height reserve returned");
-if (!ads.includes('data-ad-network="adsense" data-ad-slot-name="${name}" style="--adh:')) bad("AdSense string markup lost plan reserve");
+if (!ads.includes('data-ad-network="adsense" data-ad-slot-name="${name}" data-ad-sizes="${pb.sizes}"')) bad("AdSense string markup lost passback/reserve");
 if (!slot.includes("AD_SLOT_PLAN[name].reserveD")) bad("AdSlot AdSense markup lost plan reserve");
 // Reserve height must cover the first (desktop-picked) creative in every
 // slot plan, or the overflow:hidden frame clips the banner (2026-12-12).
@@ -664,7 +664,7 @@ if (existsSync(new URL("src/layouts/Base.astro", root))) {
 // 1258px so 860+22+336 fits and content is truly 860px.
 for (const marker of ['"rail3", "rail4"',
   'rail3: { sizes: ["300x250"]',
-  'rail4: { sizes: ["320x50"]',
+  'rail4: { sizes: ["320x50", "300x250"]',
   'rail4: { sizes: ["250x250"]',
   "function chooseAll(els)",
   'n==="rail"||n==="homeRail"?0'])
@@ -743,7 +743,8 @@ if (swText && !swText.includes('addEventListener("push"'))
 // layout 3px on every fill).
 for (const marker of ["function prune(els)", "function adjacent(a,b)",
     "function rank(el)", "createRange",
-    '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024',
+    '(n==="rail"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024',
+    '(n==="rail3"||n==="rail4")&&window.innerWidth<768',
     'slotName(prev)==="side"&&n==="side2"',
     "pick.h+40", "about:blank", "naturalWidth>=50"])
   if (!ads.includes(marker)) bad(`loader lost positions re-audit behaviour ${marker}`);
@@ -810,7 +811,7 @@ if (css.includes("@media(max-width:380px)"))
     const partner = read("src/components/PartnerCard.astro");
     for (const marker of ['.partner-slot[data-partner-slot="primary"] { min-height: 140px; }',
                           '.partner-slot[data-partner-slot="secondary"] { min-height: 88px; }',
-                          "const collapseEmpty = (el) => { el.hidden = true; }"])
+                          "const collapseEmpty = (el) => {"])
       if (!partner.includes(marker)) bad(`PartnerCard lost CLS reserve ${marker}`);
     if (/data-tpl-disclosure=\{tpl\.disclosure\} hidden/.test(partner))
       bad("PartnerCard slot ships hidden again (late card pushes content)");
@@ -868,9 +869,45 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")
   if (!css.includes('.adslot[data-ad-slot-name="rail6"],.adslot[data-ad-slot-name="rail7"]{display:none}'))
     bad("rail6/rail7 visible below desktop again");
   const partner = read("src/components/PartnerCard.astro");
-  if (!partner.includes("const collapseEmpty = (el) => { el.hidden = true; }")
+  if (!partner.includes("const collapseEmpty = (el) => {") || !partner.includes("el.hidden = true;")
       || partner.includes('height: 140px; overflow: hidden'))
     bad("PartnerCard blank/clipped reserve returned");
+}
+// Deep ads audit 2027-01-01: widgets in every suitable fixed space,
+// repeat max 2 per unit (owner widgets + mobile passback included),
+// AdSense no-fill passback, partner-primary passback, tablet rail
+// stack, desktop homerail second column, no CLICKADU_RAILL_ZONE trap.
+{
+  const jubna = entries.find((e) => e.name === "jubna");
+  for (const n of ['"side"', '"mid"', '"small1"', '"rail3"', '"tabRail"', '"homeRail"', '"feed2"'])
+    if (!jubna || !jubna.slots.includes(n)) bad(`jubna widget lost suitable slot ${n}`);
+  const evadav = entries.find((e) => e.name === "evadav");
+  for (const n of ['"bottom"', '"tileNative"', '"feed"', '"sec1"', '"pair1"'])
+    if (!evadav || !evadav.slots.includes(n)) bad(`evadav native lost suitable slot ${n}`);
+  const adcashE = entries.find((e) => e.name === "adcash");
+  if (!adcashE || !adcashE.slots.includes('"bottom"') || !adcashE.slots.includes('"tileNative"'))
+    bad("adcash lost bottom/tileNative");
+  for (const marker of ["(used[key]||0)>=2", "data-owner-w", "owner-too-wide",
+      "adsensePassback", "adsense-nofill", "window.__rpAdsRun=run",
+      "data-ad-deferred", 'el.getAttribute("data-ad-network")!=="adsense"'])
+    if (!ads.includes(marker)) bad(`deep ads loader lost ${marker}`);
+  if ((ads.match(/>=2/g) || []).length < 3) bad("repeat-max-2 guards missing");
+  const partner = read("src/components/PartnerCard.astro");
+  if (!partner.includes('name="small1"') || !partner.includes("partner-fallback")
+      || !partner.includes("data-ad-deferred"))
+    bad("partner primary passback lost");
+  if (!css.includes('.adrail.homerail .adslot[data-ad-slot-name="tabRail"]{display:block}'))
+    bad("desktop homerail second column (tabRail) lost");
+  if (!css.includes('.withrail>.adrail .adslot[data-ad-slot-name="rail3"]'))
+    bad("tablet rail stack (rail3/rail4) lost");
+  const asset = read("src/components/AssetPage.astro");
+  if (asset.includes("!CLICKADU_RAILL_ZONE")) bad("CLICKADU_RAILL_ZONE trap returned (pasting zone kills feed/mid)");
+  for (const [file, markers] of [
+    ["src/pages/[lang]/history.astro", ['name="feed"', 'name="small1"']],
+    ["src/pages/en/developers.astro", ['name="feed"', 'name="pair1"', 'name="small1"']],
+    ["src/pages/[lang]/[legal].astro", ['name="feed"']]])
+    for (const m of markers)
+      if (!read(file).includes(m)) bad(`${file} lost deep-ads slot ${m}`);
 }
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

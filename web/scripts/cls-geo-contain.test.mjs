@@ -232,7 +232,7 @@ ok(!/position\s*=\s*["']fixed["']/.test(emitted), "loader must never set positio
      "partner primary mobile exact reserve missing");
   ok(!/data-tpl-disclosure=\{tpl\.disclosure\} hidden/.test(partner),
      "partner slot must ship reserved, not hidden");
-  ok(partner.includes("const collapseEmpty = (el) => { el.hidden = true; }"),
+  ok(/const collapseEmpty = \(el\) => \{\s*el\.hidden = true;/.test(partner),
      "partner empty reserve collapses on verdict (P0 blank box)");
 }
 

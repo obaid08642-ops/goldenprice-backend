@@ -102,6 +102,27 @@ export function patchAndroidManifest(xml, admobAppId = "") {
         ${out.slice(close)}`;
     notes.push("added radarprice:// scheme intent-filter");
   }
+  // Biometric app lock (@aparajita/capacitor-biometric-auth).
+  if (!out.includes("android.permission.USE_BIOMETRIC")) {
+    out = out.replace(/(\s*)<application\b/,
+      `$1<uses-permission android:name="android.permission.USE_BIOMETRIC" />$1<application`);
+    notes.push("added USE_BIOMETRIC permission (biometric lock)");
+  }
+  // Home-screen widget receiver (RadarPriceWidgetProvider, written by
+  // applyNativeConfig into the app package).
+  if (!out.includes("RadarPriceWidgetProvider")) {
+    const appClose = out.indexOf("</application>");
+    if (appClose === -1) throw new Error("AndroidManifest.xml: no </application> for widget receiver");
+    out = `${out.slice(0, appClose)}        <!-- Radar Price widget (apply-native-config.mjs) -->
+        <receiver android:name=".RadarPriceWidgetProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/radar_widget_info" />
+        </receiver>
+    ${out.slice(appClose)}`;
+    notes.push("added RadarPriceWidgetProvider receiver");
+  }
   if (!out.includes("android.app.shortcuts")) {
     const close = out.indexOf("</activity>", out.indexOf("android.intent.category.LAUNCHER"));
     if (close === -1) throw new Error("AndroidManifest.xml: launcher </activity> not found for shortcuts meta-data");
@@ -355,6 +376,266 @@ export function privacyManifest() {
   return readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "native", "PrivacyInfo.xcprivacy"), "utf8");
 }
 
+
+// ---- Home-screen widgets (Android AppWidgetProvider + iOS WidgetKit) ----
+// Native projects are generated, not committed, so widget sources live
+// here as templates applyNativeConfig writes into the generated
+// projects. Android is fully wired by this script (provider class,
+// layout, widget-info, manifest receiver). iOS WidgetKit extensions
+// need an Xcode target this script cannot safely fabricate in
+// project.pbxproj: it writes the complete Swift source + Info.plist
+// and prints the exact one-time Xcode step. Prices always render
+// with their age; a failed fetch shows the last values as stale
+// ("—" before first success), never a fresh-looking old price.
+export function androidWidgetProviderJava() {
+  return `package com.radarprice.app;
+
+// Radar Price home-screen widget (apply-native-config.mjs).
+// Fetches the lite overview (GOLD/SILVER/BTC + feed stamps) and
+// renders price + age. Tap opens the gold page via radarprice://.
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.widget.RemoteViews;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Locale;
+import org.json.JSONObject;
+
+public class RadarPriceWidgetProvider extends AppWidgetProvider {
+    private static final String OVERVIEW_URL = "https://api.radarprice.org/api/overview?lite=1";
+    private static final String[] SYMS = {"GOLD", "SILVER", "BTC"};
+    private static final int[] ROWS = {R.id.widget_gold, R.id.widget_silver, R.id.widget_btc};
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
+        final PendingResult pending = goAsync();
+        new Thread(() -> {
+            try {
+                JSONObject items = null;
+                long updated = 0;
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(OVERVIEW_URL).openConnection();
+                    c.setConnectTimeout(8000);
+                    c.setReadTimeout(8000);
+                    StringBuilder sb = new StringBuilder();
+                    try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream()))) {
+                        String line;
+                        while ((line = r.readLine()) != null) sb.append(line);
+                    }
+                    JSONObject root = new JSONObject(sb.toString());
+                    items = root.optJSONObject("items");
+                    updated = root.optLong("updated", 0);
+                } catch (Exception ignored) {
+                    // Offline: rows render as stale dashes with age text.
+                }
+                for (int id : ids) {
+                    RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.radar_widget);
+                    long newest = updated;
+                    for (int i = 0; i < SYMS.length; i++) {
+                        String text = SYMS[i] + "  —";
+                        if (items != null) {
+                            JSONObject it = items.optJSONObject(SYMS[i]);
+                            if (it != null && it.has("price") && !it.isNull("price")) {
+                                double price = it.optDouble("price", Double.NaN);
+                                if (!Double.isNaN(price) && price > 0) {
+                                    text = SYMS[i] + "  " + String.format(Locale.US, "%,.2f", price);
+                                }
+                                newest = Math.max(newest, it.optLong("t", 0));
+                            }
+                        }
+                        views.setTextViewText(ROWS[i], text);
+                    }
+                    String age = "Radar Price";
+                    if (newest > 0) {
+                        long mins = Math.max(0, (System.currentTimeMillis() - newest) / 60000);
+                        age = mins < 1 ? "Radar Price · now" : "Radar Price · " + mins + "m ago";
+                        if (mins > 90) age += " (stale)";
+                    }
+                    views.setTextViewText(R.id.widget_age, age);
+                    Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse("radarprice://gold"));
+                    open.setPackage(context.getPackageName());
+                    views.setOnClickPendingIntent(R.id.widget_root,
+                        PendingIntent.getActivity(context, 0, open,
+                            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                    manager.updateAppWidget(id, views);
+                }
+            } finally {
+                pending.finish();
+            }
+        }).start();
+    }
+}
+`;
+}
+
+export function androidWidgetLayoutXml() {
+  const row = (id) => `    <TextView android:id="@+id/${id}" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textColor="#FFFFFF"
+        android:textSize="15sp" android:text="—" />`;
+  return `<?xml version="1.0" encoding="utf-8"?>
+<!-- Radar Price widget layout (apply-native-config.mjs) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical"
+    android:background="#141d33" android:padding="12dp">
+${row("widget_gold")}
+${row("widget_silver")}
+${row("widget_btc")}
+    <TextView android:id="@+id/widget_age" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textColor="#C9A227"
+        android:textSize="11sp" android:text="Radar Price" />
+</LinearLayout>
+`;
+}
+
+export function androidWidgetInfoXml() {
+  return `<?xml version="1.0" encoding="utf-8"?>
+<!-- Radar Price widget info (apply-native-config.mjs): 30-min refresh -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp" android:minHeight="110dp"
+    android:targetCellWidth="3" android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/radar_widget"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:description="@string/app_name" />
+`;
+}
+
+export function iosWidgetSwift() {
+  return `// Radar Price home-screen widget (apply-native-config.mjs).
+// Add this file to a Widget Extension target named RadarPriceWidget
+// in Xcode (one-time owner step, docs/app-native-feel.md).
+import WidgetKit
+import SwiftUI
+
+struct PriceRow: Identifiable {
+    let sym: String
+    let price: Double?
+    var id: String { sym }
+}
+
+struct PriceEntry: TimelineEntry {
+    let date: Date
+    let rows: [PriceRow]
+    let updated: Date?
+}
+
+struct Provider: TimelineProvider {
+    func placeholder(in context: Context) -> PriceEntry {
+        PriceEntry(date: Date(), rows: ["GOLD", "SILVER", "BTC"].map { PriceRow(sym: $0, price: nil) }, updated: nil)
+    }
+    func getSnapshot(in context: Context, completion: @escaping (PriceEntry) -> Void) {
+        fetch { completion($0) }
+    }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<PriceEntry>) -> Void) {
+        fetch { entry in
+            let next = Calendar.current.date(byAdding: .minute, value: 30, to: Date())!
+            completion(Timeline(entries: [entry], policy: .after(next)))
+        }
+    }
+    private func fetch(_ done: @escaping (PriceEntry) -> Void) {
+        let syms = ["GOLD", "SILVER", "BTC"]
+        guard let url = URL(string: "https://api.radarprice.org/api/overview?lite=1") else {
+            done(PriceEntry(date: Date(), rows: syms.map { PriceRow(sym: $0, price: nil) }, updated: nil))
+            return
+        }
+        URLSession.shared.dataTask(with: url) { data, _, _ in
+            var rows: [PriceRow] = syms.map { PriceRow(sym: $0, price: nil) }
+            var updated: Date? = nil
+            if let data,
+               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let items = root["items"] as? [String: Any] {
+                rows = syms.map { sym in
+                    let price = (items[sym] as? [String: Any])?["price"] as? Double
+                    return PriceRow(sym: sym, price: (price ?? 0) > 0 ? price : nil)
+                }
+                if let ms = root["updated"] as? Double, ms > 0 {
+                    updated = Date(timeIntervalSince1970: ms / 1000)
+                }
+            }
+            done(PriceEntry(date: Date(), rows: rows, updated: updated))
+        }.resume()
+    }
+}
+
+struct RadarPriceWidgetView: View {
+    var entry: PriceEntry
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            ForEach(entry.rows) { row in
+                HStack {
+                    Text(row.sym).font(.caption).bold()
+                    Spacer()
+                    Text(row.price.map { String(format: "%,.2f", $0) } ?? "—")
+                        .font(.callout).monospacedDigit()
+                }
+            }
+            Text(ageText).font(.caption2).foregroundColor(.secondary)
+        }
+        .padding(12)
+        .widgetURL(URL(string: "radarprice://gold"))
+    }
+    private var ageText: String {
+        guard let updated = entry.updated else { return "Radar Price" }
+        let mins = max(0, Int(Date().timeIntervalSince(updated) / 60))
+        if mins < 1 { return "Radar Price · now" }
+        return mins > 90 ? "Radar Price · \\(mins)m ago (stale)" : "Radar Price · \\(mins)m ago"
+    }
+}
+
+@main
+struct RadarPriceWidget: Widget {
+    let kind = "RadarPriceWidget"
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: kind, provider: Provider()) { entry in
+            RadarPriceWidgetView(entry: entry)
+        }
+        .configurationDisplayName("Radar Price")
+        .description("Gold, silver and Bitcoin prices with their age.")
+        .supportedFamilies([.systemSmall, .systemMedium])
+    }
+}
+`;
+}
+
+export function iosWidgetInfoPlist() {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.widgetkit-extension</string>
+	</dict>
+</dict>
+</plist>
+`;
+}
+
+// assetlinks guard: fingerprints are an owner value (Play App signing
+// SHA-256). Empty = App Links cannot auto-verify yet (honest, docs/
+// app-mobile-ar.md section 1); anything present must be a real-format
+// fingerprint — placeholders are rejected here and in the test guard.
+export function assetlinksStatus(jsonText) {
+  let parsed;
+  try { parsed = JSON.parse(jsonText); } catch { return { ok: false, reason: "unparseable" }; }
+  const fps = parsed?.[0]?.target?.sha256_cert_fingerprints;
+  if (!Array.isArray(fps)) return { ok: false, reason: "missing sha256_cert_fingerprints" };
+  if (!fps.length) return { ok: true, empty: true, reason: "owner step pending" };
+  const bad = fps.filter((f) => !/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(f));
+  if (bad.length) return { ok: false, reason: "malformed fingerprint" };
+  if (new Set(fps).size !== fps.length) return { ok: false, reason: "duplicate fingerprint" };
+  return { ok: true, empty: false, count: fps.length };
+}
+
 function patchFile(path, fn, key, ...args) {
   if (!existsSync(path)) { console.log(`skip (missing): ${path}`); return; }
   const before = readFileSync(path, "utf8");
@@ -381,6 +662,22 @@ export function applyNativeConfig(appDir) {
       console.log("ok: wrote res/xml/shortcuts.xml (App Shortcuts)");
     } catch { console.log("skip shortcuts.xml write"); }
     patchFile(join(android, "app/src/main/res/values/styles.xml"), patchAndroidTheme, "xml");
+    try {
+      const pkgDir = join(android, "app/src/main/java/com/radarprice/app");
+      mkdirSync(pkgDir, { recursive: true });
+      writeFileSync(join(pkgDir, "RadarPriceWidgetProvider.java"), androidWidgetProviderJava());
+      mkdirSync(join(android, "app/src/main/res/layout"), { recursive: true });
+      writeFileSync(join(android, "app/src/main/res/layout/radar_widget.xml"), androidWidgetLayoutXml());
+      writeFileSync(join(android, "app/src/main/res/xml/radar_widget_info.xml"), androidWidgetInfoXml());
+      console.log("ok: wrote Android widget (provider + layout + widget-info)");
+    } catch { console.log("skip Android widget write"); }
+    try {
+      const al = readFileSync(join(appDir, "..", "web/public/.well-known/assetlinks.json"), "utf8");
+      const st = assetlinksStatus(al);
+      if (!st.ok) console.log(`WARN: assetlinks.json ${st.reason} — App Links will not verify (docs/app-mobile-ar.md section 1).`);
+      else if (st.empty) console.log("OWNER: assetlinks.json sha256_cert_fingerprints empty — paste the Play App signing SHA-256 (docs/app-mobile-ar.md section 1) or App Links cannot auto-verify.");
+      else console.log(`ok: assetlinks.json carries ${st.count} fingerprint(s)`);
+    } catch { console.log("skip assetlinks check (web/public not beside app/)"); }
     if (!existsSync(join(android, "app/google-services.json"))) {
       console.log("OWNER: app/android/app/google-services.json missing — download it from Firebase (docs/app-mobile-ar.md) before building, or FCM registration fails.");
     }
@@ -403,6 +700,14 @@ export function applyNativeConfig(appDir) {
     if (!existsSync(join(ios, "App/App/GoogleService-Info.plist"))) {
       console.log("OWNER: app/ios/App/App/GoogleService-Info.plist missing — download it from the Firebase project (iOS app com.radarprice.app) and add it to the App target, or FCM registration fails. See docs/ios-launch.md.");
     }
+    try {
+      const widgetDir = join(ios, "App/RadarPriceWidget");
+      mkdirSync(widgetDir, { recursive: true });
+      writeFileSync(join(widgetDir, "RadarPriceWidget.swift"), iosWidgetSwift());
+      writeFileSync(join(widgetDir, "Info.plist"), iosWidgetInfoPlist());
+      console.log("ok: wrote iOS widget source (App/RadarPriceWidget/)");
+      console.log("OWNER (Xcode, one-time): File > New > Target > Widget Extension, name it RadarPriceWidget, replace its generated Swift/Info.plist with App/RadarPriceWidget/*, embed in App. See docs/app-native-feel.md.");
+    } catch { console.log("skip iOS widget write"); }
     console.log("OWNER (Xcode): enable Push Notifications + Background Modes (Remote notifications) capabilities; verify aps-environment=production for the archive. See docs/ios-launch.md.");
   } else {
     console.log("skip ios: run `npx cap add ios` on macOS first");

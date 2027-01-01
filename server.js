@@ -57,12 +57,13 @@ import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
 import { isOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "./cadence.js";
 import { sql as dbSql, dbHealth, flushDbBatches, DB_WINDOW_MS } from "./db.js";
 import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, confirmAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, setPushPrefs, pushPrefsState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential, insertAdminAudit, listAdminAudit } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, confirmAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, markPushAlertCrossed, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, setPushPrefs, pushPrefsState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential, insertAdminAudit, listAdminAudit } from "./db.js";
 import { mailFrom, optInEmail, newOptInToken } from "./retention.js";
 import webpush from "web-push";
 import { sendFcmPush, fcmConfigured, radarPushUrl, tokenKindFor } from "./fcm-push.js";
 import { classifyTokenKind, isFcmSendable } from "./push-token-kind.js";
-import { validateNativeAlert, checkNativeAlerts, isTokenHash, MAX_NATIVE_ALERTS_PER_TOKEN } from "./native-price-alerts.js";
+import { validateNativeAlert, checkNativeAlerts, isTokenHash, rotationPlan, LATCH_MAX_AGE_MS, MAX_NATIVE_ALERTS_PER_TOKEN } from "./native-price-alerts.js";
+import { attemptDue, recordAttemptFailure, clearAttempts } from "./alert-attempts.js";
 import { normalizePrefs, canSend, NOTIF_TYPES } from "./notification-prefs.js";
 import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
 import { SlidingWindowLimiter, AdminFailTracker, applyHttpTimeouts, parseTrustProxyHops, resolveClientIp, wrapAsyncHandlers, installRejectionGuard, isAllowedPushEndpoint, securityHeadersFor } from "./server-hardening.js";
@@ -3330,6 +3331,22 @@ async function sendMail(to, subject, text, opts = {}) {
 // token with no stored choice receives nothing (notification-prefs.js). ----
 const prefsOf = (raw, legacyWebSubscription = false) =>
   normalizePrefs(raw, { legacyWebSubscription, validSyms: new Set(Object.keys(BY_SYM)) });
+// Token rotation migration (native-price-alerts.js rotationPlan):
+// move the old token's alerts + stored prefs onto the new token, then
+// delete the old row — otherwise alerts orphan on the dead token and
+// cascade-delete when it is pruned. New token row must already exist
+// (FK). Platform must match the old row; a mismatch migrates nothing.
+async function migrateRotatedToken(plan) {
+  if (!plan || !dbSql) return 0;
+  const old = await dbSql`SELECT platform, prefs FROM push_tokens WHERE token = ${plan.from}`;
+  if (!old.length || old[0].platform !== plan.platform) return 0;
+  if (old[0].prefs) {
+    await dbSql`UPDATE push_tokens SET prefs = COALESCE(prefs, ${JSON.stringify(old[0].prefs)}::jsonb) WHERE token = ${plan.to}`;
+  }
+  const moved = await dbSql`UPDATE native_alerts SET token = ${plan.to}, token_hash = ${plan.toHash} WHERE token = ${plan.from} RETURNING 1`;
+  await dbSql`DELETE FROM push_tokens WHERE token = ${plan.from}`;
+  return moved.length;
+}
 app.post("/api/push/register", async (req, res) => {
   if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
   if (limited(clientIp(req), "push", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
@@ -3343,7 +3360,11 @@ app.post("/api/push/register", async (req, res) => {
   try {
     await dbSql`INSERT INTO push_tokens (token, platform, lang, cc, prefs, token_kind) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()}, ${prefs}::jsonb, ${tokenKind})
       ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, prefs = COALESCE(EXCLUDED.prefs, push_tokens.prefs), token_kind = EXCLUDED.token_kind, updated_at = now()`;
-    res.json({ ok: true });
+    // Rotated token: carry the device's alerts/prefs over from its
+    // previous token instead of orphaning them on the dead one.
+    const migrated = await migrateRotatedToken(
+      rotationPlan({ token, previousToken: b.previousToken, platform })).catch(() => 0);
+    res.json({ ok: true, ...(migrated ? { migratedAlerts: migrated } : {}) });
   } catch { res.status(500).json({ ok: false, error: "failed" }); }
 });
 
@@ -3505,6 +3526,10 @@ app.post("/api/push/native-alerts", async (req, res) => {
     // exactly like a legacy web subscription (the alert was explicit).
     await dbSql`INSERT INTO push_tokens (token, platform, lang, cc, token_kind) VALUES (${a.token}, ${a.platform}, ${clean(a.lang, 5)}, ${a.cc}, ${classifyTokenKind({ platform: a.platform, token: a.token, declared: b.tokenKind || a.kind })})
       ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, token_kind = EXCLUDED.token_kind, updated_at = now()`;
+    // Same rotation migration as /api/push/register, in case the bell
+    // is the first call carrying the rotated token.
+    await migrateRotatedToken(
+      rotationPlan({ token: a.token, previousToken: b.previousToken, platform: a.platform })).catch(() => 0);
     const n = await dbSql`SELECT count(*)::int AS n FROM native_alerts WHERE token_hash = ${a.tokenHash} AND fired_at IS NULL`;
     if ((n[0]?.n || 0) >= MAX_NATIVE_ALERTS_PER_TOKEN) return res.status(400).json({ ok: false, error: "alert limit reached" });
     await dbSql`INSERT INTO native_alerts (token, token_hash, sym, dir, target, label, currency, lang, cc)
@@ -3537,19 +3562,34 @@ const pushPath = (lang, cc0, sym) => {
   const meta = BY_SYM[sym], cc = String(cc0 || "").toLowerCase();
   return meta?.tail ? `/${lang}/p/${meta.slug}/` : sym === "GOLD" && cc ? `/${lang}/${cc}/` : cc && meta?.slug ? `/${lang}/${cc}/${meta.slug}/` : `/${lang}/`;
 };
-const pushAttempts = new Map(); // push alert id -> failed delivery attempts (in-memory; resets on deploy)
+const pushAttempts = new Map(); // push alert id -> {count, retryAt} backoff (alert-attempts.js; cap = cooldown, never death)
 async function checkPushAlerts() {
-  if (!pushReady || !dbSql) return; // dark until the owner sets the VAPID keys
+  // No pushReady early-return: crossings latch even while VAPID is
+  // unconfigured (send gate below), twin of checkNativePriceAlerts.
+  if (!dbSql) return;
   let list; try { list = await activePushAlerts(); } catch { return; }
+  const nowMs = Date.now();
   for (const a of list) {
-    // Settings gate: master off / alerts type off / quiet hours defer the
-    // alert (never mark it fired) — it sends on a later pass once the
-    // device allows it again, still one-shot. Legacy subscriptions keep
-    // alerts on: creating the alert was the explicit choice.
-    if (!canSend(a.prefs, "alerts", { legacyWebSubscription: true })) continue;
     const p = cache.prices[a.sym]?.price;
-    if (p == null || !((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target))) continue;
-    if ((pushAttempts.get(a.id) || 0) >= 10) continue;
+    const crossedNow = p != null && ((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target));
+    // Crossing latch: a latched alert stays due even if the price
+    // crossed back during quiet hours / backoff (deferral-loss fix,
+    // twin of checkNativeAlerts). Stale latches retire unsent.
+    const latchMs = a.crossed_at ? new Date(a.crossed_at).getTime() : NaN;
+    if (!crossedNow && !Number.isFinite(latchMs)) continue;
+    if (Number.isFinite(latchMs) && nowMs - latchMs > LATCH_MAX_AGE_MS) {
+      clearAttempts(pushAttempts, a.id);
+      await markPushAlertFired(a.id).catch(() => {}); // retire: too stale to deliver
+      continue;
+    }
+    if (!Number.isFinite(latchMs)) await markPushAlertCrossed(a.id).catch(() => {});
+    // Settings gate: master off / alerts type off / quiet hours defer
+    // the alert (never mark it fired) — the latch above keeps it due
+    // once the device allows it again, still one-shot. Legacy
+    // subscriptions keep alerts on: creating the alert was explicit.
+    if (!canSend(a.prefs, "alerts", { legacyWebSubscription: true })) continue;
+    if (!pushReady) continue; // latched above; delivers once VAPID keys land
+    if (!attemptDue(pushAttempts, a.id, nowMs)) continue;
     const site = process.env.SITE_URL || "https://radarprice.org";
     const name = BY_SYM[a.sym]?.name || a.sym;
     const lang = /^[a-z-]{2,8}$/.test(a.lang || "") ? a.lang : "en";
@@ -3563,10 +3603,17 @@ async function checkPushAlerts() {
     const payload = JSON.stringify({ title, body, url: `${site}${pushPath(lang, a.cc, a.sym)}` });
     try {
       await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, payload, { TTL: 3600, urgency: "high", topic: `alert-${a.sym}`.slice(0,32) });
-      pushAttempts.delete(a.id); await markPushAlertFired(a.id).catch(() => {});
+      clearAttempts(pushAttempts, a.id); await markPushAlertFired(a.id).catch(() => {});
     } catch (e) {
-      if (e && (e.statusCode === 404 || e.statusCode === 410)) { pushAttempts.delete(a.id); await deletePushSubscription(a.endpoint).catch(() => {}); } // subscription is gone for good
-      else { pushAttempts.set(a.id, (pushAttempts.get(a.id) || 0) + 1); console.error("push alert send error", a.id, e?.statusCode || "", e?.message || e); }
+      if (e && (e.statusCode === 404 || e.statusCode === 410)) { clearAttempts(pushAttempts, a.id); await deletePushSubscription(a.endpoint).catch(() => {}); } // subscription is gone for good
+      else {
+        // 429 = push-service quota (never counts toward the cap);
+        // 401/403 = VAPID config; 5xx/network = transient.
+        const category = e?.statusCode === 429 ? "quota"
+          : (e?.statusCode === 401 || e?.statusCode === 403) ? "config" : "transient";
+        recordAttemptFailure(pushAttempts, a.id, { nowMs, category });
+        console.error("push alert send error", a.id, e?.statusCode || "", e?.message || e);
+      }
     }
   }
 }
@@ -3576,12 +3623,15 @@ async function checkPushAlerts() {
 // broadcast gate). Prefs gate mirrors web push exactly: an explicit
 // master-off or alerts-off choice blocks, a token with no stored choice
 // still receives the alert its owner explicitly created, quiet hours hold.
-const nativePushAttempts = new Map(); // native alert id -> failed delivery attempts
+const nativePushAttempts = new Map(); // native alert id -> {count, retryAt} backoff (alert-attempts.js)
 async function checkNativePriceAlerts() {
-  if (!fcmConfigured() || !dbSql) return;
+  // No fcmConfigured() early-return: crossings must latch even while
+  // FCM is unconfigured, or a recross during the config outage loses
+  // the alert. Sends fail as category "config" (no cap counting).
+  if (!dbSql) return;
   let rows;
   try {
-    rows = await dbSql`SELECT a.id, a.token, a.sym, a.dir, a.target, a.label, a.lang, a.cc, t.prefs, t.platform, t.token_kind
+    rows = await dbSql`SELECT a.id, a.token, a.sym, a.dir, a.target, a.label, a.lang, a.cc, a.crossed_at, t.prefs, t.platform, t.token_kind
       FROM native_alerts a JOIN push_tokens t ON t.token = a.token
       WHERE a.fired_at IS NULL AND a.created_at > now() - interval '90 days'`;
   } catch { return; }
@@ -3590,6 +3640,8 @@ async function checkNativePriceAlerts() {
     prices: cache.prices,
     send: (row, p) => sendFcmPush({ token: row.token, ...p }),
     markFired: (id) => dbSql`UPDATE native_alerts SET fired_at = now() WHERE id = ${id}`,
+    markCrossed: (id) => dbSql`UPDATE native_alerts SET crossed_at = COALESCE(crossed_at, now()) WHERE id = ${id} AND fired_at IS NULL`,
+    retireAlert: (id) => dbSql`UPDATE native_alerts SET fired_at = now() WHERE id = ${id} AND fired_at IS NULL`,
     pruneToken: (t) => dbSql`DELETE FROM push_tokens WHERE token = ${t}`,
     pathFor: pushPath,
     site: process.env.SITE_URL,
@@ -3619,7 +3671,7 @@ function digestText(lang, itemsText) {
   return { title, body: tpl.replace("{items}", itemsText) };
 }
 const fmtDigestPrice = (v) => v.toLocaleString("en-US", { maximumFractionDigits: v >= 100 ? 2 : v >= 1 ? 3 : 6 });
-const digestAttempts = new Map(); // endpoint:UTC-date -> failed delivery attempts (in-memory; resets on deploy)
+const digestAttempts = new Map(); // endpoint:UTC-date -> {count, retryAt} backoff (alert-attempts.js)
 async function checkPushDigests() {
   if (!pushReady || !dbSql) return; // dark until the owner sets the VAPID keys
   if (new Date().getUTCHours() < 6) return; // morning digest: the first run at/after 06:00 UTC sends it
@@ -3640,7 +3692,7 @@ async function checkPushDigests() {
     // prefs add the master/quiet choice on top.
     if (s.prefs && !canSend(s.prefs, "daily")) continue;
     const akey = `${s.endpoint}:${todayKey}`;
-    if ((digestAttempts.get(akey) || 0) >= 10) continue;
+    if (!attemptDue(digestAttempts, akey)) continue;
     // Favorite assets from the settings screen come first, then the
     // symbols this device follows via alerts, then the day's movers.
     let syms = prefsOf(s.prefs, true).favorites.filter((sym) => BY_SYM[sym]);
@@ -3658,10 +3710,10 @@ async function checkPushDigests() {
     const payload = JSON.stringify({ title, body, url: `${site}${pushPath(lang, s.cc, use[0])}` });
     try {
       await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 43200, urgency: "normal", topic: "daily-digest" });
-      digestAttempts.delete(akey); await markDigestSent(s.endpoint).catch(() => {});
+      clearAttempts(digestAttempts, akey); await markDigestSent(s.endpoint).catch(() => {});
     } catch (e) {
-      if (e && (e.statusCode === 404 || e.statusCode === 410)) { digestAttempts.delete(akey); await deletePushSubscription(s.endpoint).catch(() => {}); } // subscription is gone for good
-      else { digestAttempts.set(akey, (digestAttempts.get(akey) || 0) + 1); console.error("push digest send error", e?.statusCode || "", e?.message || e); }
+      if (e && (e.statusCode === 404 || e.statusCode === 410)) { clearAttempts(digestAttempts, akey); await deletePushSubscription(s.endpoint).catch(() => {}); } // subscription is gone for good
+      else { recordAttemptFailure(digestAttempts, akey, { category: e?.statusCode === 429 ? "quota" : "transient" }); console.error("push digest send error", e?.statusCode || "", e?.message || e); }
     }
   }
 }

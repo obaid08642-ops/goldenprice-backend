@@ -184,6 +184,39 @@ if (sec) {
   qStart?.addEventListener("change", () => { if (qStart.value) { prefs = { ...prefs, quiet: { ...prefs.quiet, start: qStart.value } }; sync(); } });
   qEnd?.addEventListener("change", () => { if (qEnd.value) { prefs = { ...prefs, quiet: { ...prefs.quiet, end: qEnd.value } }; sync(); } });
 
+  // Biometric app lock (native shell only, @aparajita/capacitor-
+  // biometric-auth): the toggle is the only writer of rp_biometric_lock,
+  // which app-feel.ts reads on resume. Enabling requires a successful
+  // authentication first, so nobody can lock themselves out with a
+  // device that has no biometry/passcode enrolled. Hidden on web and
+  // on older shells without the plugin.
+  const bioRow = document.getElementById("nt-biometric-row");
+  const bioBox = $("nt-biometric");
+  const bioPlugin = () => {
+    try {
+      const cap = (window as unknown as { Capacitor?: { Plugins?: Record<string, { authenticate?: unknown }> } }).Capacitor;
+      const bio = cap?.Plugins?.BiometricAuth;
+      return bio && typeof bio.authenticate === "function"
+        ? bio as { authenticate: (o: object) => Promise<unknown> } : null;
+    } catch { return null; }
+  };
+  if (isNative && bioRow && bioBox && bioPlugin()) {
+    bioRow.hidden = false;
+    try { bioBox.checked = localStorage.getItem("rp_biometric_lock") === "1"; } catch {}
+    bioBox.addEventListener("change", async () => {
+      if (!bioBox.checked) {
+        try { localStorage.removeItem("rp_biometric_lock"); } catch {}
+        return;
+      }
+      try {
+        await bioPlugin()?.authenticate({ reason: "Enable biometric lock for Radar Price", allowDeviceCredential: true });
+        localStorage.setItem("rp_biometric_lock", "1");
+      } catch {
+        bioBox.checked = false; // not enrolled / cancelled: stay off
+      }
+    });
+  }
+
   favList?.addEventListener("click", (e) => {
     const b = (e.target as HTMLElement).closest("[data-nt-fav]") as HTMLElement | null;
     if (!b) return;

@@ -1,5 +1,5 @@
 import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countries";
-import { LANG_CODES, absLangUrl, CURRENT_HOST, hostOf, type Lang } from "../data/languages";
+import { LANG_CODES, absLangUrl, CURRENT_HOST, HOST_BASE, hostOf, type Lang } from "../data/languages";
 import { ASSETS } from "../data/assets";
 import { costsFor, hasCosts } from "../data/costs";
 import { hasCoins } from "../data/coins";
@@ -81,6 +81,49 @@ export const switcherHref = (l: Lang, country: Country, slug: string, assetSlugs
   else if (allLangsFor(country).includes(l)) path = url(l, country.code);
   else { const h = langHomeCountry(l); path = h ? (pageExistsIn(allLangsFor(h), l, h, slug, assetSlugs) ? url(l, h.code, slug) : url(l, h.code)) : `/${l}/p/`; }
   return hostOf(l) === CURRENT_HOST ? path : absLangUrl(l, path);
+};
+/** Language-only page families (/{lang}/<page>/, no country segment) and
+ * the languages each is generated in — mirrors the getStaticPaths of the
+ * [lang] routes: the first set builds for every LANG_CODES entry on both
+ * hosts (97/97 across the catalogue), the second is en/ar-only (en on
+ * both builds, ar on the apex). Keep in sync when a [lang] route is
+ * added; scripts/lang-switcher-preserve.test.mjs pins the route files
+ * against these sets. */
+export const LANG_ONLY_ALL = ["about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology", "crypto", "currencies", "developers", "forecast/gold", "history", "my-gold", "news"];
+export const LANG_ONLY_EN_AR = ["data-deletion", "gold-savings", "karat-converter", "partners", "status", "widget", "compare"];
+/**
+ * Language-switcher target for the page actually being read, given its
+ * path. switcherHref() above only knows the country-page slug, and the
+ * language-only families pass slug "" — so picking a language on
+ * /en/crypto/, /ar/karat-converter/ or /en/about/ used to drop the
+ * reader on a country home instead of the same page in the new
+ * language (even en<->ar, where the page exists in both). City pages
+ * (slug "cities", world build only) likewise fell back to the country
+ * home although the same city index/detail exists in the country's
+ * other world languages and in English — on the WORLD host, so the
+ * English target must not be absolutised to the apex (404 there).
+ * Everything else delegates to switcherHref() unchanged.
+ * `countryHasCities` is passed in so this module stays free of the
+ * cities dataset import (Base.astro already loads it).
+ */
+export const switcherHrefForPath = (l: Lang, country: Country, slug: string, assetSlugs: string[], tail: boolean, tailSlug: string, path: string, countryHasCities: boolean): string => {
+  const seg = path.split("/").filter(Boolean);
+  // /{lang}/{cc}/cities/ and /{lang}/{cc}/cities/{city}/
+  if (seg.length >= 3 && seg[2] === "cities" && countryHasCities) {
+    const cityPage = (hostOf(l) === "world" || l === "en") && allLangsFor(country).includes(l);
+    if (cityPage) return HOST_BASE.world + `/${l}/${country.code.toLowerCase()}/cities/${seg[3] ? seg[3] + "/" : ""}`;
+    return switcherHref(l, country, "", assetSlugs);
+  }
+  // /{lang}/<language-only page>/ — seg[1] is not a country segment here
+  // because no language-only family name is a 2-letter country code.
+  if (!tail && seg.length >= 2 && seg[1] !== "p") {
+    const rest = seg.slice(1).join("/");
+    if (LANG_ONLY_ALL.includes(rest)) { const p = `/${l}/${rest}/`; return hostOf(l) === CURRENT_HOST ? p : absLangUrl(l, p); }
+    if ((l === "en" || l === "ar") && (LANG_ONLY_EN_AR.includes(rest) || rest.startsWith("compare/radar-price-vs-"))) {
+      const p = `/${l}/${rest}/`; return hostOf(l) === CURRENT_HOST ? p : absLangUrl(l, p);
+    }
+  }
+  return switcherHref(l, country, slug, assetSlugs, tail, tailSlug);
 };
 /** Link target for an asset inside a country context. Country asset pages are
  * generated only for priced CORE assets (in lite countries only for the

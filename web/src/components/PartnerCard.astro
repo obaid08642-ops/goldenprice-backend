@@ -1,5 +1,6 @@
 ---
 import { API } from "../lib/api";
+import AdSlot from "./AdSlot.astro";
 import { t } from "../i18n/ui";
 import type { Lang } from "../data/languages";
 
@@ -26,7 +27,7 @@ const tpl = {
 };
 ---
 <div class="partner-slot" data-partner-slot={slot} data-page-type={pageType} data-lang={lang} data-api={API}
-  data-tpl-title={tpl.title} data-tpl-body={tpl.body} data-tpl-cta={tpl.cta} data-tpl-disclosure={tpl.disclosure}></div><noscript><style>.partner-slot{display:none!important}</style></noscript>
+  data-tpl-title={tpl.title} data-tpl-body={tpl.body} data-tpl-cta={tpl.cta} data-tpl-disclosure={tpl.disclosure}></div>{slot === "primary" && <div class="partner-fallback" hidden><AdSlot name="small1" lang={lang} deferred /></div>}<noscript><style>.partner-slot{display:none!important}</style></noscript>
 {/* PageSpeed 2026-12-16: processed (not is:inline) script — Astro bundles
     component scripts and includes them once per page, instead of repeating
     this ~3.7 KB inline after every partner slot. It waits for
@@ -55,7 +56,21 @@ const tpl = {
     // hide at once wherever it sits — the old below-fold-only rule
     // left a blank reserved box on screen forever when the reader
     // was already looking at it (same owner rule as ad slots).
-    const collapseEmpty = (el) => { el.hidden = true; };
+    const collapseEmpty = (el) => {
+      el.hidden = true;
+      // Primary partner space passback: no partner configured must not
+      // leave a dead reserved band under the chart — the deferred
+      // small1 slot (300x100 widget / 320x50 / 300x250, repeat max 2)
+      // takes the same fixed space through the consent-gated loader.
+      // Secondary stays collapse-only (88px button space).
+      const fb = el.nextElementSibling;
+      if (el.dataset.partnerSlot === "primary" && fb && fb.classList.contains("partner-fallback")) {
+        fb.hidden = false;
+        const ad = fb.querySelector(".adslot");
+        if (ad) ad.removeAttribute("data-ad-deferred");
+        const runAds = (window as any).__rpAdsRun; if (runAds) runAds();
+      }
+    };
     const api = els[0].dataset.api;
     (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 3000); return fetch(api + "/api/partners", { credentials: "omit", signal: ctl.signal }); })() // 0300: hung partner config fetch never settled
       .then((r) => (r.ok ? r.json() : null))
@@ -150,6 +165,8 @@ const tpl = {
     .partner-slot[data-partner-slot="primary"] { min-height: 210px; }
   }
   .partner-slot[hidden] { display: none; }
+  .partner-fallback[hidden] { display: none; }
+  .partner-fallback .adslot { margin-block: 0; }
   .partner-card {
     min-height: inherit; box-sizing: border-box;
     position: relative; overflow: hidden;

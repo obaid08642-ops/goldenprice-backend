@@ -40,6 +40,9 @@ const config: CapacitorConfig = {
     StatusBar: { style: "DARK", backgroundColor: "#12131c" },
     PushNotifications: { presentationOptions: ["badge", "sound", "alert"] },
     Keyboard: { resize: "body", resizeOnFullScreen: true },
+    // @capgo/capacitor-navigation-bar (Android): launch colour before
+    // the WebView paints; app-feel.ts repaints on theme change.
+    NavigationBar: { color: "#141d33", dividerColor: "#141d33" },
   },
 };
 

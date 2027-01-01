@@ -201,6 +201,7 @@ const jsonld = [
   <main class="m" id="main" tabindex="-1" data-api={api} data-ui={JSON.stringify(ui)}>
     <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{title}</h1>{paras.map((p) => <p>{p}</p>)}{editorial.map((s) => (<><h2>{s.h}</h2><p>{s.p}</p></>))}</section>
+    <AdSlot name="feed" lang={lang} />
     {ed5Paras.length > 0 && (
       <section class="card prose"><h2>{ed5Head}</h2>{ed5Paras.map((p) => <p>{p}</p>)}
       <p><a href={`/${lang}/methodology/`}>{ed5Ar ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>

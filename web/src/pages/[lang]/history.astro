@@ -57,7 +57,9 @@ const y1 = t(lang, "p_1y"), y5 = t(lang, "p_5y");
       <button type="submit">{t9.lookup}</button>
       <a id="hist-csv" href="#" download>{t9.csv}</a>
     </form>
+    <AdSlot name="feed" lang={lang} />
     <section aria-live="polite"><h2>{t9.coverage}</h2><pre id="hist-out"></pre></section>
+    <AdSlot name="small1" lang={lang} />
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script define:vars={{ api }}>

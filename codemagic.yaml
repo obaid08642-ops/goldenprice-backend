@@ -49,7 +49,7 @@ workflows:
       - name: Install app dependencies (lockfile-exact)
         script: cd app && npm ci --no-audit --no-fund
       - name: Unit tests (push/admob/native-config guards)
-        script: node --test tests/p5-push-fixes.test.mjs tests/p5-admob-android.test.mjs tests/app-native-config.test.mjs
+        script: node --test tests/p5-push-fixes.test.mjs tests/p5-admob-android.test.mjs tests/app-native-config.test.mjs tests/app-notification-remaining.test.mjs
       - name: Generate Android project and apply native config
         script: |
           cd app
@@ -111,7 +111,7 @@ workflows:
           python3 scripts/generate-assets.py || pip3 install --quiet pillow && python3 scripts/generate-assets.py
           for f in assets/icon.png assets/splash.png assets/splash-dark.png; do test -s "$f" || { echo "MISSING $f after generation — see app/assets/README.md"; exit 1; }; done
       - name: Unit tests (iOS/push/native-config guards)
-        script: node --test tests/p5-ios.test.mjs tests/p5-push-fixes.test.mjs tests/app-native-config.test.mjs
+        script: node --test tests/p5-ios.test.mjs tests/p5-push-fixes.test.mjs tests/app-native-config.test.mjs tests/app-notification-remaining.test.mjs
       - name: Generate iOS project and apply native config
         script: |
           cd app

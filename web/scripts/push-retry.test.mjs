@@ -28,7 +28,7 @@ check("pending key is set before fetch starts",
   src.indexOf("pendingKey = key;") > -1 &&
   src.indexOf("pendingKey = key;") < src.indexOf("fetch(ctx.url"));
 check("accepted payload is remembered on 2xx",
-  src.includes("if (r.ok) sentKey = key;"));
+  /if \(r\.ok\) \{ sentKey = key;/.test(src));
 check("non-2xx POST clears flow for a later retry",
   /else if \(sentKey !== key\) flow = null;/.test(src));
 check("network/timeout POST failure clears flow for a later retry",
