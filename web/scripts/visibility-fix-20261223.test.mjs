@@ -28,8 +28,8 @@ check("root geo redirect script kept", root.includes("/cdn-cgi/trace") && root.i
 
 const app = read("src/data/app.ts");
 check("ORG_SAME_AS has Wikidata Q142381375", app.includes("https://www.wikidata.org/wiki/Q142381375"));
-check("ORG_SAME_AS has telegram+whatsapp+play",
-  app.includes("SOCIAL_LINKS.telegram") && app.includes("SOCIAL_LINKS.whatsapp") && app.includes("APP_LINKS.play"));
+check("ORG_SAME_AS has telegram+play, no whatsapp (owner 2027-01-01)",
+  app.includes("SOCIAL_LINKS.telegram") && !app.includes("whatsapp") && app.includes("APP_LINKS.play"));
 
 const smap = read("src/pages/sitemap-[lang].xml.ts");
 check("asset lastmod requires proven move", smap.includes("it.changePct === 0") && smap.includes("it.stale"));

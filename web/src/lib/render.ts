@@ -915,7 +915,7 @@ export function renderTicker(c: Ctx) {
     const it = data.items[a.sym];
     const href = assetHref(lang, country, a, pricedCore(data), c.gasTier);
     const du = defaultUnit(a);
-    const inner = `${assetName(lang, a)} <b class="n">${fmt(lang, it?.price != null ? perUnit(a, it.price, du) : null)}</b> <small class="tu">${a.kind === "index" ? t(lang, "u_point") : `USD/${unitLabel(lang, du)}`}</small> <span class="n ${cls(it?.changePct)}">${it?.changePct != null && !(isDelayedItem(it, data) && it.changePct === 0) ? pct(lang, it.changePct) : t(lang, "delayed")}</span>`;
+    const inner = `${assetName(lang, a)} <b class="n">${fmt(lang, it?.price != null ? perUnit(a, it.price, du) : null)}</b> <small class="tu">${a.kind === "index" ? t(lang, "u_point") : `USD/${unitLabel(lang, du)}`}</small> <span class="n ${cls(it?.changePct)}">${it?.changePct != null && !(isDelayedItem(it, data) && it.changePct === 0) ? `${Math.abs(it.changePct) < 0.005 ? "" : `<span aria-hidden="true">${it.changePct > 0 ? "▲ " : "▼ "}</span>`}${pct(lang, it.changePct)}` : t(lang, "delayed")}</span>`;
     // The marquee loop duplicate is aria-hidden, so its links must also
     // leave the tab order — focusable content inside aria-hidden is an
     // a11y defect (check-a11y now gates it).

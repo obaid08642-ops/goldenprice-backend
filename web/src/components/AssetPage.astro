@@ -1222,7 +1222,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
         // reserves one tile row (.wl-reserve min-height in global.css)
         // when a list exists; live.ts then fills the tiles into the
         // reserved box. Empty list: stays hidden, no reserve, no gap.
-        (function () { try { var v = JSON.parse(localStorage.getItem("rp_watch") || "[]"); if (!Array.isArray(v) || !v.length) return; var sec = document.getElementById("watchlist"); if (!sec) return; sec.hidden = false; sec.classList.add("wl-reserve"); var e = document.getElementById("wl-empty"); if (e) e.hidden = true; } catch (err) {} })();
+        (function () { var sec = document.getElementById("watchlist"); if (!sec) return; var show = function (empty) { sec.hidden = false; if (!empty) { sec.classList.add("wl-reserve"); var e = document.getElementById("wl-empty"); if (e) e.hidden = true; } }; try { var v = JSON.parse(localStorage.getItem("rp_watch") || "[]"); if (Array.isArray(v) && v.length) show(false); } catch (err) {} /* Bottom-nav watchlist (V3): arriving via #watchlist with an empty list must show the empty state, not land on a hidden section that looks dead. */ var onHash = function () { if (location.hash === "#watchlist") { show(sec.querySelector("#wl-tiles") && !sec.querySelector("#wl-tiles").children.length); sec.scrollIntoView(); } }; if (location.hash === "#watchlist") show(true); window.addEventListener("hashchange", onHash); })();
       </script>
       </>
     )}

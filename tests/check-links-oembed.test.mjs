@@ -124,7 +124,24 @@ for (const p of ["/oembed/extra", "/oembedx"]) {
 }
 
 // Pin the shape in source too, so a future widening is a visible diff.
-assert.match(readFileSync(scriptSrc, "utf8"), /const DYNAMIC = \[[^\]]*\/\^\\\/oembed\$\/\]/,
+assert.match(readFileSync(scriptSrc, "utf8"), /const DYNAMIC = \[.*\/\^\\\/oembed\$\//,
   "DYNAMIC carries the exact /^\\/oembed$/ route");
+
+// Asset references (2027-01-01): internal <script src>/<link href>/<img src>
+// must resolve in dist — a missing /_astro bundle left the chart and all
+// JS click handlers dead live while this gate passed (scripts were
+// stripped unscanned). Present asset passes; missing bundle fails;
+// the edge-sliced /boot/<lang>.json Function route passes.
+page("_astro/app.ABC123.js", "export {};");
+page("favicon.svg", "<svg/>");
+const withAssets = run(`${discovery}<script type="module" src="/_astro/app.ABC123.js"></script>` +
+  `<link rel="icon" href="/favicon.svg"><img src="/favicon.svg" alt="">` +
+  `<link rel="preload" as="fetch" href="/boot/ar.json">`);
+assert.equal(withAssets.status, 0, `present assets + boot route must pass:\n${withAssets.out}`);
+const missingBundle = run(`${discovery}<script type="module" src="/_astro/AssetPage.MISSING.js"></script>`);
+assert.equal(missingBundle.status, 1, `missing JS bundle must fail:\n${missingBundle.out}`);
+assert.match(missingBundle.out, /broken internal link: \/_astro\/AssetPage\.MISSING\.js/);
+const missingImg = run(`${discovery}<img src="/icons/nope.png" alt="">`);
+assert.equal(missingImg.status, 1, `missing img must fail:\n${missingImg.out}`);
 
 console.log("check-links-oembed: all checks passed");

@@ -64,6 +64,24 @@ export const isoOf = (ms) =>
 
 const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+// HTMLRewriter (lol-html) getAttribute returns the RAW attribute source —
+// character references are NOT decoded, unlike DOM getAttribute. The hero
+// suffix ships as data-edge-suffix="&lt;small&gt;EGP&lt;/small&gt;", so the
+// handler received that literal string and setInnerContent(html:true)
+// printed "<small>EGP</small>" as visible text in the price box (live
+// 2027-01-01). Decode the references build-time escHtml/Astro can emit
+// (named + numeric) before any template/suffix/prefix is used. Single
+// pass: "&amp;lt;" decodes to "&lt;", never to "<".
+export const decodeEntities = (s) => typeof s !== "string" ? s : s.replace(
+  /&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g,
+  (m, body) => {
+    if (body[0] === "#") {
+      const cp = body[1] === "x" ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+      return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : m;
+    }
+    return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[body];
+  });
+
 // ---- placeholder config (build-time data-edge-* attributes) ----
 // data-edge-sym   catalog symbol, e.g. GOLD
 // data-edge-mode  local | global | raw   (raw = index points / FX pair /
@@ -86,9 +104,9 @@ export function configFromAttrs(get) {
     native: get("data-edge-native") || null,
     factor: Number.isFinite(factor) && factor > 0 ? factor : 1,
     lang: get("data-edge-lang") || "en",
-    tpl: get("data-edge-tpl") || null,
-    suffix: get("data-edge-suffix") || "",
-    prefix: get("data-edge-prefix") || "",
+    tpl: decodeEntities(get("data-edge-tpl")) || null,
+    suffix: decodeEntities(get("data-edge-suffix")) || "",
+    prefix: decodeEntities(get("data-edge-prefix")) || "",
   };
 }
 
@@ -111,23 +129,30 @@ export function convertPrice(cfg, item, rates) {
   return price * cfg.factor * rate;
 }
 
-export function renderTemplate(cfg, item, rates) {
+export function renderTemplate(cfg, item, rates, fallbackStampMs) {
   const value = convertPrice(cfg, item, rates);
   const formatted = value == null ? null : fmtPrice(cfg.lang, value);
   if (formatted == null) return null;
   if (!cfg.tpl) return `${cfg.prefix}${formatted}${cfg.suffix}`;
-  const stamp = absStamp(item?.t) || "";
+  // The updated-chip template is "{t}"-only and snapshot items do not
+  // always carry t (the pusher copies it only when the overview item has
+  // one): the chip rendered "Updated " with the stamp silently emptied
+  // (live 2027-01-01). Fall back to the snapshot's own assembly stamp;
+  // with neither, refuse injection so the baked chip stands instead of
+  // a broken half-label.
+  const stamp = absStamp(item?.t) || absStamp(fallbackStampMs) || "";
+  if (!stamp && cfg.tpl.includes("{t}")) return null;
   return cfg.tpl.replaceAll("{p}", formatted).replaceAll("{t}", stamp);
 }
 
 // ---- JSON-LD: Dataset values/dateModified, FAQ first answer, WebPage
 // dateModified/description. Pure and total: any shape it does not fully
 // recognise is returned byte-identical. ----
-export function transformJsonLd(text, cfg, item, rates) {
+export function transformJsonLd(text, cfg, item, rates, fallbackStampMs) {
   let doc;
   try { doc = JSON.parse(text); } catch { return text; }
   const value = convertPrice(cfg, item, rates);
-  const iso = isoOf(item?.t);
+  const iso = isoOf(item?.t); // dateModified stays the item's own stamp, never assembly time
   if (value == null && !iso) return text;
   const nodes = Array.isArray(doc) ? doc : [doc];
   let changed = false;
@@ -145,12 +170,12 @@ export function transformJsonLd(text, cfg, item, rates) {
       }
     } else if (node["@type"] === "FAQPage" && cfg.tpl && value != null) {
       const first = Array.isArray(node.mainEntity) ? node.mainEntity[0] : null;
-      const rendered = renderTemplate(cfg, item, rates);
+      const rendered = renderTemplate(cfg, item, rates, fallbackStampMs);
       if (first?.acceptedAnswer && rendered) { first.acceptedAnswer.text = rendered; changed = true; }
     } else if (node["@type"] === "WebPage") {
       if (iso) { node.dateModified = iso; changed = true; }
       if (cfg.metaTpl && value != null) {
-        const rendered = renderTemplate({ ...cfg, tpl: cfg.metaTpl }, item, rates);
+        const rendered = renderTemplate({ ...cfg, tpl: cfg.metaTpl }, item, rates, fallbackStampMs);
         if (rendered) { node.description = rendered; changed = true; }
       }
     }
@@ -288,12 +313,12 @@ class PriceElementHandler {
   element(el) {
     const cfg = configFromAttrs((n) => el.getAttribute(n));
     if (!cfg) return;
-    const rendered = renderTemplate(cfg, this.snap.items[cfg.sym], this.snap.rates);
+    const rendered = renderTemplate(cfg, this.snap.items[cfg.sym], this.snap.rates, this.snap.updated);
     if (rendered == null) return; // baked figure stands
     // Template/suffix markup is build-time first-party content; the only
     // injected values are formatted numbers and UTC stamps.
     el.setInnerContent(cfg.tpl ? escHtml(rendered) : rendered, { html: !cfg.tpl });
-    const t = this.snap.items[cfg.sym]?.t;
+    const t = this.snap.items[cfg.sym]?.t ?? this.snap.updated;
     if (typeof t === "number" && t > 0) el.setAttribute("data-edge-asof", new Date(t).toISOString());
   }
 }
@@ -302,7 +327,7 @@ class MetaHandler {
   element(el) {
     const cfg = configFromAttrs((n) => el.getAttribute(n));
     if (!cfg?.tpl) return;
-    const rendered = renderTemplate(cfg, this.snap.items[cfg.sym], this.snap.rates);
+    const rendered = renderTemplate(cfg, this.snap.items[cfg.sym], this.snap.rates, this.snap.updated);
     if (rendered != null) el.setAttribute("content", rendered);
   }
 }
@@ -310,13 +335,13 @@ class JsonLdHandler {
   constructor(snap) { this.snap = snap; this.buf = ""; this.cfg = null; }
   element(el) {
     this.cfg = configFromAttrs((n) => el.getAttribute(n));
-    if (this.cfg) this.cfg.metaTpl = el.getAttribute("data-edge-meta-tpl") || null;
+    if (this.cfg) this.cfg.metaTpl = decodeEntities(el.getAttribute("data-edge-meta-tpl")) || null;
   }
   text(chunk) {
     if (!this.cfg) return;
     this.buf += chunk.text;
     if (chunk.lastInTextNode) {
-      const out = transformJsonLd(this.buf, this.cfg, this.snap.items[this.cfg.sym], this.snap.rates);
+      const out = transformJsonLd(this.buf, this.cfg, this.snap.items[this.cfg.sym], this.snap.rates, this.snap.updated);
       chunk.replace(out, { html: true });
       this.buf = "";
     } else {

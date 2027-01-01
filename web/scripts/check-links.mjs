@@ -86,7 +86,10 @@ try {
 // needs no allowance — /oembed/<anything> stays a broken link. Without
 // this entry the 2026-12-25 world publish failed this gate with 11,465
 // broken links, every one of them the /oembed discovery target.
-const DYNAMIC = [/^\/md(\/|$)/, /^\/api(\/|$)/, /^\/v1(\/|$)/, /^\/embed(\/|$)/, /^\/mcp$/, /^\/widget\.js$/, /^\/oembed$/];
+// /boot/<lang>.json is sliced at the edge by functions/boot/[lang].json.js
+// from the one static /boot/all.json (file-cap) — the per-language URL is
+// a Function route, never a dist file; all.json itself stays checked.
+const DYNAMIC = [/^\/md(\/|$)/, /^\/api(\/|$)/, /^\/v1(\/|$)/, /^\/embed(\/|$)/, /^\/mcp$/, /^\/widget\.js$/, /^\/oembed$/, /^\/boot\/(?!all\.json$)[a-z][a-z-]*\.json$/, /^\/cdn-cgi(\/|$)/];
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -124,11 +127,26 @@ for (const file of walk(DIST)) {
   // template string (e.g. the embed-snippet generator on /widget/) is
   // code that builds a snippet for other sites, not a link on this page.
   // Real anchors outside scripts remain checked at full strength.
-  const html = fs.readFileSync(file, "utf8")
+  const rawHtml = fs.readFileSync(file, "utf8");
+  const html = rawHtml
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
   pages++;
   const hrefs = [];
+  // Asset references (2027-01-01): script/link/img targets were never
+  // scanned — scripts were stripped whole before the anchor scan — so a
+  // page whose /_astro/*.js bundle was missing from the deploy passed
+  // every gate while the chart and every JS click handler (unit/range/
+  // product values) were dead live. Internal asset refs resolve through
+  // the same path/DYNAMIC/cross-host rules as anchors below; external
+  // hosts (fonts, ad loaders) are skipped by that logic. Tag-attribute
+  // extraction only: src=/href= inside script bodies stays unscanned.
+  for (const m of rawHtml.matchAll(/<script\b[^>]*?(?<![-\w])src\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
+  for (const m of rawHtml.matchAll(/<script\b[^>]*?(?<![-\w])src\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
+  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
+  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
+  for (const m of html.matchAll(/<img\b[^>]*?(?<![-\w])src\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
+  for (const m of html.matchAll(/<img\b[^>]*?(?<![-\w])src\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
   // Both quote styles; (?<![-\w]) keeps data-href= out of the scan.
   for (const m of html.matchAll(/<a\b[^>]*?(?<![-\w])href\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
   for (const m of html.matchAll(/<a\b[^>]*?(?<![-\w])href\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
