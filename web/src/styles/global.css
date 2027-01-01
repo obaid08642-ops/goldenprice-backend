@@ -1264,6 +1264,38 @@ table thead th{white-space:normal;overflow-wrap:break-word}
 @media (prefers-color-scheme:dark){html.rp-app:not([data-theme="light"]) #rp-splash{background:linear-gradient(180deg,#0c1120,#151c30);color:#f0ead8}}
 html.rp-app[data-theme="dark"] #rp-splash{background:linear-gradient(180deg,#0c1120,#151c30);color:#f0ead8}
 
+/* ===== Remaining design defects (owner audit 2027-01-01) =====
+   1. Mobile/tablet header was two grid rows (~106px; tablet three with
+      the nav row) instead of the approved V3 single 58px bar. One row
+      now: brand (live pill hidden, name truncates) | country pill
+      (flag + currency code; full name stays in the panel + aria) |
+      language pill | theme | menu. Tablet keeps the V3 nav second row.
+   2. Bottom-nav labels are short forms in all 97 languages
+      (lib/bnav-labels.ts); one line, ellipsis, fixed bar height.
+   3. Desktop nav row wraps instead of scrolling half its items
+      off-screen in long languages (panels are fixed-positioned by JS,
+      so wrap cannot clip them).
+   4. Bottom banners never stack: while consent is pending it owns the
+      bottom edge; country-switch and PWA prompts wait their turn. */
+@media(max-width:900px){
+.hd-in{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;grid-template-areas:"brand country lang theme menu";align-items:center;column-gap:6px;row-gap:0;height:58px;min-height:58px;padding:0 10px;flex-wrap:nowrap}
+.lg{font-size:16px;gap:6px;overflow:hidden;text-overflow:ellipsis}
+.lg .lv{display:none}
+.lg-img{width:26px;height:26px;flex:none}
+.dd-cc{grid-area:country}.dd-lg{grid-area:lang}
+.hd .dd-b{width:auto;height:40px;padding:6px 8px;gap:5px}
+.dd-cc .dd-bt{display:none}
+.dd-lg .dd-bt{max-width:64px}
+#theme-btn{grid-area:theme}
+.mnav{grid-area:menu}
+.ic{width:40px;height:40px}
+}
+@media(max-width:359px){.dd-lg .dd-bt{max-width:44px}.lg{font-size:14px}}
+.bnav a,.bnav button{height:54px;overflow:hidden}
+.bnav-l{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd-nav .nav{flex-wrap:wrap;overflow:visible;row-gap:0}
+html[data-rp-consent="pending"] .geo,html[data-rp-consent="pending"] .pwa{display:none!important}
+
 /* Native-feel round 2 (app only): pinch zoom allowed (touch-action must
    include pinch-zoom or Phase-3 unlock is dead), no tap flash anywhere,
    momentum scroll, hidden scrollbars, page-enter + loading bar,

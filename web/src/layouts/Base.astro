@@ -19,6 +19,7 @@ import { cstr } from "../data/city-strings";
 import { assetName } from "../lib/render";
 import { AD_LOADER_JS, AD_SLOTS, adsSupported, cointrafficHtml, hilltopTrialHtml, infolinksHtml } from "../lib/ads";
 import { CONSENT_JS, gateAdsHtml } from "../lib/consent";
+import { bnavLabels } from "../lib/bnav-labels";
 
 interface Props {
   lang: Lang; country: Country; slug: string; title: string; description: string;
@@ -670,11 +671,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       exist there (#watchlist/#alert in AssetPage); more opens the same
       menu panel as the header hamburger. */}
   <nav class="bnav" aria-label={t(lang, "nav_main")}>
-    <a data-tab="home" class:list={{ on: slug === "" && !tail }} aria-current={slug === "" && !tail ? "page" : undefined} href={lh(url(lang, country.code))}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>{lang === "ar" ? "الرئيسية" : "Home"}</a>
-    <a data-tab="markets" class:list={{ on: !(slug === "" && !tail) && !path.includes("/my-gold/") }} aria-current={!(slug === "" && !tail) && !path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#cats"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 15c3-6 6 2 9-4 2-4 4-3 7-5"/></svg>{t(lang, "nav_all")}</a>
-    <a data-tab="watch" class:list={{ on: path.includes("/my-gold/") }} aria-current={path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#watchlist"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>{lang === "ar" ? "مراقبتي" : lang === "en" ? "Watch" : t(lang, "wl_title")}</a>
-    <a data-tab="alerts" href={lh(url(lang, country.code)) + "#alert"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>{lang === "ar" ? "تنبيهات" : lang === "en" ? "Alerts" : t(lang, "alerts_title")}</a>
-    <button data-tab="more" data-bnav-more type="button" aria-expanded="false" aria-controls="mnav-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>{lang === "ar" ? "المزيد" : lang === "en" ? "More" : t(lang, "cat_more")}</button>
+    <a data-tab="home" class:list={{ on: slug === "" && !tail }} aria-current={slug === "" && !tail ? "page" : undefined} href={lh(url(lang, country.code))}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span class="bnav-l">{bnavLabels(lang).home}</span></a>
+    <a data-tab="markets" class:list={{ on: !(slug === "" && !tail) && !path.includes("/my-gold/") }} aria-current={!(slug === "" && !tail) && !path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#cats"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 15c3-6 6 2 9-4 2-4 4-3 7-5"/></svg><span class="bnav-l">{t(lang, "nav_all")}</span></a>
+    <a data-tab="watch" class:list={{ on: path.includes("/my-gold/") }} aria-current={path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#watchlist"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span class="bnav-l">{bnavLabels(lang).watch}</span></a>
+    <a data-tab="alerts" href={lh(url(lang, country.code)) + "#alert"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="bnav-l">{bnavLabels(lang).alerts}</span></a>
+    <button data-tab="more" data-bnav-more type="button" aria-expanded="false" aria-controls="mnav-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="bnav-l">{bnavLabels(lang).more}</span></button>
   </nav>
   <script>
     // CSP 2026-12-20: apply the preloaded font CSS (see data-rp-fonts in
