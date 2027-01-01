@@ -106,7 +106,7 @@ need("styles/global.css", [
   ".go,.cta,.as,.row a,.al a,.crumbs a,.hname{min-height:48px;display:inline-flex;align-items:center}",
   '.adslot[style*="--adh"]{height:calc(var(--adh) + 40px)}',
 ]);
-need("lib/ads.ts", ["function fit(el,pick){if(!belowView(el))return;"]);
+need("lib/ads.ts", ["function fit(el,pick){if(!belowView(el)){"]);
 // App banner 2026-12-21: icon row must never shrink under the green
 // button (Android/desktop covered, Apple glyph clipped on device).
 need("styles/global.css", [

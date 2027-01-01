@@ -1494,3 +1494,16 @@ body:has(.geo.show) .pwa{display:none!important}
 }
 html.rp-app[data-rp-orient="landscape-compact"] .bnav{height:48px}
 html.rp-app[data-rp-orient="landscape-compact"] .bnav a,html.rp-app[data-rp-orient="landscape-compact"] .bnav button{height:47px;min-height:47px}
+
+/* 2027-01-02 creative/gap audit: consent pending/denied hides slots+rail
+   but the :has(pending) rail track survived as an empty 336/670px gutter.
+   Reset track+pair in every non-granted state; filled slots keep theirs. */
+html[data-rp-ads-consent="pending"] .withrail:not(:has(.adslot[data-ad-filled="1"])),
+html[data-rp-ads-consent="denied"] .withrail:not(:has(.adslot[data-ad-filled="1"])){grid-template-columns:minmax(0,860px)!important}
+@media(min-width:1280px){html[data-rp-ads-consent="pending"] .withrail:not(:has(.adslot[data-ad-filled="1"])),html[data-rp-ads-consent="denied"] .withrail:not(:has(.adslot[data-ad-filled="1"])){grid-template-columns:minmax(0,1000px)!important}}
+@media(min-width:1440px){html[data-rp-ads-consent="pending"] .withrail:not(:has(.adslot[data-ad-filled="1"])),html[data-rp-ads-consent="denied"] .withrail:not(:has(.adslot[data-ad-filled="1"])){grid-template-columns:minmax(0,1100px)!important}}
+@media(min-width:1900px){html[data-rp-ads-consent="pending"] .withrail:not(:has(.adslot[data-ad-filled="1"])),html[data-rp-ads-consent="denied"] .withrail:not(:has(.adslot[data-ad-filled="1"])){grid-template-columns:minmax(0,1280px)!important}}
+html[data-rp-ads-consent="pending"] .adpair:not(:has(.adslot[data-ad-filled="1"])),
+html[data-rp-ads-consent="denied"] .adpair:not(:has(.adslot[data-ad-filled="1"])){display:none}
+.adslot[data-owner-snippet][data-ad-filled="1"]{min-height:0!important}
+@media print{.withrail{grid-template-columns:minmax(0,860px)!important}.adpair,.adrail,.adrail2{display:none!important}}

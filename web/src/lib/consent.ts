@@ -84,7 +84,7 @@ function decide(ads,analytics,reload,src){
   if(!(src==="tcloaded"&&!state.ads))save(state.src);
   hideBanner();apply(reload);
 }
-function realChoice(cur){return !!cur&&(cur.src==="user"||cur.src==="banner"||cur.src==="tcf")}
+function realChoice(cur){return !!cur&&(cur.src==="banner"||cur.src==="tcf"||cur.src==="withdraw")}
 // ---- fallback banner (Funding Choices absent/blocked) ----
 var banner=null;
 function strings(){return window.__rpConsentStrings||{}}
@@ -127,38 +127,36 @@ function showBanner(){
   document.body.appendChild(banner);
 }
 // ---- Funding Choices / TCF integration ----
-var fcSettled=false;
+var fcSettled=false,fcShown=false,tcfWatched=false,tcfTimer=null;
 function watchTcf(){
+  if(tcfWatched)return true;
   if(typeof window.__tcfapi!=="function")return false;
   try{
+    tcfWatched=true;
     window.__tcfapi("addEventListener",2,function(tc,ok){
       if(!ok||!tc)return;
-      // A stored denial may be legacy tcloaded poison saved as "user";
-      // if Funding Choices still presents and the visitor acts, that
-      // useractioncomplete must override it instead of being ignored.
-      if(state.decided&&tc.eventStatus!=="useractioncomplete")return;
+      if(tc.eventStatus==="cmpuishown"){fcShown=true;hideBanner();return}
+      if(tc.gdprApplies===false&&!navigator.globalPrivacyControl){fcSettled=true;decide(true,true,false,"tcf");return}
       var p=(tc.purpose&&tc.purpose.consents)||{};
-      // 2027-01-01 ads-none root cause: "tcloaded" fires on CMP load
-      // BEFORE any choice, with every purpose false. Treating it as a
-      // decision denied ads and persisted that denial in localStorage,
-      // so no ad ever loaded again for unknown-region/EEA visitors.
-      // Only a real user action decides; a tcloaded that already
-      // carries granted purposes (returning visitor) may also decide.
-      if(tc.eventStatus!=="useractioncomplete"&&!(tc.eventStatus==="tcloaded"&&p[1]))return;
-      // Purpose 1 = store/access info; ads purposes 2-4; analytics is
-      // not a TCF purpose, so mirror the storage choice for it.
       var ads=!!(p[1]&&(p[2]||p[3]||p[4]));
+      // tcloaded grant syncs over a stored local denial (returning FC
+      // consent); tcloaded denial before choice never decides.
+      if(tc.eventStatus!=="useractioncomplete"&&!(tc.eventStatus==="tcloaded"&&ads))return;
+      if(state.decided&&state.ads&&tc.eventStatus!=="useractioncomplete")return;
       fcSettled=true;decide(ads,!!p[1],tc.eventStatus==="useractioncomplete",tc.eventStatus==="tcloaded"?"tcloaded":"tcf");
     });
     return true;
-  }catch(e){return false}
+  }catch(e){tcfWatched=false;return false}
+}
+function watchTcfRetry(){
+  if(watchTcf())return;
+  var n=0;clearInterval(tcfTimer);
+  tcfTimer=setInterval(function(){if(watchTcf()||++n>40)clearInterval(tcfTimer)},250);
 }
 function maybeBanner(){
   if(state.decided||!state.required)return;
-  // Give Funding Choices a chance to present its own message first;
-  // if no TCF API materialises, our fallback banner is the surface.
-  if(watchTcf()){setTimeout(function(){if(!state.decided&&!fcSettled)showBanner()},4000);return}
-  setTimeout(function(){if(!state.decided&&!watchTcf())showBanner()},1200);
+  watchTcfRetry();
+  setTimeout(function(){if(!state.decided&&!fcSettled&&!fcShown)showBanner()},4000);
 }
 // ---- boot ----
 function boot(region){
@@ -171,7 +169,7 @@ function boot(region){
   // not required, so a known non-EEA region re-grants instead of
   // honouring that stale denial forever; EEA/unknown still honours
   // the stored choice, and GPC below still wins everywhere.
-  if(cur&&!realChoice(cur)&&!cur.ads&&!state.required&&!gpc){state.ads=true;state.analytics=true;state.decided=true;apply(false);return}
+  if(cur&&!realChoice(cur)&&!cur.ads&&!state.required&&!gpc){state.ads=true;state.analytics=true;state.decided=true;hideBanner();apply(false);return}
   if(cur&&!realChoice(cur)&&!cur.ads&&state.required&&!gpc){
     // Derived/legacy denial in a consent-required region: not a user
     // rejection, so re-ask (FC first, fallback banner) instead of
@@ -183,38 +181,39 @@ function boot(region){
     apply(false);
     // Stored denial + FC may still present (legacy poison): watch for
     // a real useractioncomplete override; no banner nag for real choices.
-    if(!state.ads&&state.required&&!gpc)watchTcf();
+    if(state.required&&!gpc)watchTcfRetry();
     return}
   if(gpc){state.ads=false;state.analytics=false;state.decided=true;apply(false);return}
-  if(!state.required){state.ads=true;state.analytics=true;state.decided=true;apply(false);return}
+  if(!state.required){state.ads=true;state.analytics=true;state.decided=true;hideBanner();apply(false);return}
   apply(false);maybeBanner();
 }
 window.rpConsent={
   open:function(){showBanner()},
-  withdraw:function(){decide(false,false,true)},
+  withdraw:function(){decide(false,false,true,"withdraw")},
   grant:function(){decide(true,true,false)},
-  state:function(){return{ads:state.ads,analytics:state.analytics,decided:state.decided,region:state.region,required:state.required}}
+  state:function(){return{ads:state.ads,analytics:state.analytics,decided:state.decided,region:state.region,required:state.required,gpc:!!navigator.globalPrivacyControl,src:state.src||null}}
 };
 document.addEventListener("click",function(e){
   var t=e.target&&e.target.closest?e.target.closest("[data-rp-consent-open]"):null;
   if(t){e.preventDefault();showBanner()}
 });
+var BADREG={XX:1,T1:1,A1:1,A2:1,EU:1};function validRegion(r){return !!r&&/^[A-Z]{2}$/.test(r)&&!BADREG[r]}
 var cached=null;
 try{cached=sessionStorage.getItem("rp_region")}catch(e){}
 // Unknown region is never cached: a "?" cached session-long kept a
 // non-EEA visitor consent-required (no ads) for the whole session
 // after one slow/failed trace. Legacy "?" entries are ignored+retried.
-if(cached&&cached!=="?"){boot(cached)}
+if(validRegion(cached)){boot(cached)}
 else{
   var done=false;
   var finish=function(region){
     if(done){
       // Late trace after the 2.5s unknown-region boot: upgrade while
       // still undecided instead of discarding the real region.
-      if(region&&!state.decided&&!state.region)boot(region);
+      if(validRegion(region)&&!state.decided&&!state.region)boot(region);
       return}
     done=true;
-    if(region)try{sessionStorage.setItem("rp_region",region)}catch(e){}
+    if(!validRegion(region))region=null;if(region)try{sessionStorage.setItem("rp_region",region)}catch(e){}
     boot(region);
   };
   try{

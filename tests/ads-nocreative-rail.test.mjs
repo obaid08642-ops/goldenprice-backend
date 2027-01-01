@@ -26,7 +26,7 @@ test("consent: real source saved; tcloaded denial never persisted; re-askable", 
   assert.match(consent, /navigator\.globalPrivacyControl/);
   // Unknown region never cached session-long; legacy "?" retried.
   assert.doesNotMatch(consent, /setItem\("rp_region",region\|\|"\?"\)/);
-  assert.match(consent, /cached&&cached!=="\?"/);
+  assert.match(consent, /validRegion\(cached\)/);
   // Attrs before flush so the loader measures visible (not display:none) slots.
   const apply = consent.slice(consent.indexOf("function apply"));
   assert.ok(apply.indexOf("data-rp-ads-consent") < apply.indexOf('flush("ads")'));
@@ -39,8 +39,8 @@ test("verdicts: 8s banner / 10s owner budgets; timeout never clears creative", (
   assert.ok(loader.includes("el.__rpDeadline=Date.now()+8000"));
   assert.ok(loader.includes("el.__rpDeadline=Date.now()+10000"));
   assert.doesNotMatch(loader, /__rpDeadline=Date\.now\(\)\+2400/);
-  assert.ok(loader.includes('if(result==="timeout"){tele(el,"timeout-keep");finalWatch(el);return}'));
-  assert.ok(loader.includes('if(r==="timeout"){tele(el,"owner-timeout-keep");finalWatch(el);return}'));
+  assert.ok(loader.includes('if(result==="timeout"&&el.querySelector("iframe,img,[id^=container-]")){tele(el,"timeout-keep");finalWatch(el);return}'));
+  assert.ok(loader.includes('if(r==="timeout"&&el.querySelector("iframe,img,a")){tele(el,"owner-timeout-keep");finalWatch(el);return}'));
   // Suspect no-fill only >=1.5s post-load (was 300ms).
   assert.ok(loader.includes("Date.now()-n.__rpLoadAt>=1500"));
   // Reserve collapse (7s) separate from verdict; late fill un-hides 60s.
@@ -91,13 +91,13 @@ test("rail/placeholder: SSR pending everywhere, filled-or-pending selectors", ()
   assert.ok(loader.includes('el.removeAttribute("data-ad-pending");el.setAttribute("data-ad-filled","1")'));
   assert.ok(loader.includes('el.removeAttribute("data-ad-pending");el.setAttribute("data-ad-empty","1")'));
   // No pending/denied 860px width override; caps widened at large screens.
-  assert.ok(!css.includes('html[data-rp-ads-consent="pending"] .withrail'));
+  assert.ok(css.includes('html[data-rp-ads-consent="pending"] .withrail:not(:has(.adslot[data-ad-filled="1"]))'));
   assert.ok(css.includes("@media(min-width:1440px)"));
   assert.ok(css.includes("grid-template-columns:minmax(0,1100px)"));
   assert.ok(css.includes("grid-template-columns:minmax(0,980px) 336px"));
   assert.ok(css.includes("grid-template-columns:minmax(0,1280px)"));
   // No-JS: no reserved ad space at all.
-  assert.ok(base.includes("<noscript><style>.adslot,.adrail,.adrail2{display:none!important}</style></noscript>"));
+  assert.ok(base.includes(".adslot,.adrail,.adrail2,.adpair{display:none!important}"));
   // AdSense 7s verdict has no viewport condition.
   const adsenseAt = loader.indexOf("function activateAdsense");
   const adsense = loader.slice(adsenseAt, loader.indexOf("function run()", adsenseAt));
@@ -107,13 +107,13 @@ test("rail/placeholder: SSR pending everywhere, filled-or-pending selectors", ()
 
 test("SW bump + CSP report-only Jubna/jQuery hosts; laws intact", () => {
   const sw = read("web/public/sw.js");
-  assert.ok(sw.includes('const V = "pr-v11", NAV = "pr-nav-v11"'));
+  assert.ok(sw.includes('const V = "pr-v12", NAV = "pr-nav-v12"'));
   const headers = read("web/public/_headers");
   const reportOnly = headers.split("\n").find((l) => l.includes("Content-Security-Policy-Report-Only"));
   for (const host of ["https://app.jubnaadserve.com", "https://b-cdn.jubnaadserve.com", "https://ajax.googleapis.com"])
     assert.ok(reportOnly.includes(host), host);
   // Fixed slots only: no banned formats, repeat max 2, native once.
-  assert.ok(loader.includes("(used[key]||0)>=2"));
+  assert.ok(loader.includes("(used[key]||0)>=(key.indexOf(\"evadav:\")===0?1:2)"));
   assert.ok(loader.includes("__rpNativeOk"));
   assert.doesNotThrow(() => new Function(loader));
 });
