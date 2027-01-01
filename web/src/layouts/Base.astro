@@ -599,7 +599,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         <span class="dd-fl" aria-hidden="true">{flagOf(country.code)}</span>
         <span class="dd-bt">{curCountry?.name}</span>
         <span class="dd-bc">{country.cur}</span>
-        <span class="dd-cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="dd-cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="dd-p" id="dd-cc-panel" role="group" aria-label={t(lang, "country")} hidden>
         <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "search_country")} aria-label={t(lang, "search_country")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /></div>
@@ -608,7 +608,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     <div class="dd dd-lg">
       <button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd-lg-panel">
         <span class="dd-bt">{curLang?.native}</span>
-        <span class="dd-cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="dd-cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="dd-p" id="dd-lg-panel" role="group" aria-label={t(lang, "language")} hidden>
         <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "language")} aria-label={t(lang, "language")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /></div>
@@ -622,7 +622,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
           <a class="nvt" href={lh(url(lang, country.code)) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
           <div class="nvd">
             {ASSETS.filter((a) => a.kind === k && priced(a) && navHref(a)).slice(0, 12).map((a) => <a class="nvi" href={lh(navHref(a)!)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
-            <a class="nvi nvall" href={lh(url(lang, country.code))}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+            <a class="nvi nvall" href={lh(url(lang, country.code))}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
           </div>
         </div>
       ))}

@@ -1126,7 +1126,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
       Without JS the submit still lands on the country home (asset list)
       instead of reloading the current page with the term dropped. */}
     <form class="sr" id="search" role="search" method="get" action={url(lang, country.code)}>
-      <span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+      <span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
       <input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder={kwSearch ?? kwRot[0] ?? t(lang, "search_ph", { country: cn, a: aName })} data-kwrot={kwRot.length > 1 ? JSON.stringify(kwRot) : undefined} aria-label={t(lang, "search_btn")} />
       <button type="submit">{t(lang, "search_btn")}</button>
     </form>
