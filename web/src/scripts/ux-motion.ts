@@ -115,8 +115,7 @@ export function skeletonTiles(count: number): string {
 }
 
 // ---- bottom sheets ---------------------------------------------------
-// On narrow screens the country/language dropdown panels and the
-// push-alert panel become bottom sheets: backdrop, drag handle,
+// On narrow screens the push-alert panel becomes a bottom sheet: backdrop, drag handle,
 // pointer drag with velocity-aware swipe-to-dismiss, spring snap-back,
 // Escape/backdrop close, focus returns to the opener. Desktop keeps
 // the existing dropdown/card behaviour untouched (media-gated in CSS;
@@ -209,14 +208,13 @@ export function makeSheet(panel: HTMLElement, close: () => void): void {
   new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
 }
 
-// Wire the known sheet surfaces. Dropdown close = click the toggle
-// button again (Base.astro owns open state); alert close = bell click.
+// Wire the known sheet surfaces. Alert close = bell click.
+// 2027-01-01 (Ahmed): language/country dropdowns must stay compact
+// panels under the header (global.css .dd-p), never full-width
+// bottom sheets - initSheets used to force .rp-sheet on every .dd-p,
+// overriding the compact panel on mobile. Only the alert panel sheets.
 export function initSheets(): void {
   try {
-    for (const panel of document.querySelectorAll<HTMLElement>(".dd-p")) {
-      const btn = panel.closest(".dd")?.querySelector<HTMLElement>(".dd-b");
-      makeSheet(panel, () => { if (!panel.hidden) btn?.click(); btn?.focus(); });
-    }
     const alert = document.getElementById("push-alert");
     const bell = document.getElementById("push-bell");
     if (alert && bell) makeSheet(alert, () => { if (!alert.hidden) bell.click(); bell.focus(); });

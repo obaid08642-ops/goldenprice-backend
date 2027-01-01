@@ -1483,6 +1483,9 @@ if (page) {
   page.addEventListener("click", async (e) => {
     const b = (e.target as HTMLElement).closest("button");
     if (!b) return;
+    // 2027-01-01: chart-expand must work before first draw (it was wired
+    // only inside ensureChart, so a slow/failed chart left a dead button).
+    if (b.id === "chart-expand" && !b.dataset.rpFsWired) { try { const mod = await loadChartModule(); mod.wireChartFullscreen(); if (b.dataset.rpFsWired) b.click(); } catch { /* offline: pane stays */ } }
     if (b.dataset.unit) { unit = b.dataset.unit; paint(); drawChart(); track("unit_switch", { unit: b.dataset.unit, asset: asset.sym }); }
     if (b.dataset.days) { days = +b.dataset.days; $("ranges")!.querySelectorAll("button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); }); drawChart(); track("chart_range", { range_days: +b.dataset.days, asset: asset.sym }); }
     if (b.classList.contains("catmore")) {

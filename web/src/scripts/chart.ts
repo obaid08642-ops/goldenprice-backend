@@ -246,12 +246,13 @@ function wireTheme() {
 }
 
 // ---- fullscreen ---------------------------------------------------------------
-function wireFullscreen() {
+export function wireChartFullscreen() {
   if (fsWired) return;
   const btn = document.getElementById("chart-expand");
   const target = document.getElementById("chartbox");
   if (!btn || !target) return;
   fsWired = true;
+  btn.dataset.rpFsWired = "1";
   const sync = () => {
     const fs = document.fullscreenElement === target || target.classList.contains("fsx");
     const label = fs ? btn.dataset.close || "" : btn.dataset.expand || "";
@@ -342,7 +343,7 @@ function ensureChart(box: HTMLElement) {
   boxRO = new ResizeObserver(placeDotSoon);
   boxRO.observe(box);
   wireTheme();
-  wireFullscreen();
+  wireChartFullscreen();
 }
 
 // sameTimesPrefix: every previous timestamp reappears, in order, at the head
