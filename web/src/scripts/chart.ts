@@ -332,11 +332,18 @@ function ensureChart(box: HTMLElement) {
       vertLine: { color: p.mut, labelBackgroundColor: "#141d33" /* navy both themes: --mut is pale cream in dark, white label text was ~1.7:1 */ },
       horzLine: { color: p.mut, labelBackgroundColor: "#141d33" /* navy both themes: --mut is pale cream in dark, white label text was ~1.7:1 */ },
     },
-    // Wheel zoom + drag pan are the library defaults — enabled, not disabled.
-    handleScroll: true,
-    handleScale: true,
+    // Wheel trap fix (browser audit): plain wheel over the chart must
+    // scroll the PAGE, not zoom/pan the chart and strand the reader.
+    // Ctrl/Cmd+wheel (and trackpad pinch, which reports as ctrl+wheel)
+    // still zooms via handleScale; the capture listener below stops
+    // plain wheel before the library canvas sees it. Drag pan, pinch
+    // and axis-drag scale stay enabled; vertical touch drag scrolls
+    // the page instead of panning the chart.
+    handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+    handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
     localization: { locale: "en", priceFormatter: (v: number) => (cur ? cur.format(v) : String(v)) },
   });
+  box.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true, passive: true });
   box.append(dotEl, readoutEl);
   chart.timeScale().subscribeVisibleLogicalRangeChange(placeDotSoon);
   boxRO?.disconnect(); // 0315: a swapped container left its observer (and box) alive forever

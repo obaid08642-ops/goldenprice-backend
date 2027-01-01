@@ -9,8 +9,8 @@ const css = read("web/src/styles/global.css");
 const partner = read("web/src/components/PartnerCard.astro");
 const live = read("web/src/scripts/live.ts");
 
-test("12s sweep never kills below-fold or loader-assigned slots", () => {
-  assert.ok(base.includes(":not([data-ad-assigned])"));
+test("8s sweep never kills below-fold slots; in-view unfilled collapse", () => {
+  assert.ok(base.includes(":not([data-ad-done]):not([data-ad-deferred])"));
   assert.ok(base.includes("r.top<window.innerHeight+600&&r.bottom>-600"));
   assert.ok(!base.includes('querySelectorAll(".adslot:not([data-ad-filled=\\"1\\"])").forEach'));
 });
@@ -30,7 +30,7 @@ test("rail2 reserve covers its 160x300 column pick", () => {
   assert.ok(ads.includes('rail2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 300'));
 });
 test("rail track collapses when all rail units empty; rail6/7 desktop-only", () => {
-  assert.ok(css.includes('.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]))'));
+  assert.ok(css.includes('.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned])))'));
   assert.ok(css.includes('.adslot[data-ad-slot-name="rail6"],.adslot[data-ad-slot-name="rail7"]{display:none}'));
 });
 test("PartnerCard verdict collapses blank reserve, card not clipped", () => {

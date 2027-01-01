@@ -250,10 +250,10 @@ for (const [label, slice] of [["adsterra", plan],
 // on scroll): per-network queues, 1200px early fill, filled-creative
 // detection with a 12s grace + MutationObserver un-hide, per-page size
 // dedupe, and frame chrome only on data-ad-filled.
-for (const marker of ['rootMargin:"600px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "12000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"',
+for (const marker of ['rootMargin:"600px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "7000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"',
   // #586 capped every attempt at 3000ms (was 8000 desktop): pin the
   // exact budget function so a silent revert to the slow path fails.
-  "function attemptBudget(el){if(!el.__rpDeadline)return 3000;return Math.max(800,Math.min(3000,el.__rpDeadline-Date.now()))}"])
+  "function attemptBudget(el){if(!el.__rpDeadline)return 3000;return Math.max(800,Math.min(2000,el.__rpDeadline-Date.now()))}"])
   if (!ads.includes(marker)) bad(`loader lost v2 behaviour ${marker}`);
 if (!css.includes('.adslot[data-ad-filled="1"]')) bad("global.css lost filled-only ad frame chrome");
 // Loader v3 contract (2026-12-12 deep defect hunt): sizes/keys are
@@ -554,7 +554,7 @@ if (!/bottom: \[\{ net: "adsterra", size: "300x250" \}, \{ net: "adcash", size: 
   bad("bottom mobile fallback must be 300x250 only");
 if (!/railL: \[\]/.test(mobilePlan)) bad("railL mobile plan must stay empty (distinct inventory only)");
 for (const marker of ["MOBILE509", '"(max-width:509px)"', "chooseMobile",
-    "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+3500",
+    "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+2400",
     "attemptBudget", 'rootMargin:"600px"',
     "getBoundingClientRect().top<window.innerHeight"])
   if (!ads.includes(marker)) bad(`loader lost phase3 mobile behaviour ${marker}`);
@@ -563,8 +563,8 @@ for (const marker of ["MOBILE509", '"(max-width:509px)"', "chooseMobile",
 // late jobs began with the 800ms budget floor and collapsed at once.
 // Passback prefers the other network, then a same-network unused
 // size/key (used{} still prevents duplicate-key blanks).
-for (const marker of ["function fill(el,pick,tried,done){el.__rpDeadline=Date.now()+3500;",
-    "collapseAt=Math.max(el.__rpDeadline||0,t0+4000)",
+for (const marker of ["function fill(el,pick,tried,done){el.__rpDeadline=Date.now()+2400;",
+    "collapseAt=Math.max(el.__rpDeadline||0,t0+2500)",
     'var order=tried.adcash&&!tried.adsterra?["adsterra","adcash"]:["adcash","adsterra"]',
     "for(var pass=0;pass<2;pass++)"])
   if (!ads.includes(marker)) bad(`loader lost 2026-12-15 fill fix ${marker}`);
@@ -579,8 +579,8 @@ if (!nativeMarkup.includes("300x250:${ADSTERRA_BANNERS"))
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
 for (const marker of ["@media(max-width:509px)", "@media(max-width:329px)",
-    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,860px) 336px',
-    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 336px'])
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,860px) 336px',
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,900px) 336px'])
   if (!css.includes(marker)) bad(`global.css lost reserved-rail-track rule ${marker}`);
 // Ads P0 2027-01-01 (owner empty-box order supersedes CLS 2026-12-19
 // markup-presence track): once EVERY rail unit has an empty verdict
@@ -860,8 +860,8 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")
 // Ads P0 2027-01-01 contract: sweep/prune/passback/track/partner fixes.
 {
   const base = read("src/layouts/Base.astro");
-  if (!base.includes(":not([data-ad-assigned])") || !base.includes("r.top<window.innerHeight+600"))
-    bad("12s sweep kills below-fold/assigned slots again");
+  if (!base.includes(":not([data-ad-done]):not([data-ad-deferred])") || !base.includes("r.top<window.innerHeight+600") || !base.includes("setInterval(sweep,2000)},8000)"))
+    bad("8s sweep kills below-fold slots or lost again");
   for (const marker of ["designed={pair1:1,pair2:1,footWide:1,small1:1,sec1:1",
       "function ownerPassback(el)", "__rpNativeOk", 'data-ad-assigned","1"',
       'hasAttribute("data-owner-snippet")'])
