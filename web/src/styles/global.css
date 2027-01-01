@@ -310,7 +310,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 
 /* v2 look: warm background, soft colour mesh on the hero, real icons */
 .hd{box-shadow:0 1px 0 var(--hdline),0 8px 24px rgba(46,42,74,.04)}
-.hero{background-image:radial-gradient(520px 230px at 94% -10%,color-mix(in srgb,var(--c1) 26%,transparent),transparent 70%),radial-gradient(480px 230px at -6% -4%,color-mix(in srgb,var(--c3) 24%,transparent),transparent 70%),radial-gradient(440px 210px at 62% 118%,color-mix(in srgb,var(--c2) 26%,transparent),transparent 70%)}
+.hero{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c1) 10%,transparent),transparent 70%)}
 .ic3{display:grid;place-items:center;border-radius:14px}.ic3 img{display:block}.ic3 .ics{display:block;background-repeat:no-repeat}
 .ics{background-repeat:no-repeat;background-position:0 var(--bp,0%)}
 .ic3d{display:block;background-image:url(/icons3d/sprite.webp);background-repeat:no-repeat;background-position:0 var(--bp,0%);background-size:100% 5500%}

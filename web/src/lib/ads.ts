@@ -944,7 +944,10 @@ export const OWNER_ZONE_SNIPPETS: Record<OwnerSnippetNetwork, Record<string, str
   revcontent: { "native": "" },
   // Jubna owner widget 2027-01-01 (radarprice.org, Banner Two Ads):
   // fixed native slot only, consent-gated template, never overlay/sticky.
-  jubna: { "native": '<div class="JC-WIDGET-DMROOT" data-widget-id="881d3b4dcd8d9be94d8c46bef48d9d44"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>' },
+  jubna: { "native": '<div class="JC-WIDGET-DMROOT" data-widget-id="881d3b4dcd8d9be94d8c46bef48d9d44"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "728x90": '<div class="JC-WIDGET-DMROOT" data-widget-id="24b2a3a84592bd5ef7fad924a88f825c"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "300x100": '<div class="JC-WIDGET-DMROOT" data-widget-id="73141587075443bd331fd4ff2a3c5b22"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "300x250": '<div class="JC-WIDGET-DMROOT" data-widget-id="e61404c19b3373274beb7e92b9bec5a6"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>' },
 };
 export const isOwnerSnippetNetwork = (n: string): n is OwnerSnippetNetwork =>
   n in OWNER_ZONE_SNIPPETS;
@@ -1156,7 +1159,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "rollerads", enabled: false, configured: false,
     slots: [], sizes: [], weight: 0 },
   { name: "jubna", enabled: ownerNetReady("jubna"), configured: ownerNetReady("jubna"),
-    slots: ["bottom", "tileNative"], sizes: ["native"], weight: 25 },
+    slots: ["bottom", "tileNative", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "feed", "wide", "footWide"], sizes: ["native", "728x90", "300x100", "300x250"], weight: 25 },
 ];
 
 /** Rail/bottom are performance/native rotation slots: full weight there,

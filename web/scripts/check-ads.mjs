@@ -850,7 +850,7 @@ for (const marker of ["OWNER_ZONE_SNIPPETS", "ownerSnippetOk", "ownerSlotHtml",
   "extraIds(ADCASH_EXTRA_ZONES", 'ADSTERRA_EXTRA_KEYS["native#2"]',
   "if(MOBILE509)return mobileOpts(el)"])
   if (!ads.includes(marker)) bad(`Phase 15 ads wiring lost ${marker}`);
-if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")[1].split("isOwnerSnippetNetwork")[0].replace(/"\d+x\d+(#\d+)?":/g, "").replace(/"(clickadu|mondiad|bitmedia|coinzilla|medianet|revcontent|jubna|native)":/g, "").replace(/jubna: \{ "native": '[^']+' \}/,"")))
+if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")[1].split("isOwnerSnippetNetwork")[0].replace(/"\d+x\d+(#\d+)?":/g, "").replace(/"(clickadu|mondiad|bitmedia|coinzilla|medianet|revcontent|jubna|native)":/g, "").replace(/jubna: \{[\s\S]*?\},\n\};/,"};")))
   bad("owner snippet pasted without review: add ads.txt line + CSP host in same PR and update this guard");
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
