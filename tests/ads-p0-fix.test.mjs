@@ -34,7 +34,10 @@ test("rail track collapses when all rail units empty; rail6/7 desktop-only", () 
   assert.ok(css.includes('.adslot[data-ad-slot-name="rail6"],.adslot[data-ad-slot-name="rail7"]{display:none}'));
 });
 test("PartnerCard verdict collapses blank reserve, card not clipped", () => {
-  assert.ok(partner.includes("const collapseEmpty = (el) => { el.hidden = true; }"));
+  assert.ok(partner.includes("const collapseEmpty = (el) => {"));
+  assert.ok(partner.includes("el.hidden = true;"));
+  // Deep ads 2027-01-01: primary blank passbacks to deferred small1.
+  assert.ok(partner.includes("partner-fallback"));
   assert.ok(!partner.includes("height: 140px; overflow: hidden"));
 });
 test("chart draw race: stale range/poll cannot paint", () => {

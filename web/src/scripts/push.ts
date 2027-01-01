@@ -52,7 +52,7 @@ let listening = false;
 let sentKey = ""; // last payload the server accepted (2xx)
 let pendingKey = ""; // payload whose POST is currently in flight
 let ctx: { url: string; platform: string; lang: string; cc: string; prefs: NotifPrefs | null } | null = null;
-let lastToken: { token: string; platform: string; tokenKind: string } | null = null; // last registration token this session (native alerts post it directly)
+let lastToken: { token: string; platform: string; tokenKind: string; previousToken?: string } | null = null; // last registration token this session (native alerts post it directly)
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -138,8 +138,14 @@ async function attachListeners(PushNotifications: any): Promise<void> {
     PushNotifications.addListener("registration", (t: any) => {
       const token = typeof t?.value === "string" ? t.value.trim() : "";
       if (!ctx || token.length < 20 || token.length > 512) return; // reject, never post a truncated token
-      lastToken = { token, platform: ctx.platform, tokenKind: "fcm" }; // both paths now yield FCM tokens (see loadPlugin) // recorded even when the register POST dedupes below
-      const body = { token, platform: ctx.platform, tokenKind: "fcm", lang: ctx.lang, cc: ctx.cc, prefs: ctx.prefs };
+      // Token rotation: FCM rotates device tokens; alerts are bound
+      // server-side to the previous token, so report it and let the
+      // server migrate alerts/prefs instead of orphaning them.
+      let previousToken = "";
+      try { previousToken = localStorage.getItem("rp_push_token") || ""; } catch {}
+      const rotated = previousToken && previousToken !== token ? previousToken : "";
+      lastToken = { token, platform: ctx.platform, tokenKind: "fcm", ...(rotated ? { previousToken: rotated } : {}) }; // both paths now yield FCM tokens (see loadPlugin)
+      const body = { token, platform: ctx.platform, tokenKind: "fcm", lang: ctx.lang, cc: ctx.cc, prefs: ctx.prefs, ...(rotated ? { previousToken: rotated } : {}) };
       const key = JSON.stringify(body);
       // sentKey alone cannot stop a registration-event repeat that
       // arrives while the first POST is still in flight: it is only
@@ -147,7 +153,7 @@ async function attachListeners(PushNotifications: any): Promise<void> {
       // failed POST clears flow so a later initPush() retries instead
       // of returning the completed flow for the rest of the session.
       try { const prev = JSON.parse(localStorage.getItem("rp_push_reg") || "null");
-        if (prev && prev.key === key && Date.now() - prev.ts < 86400000) { sentKey = key; return; } } catch {}
+        if (prev && prev.key === key && Date.now() - prev.ts < 86400000) { sentKey = key; try { localStorage.setItem("rp_push_token", token); } catch {} return; } } catch {}
       if (key === sentKey || key === pendingKey) return;
       pendingKey = key;
       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000); // 0300: hung register POST never settled
@@ -157,7 +163,7 @@ async function attachListeners(PushNotifications: any): Promise<void> {
         signal: ctl.signal,
         body: key,
       }).then((r) => {
-        if (r.ok) { sentKey = key; try { localStorage.setItem("rp_push_reg", JSON.stringify({ key, ts: Date.now() })); } catch {} }
+        if (r.ok) { sentKey = key; try { localStorage.setItem("rp_push_reg", JSON.stringify({ key, ts: Date.now() })); localStorage.setItem("rp_push_token", token); } catch {} }
         else if (sentKey !== key) flow = null; // later init may retry
       }).catch(() => {
         if (sentKey !== key) flow = null; // later init may retry
@@ -334,7 +340,7 @@ export async function syncPushPrefs(api: string, lang: string, cc: string, prefs
 
 // Last native token registered this session, or null. The price-alert
 // bell reads it to address /api/push/native-alerts without re-prompting.
-export function lastNativeToken(): { token: string; platform: string; tokenKind: string } | null {
+export function lastNativeToken(): { token: string; platform: string; tokenKind: string; previousToken?: string } | null {
   return lastToken;
 }
 
@@ -345,7 +351,7 @@ export function lastNativeToken(): { token: string; platform: string; tokenKind:
 // and waits a bounded window for the registration token. Returns null
 // outside the app or when permission is denied, so the bell can show
 // its blocked message instead of saving an alert that cannot arrive.
-export async function nativeAlertToken(api: string, lang: string, cc: string): Promise<{ token: string; platform: string; tokenKind: string } | null> {
+export async function nativeAlertToken(api: string, lang: string, cc: string): Promise<{ token: string; platform: string; tokenKind: string; previousToken?: string } | null> {
   if (!nativePlatform()) return null;
   const existing = readNotifPrefs();
   const prefs: NotifPrefs = {

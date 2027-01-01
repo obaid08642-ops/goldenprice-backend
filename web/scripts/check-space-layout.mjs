@@ -52,7 +52,7 @@ need("pages/[lang]/p/index.astro", ['<AdSlot name="wide"','<AdSlot name="bottom"
 need("components/AssetPage.astro", ['class="homeintro"','withrail: view !== "home"',
   'class="adrail homerail"','<AdSlot name="side2"','<AdSlot name="wide"',
   '<AdSlot name="feed"','<AdSlot name="feed2"','<AdSlot name="feed3"','<AdSlot name="rail2"','class="adrail2"','<AdSlot name="railL"',
-  '!CLICKADU_RAILL_ZONE'], 36);
+  'name="rail2" lang={lang} strip={false}'], 36);
 need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-columns",
   ".adrail{min-width:0;display:grid;gap:14px;align-content:start}",
   ".withrail{grid-template-columns:minmax(0,860px)",
@@ -90,7 +90,8 @@ if (!read("styles/global.css").includes('.withrail:has(>.adrail .adslot:not([dat
 // slots and never assigns the desktop rail below 1024px, so the
 // single-column flow cannot end in a filled ad stack.
 need("lib/ads.ts", ["function prune(els)", "function adjacent(a,b)",
-  '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024', '"(max-width:509px)"'], 202);
+  '(n==="rail"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024',
+  '(n==="rail3"||n==="rail4")&&window.innerWidth<768', '"(max-width:509px)"'], 202);
 // Owner 2026-12-13: strip is sticky inside its reserved track along
 // the whole scroll (supersedes 2026-12-12 static); never fixed, never
 // overlaying content, content width unchanged.

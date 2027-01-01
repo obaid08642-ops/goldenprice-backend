@@ -4,7 +4,7 @@
 // prompt, in-app review, offline banner + deep-link replay. Every
 // plugin is reached via registerPlugin and guarded: an older store
 // build without a plugin degrades to today's behaviour, never breaks.
-import { activeTab, resumeAction, reviewDue, updateDecision } from "../lib/app-feel-core.js";
+import { activeTab, resumeAction, reviewDue, storeUpdateUrl, updateDecision } from "../lib/app-feel-core.js";
 
 type Plugin = Record<string, ((...a: never[]) => unknown) | undefined>;
 const store = {
@@ -25,7 +25,7 @@ export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPl
     const bg = dark ? "#12131c" : "#141d33"; // header navy in both themes
     try { plugin("StatusBar")?.setStyle?.({ style: "DARK" } as never); } catch { /* optional */ }
     try { plugin("StatusBar")?.setBackgroundColor?.({ color: bg } as never); } catch { /* iOS: no-op */ }
-    try { plugin("NavigationBar")?.setColor?.({ color: bg, darkButtons: false } as never); } catch { /* plugin optional */ }
+    try { plugin("NavigationBar")?.setNavigationBarColor?.({ color: bg, darkButtons: false } as never); } catch { /* Android-only plugin */ }
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg);
   };
   paintBars();
@@ -80,19 +80,26 @@ export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPl
 
   // --- Optional biometric lock (opt-in flag; plugin-gated, fail-open
   // when the shell lacks the plugin so nobody is locked out) ---
+  let lastUnlockAt = 0;
   async function maybeBiometricLock(): Promise<void> {
     if (store.get("rp_biometric_lock") !== "1") return;
+    if (Date.now() - lastUnlockAt < 5 * 60000) return; // brief app-switch grace
     const bio = plugin("BiometricAuth");
-    if (!bio?.authenticate) return;
+    if (!bio?.authenticate) return; // older shell without plugin: fail open, never lock out
     if (document.getElementById("rp-lock")) return;
     const veil = document.createElement("div");
     veil.id = "rp-lock"; veil.setAttribute("role", "dialog");
     veil.innerHTML = "<div>Radar Price</div>";
     document.body.appendChild(veil);
-    try {
-      await bio.authenticate({ reason: "Unlock Radar Price" } as never);
-      veil.remove();
-    } catch { /* stays veiled; next resume retries */ }
+    const attempt = async () => {
+      try {
+        await bio.authenticate({ reason: "Unlock Radar Price", allowDeviceCredential: true } as never);
+        lastUnlockAt = Date.now();
+        veil.remove();
+      } catch { /* stays veiled; tap retries, device passcode is the fallback */ }
+    };
+    veil.addEventListener("click", () => { void attempt(); });
+    await attempt();
   }
   void maybeBiometricLock();
 
@@ -103,14 +110,15 @@ export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPl
       const info = await (App?.getInfo?.() as Promise<{ version?: string }> | undefined);
       const res = await fetch("/app-version.json", { cache: "no-store" });
       if (info?.version && res.ok) {
-        const decision = updateDecision(info.version, await res.json());
+        const remote = await res.json();
+        const decision = updateDecision(info.version, remote);
         const snoozed = Number(store.get("rp_update_snooze") || 0);
-        if (decision !== "none" && (decision === "required" || Date.now() - snoozed > 7 * 86400000)) {
+        // No real store URL (iOS pre-listing) = no prompt at all,
+        // never a placeholder App Store link.
+        const storeUrl = storeUpdateUrl(platform, remote);
+        if (storeUrl && decision !== "none" && (decision === "required" || Date.now() - snoozed > 7 * 86400000)) {
           const bar = document.createElement("div");
           bar.id = "rp-update"; bar.setAttribute("role", "alertdialog");
-          const storeUrl = platform === "ios"
-            ? "https://apps.apple.com/app/radar-price/id0000000000"
-            : "https://play.google.com/store/apps/details?id=com.radarprice.app";
           bar.innerHTML = `<span>${document.documentElement.lang === "ar" ? "يتوفر تحديث للتطبيق" : "An app update is available"}</span> <a href="${storeUrl}" target="_blank" rel="noopener">${document.documentElement.lang === "ar" ? "تحديث" : "Update"}</a>`;
           if (decision === "optional") {
             const x = document.createElement("button");

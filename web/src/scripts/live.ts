@@ -470,6 +470,11 @@ if (page) {
         try { await navigator.share({ title, text: title, url: shareUrl }); track("share", { method: "web_share", asset: asset.sym }); } catch { /* user dismissed */ }
         return;
       }
+      // No native share sheet: the X/Telegram/Facebook intents live
+      // behind this button as a disclosure (they were an always-visible
+      // row duplicating it); toggling also copies the card link below.
+      const shareRow = $("share-row");
+      if (shareRow) { shareRow.hidden = !shareRow.hidden; shareBtn.setAttribute("aria-expanded", String(!shareRow.hidden)); }
       try {
         await navigator.clipboard.writeText(shareUrl);
         track("share", { method: "clipboard", asset: asset.sym });
@@ -1427,7 +1432,7 @@ if (page) {
           const t = await nativeAlertToken(boot.api, boot.lang, boot.cc);
           if (!t) { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushDenied", "Blocked"); return; }
           ps = postSignal();
-          const r = await fetch(`${boot.api}/api/push/native-alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ token: t.token, platform: t.platform, tokenKind: t.tokenKind, sym: asset.sym, dir: fd.dir, target, label, currency: country.cur, lang: boot.lang, cc: boot.cc }) });
+          const r = await fetch(`${boot.api}/api/push/native-alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ token: t.token, platform: t.platform, tokenKind: t.tokenKind, ...(t.previousToken ? { previousToken: t.previousToken } : {}), sym: asset.sym, dir: fd.dir, target, label, currency: country.cur, lang: boot.lang, cc: boot.cc }) });
           j = await r.json();
           if (!r.ok || !j.ok) throw new Error(j.error || "failed");
           nativeHash = typeof j.sub === "string" ? j.sub : await sha256Hex(t.token);

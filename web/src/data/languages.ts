@@ -1,5 +1,5 @@
 // UI languages. Main set dictionaries live in i18n/lang/<code>.json; world set
-// dictionaries live in i18n/lang-world/<code>.json. RTL (main): ar, fa, ur, he. RTL (world): sd, ckb.
+// dictionaries live in i18n/lang-world/<code>.json. RTL (main): ar, fa, ur, he, ps. RTL (world): bal, sd, ckb.
 // BUILD_SET is injected at build time by astro.config.mjs (vite define):
 // "world" builds the world.radarprice.org set (English + the reserve/new
 // languages below); anything else builds the main radarprice.org set (the 49

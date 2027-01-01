@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import AdSlot from "./AdSlot.astro";
-import { CLICKADU_RAILL_ZONE } from "../lib/ads";
 import PartnerCard from "./PartnerCard.astro";
 import "../i18n/load";
 import { ASSETS, CORE, GOLD, KINDS, defaultUnitFor, hasFx, perUnit, type Asset } from "../data/assets";
@@ -507,7 +506,11 @@ const homeCatsRest = isHome ? renderHomeCats(c, KINDS.filter((k) => !METAL_KINDS
 // world; absLangUrl keeps en on apex and world languages on world.
 const cardUrl = view === "asset" ? absLangUrl(lang, `/api/card/${country.code.toLowerCase()}/${asset!.slug}.png?lang=${lang}`) : undefined;
 const briefHtml = isHome ? renderBrief(c) : "";
-// Phase 10: explicit share intents (4 networks) + chart text alternative
+// Phase 10: explicit share intents (3 networks) + chart text alternative.
+// Audit 2027-01-01: intents are a disclosure behind the Share button
+// (live.ts toggles #share-row when navigator.share is unavailable;
+// noscript in Base.astro unhides them), not an always-visible second
+// share row duplicating the button.
 // from the 7-day spark series already in the snapshot (no new data).
 const shareLinks = view === "asset" ? shareIntents(absLangUrl(lang, pagePath), title) : [];
 const chartAlt = view === "asset" ? chartTextSummary(it0?.spark ?? [], (n) => fmt(lang, n, 2)) : null;
@@ -1123,7 +1126,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
       Without JS the submit still lands on the country home (asset list)
       instead of reloading the current page with the term dropped. */}
     <form class="sr" id="search" role="search" method="get" action={url(lang, country.code)}>
-      <span aria-hidden="true">🔍</span>
+      <span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
       <input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder={kwSearch ?? kwRot[0] ?? t(lang, "search_ph", { country: cn, a: aName })} data-kwrot={kwRot.length > 1 ? JSON.stringify(kwRot) : undefined} aria-label={t(lang, "search_btn")} />
       <button type="submit">{t(lang, "search_btn")}</button>
     </form>
@@ -1134,7 +1137,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
         <section class="card hero">
           {view === "asset" && (
             <div class="hacts">
-              <button id="share-btn" class="wl-star share-btn" type="button" aria-label={t(lang, "share_btn")} title={t(lang, "share_btn")} data-card={cardUrl} data-title={title}>
+              <button id="share-btn" class="wl-star share-btn" type="button" aria-label={t(lang, "share_btn")} title={t(lang, "share_btn")} aria-expanded="false" aria-controls="share-row" data-card={cardUrl} data-title={title}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="5.5" r="2.6" /><circle cx="18" cy="18.5" r="2.6" /><path d="M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1" /></svg>
                 <span>{t(lang, "share_btn")}</span>
               </button>
@@ -1146,7 +1149,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
               </button>
             </div>
           )}
-          {shareLinks.length > 0 && (<nav class="share-row" aria-label={t(lang, "share_btn")}>{shareLinks.map((l) => <a class="share-intent" href={l.href} target="_blank" rel="noopener noreferrer" data-share={l.id}>{l.label}</a>)}</nav>)}
+          {shareLinks.length > 0 && (<nav class="share-row" id="share-row" hidden aria-label={t(lang, "share_btn")}>{shareLinks.map((l) => <a class="share-intent" href={l.href} target="_blank" rel="noopener noreferrer" data-share={l.id}>{l.label}</a>)}</nav>)}
           <div id="hero" set:html={renderHero(c)} />
           <div class="chartbox" id="chartbox">
             <div class="rg" id="ranges">
@@ -1532,9 +1535,9 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
       </div>
     )}
 
-    {!CLICKADU_RAILL_ZONE && (view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") ? <AdSlot name="feed" lang={lang} /> : <AdSlot name="mid" lang={lang} />)}
+    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") ? <AdSlot name="feed" lang={lang} /> : <AdSlot name="mid" lang={lang} />}
     </div>
-    {view !== "home" ? <aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside> : <aside class="adrail homerail"><AdSlot name="homeRail" lang={lang} /><AdSlot name="tabRail" lang={lang} /></aside>}
+    {view !== "home" ? <aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside> : <aside class="adrail homerail"><AdSlot name="homeRail" lang={lang} /><AdSlot name="tabRail" lang={lang} /><AdSlot name="rail2" lang={lang} strip={false} /></aside>}
     {view !== "home" && <aside class="adrail2"><AdSlot name="railL" lang={lang} /></aside>}
     </div>
     {!isHome && view !== "calc" && view !== "rates" && view !== "compare" && (

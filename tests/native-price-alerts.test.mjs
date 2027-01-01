@@ -64,7 +64,7 @@ test("check: fires once, prunes dead token, caps transient failures", async () =
   });
   assert.deepEqual(fired, [1]); // id3 attempt-capped, id4 not crossed
   assert.equal(pruned.length, 1);
-  assert.deepEqual(stats, { checked: 2, fired: 1, failed: 0, pruned: 1, skipped: 2, deferred: 0 });
+  assert.deepEqual(stats, { checked: 2, fired: 1, failed: 0, pruned: 1, skipped: 2, deferred: 0, latched: 0, expired: 0 });
 });
 
 test("DDL: cascade from push_tokens, active index, dir/target checks", () => {

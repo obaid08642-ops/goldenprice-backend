@@ -67,6 +67,21 @@ export function updateDecision(installed, remote) {
   return "none";
 }
 
+/** Real store URL for the update prompt, or null = show no prompt.
+ *  Android package is published, so its Play URL is real. iOS has no
+ *  published listing yet: the old code linked a placeholder
+ *  id0000000000 App Store page (dead end). Until the owner puts the
+ *  real listing URL in /app-version.json iosStoreUrl, iOS gets no
+ *  update bar at all rather than a broken one. */
+export function storeUpdateUrl(platform, remote) {
+  if (platform === "android") return "https://play.google.com/store/apps/details?id=com.radarprice.app";
+  if (platform !== "ios") return null;
+  const url = typeof remote?.iosStoreUrl === "string" ? remote.iosStoreUrl.trim() : "";
+  const m = url.match(/^https:\/\/apps\.apple\.com\/(?:[a-z]{2}\/)?app\/[^/]+\/id(\d{6,})$/);
+  if (!m || /^0+$/.test(m[1])) return null; // placeholder / malformed: no prompt
+  return url;
+}
+
 /** In-app review: engaged users only, at most once per 90 days. */
 export function reviewDue({ visits = 0, firstSeenAt = 0, lastPromptAt = 0, now = 0 } = {}) {
   const DAY = 86400000;

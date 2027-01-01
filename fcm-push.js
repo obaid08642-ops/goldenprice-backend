@@ -148,7 +148,11 @@ export async function fcmAccessToken(sa, fetchImpl = fetch, nowMs = Date.now()) 
     }).toString(),
     signal: AbortSignal.timeout(10_000),
   });
-  if (!r.ok) throw new Error(`fcm token exchange failed: ${r.status}`);
+  if (!r.ok) {
+    const e = new Error(`fcm token exchange failed: ${r.status}`);
+    e.status = r.status; // classified by sendFcmPush (config vs transient)
+    throw e;
+  }
   const data = await r.json();
   const accessToken = typeof data?.access_token === "string" ? data.access_token : "";
   if (!accessToken) throw new Error("fcm token exchange returned no access_token");
@@ -157,14 +161,56 @@ export async function fcmAccessToken(sa, fetchImpl = fetch, nowMs = Date.now()) 
   return accessToken;
 }
 
-// Returns { ok, status?, error?, invalidToken? }. invalidToken marks
-// FCM UNREGISTERED / invalid-registration-token answers so the caller
-// can delete the dead row from push_tokens instead of retrying forever.
+// FCM HTTP v1 error classification. The old rule (404 or an
+// UNREGISTERED-looking string = dead token, everything else = generic
+// failure counted toward the attempt cap) misfiled real cases:
+//   - SENDER_ID_MISMATCH: token belongs to another sender — dead for
+//     us, must prune, was retried until the cap killed the alert.
+//   - INVALID_ARGUMENT naming message.token: dead token; naming any
+//     other field: our payload bug — pruning would delete a healthy
+//     device, retrying unchanged is pointless (payload).
+//   - THIRD_PARTY_AUTH_ERROR / UNAUTHENTICATED / PERMISSION_DENIED:
+//     owner config (APNs key, service account) — every device fails
+//     identically; counting these toward per-alert caps mass-killed
+//     alerts during a config outage. Never prune, never count.
+//   - QUOTA_EXCEEDED / 429: sender quota — never prune, never count,
+//     honor Retry-After when FCM sends it.
+//   - UNAVAILABLE / INTERNAL / network: transient, counts with backoff
+//     (alert-attempts.js), never prunes.
+// Categories: "invalid-token" | "payload" | "config" | "quota" |
+// "transient". Only invalid-token sets invalidToken (prune).
+export function classifyFcmError(status, detail, retryAfterSec) {
+  const text = typeof detail === "string" ? detail : JSON.stringify(detail || "");
+  const code = (text.match(/"(?:status|errorCode)"\s*:\s*"([A-Z_]+)"/) || [])[1] || "";
+  const retryAfterMs = Number.isFinite(Number(retryAfterSec)) && Number(retryAfterSec) > 0
+    ? Math.min(Number(retryAfterSec) * 1000, 24 * 3600 * 1000) : 0;
+  const out = (category) => ({
+    category,
+    invalidToken: category === "invalid-token",
+    retryable: category === "transient" || category === "quota" || category === "config",
+    countsTowardCap: category === "transient" || category === "payload",
+    ...(retryAfterMs ? { retryAfterMs } : {}),
+  });
+  if (code === "UNREGISTERED" || status === 404
+    || /registration-token-not-registered|invalid-registration-token/i.test(text)) return out("invalid-token");
+  if (code === "SENDER_ID_MISMATCH") return out("invalid-token");
+  if (code === "INVALID_ARGUMENT" || status === 400) {
+    return /message\.token|registration token/i.test(text) ? out("invalid-token") : out("payload");
+  }
+  if (code === "THIRD_PARTY_AUTH_ERROR" || code === "UNAUTHENTICATED"
+    || code === "PERMISSION_DENIED" || status === 401 || status === 403) return out("config");
+  if (code === "QUOTA_EXCEEDED" || code === "RESOURCE_EXHAUSTED" || status === 429) return out("quota");
+  return out("transient"); // UNAVAILABLE/INTERNAL/5xx/unknown: retry, never prune
+}
+
+// Returns { ok, status?, error?, invalidToken?, category?, retryable?,
+// countsTowardCap?, retryAfterMs? }. invalidToken (prune the row) is
+// set only for the invalid-token category above.
 export async function sendFcmPush(input, { env = process.env, fetchImpl = fetch } = {}) {
   const sa = parseServiceAccount(env);
   if (!sa) return { ok: false, error: "fcm-not-configured" };
   const payload = buildFcmMessage(input || {});
-  if (!payload) return { ok: false, error: "invalid-message" };
+  if (!payload) return { ok: false, error: "invalid-message", category: "payload", invalidToken: false, retryable: false, countsTowardCap: true };
   try {
     const accessToken = await fcmAccessToken(sa, fetchImpl);
     const r = await fetchImpl(
@@ -181,11 +227,17 @@ export async function sendFcmPush(input, { env = process.env, fetchImpl = fetch 
     );
     if (r.ok) return { ok: true, status: r.status };
     let detail = "";
-    try { detail = JSON.stringify(await r.json()).slice(0, 500); } catch { /* body optional */ }
-    const invalidToken = r.status === 404
-      || /UNREGISTERED|registration-token-not-registered|invalid-registration-token/i.test(detail);
-    return { ok: false, status: r.status, error: "fcm-send-failed", invalidToken };
+    try { detail = JSON.stringify(await r.json()).slice(0, 1000); } catch { /* body optional */ }
+    const retryAfter = typeof r.headers?.get === "function" ? r.headers.get("retry-after") : null;
+    return { ok: false, status: r.status, error: "fcm-send-failed", ...classifyFcmError(r.status, detail, retryAfter) };
   } catch (e) {
-    return { ok: false, error: String(e?.message || e).slice(0, 200) };
+    // Token-exchange HTTP failure: 400/401/403 = service-account config
+    // (owner fix), anything else / network / timeout = transient.
+    const status = Number(e?.status) || 0;
+    const category = [400, 401, 403].includes(status) ? "config" : "transient";
+    return {
+      ok: false, error: String(e?.message || e).slice(0, 200),
+      category, invalidToken: false, retryable: true, countsTowardCap: category === "transient",
+    };
   }
 }

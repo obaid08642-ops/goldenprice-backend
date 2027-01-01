@@ -186,7 +186,8 @@ export const adSlotHtml = (
   const net = pickNetwork(name, lang, pageKey);
   if (net === "adsense") {
     const plan = AD_SLOT_PLAN[name];
-    return `<div class="adslot" data-ad-network="adsense" data-ad-slot-name="${name}" style="--adh:${plan.reserveD}px;--adhm:${plan.reserveM}px" role="complementary" aria-label="${adLabel(lang)} (${name})"><span class="adlabel">${adLabel(lang)}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${AD_SLOTS[name]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(window.__rpOnConsent?window.__rpOnConsent("ads",function(){(adsbygoogle = window.adsbygoogle || []).push({})}):(adsbygoogle = window.adsbygoogle || []).push({}));(function(d){var loadAt=0,seen=null;var iv=setInterval(function(){var f=d.querySelector("iframe");if(f&&!f.title)f.title=d.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){d.removeAttribute("data-ad-empty");d.setAttribute("data-ad-filled","1");clearInterval(iv)}},250);setTimeout(function(){var cw=setInterval(function(){if(d.getAttribute("data-ad-filled")==="1"){clearInterval(cw);return}var rr=d.getBoundingClientRect();if(rr.top<window.innerHeight+600&&rr.bottom>-600){d.setAttribute("data-ad-empty","1");clearInterval(cw)}},1000)},12000);setTimeout(function(){clearInterval(iv)},60000)})(document.currentScript.parentElement);</script></div>`;
+    const pb = adsensePassback(name);
+    return `<div class="adslot" data-ad-network="adsense" data-ad-slot-name="${name}" data-ad-sizes="${pb.sizes}" data-adcash-sizes="${pb.cash}" data-ad-mobile="${pb.mobile}" style="--adh:${plan.reserveD}px;--adhm:${plan.reserveM}px" role="complementary" aria-label="${adLabel(lang)} (${name})"><span class="adlabel">${adLabel(lang)}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${AD_SLOTS[name]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(window.__rpOnConsent?window.__rpOnConsent("ads",function(){(adsbygoogle = window.adsbygoogle || []).push({})}):(adsbygoogle = window.adsbygoogle || []).push({}));(function(d){var loadAt=0,seen=null;var iv=setInterval(function(){var f=d.querySelector("iframe");if(f&&!f.title)f.title=d.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){d.removeAttribute("data-ad-empty");d.setAttribute("data-ad-filled","1");clearInterval(iv)}},250);setTimeout(function(){var cw=setInterval(function(){if(d.getAttribute("data-ad-filled")==="1"){clearInterval(cw);return}var rr=d.getBoundingClientRect();if(rr.top<window.innerHeight+600&&rr.bottom>-600){d.setAttribute("data-ad-empty","1");clearInterval(cw)}},1000)},12000);setTimeout(function(){clearInterval(iv)},60000)})(document.currentScript.parentElement);</script></div>`;
   }
   if (net === "adsterra") return adsterraSlotHtml(name, lang);
   if (net === "adcash") return adcashSlotHtml(name, lang);
@@ -307,11 +308,11 @@ export const AD_SLOT_PLAN: Record<
   // creative centred in the 336px strip is dead frame, and the sole
   // 160x300 key is reserved for rail2 beside the 160x600 rail).
   rail3: { sizes: ["300x250"], reserveD: 250, reserveM: 250 },
-  rail4: { sizes: ["320x50"], reserveD: 50, reserveM: 50 },
-  rail5: { sizes: ["320x50"], reserveD: 50, reserveM: 50 },
+  rail4: { sizes: ["320x50", "300x250"], reserveD: 50, reserveM: 250 },
+  rail5: { sizes: ["320x50", "300x250"], reserveD: 50, reserveM: 250 },
   // rail6 Adsterra plan is passback-only documentation (320x50);
   // registry routes rail6 to Adcash 250x250 first (see ADCASH plan).
-  rail6: { sizes: ["320x50"], reserveD: 250, reserveM: 250 },
+  rail6: { sizes: ["300x250", "320x50"], reserveD: 250, reserveM: 250 },
   rail7: { sizes: ["468x60"], reserveD: 60, reserveM: 60 },
   // feed2 = small strip between sections (320x50 first, the size the
   // owner pointed at); feed3 = 468x60 between sections. Fallbacks are
@@ -324,7 +325,7 @@ export const AD_SLOT_PLAN: Record<
   sec4: { sizes: ["468x60", "300x250", "320x50"], reserveD: 60, reserveM: 250 },
   pair1: { sizes: ["300x250", "320x50"], reserveD: 250, reserveM: 250 },
   pair2: { sizes: ["300x250", "320x50"], reserveD: 250, reserveM: 100 },
-  tabRail: { sizes: ["300x250", "320x50"], reserveD: 250, reserveM: 250 },
+  tabRail: { sizes: ["300x250", "320x50", "160x300"], reserveD: 300, reserveM: 250 },
   homeRail: { sizes: ["160x600", "300x250", "160x300"], reserveD: 600, reserveM: 250 },
   footWide: { sizes: ["728x90", "468x60", "320x50"], reserveD: 90, reserveM: 50 },
   small1: { sizes: ["320x50", "300x250"], reserveD: 100, reserveM: 100 },
@@ -413,6 +414,7 @@ const mobileAttr = (name: AdSlotName): string => {
   return ` data-ad-mobile="${[...new Set(parts)].join(",")}"`;
 };
 
+
 /** Markup for one Adsterra slot (banner candidates or native). The loader
     script (AD_LOADER_JS) fills it client-side; "" while disabled. */
 export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string => {
@@ -454,6 +456,22 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
   const alt = ADCASH_ENABLED && ADCASH_SLOT_PLAN[name]
     ? ` data-adcash-sizes="${cashSizeAttr(name)}"` : "";
   return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${mobileAttr(name)}${pick} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})">${label}</div>`;
+};
+
+/** Passback inventory for an AdSense slot: if the responsive unit
+    no-fills, the loader fills the same fixed slot from Adcash/Adsterra
+    (repeat max 2 per key/zone) instead of collapsing a sellable
+    position. AdSense unit ids are still 0/29 (owner), so this is
+    dormant until the first id is pasted. */
+export const adsensePassback = (name: AdSlotName) => {
+  const plan = AD_SLOT_PLAN[name];
+  const pbSizes = plan.sizes === "native" ? ["300x250"] : plan.sizes;
+  return {
+    sizes: ADSTERRA_ENABLED ? pbSizes.flatMap((sz) => [`${sz}:${ADSTERRA_BANNERS[sz].key}`,
+      ...extraIds(ADSTERRA_EXTRA_KEYS, sz).map((id) => `${sz}:${id}`)]).join(",") : "",
+    cash: ADCASH_ENABLED && ADCASH_SLOT_PLAN[name] ? cashSizeAttr(name) : "",
+    mobile: mobileAttr(name).replace(/^ data-ad-mobile="|"$/g, ""),
+  };
 };
 
 /** One tiny loader for every Adsterra/Adcash slot on the page. AdSlot.astro
@@ -624,9 +642,9 @@ function fit(el,pick){if(!belowView(el))return;if(pick.h+40>el.offsetHeight){el.
 function opts(el,attr){if(!el.getAttribute(attr))return[];return el.getAttribute(attr).split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],id:a[1]}})}
 function mobileOpts(el){if(!el.getAttribute("data-ad-mobile"))return[];var avail=(el.parentElement?el.parentElement.clientWidth:el.clientWidth)-2;return el.getAttribute("data-ad-mobile").split(",").map(function(p){var a=p.split(":"),d=a[1].split("x");return{net:a[0]==="c"?"adcash":"adsterra",w:+d[0],h:+d[1],id:a[2]}}).filter(function(c){return c.w<=avail&&fitsH(el,c.h)})}
 function pickSize(el,attr,idKey){var o=opts(el,attr),avail=el.clientWidth;for(var j=0;j<o.length;j++)if(o[j].w<=avail&&fitsH(el,o[j].h)&&(used[idKey+o[j].id]||0)<2){used[idKey+o[j].id]=(used[idKey+o[j].id]||0)+1;return o[j]}return null}
-function choose(el){if(el.getAttribute("data-ad-native"))return{net:"adsterra",native:true,w:300,h:250};var net=el.getAttribute("data-ad-network"),pick=null;if(net==="adcash"){pick=pickSize(el,"data-adcash-sizes","c:");if(pick){pick.net="adcash";return pick}pick=pickSize(el,"data-ad-sizes","a:");if(pick)pick.net="adsterra";return pick}if(el.getAttribute("data-ad-pick")==="viewport"){var o=opts(el,"data-ad-sizes");pick=window.innerWidth>=1024?o[0]:o[o.length-1];if(!pick||used["a:"+pick.id]||!fitsH(el,pick.h)){pick=pickSize(el,"data-adcash-sizes","c:");if(pick)pick.net="adcash";return pick}used["a:"+pick.id]=1;pick.net="adsterra";return pick}pick=pickSize(el,"data-ad-sizes","a:");if(pick){pick.net="adsterra";return pick}pick=pickSize(el,"data-adcash-sizes","c:");if(pick)pick.net="adcash";return pick}
-function chooseMobile(els){var slots=els.filter(function(el){return!el.getAttribute("data-ad-native")}),best=null;function rec(i,assign,score){if(i===slots.length){var n=assign.filter(Boolean).length,key=n*10000+score;if(!best||key>best.key)best={key:key,assign:assign.slice()};return}var el=slots[i];mobileOpts(el).forEach(function(c,ci){var k=(c.net==="adcash"?"c:":"a:")+c.id;if(used[k])return;used[k]=1;assign[i]=c;rec(i+1,assign,score+(slots.length-i)*10+(3-ci));delete used[k]});assign[i]=null;rec(i+1,assign,score)}rec(0,[],0);var jobs=[];slots.forEach(function(el,i){var p=best.assign[i];if(!p){collapse(el);return}used[(p.net==="adcash"?"c:":"a:")+p.id]=1;jobs.push({el:el,pick:p})});jobs.forEach(function(j){fit(j.el,j.pick)});return jobs}
-function altPick(el,tried){var pick=null;if(MOBILE509){var cands=mobileOpts(el);for(var pass=0;pass<2;pass++)for(var j=0;j<cands.length;j++){var c=cands[j],k=(c.net==="adcash"?"c:":"a:")+c.id;if(pass===0&&tried[c.net])continue;if(!used[k]){used[k]=1;return c}}return null}var order=tried.adcash&&!tried.adsterra?["adsterra","adcash"]:["adcash","adsterra"];for(var i=0;i<2;i++){pick=order[i]==="adcash"?pickSize(el,"data-adcash-sizes","c:"):pickSize(el,"data-ad-sizes","a:");if(pick){pick.net=order[i];return pick}}return null}
+function choose(el){if(el.getAttribute("data-ad-native"))return{net:"adsterra",native:true,w:300,h:250};var net=el.getAttribute("data-ad-network"),pick=null;if(net==="adcash"){pick=pickSize(el,"data-adcash-sizes","c:");if(pick){pick.net="adcash";return pick}pick=pickSize(el,"data-ad-sizes","a:");if(pick)pick.net="adsterra";return pick}if(el.getAttribute("data-ad-pick")==="viewport"){var o=opts(el,"data-ad-sizes");pick=window.innerWidth>=1024?o[0]:o[o.length-1];if(!pick||(used["a:"+pick.id]||0)>=2||!fitsH(el,pick.h)){pick=pickSize(el,"data-adcash-sizes","c:");if(pick)pick.net="adcash";return pick}used["a:"+pick.id]=(used["a:"+pick.id]||0)+1;pick.net="adsterra";return pick}pick=pickSize(el,"data-ad-sizes","a:");if(pick){pick.net="adsterra";return pick}pick=pickSize(el,"data-adcash-sizes","c:");if(pick)pick.net="adcash";return pick}
+function chooseMobile(els){var slots=els.filter(function(el){return!el.getAttribute("data-ad-native")}),best=null;function rec(i,assign,score){if(i===slots.length){var n=assign.filter(Boolean).length,key=n*10000+score;if(!best||key>best.key)best={key:key,assign:assign.slice()};return}var el=slots[i];mobileOpts(el).forEach(function(c,ci){var k=(c.net==="adcash"?"c:":"a:")+c.id;if((used[k]||0)>=2)return;used[k]=(used[k]||0)+1;assign[i]=c;rec(i+1,assign,score+(slots.length-i)*10+(3-ci));used[k]--});assign[i]=null;rec(i+1,assign,score)}rec(0,[],0);var jobs=[];slots.forEach(function(el,i){var p=best.assign[i];if(!p){collapse(el);return}var k=(p.net==="adcash"?"c:":"a:")+p.id;used[k]=(used[k]||0)+1;jobs.push({el:el,pick:p})});jobs.forEach(function(j){fit(j.el,j.pick)});return jobs}
+function altPick(el,tried){var pick=null;if(MOBILE509){var cands=mobileOpts(el);for(var pass=0;pass<2;pass++)for(var j=0;j<cands.length;j++){var c=cands[j],k=(c.net==="adcash"?"c:":"a:")+c.id;if(pass===0&&tried[c.net])continue;if((used[k]||0)<2){used[k]=(used[k]||0)+1;return c}}return null}var order=tried.adcash&&!tried.adsterra?["adsterra","adcash"]:["adcash","adsterra"];for(var i=0;i<2;i++){pick=order[i]==="adcash"?pickSize(el,"data-adcash-sizes","c:"):pickSize(el,"data-ad-sizes","a:");if(pick){pick.net=order[i];return pick}}return null}
 function clearCreative(el){[].slice.call(el.children).forEach(function(n){if(n.className!=="adlabel")n.remove()});el.removeAttribute("data-ad-filled");el.__rpMsg=0;el.__rpSeenFrame=0;el.__rpFrameGoneAt=0}
 function attemptBudget(el){if(!el.__rpDeadline)return 3000;return Math.max(800,Math.min(3000,el.__rpDeadline-Date.now()))}
 function waitAttempt(el,cb,timeoutMs){armWatch(el);var t0=Date.now(),tick=0;var iv=every(350,function(){var bad=((++tick%3===0)&&scrub(el))||badText(el);if(filled(el)){stopEvery(iv);cb("filled");return}if(bad){stopEvery(iv);cb("undefined");return}if(suspect(el)){stopEvery(iv);cb("nofill");return}if(el.__rpErr){stopEvery(iv);cb("error");return}var now=Date.now(),settling=false,fs=el.querySelectorAll("iframe");for(var i=0;i<fs.length;i++)if(fs[i].__rpLoadAt&&now-fs[i].__rpLoadAt<900)settling=true;if(now-t0>=timeoutMs&&!(settling&&now-t0<timeoutMs+1500)){stopEvery(iv);cb(filled(el)?"filled":"timeout")}})}
@@ -639,13 +657,13 @@ function slotName(el){return el.getAttribute("data-ad-slot-name")||""}
 function inRail(el){return !!(el.closest&&el.closest(".adrail,.adrail2"))}
 function adjacent(a,b){try{var r=document.createRange();r.setStartAfter(a);r.setEndBefore(b);var f=r.cloneContents();var junk=f.querySelectorAll(".adslot,script,style,[hidden]");for(var i=0;i<junk.length;i++)junk[i].remove();return !(f.textContent||"").trim()&&!f.querySelector("img,table,input,select,textarea,video,canvas,svg")}catch(e){return false}}
 function rank(el){var n=slotName(el);if(window.innerWidth>=1024)return n==="wide"?5:n==="bottom"?4:3;return n==="bottom"?5:n==="rail2"?1:n==="rail"?0:3}
-function prune(els){var kept=[],designed={pair1:1,pair2:1,footWide:1,small1:1,sec1:1,sec2:1,sec3:1,sec4:1,tileNative:1};els.forEach(function(el){var n=slotName(el);if((n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024){collapse(el,true);return}if(n==="tabRail"&&(window.innerWidth<768||window.innerWidth>=1024)){collapse(el,true);return}var prev=kept[kept.length-1];if(prev&&adjacent(prev,el)){var exempt=(slotName(prev)==="side"&&n==="side2")||designed[slotName(prev)]||designed[n]||(window.innerWidth>=1024&&(inRail(prev)||inRail(el)));if(!exempt){if(rank(el)>rank(prev)){collapse(prev,true);kept[kept.length-1]=el;return}collapse(el,true);return}}kept.push(el)});return kept}
+function prune(els){var kept=[],designed={pair1:1,pair2:1,footWide:1,small1:1,sec1:1,sec2:1,sec3:1,sec4:1,tileNative:1};els.forEach(function(el){var n=slotName(el);if((n==="rail"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024){collapse(el,true);return}if((n==="rail3"||n==="rail4")&&window.innerWidth<768){collapse(el,true);return}if(n==="tabRail"&&window.innerWidth<768){collapse(el,true);return}var prev=kept[kept.length-1];if(prev&&adjacent(prev,el)){var exempt=(slotName(prev)==="side"&&n==="side2")||designed[slotName(prev)]||designed[n]||(window.innerWidth>=768&&(inRail(prev)||inRail(el)));if(!exempt){if(rank(el)>rank(prev)){collapse(prev,true);kept[kept.length-1]=el;return}collapse(el,true);return}}kept.push(el)});return kept}
 function allOpts(el){var out=[];if(el.getAttribute("data-ad-native")){if(el.__rpNativeOk!==false)out.push({net:"adsterra",native:true,w:300,h:250,id:el.getAttribute("data-ad-native-key")||"native"});var navail=el.clientWidth;opts(el,"data-ad-sizes").forEach(function(o){if(o.w<=navail&&fitsH(el,o.h))out.push({net:"adsterra",w:o.w,h:o.h,id:o.id})});opts(el,"data-adcash-sizes").forEach(function(o){if(o.w<=navail&&fitsH(el,o.h))out.push({net:"adcash",w:o.w,h:o.h,id:o.id})});return out}if(MOBILE509)return mobileOpts(el);var avail=el.clientWidth;opts(el,"data-ad-sizes").forEach(function(o){if(o.w<=avail&&fitsH(el,o.h))out.push({net:"adsterra",w:o.w,h:o.h,id:o.id})});opts(el,"data-adcash-sizes").forEach(function(o){if(o.w<=avail&&fitsH(el,o.h))out.push({net:"adcash",w:o.w,h:o.h,id:o.id})});return out}
 function chooseAll(els){var nativeSeen={};els.slice().sort(function(a,b){return (slotName(a)==="bottom"?0:1)-(slotName(b)==="bottom"?0:1)}).forEach(function(el){var nk=el.getAttribute("data-ad-native-key");if(nk){el.__rpNativeOk=!nativeSeen[nk];nativeSeen[nk]=1}});var prio=function(el){var n=slotName(el);return n==="rail"||n==="homeRail"?0:n==="rail2"||n==="tabRail"?1:(n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")?3:2};var slots=els.slice().sort(function(a,b){return prio(a)-prio(b)||els.indexOf(a)-els.indexOf(b)});var matchOf={},slotPick={};function key(c){return(c.net==="adcash"?"c:":"a:")+c.id}function tryAssign(el,seen){var cands=allOpts(el);for(var i=0;i<cands.length;i++){var k=key(cands[i]);if(seen[k]||used[k])continue;seen[k]=1;if(!matchOf[k]||tryAssign(matchOf[k],seen)){matchOf[k]=el;slotPick[els.indexOf(el)]=cands[i];return true}}return false}slots.forEach(function(el){tryAssign(el,{})});/* Owner 2027-01-01: repeat each existing banner key/zone at most twice per page (native excluded: duplicate container), rest collapse. */var match2={};function tryAssign2(el,seen){var cands=allOpts(el);for(var i=0;i<cands.length;i++){if(cands[i].native)continue;var k=key(cands[i]);if(seen[k])continue;seen[k]=1;if(!match2[k]||tryAssign2(match2[k],seen)){match2[k]=el;slotPick[els.indexOf(el)]=cands[i];return true}}return false}slots.forEach(function(el){if(!slotPick[els.indexOf(el)])tryAssign2(el,{})});var jobs=[];els.forEach(function(el,i){var p=slotPick[i];if(!p){collapse(el,true);tele(el,"unassigned");return}used[key(p)]=(used[key(p)]||0)+1;el.setAttribute("data-ad-assigned","1");tele(el,"assigned");jobs.push({el:el,pick:p})});jobs.forEach(function(j){if(!j.pick.native)fit(j.el,j.pick)});return jobs}
 function densityCap(els){var h=Math.max(document.documentElement.scrollHeight||0,document.body?document.body.scrollHeight:0);var per=MOBILE509?600:500;var cap=Math.max(4,Math.floor(h/per)+2);var railNames={rail:1,rail2:1,rail3:1,rail4:1,rail5:1,rail6:1,rail7:1,railL:1,tabRail:1,homeRail:1};var inContent=els.filter(function(el){return!railNames[slotName(el)]});if(inContent.length<=cap)return els;var dropOrder=["sec4","pair2","small1","sec3","feed3","sec2","pair1","sec1","feed2","tileNative","footWide"];var excess=inContent.length-cap,drop={};dropOrder.forEach(function(n){if(excess<=0)return;inContent.forEach(function(el){if(excess>0&&slotName(el)===n){drop[els.indexOf(el)]=1;excess--}})});return els.filter(function(el,i){if(drop[i]){collapse(el,true);tele(el,"density-collapse");return false}return true})}
-function ownerPassback(el){var alt=altPick(el,{owner:1});if(alt){clearCreative(el);el.removeAttribute("data-owner-snippet");enqueue(el,alt,{owner:1});return}collapse(el,true);finalWatch(el)}function activateOwner(el){el.setAttribute("data-ad-assigned","1");var key=el.getAttribute("data-owner-key")||"";if(used[key]){tele(el,"unassigned");ownerPassback(el);return}used[key]=1;el.setAttribute("data-ad-done","1");var t=el.querySelector("template");if(!t){ownerPassback(el);return}var frag=t.content.cloneNode(true);t.remove();[].slice.call(frag.querySelectorAll("script")).forEach(function(s){var n=document.createElement("script");[].slice.call(s.attributes).forEach(function(a){n.setAttribute(a.name,a.value)});n.text=s.textContent;if(s.parentNode)s.parentNode.replaceChild(n,s)});el.appendChild(frag);tele(el,"assigned");el.__rpDeadline=Date.now()+6e3;waitAttempt(el,function(r){if(r==="filled"){markFilled(el);return}tele(el,"owner-nofill");ownerPassback(el)},6000)}
-function activateAdsense(el){if(el.__rpAdsense)return;el.__rpAdsense=1;el.setAttribute("data-ad-done","1");try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}var loadAt=0,seen=null;var iv=setInterval(function(){var f=el.querySelector("iframe");if(f&&!f.title)f.title=el.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){markFilled(el);clearInterval(iv)}},250);var cw=null;setTimeout(function(){cw=setInterval(function(){if(el.getAttribute("data-ad-filled")==="1"){clearInterval(cw);return}var r=el.getBoundingClientRect();if(r.top<window.innerHeight+600&&r.bottom>-600){el.setAttribute("data-ad-empty","1");clearInterval(cw)}},2000)},12000);setTimeout(function(){clearInterval(iv)},60000)}
-function run(){if(window.Capacitor)return;[].slice.call(document.querySelectorAll('.adslot[data-ad-empty="1"]:not([data-ad-done])')).forEach(function(el){el.removeAttribute("data-ad-empty")});[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsense"]:not([data-ad-done])')).forEach(activateAdsense);var els=densityCap(prune([].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done]),.adslot[data-owner-snippet]:not([data-ad-done])')).filter(function(el){return el.getAttribute("data-ad-filled")!=="1"})));var ownerEls=els.filter(function(el){return el.hasAttribute("data-owner-snippet")});var jobs=chooseAll(els.filter(function(el){return !el.hasAttribute("data-owner-snippet")}));jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);if(e.target.hasAttribute("data-owner-snippet"))activateOwner(e.target);else{var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)});ownerEls.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)activateOwner(el);else io.observe(el)})}else{jobs.forEach(function(j){enqueue(j.el,j.pick,{})});ownerEls.forEach(activateOwner)}}
+function ownerPassback(el){var alt=altPick(el,{owner:1});if(alt){clearCreative(el);el.removeAttribute("data-owner-snippet");enqueue(el,alt,{owner:1});return}collapse(el,true);finalWatch(el)}function activateOwner(el){el.setAttribute("data-ad-assigned","1");var key=el.getAttribute("data-owner-key")||"";if((used[key]||0)>=2){tele(el,"unassigned");ownerPassback(el);return}var ow=+el.getAttribute("data-owner-w")||0;if(ow&&el.clientWidth&&el.clientWidth<ow-2){tele(el,"owner-too-wide");ownerPassback(el);return}used[key]=(used[key]||0)+1;el.setAttribute("data-ad-done","1");var t=el.querySelector("template");if(!t){ownerPassback(el);return}var frag=t.content.cloneNode(true);t.remove();[].slice.call(frag.querySelectorAll("script")).forEach(function(s){var n=document.createElement("script");[].slice.call(s.attributes).forEach(function(a){n.setAttribute(a.name,a.value)});n.text=s.textContent;if(s.parentNode)s.parentNode.replaceChild(n,s)});el.appendChild(frag);tele(el,"assigned");el.__rpDeadline=Date.now()+6e3;waitAttempt(el,function(r){if(r==="filled"){markFilled(el);return}tele(el,"owner-nofill");ownerPassback(el)},6000)}
+function activateAdsense(el){if(el.__rpAdsense)return;el.__rpAdsense=1;el.setAttribute("data-ad-done","1");try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}var loadAt=0,seen=null;var iv=setInterval(function(){var f=el.querySelector("iframe");if(f&&!f.title)f.title=el.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){markFilled(el);clearInterval(iv)}},250);var cw=null;setTimeout(function(){cw=setInterval(function(){if(el.getAttribute("data-ad-filled")==="1"){clearInterval(cw);return}var r=el.getBoundingClientRect();if(r.top<window.innerHeight+600&&r.bottom>-600){clearInterval(cw);clearInterval(iv);tele(el,"adsense-nofill");var alt=altPick(el,{adsense:1});if(alt){clearCreative(el);el.removeAttribute("data-ad-network");enqueue(el,alt,{adsense:1})}else el.setAttribute("data-ad-empty","1")}},2000)},12000);setTimeout(function(){clearInterval(iv)},60000)}
+function run(){if(window.Capacitor)return;window.__rpAdsRun=run;[].slice.call(document.querySelectorAll('.adslot[data-ad-empty="1"]:not([data-ad-done]):not([data-ad-deferred])')).forEach(function(el){el.removeAttribute("data-ad-empty")});var els=densityCap(prune([].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred]),.adslot[data-ad-network="adcash"]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred]),.adslot[data-ad-network="adsense"]:not([data-ad-done]):not([data-ad-deferred]),.adslot[data-owner-snippet]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred])')).filter(function(el){return el.getAttribute("data-ad-filled")!=="1"})));els.filter(function(el){return el.getAttribute("data-ad-network")==="adsense"}).forEach(activateAdsense);var ownerEls=els.filter(function(el){return el.hasAttribute("data-owner-snippet")});var jobs=chooseAll(els.filter(function(el){return !el.hasAttribute("data-owner-snippet")&&el.getAttribute("data-ad-network")!=="adsense"}));jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);if(e.target.hasAttribute("data-owner-snippet"))activateOwner(e.target);else{var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)});ownerEls.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)activateOwner(el);else io.observe(el)})}else{jobs.forEach(function(j){enqueue(j.el,j.pick,{})});ownerEls.forEach(activateOwner)}}
 /* CLS 2026-12-20 (world desktop 0.160 after #680; local probe CLS 0.0007
    with no US fill, simulated in-flow body injection of 150px measured
    CLS 0.087, ~276px = 0.160): the remaining fill-dependent shift class
@@ -836,6 +854,8 @@ export const ADCASH_SLOT_PLAN: Partial<
   homeRail: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
   footWide: { sizes: ["728x90", "300x250", "250x250"], reserveD: 90, reserveM: 250 },
   small1: { sizes: ["250x250"], reserveD: 250, reserveM: 250 },
+  bottom: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
+  tileNative: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
 };
 
 /** Markup for one Adcash slot; the shared loader (AD_LOADER_JS) loads
@@ -1028,7 +1048,7 @@ export const OWNER_SLOT_SIZES: Partial<Record<AdSlotName, string[]>> = {
   rail: ["160x600", "120x600", "300x600"],
   railL: ["160x600", "120x600", "300x600"],
   homeRail: ["160x600", "120x600", "300x250", "300x600"],
-  rail2: ["300x250", "250x250", "336x280", "300x100"],
+  rail2: ["300x250", "250x250", "336x280", "300x100", "native"],
   rail3: ["300x250", "336x280", "250x250"],
   rail4: ["320x100", "300x100", "250x100", "250x250"],
   rail5: ["320x100", "300x100", "250x100", "250x250"],
@@ -1037,18 +1057,18 @@ export const OWNER_SLOT_SIZES: Partial<Record<AdSlotName, string[]>> = {
   afterData: ["468x60", "300x250", "300x100", "320x100", "250x100"],
   mid: ["728x90", "970x90", "468x60", "300x250", "300x100", "320x100"],
   listing: ["468x60", "300x250", "300x100", "320x100"],
-  feed: ["728x90", "468x60", "300x250", "300x100", "320x100"],
+  feed: ["728x90", "468x60", "300x250", "300x100", "320x100", "native"],
   feed2: ["320x50", "300x100", "320x100", "250x100", "300x250"],
   feed3: ["468x60", "728x90", "300x100", "320x100", "300x250"],
   wide: ["728x90", "970x90", "468x60", "300x100"],
   footWide: ["728x90", "970x90", "468x60", "300x100"],
-  sec1: ["728x90", "970x90", "468x60", "300x250", "300x100"],
-  sec2: ["468x60", "300x250", "300x100", "320x100"],
-  sec3: ["728x90", "468x60", "300x250", "300x100"],
-  sec4: ["468x60", "300x250", "300x100", "320x100"],
-  pair1: ["300x250", "250x250", "336x280", "300x100"],
-  pair2: ["300x250", "250x250", "300x100", "320x100"],
-  tabRail: ["300x250", "250x250", "336x280", "300x100"],
+  sec1: ["728x90", "970x90", "468x60", "300x250", "300x100", "native"],
+  sec2: ["468x60", "300x250", "300x100", "320x100", "native"],
+  sec3: ["728x90", "468x60", "300x250", "300x100", "native"],
+  sec4: ["468x60", "300x250", "300x100", "320x100", "native"],
+  pair1: ["300x250", "250x250", "336x280", "300x100", "native"],
+  pair2: ["300x250", "250x250", "300x100", "320x100", "native"],
+  tabRail: ["300x250", "250x250", "336x280", "300x100", "160x300", "120x600", "native"],
   small1: ["300x100", "320x100", "250x100", "200x200", "180x150", "125x125"],
   bottom: ["native", "300x250", "336x280", "728x90"],
   tileNative: ["native", "300x250", "336x280"],
@@ -1072,7 +1092,11 @@ export const ownerSlotHtml = (n: OwnerSnippetNetwork, name: AdSlotName, lang?: s
   // Native owner widgets (Jubna two-ad / Evadav 2:2) are taller than the
   // 250px banner reserve and fluid-width: reserve 320 and never cap the
   // frame to 302px (that squeezed/clipped the widget in a wide column).
-  const reserveD = Math.max(plan.reserveD, h), reserveM = Math.max(plan.reserveM, h);
+  // Exact nominal height: max(plan,h) reserved e.g. 600px for a
+  // 300x250 widget in homeRail and 250px for a 300x100 in pair/small
+  // spaces — a labelled blank band under the creative. Filled owner
+  // widgets may still grow past reserve (CSS height:auto when filled).
+  const reserveD = h, reserveM = h;
   const adw = native ? "" : `--adw:${w + 2}px;`;
   // Passback inventory: a duplicate owner key or an owner no-fill must
   // fall back to Adsterra/Adcash in the same fixed slot, never collapse
@@ -1085,7 +1109,7 @@ export const ownerSlotHtml = (n: OwnerSnippetNetwork, name: AdSlotName, lang?: s
     ? ` data-adcash-sizes="${cashSizeAttr(name)}"`
     : ADCASH_ENABLED && native
       ? ` data-adcash-sizes="300x250:${ADCASH_ZONES["300x250"].zoneId}"` : "";
-  return `<div class="adslot" data-ad-network="${n}" data-ad-slot-name="${name}" data-owner-snippet="1" data-owner-key="${n}:${found.key}"${pb}${pbc}${mobileAttr(name)} style="${adw}--adh:${reserveD}px;--adhm:${reserveM}px" role="complementary" aria-label="${adLabel(lang)} (${name})"><span class="adlabel">${adLabel(lang)}</span><template>${found.html}</template></div>`;
+  return `<div class="adslot" data-ad-network="${n}" data-ad-slot-name="${name}" data-owner-snippet="1" data-owner-key="${n}:${found.key}" data-owner-w="${native ? 0 : w}"${pb}${pbc}${mobileAttr(name)} style="${adw}--adh:${reserveD}px;--adhm:${reserveM}px" role="complementary" aria-label="${adLabel(lang)} (${name})"><span class="adlabel">${adLabel(lang)}</span><template>${found.html}</template></div>`;
 };
 
 // ---------------------------------------------------------------------------
@@ -1202,15 +1226,15 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "hilltopads", enabled: HILLTOP_TRIAL_ENABLED, configured: true,
     slots: [], sizes: ["vast", "inpagepush", "videoslider"], weight: 0 },
   { name: "clickadu", enabled: ownerNetReady("clickadu"), configured: ownerNetReady("clickadu"),
-    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1"], sizes: ["300x250", "300x100", "728x90"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["300x250", "300x100", "728x90"], weight: 25 },
   { name: "adcash", enabled: ADCASH_ENABLED, configured: true,
-    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
   { name: "revcontent", enabled: ownerNetReady("revcontent"), configured: ownerNetReady("revcontent"),
-    slots: ["bottom", "tileNative"], sizes: ["native"], weight: 25 },
+    slots: ["bottom", "tileNative", "feed", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2"], sizes: ["native"], weight: 25 },
   { name: "coinzilla", enabled: ownerNetReady("coinzilla"), configured: ownerNetReady("coinzilla"),
-    slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["728x90", "300x250", "320x50", "native"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["728x90", "300x250", "320x50", "native"], weight: 25 },
   { name: "medianet", enabled: ownerNetReady("medianet"), configured: ownerNetReady("medianet"),
-    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1"], sizes: ["728x90", "300x250", "320x50"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["728x90", "300x250", "320x50"], weight: 25 },
   { name: "cointraffic", enabled: COINTRAFFIC_ENABLED, configured: true,
     slots: [], sizes: ["native"], weight: 0 },
   { name: "bitmedia", enabled: ownerNetReady("bitmedia"), configured: ownerNetReady("bitmedia"),
@@ -1223,15 +1247,15 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   // Mondiad + RollerAds (owner verification 2026-12-13): verification
   // only, no zone codes yet — disabled/unconfigured, weight 0.
   { name: "mondiad", enabled: ownerNetReady("mondiad"), configured: ownerNetReady("mondiad"),
-    slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative", "railL"], sizes: ["300x250", "300x100", "468x60", "250x250", "728x90", "120x600", "native"], weight: 25 },
+    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative", "railL"], sizes: ["300x250", "300x100", "468x60", "250x250", "728x90", "120x600", "native"], weight: 25 },
   { name: "rollerads", enabled: false, configured: false,
     slots: [], sizes: [], weight: 0 },
   { name: "jubna", enabled: ownerNetReady("jubna"), configured: ownerNetReady("jubna"),
-    slots: ["bottom", "tileNative", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "feed", "wide", "footWide"], sizes: ["native", "728x90", "300x100", "300x250"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["native", "728x90", "300x100", "300x250"], weight: 25 },
   // Evadav Native (owner screenshot 2027-01-01): world build only —
   // ownerNetReady is false on main because the snippet is empty there.
   { name: "evadav", enabled: ownerNetReady("evadav"), configured: ownerNetReady("evadav"),
-    slots: ["bottom", "tileNative"], sizes: ["native"], weight: 25 },
+    slots: ["bottom", "tileNative", "feed", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2"], sizes: ["native"], weight: 25 },
 ];
 
 /** Rail/bottom are performance/native rotation slots: full weight there,

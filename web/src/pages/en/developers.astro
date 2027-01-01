@@ -98,6 +98,7 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a
       <form class="form" id="chk-form"><div class="conv"><label>Request ID<input name="id" inputmode="numeric" required autocomplete="off" /></label><label>Status code<input name="token" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" /></label></div><button class="btn" type="submit">Check status</button></form>
     </section>
 
+    <AdSlot name="feed" lang="en" />
     <section class="card"><h2>Your usage</h2><p>Credits used today and this month for your key. The key is sent only to our API and never stored.</p>
       <form class="form" id="usage-form"><div class="conv"><label>API key<input name="key" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" /></label></div><button class="btn" type="submit">Check usage</button><div class="msg" id="usage-msg" role="status"></div><div id="usage-out" hidden><div class="k" id="usage-text"></div><label>Today <progress id="usage-day" max="100" value="0"></progress></label><label>This month <progress id="usage-month" max="100" value="0"></progress></label></div></form></section>
     <section class="card"><h2>Manage / cancel a paid plan</h2><p>Pause 30 days, get 30% off the next period, switch to annual, downgrade to Free (same key), or cancel auto-renew.</p>
@@ -118,6 +119,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
         <tr><th scope="row"><code>/v1/usage</code></th><td>Your plan, scope and today's usage</td></tr></tbody></table></div>
       <div class="k small">Headers on every response: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Over a limit you get HTTP 429. Please cache responses and credit the site.</div></section>
 
+    <AdSlot name="pair1" lang="en" />
     <section class="card"><h2>MCP server (for AI tools)</h2>
       <p>AI assistants and other MCP clients can query Radar Price directly over the Model Context Protocol (MCP). The endpoint takes the same API key as the REST API, and every tool is read-only.</p>
       <pre>{`curl -H "x-api-key: YOUR_KEY" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' ${pubApi}/mcp`}</pre>
@@ -136,6 +138,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
       </ul>
       <p class="k small">Honest limits: this is not an open-data licence. Prices are indicative and may be delayed; no plan offers tick-by-tick data or a guaranteed maximum data age, and no plan by itself grants commercial-use or redistribution rights (see the <a href="/en/terms/">terms</a>). Free keys are instant after email verification and we ask free-tier users to credit Radar Price with a link; local retail figures are labelled estimates or dated researched values, never a shop quote. How every figure is computed: <a href="/en/methodology/">methodology</a> · feed freshness: <a href="/en/status/">service status</a>.</p></section>
 
+    <AdSlot name="small1" lang="en" />
     <section class="card faq"><h2>Frequently asked questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
     <AdSlot name="bottom" lang="en" />
   </main>

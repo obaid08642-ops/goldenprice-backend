@@ -266,6 +266,11 @@ export async function initDb() {
   await sql`ALTER TABLE push_tokens ADD COLUMN IF NOT EXISTS token_kind TEXT`;
   await sql`UPDATE push_tokens SET token_kind = CASE WHEN platform = 'ios' THEN 'apns' ELSE 'fcm' END WHERE token_kind IS NULL`;
   await sql`ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS prefs JSONB`;
+  // Crossing latch: first observed threshold crossing, stamped when
+  // delivery defers (quiet hours / prefs off / send backoff) so a
+  // price that crosses back before delivery cannot lose the alert.
+  await sql`ALTER TABLE native_alerts ADD COLUMN IF NOT EXISTS crossed_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE push_alerts ADD COLUMN IF NOT EXISTS crossed_at TIMESTAMPTZ`;
   await sql`CREATE INDEX IF NOT EXISTS push_subscriptions_sub ON push_subscriptions (sub_hash)`;
   const unhashed = await sql`SELECT endpoint FROM push_subscriptions WHERE sub_hash IS NULL`;
   for (const r of unhashed) await sql`UPDATE push_subscriptions SET sub_hash = ${crypto.createHash("sha256").update(String(r.endpoint)).digest("hex")} WHERE endpoint = ${r.endpoint}`;
@@ -575,7 +580,7 @@ export async function cancelAlert(token) { if (!sql) return 0; const n = (await 
 // keeps the visitor-facing "amount CUR" text for the notification body. sub_hash is
 // sha256(endpoint) — the only handle the client needs for list/delete, so the raw
 // endpoint never travels in a URL.
-const pushAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, s.endpoint, s.p256dh, s.auth, s.cc, s.prefs FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'` });
+const pushAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, a.crossed_at, s.endpoint, s.p256dh, s.auth, s.cc, s.prefs FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'` });
 const digestCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT endpoint, p256dh, auth, lang, cc, prefs FROM push_subscriptions WHERE digest AND (last_digest_date IS NULL OR last_digest_date < (now() AT TIME ZONE 'UTC')::date)` });
 const pushSymsCache = new KeyedCadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs });
 export async function savePushSubscription(s) { if (!sql) return false; const subHash = crypto.createHash("sha256").update(String(s.endpoint)).digest("hex"); await sql`INSERT INTO push_subscriptions (endpoint, p256dh, auth, lang, cc, sub_hash) VALUES (${s.endpoint}, ${s.p256dh}, ${s.auth}, ${s.lang}, ${s.cc}, ${subHash}) ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, lang = EXCLUDED.lang, cc = EXCLUDED.cc, sub_hash = EXCLUDED.sub_hash, updated_at = now()`; pushAlertsCache.invalidate(); digestCache.invalidate(); return true; }
@@ -593,6 +598,7 @@ export async function addPushAlert(a) { if (!sql) return false; await sql`INSERT
 export async function countPushAlerts(endpoint) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM push_alerts WHERE endpoint = ${endpoint} AND active`; return r[0]?.n || 0; }
 export async function activePushAlerts() { if (!sql) return []; return pushAlertsCache.get(); } // same 90-day expiry as email alerts
 export async function markPushAlertFired(id) { if (!sql) return; await sql`UPDATE push_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; pushAlertsCache.removeWhere((a) => a.id === id); }
+export async function markPushAlertCrossed(id) { if (!sql) return; await sql`UPDATE push_alerts SET crossed_at = COALESCE(crossed_at, now()) WHERE id = ${id} AND active`; pushAlertsCache.invalidate(); }
 export async function listPushAlerts(subHash) { if (!sql) return []; return sql`SELECT id, sym, dir, target, label, currency, created_at FROM push_alerts WHERE sub_hash = ${subHash} AND active ORDER BY id DESC LIMIT 20`; }
 export async function deletePushAlert(id, subHash) { if (!sql) return 0; const n = (await sql`DELETE FROM push_alerts WHERE id = ${id} AND sub_hash = ${subHash} RETURNING 1`).length; if (n) { pushAlertsCache.removeWhere((a) => a.id === id); pushSymsCache.invalidateAll(); } return n; }
 export async function deletePushSubscription(endpoint) { if (!sql) return; await sql`DELETE FROM push_alerts WHERE endpoint = ${endpoint}`; await sql`DELETE FROM push_subscriptions WHERE endpoint = ${endpoint}`; pushAlertsCache.removeWhere((a) => a.endpoint === endpoint); digestCache.removeWhere((s) => s.endpoint === endpoint); pushSymsCache.invalidateAll(); }

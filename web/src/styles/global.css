@@ -1234,8 +1234,8 @@ html.rp-app body{padding-bottom:calc(var(--rp-admob-h,0px) + 56px + env(safe-are
 .adpair .adslot{margin:0}
 @media(max-width:767px){.adpair{flex-direction:column;align-items:center}}
 .adslot[data-ad-slot-name="tabRail"]{display:none}
-@media(min-width:768px) and (max-width:1023px){.adslot[data-ad-slot-name="tabRail"]{display:block}.adrail.homerail{display:grid;grid-template-columns:1fr 302px;gap:14px;align-items:start}}
-@media(min-width:1024px){.adrail.homerail{grid-template-columns:162px 162px}}
+@media(min-width:768px) and (max-width:1023px){.adslot[data-ad-slot-name="tabRail"]{display:block}.adrail.homerail{display:grid;grid-template-columns:1fr 302px;gap:14px;align-items:start}.withrail>.adrail .adslot[data-ad-slot-name="rail3"],.withrail>.adrail .adslot[data-ad-slot-name="rail4"]{display:block}}
+@media(min-width:1024px){.adrail.homerail{grid-template-columns:162px 162px}.adrail.homerail .adslot[data-ad-slot-name="tabRail"]{display:block}.adrail.homerail .adslot[data-ad-slot-name="homeRail"]{grid-row:span 2}}
 .adslot[data-ad-slot-name="footWide"]{margin-top:22px}
 .adslot[data-ad-slot-name="small1"]{max-width:302px}
 html.rp-app .adpair{display:none}
@@ -1452,9 +1452,44 @@ body:has(.geo.show) .pwa{display:none!important}
 @media(max-width:900px){
   .hd-in{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,1fr) auto auto;
     grid-template-areas:"brand country lang theme menu";height:58px;min-height:58px;padding:6px 10px;column-gap:6px;row-gap:0}
-  .lg{font-size:15px;white-space:nowrap;overflow:hidden}
+  .lg{font-size:14px;white-space:nowrap;overflow:hidden}
   .lg .lv{display:none}
   .hd .dd-b{height:44px;padding:6px 8px}
   .dd-lg .dd-bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(max-width:767px){.hd-in{grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"brand country lang theme"}}
+
+/* ===== Remaining web audit 2027-01-01 =====
+   1) Bottom-nav long labels (wl_title/alerts_title/cat_more exceed
+      12 chars in 65/75/60 of 97 langs) wrapped to 2-3 lines and grew
+      the fixed bar past the 56px body reserve. Fixed 56px bar, one
+      ellipsised label line (full label in title + DOM text for AT),
+      active tab gets a gold top indicator, not colour alone.
+   2) Desktop nav scroller: edge fade only where items are hidden
+      (data-nav-fade set in Base.astro; mirrored in RTL), plus
+      scroll-padding so a focused item never sits under the fade.
+   3) Header/search glyph icons (menu, chevron, theme, arrow, search)
+      are inline SVG now; size/colour them from their controls.
+   4) Share intents are a disclosure row behind the Share button. */
+.hd .ic svg{width:20px;height:20px;display:block}
+.dd-cv{display:inline-flex;flex:none}.dd-cv svg{width:14px;height:14px;display:block}
+.nvd .nvarr{display:inline-flex;vertical-align:-3px}.nvd .nvarr svg{width:15px;height:15px}
+[dir="rtl"] .nvd .nvarr svg{transform:scaleX(-1)}
+.sr-ic{display:inline-flex;flex:none;color:var(--mut)}.sr-ic svg{width:19px;height:19px;display:block}
+.hd-nav .nav{scroll-padding-inline:28px;overscroll-behavior-x:contain}
+.hd-nav .nav[data-nav-fade="end"]{mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.hd-nav .nav[data-nav-fade="start"]{mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.hd-nav .nav[data-nav-fade="both"]{mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+[dir="rtl"] .hd-nav .nav[data-nav-fade="end"]{mask-image:linear-gradient(270deg,#000 calc(100% - 40px),transparent)}
+[dir="rtl"] .hd-nav .nav[data-nav-fade="start"]{mask-image:linear-gradient(270deg,transparent,#000 40px)}
+[dir="rtl"] .hd-nav .nav[data-nav-fade="both"]{mask-image:linear-gradient(270deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.share-row{justify-content:flex-end}
+.share-intent:hover{border-color:var(--acc);color:var(--acc)}
+@media(max-width:767px){
+  .bnav{height:calc(56px + env(safe-area-inset-bottom))}
+  .bnav a,.bnav button{height:55px;min-height:55px;padding:5px 2px 4px;grid-template-rows:20px 14px;align-content:center;overflow:hidden}
+  .bnav-lab{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:14px}
+  .bnav a.on,.bnav button.on{box-shadow:inset 0 3px 0 var(--c1)}
+}
+html.rp-app[data-rp-orient="landscape-compact"] .bnav{height:48px}
+html.rp-app[data-rp-orient="landscape-compact"] .bnav a,html.rp-app[data-rp-orient="landscape-compact"] .bnav button{height:47px;min-height:47px}

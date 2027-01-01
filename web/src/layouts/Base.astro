@@ -9,7 +9,7 @@ import { iconTag } from "../lib/icons";
 import { t, kwOf, legalOf } from "../i18n/ui";
 import { switcherCountryName, switcherCurrencyName } from "../lib/short-names";
 import { countryName } from "../lib/format";
-import { url, assetHref, SITE_NAME, brandName, pageExists, switcherHref, langHomeCountry, isStagedNoindexPath, isStagedNoindexAlternate } from "../lib/paths";
+import { url, assetHref, SITE_NAME, brandName, pageExists, switcherHrefForPath, langHomeCountry, isStagedNoindexPath, isStagedNoindexAlternate } from "../lib/paths";
 import { getData } from "../lib/api";
 import { APP_LINKS, ORG_SAME_AS, SOCIAL_LINKS } from "../data/app";
 import { hasCosts } from "../data/costs";
@@ -172,17 +172,19 @@ const lh = (path: string) => langBase + path;
 // render on open, so a crawler that does not interact only ever saw hreflang
 // alternates, and the well-indexed apex passed no anchor signal into the
 // world language hubs (Bing InIndex world 105 vs apex 3,741). The footer now
-// carries six visible links to the other host's language homes (native
-// names, hreflang-tagged, canonical-host absolute), mirrored on both builds.
+// carries six visible links to the other host (native names,
+// hreflang-tagged, canonical-host absolute), mirrored on both builds.
+// Each link is the SAME page in that language (the switcher target,
+// defined below with langOpts), not merely its language home: a footer
+// language link that dropped the asset/country/page being read was a
+// dead end for readers, and the equivalent-page anchor is the stronger
+// cross-host signal anyway.
 // The window rotates deterministically by page path (2026-12-23): a fixed
 // first-six slice only ever signalled 6 of the other host's 48/49 language
 // hubs, while a path-hashed window keeps six links per page and covers
 // every hub across the site. No new dist files; footer styling applies.
 const crossPool = ALL_LANGS.filter((l) => l.host !== CURRENT_HOST);
 const crossStart = crossPool.length ? [...path].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % crossPool.length : 0;
-const crossLangs = [...crossPool.slice(crossStart), ...crossPool.slice(0, crossStart)].slice(0, 6)
-  .map((l) => { const home = langHomeCountry(l.code); return home ? { code: l.code, native: l.native, dir: l.dir, href: absLangUrl(l.code, url(l.code, home.code)) } : null; })
-  .filter(Boolean) as { code: Lang; native: string; dir: string; href: string }[];
 // Breadcrumb home item (same audit): language-only families (legal,
 // developers, news, forecast, p-index, widget, compare, crypto, currencies,
 // my-gold, partners, status, data-deletion) emit their first BreadcrumbList
@@ -213,9 +215,11 @@ const curNameOf = (cur: string) => switcherCurrencyName(lang, cur);
 // on the OTHER host (Georgian ka is world-hosted): apply the same host rule
 // as switcherHref — a plain path for this host, an absolute URL for the
 // other one — never a same-host path to a page this build does not have.
-const countryOpts = COUNTRIES.map((c) => { const l = langsFor(c).includes(lang) ? lang : langsFor(c)[0]; const p = url(l, c.code, pageExists(l, c, slug, allSlugs) ? slug : ""); return { code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: switcherCountryName(lang, c.code), full: countryName(lang, c.code), href: hostOf(l) === CURRENT_HOST ? p : absLangUrl(l, p) }; }).sort((a, b) => a.name.localeCompare(b.name, lang));
+const countryOpts = COUNTRIES.map((c) => { const l = langsFor(c).includes(lang) ? lang : langsFor(c)[0]; const p = url(l, c.code, pageExists(l, c, slug, allSlugs) ? slug : ""); const href = slug === "cities" && hasCities(c.code) ? HOST_BASE.world + url(hasCityPage(lang, c.code) ? lang : ("en" as Lang), c.code, "cities") : hostOf(l) === CURRENT_HOST ? p : absLangUrl(l, p); return { code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: switcherCountryName(lang, c.code), full: countryName(lang, c.code), href }; }).sort((a, b) => a.name.localeCompare(b.name, lang));
 const curCountry = countryOpts.find((o) => o.code === country.code);
-const langOpts = ALL_LANGS.map((l) => ({ code: l.code, native: l.native, href: switcherHref(l.code, country, slug, allSlugs, tail, tailSlug) }));
+const langOpts = ALL_LANGS.map((l) => ({ code: l.code, native: l.native, href: switcherHrefForPath(l.code, country, slug, allSlugs, tail, tailSlug, path, hasCities(country.code)) }));
+const crossLangs = [...crossPool.slice(crossStart), ...crossPool.slice(0, crossStart)].slice(0, 6)
+  .map((l) => ({ code: l.code, native: l.native, dir: l.dir, href: langOpts.find((o) => o.code === l.code)!.href }));
 const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l.code === lang);
 // PageSpeed 2026-12-19 (DOM size): switcher rows + mobile-nav links ship
 // as JSON and build DOM on first open, not ~900 initial nodes.
@@ -277,7 +281,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
   {/* No-JS: history/karat skeleton tables never fill, so hide them. In
       <head> because a <style> in body/noscript-in-body is a Nu error. */}
-  <noscript><style>#hist,#khist{display:none}</style></noscript>
+  <noscript><style>#hist,#khist{display:none}#share-row{display:flex!important}</style></noscript>
   <title>{title}</title>
   <meta name="description" content={metaDesc} {...edgeMetaAttrs} />
   <link rel="canonical" href={canonical} />
@@ -574,7 +578,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <header class="hd"><div class="hd-in">
     <a class="lg" href={lh(url(lang, country.code))}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" decoding="async" fetchpriority="low" />{brandName(lang)}<span class="lv" aria-hidden="true"><span class="lv-dot"></span></span></a>
 
-    <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false" aria-controls="mnav-panel">☰</button>
+    <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false" aria-controls="mnav-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="mnavp" id="mnav-panel" hidden>
       {/* Audit 2026-12-17: KINDS includes "crypto", which duplicated the explicit /crypto/ link in the quick list below (same label twice). Skip it here; the explicit link keeps the crypto board (all coins) reachable. */}
       <div class="mnl mnq">
@@ -595,7 +599,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         <span class="dd-fl" aria-hidden="true">{flagOf(country.code)}</span>
         <span class="dd-bt">{curCountry?.name}</span>
         <span class="dd-bc">{country.cur}</span>
-        <span class="dd-cv" aria-hidden="true">▾</span>
+        <span class="dd-cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="dd-p" id="dd-cc-panel" role="group" aria-label={t(lang, "country")} hidden>
         <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "search_country")} aria-label={t(lang, "search_country")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /></div>
@@ -604,13 +608,13 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     <div class="dd dd-lg">
       <button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd-lg-panel">
         <span class="dd-bt">{curLang?.native}</span>
-        <span class="dd-cv" aria-hidden="true">▾</span>
+        <span class="dd-cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="dd-p" id="dd-lg-panel" role="group" aria-label={t(lang, "language")} hidden>
         <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "language")} aria-label={t(lang, "language")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /></div>
       </div>
     </div>
-    <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")} aria-pressed="false">◐</button>
+    <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")} aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg></button>
   </div><div class="hd-nav"><nav class="nav" aria-label={t(lang, "nav_main")}>
       {/* Audit 2026-12-17: same crypto dedupe as the mobile menu — explicit /crypto/ link below stays. */}
       {KINDS.filter((k) => k !== "crypto").map((k) => (
@@ -618,7 +622,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
           <a class="nvt" href={lh(url(lang, country.code)) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
           <div class="nvd">
             {ASSETS.filter((a) => a.kind === k && priced(a) && navHref(a)).slice(0, 12).map((a) => <a class="nvi" href={lh(navHref(a)!)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
-            <a class="nvi nvall" href={lh(url(lang, country.code))}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true">→</span></a>
+            <a class="nvi nvall" href={lh(url(lang, country.code))}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
           </div>
         </div>
       ))}
@@ -670,12 +674,14 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       Watchlist/alerts anchor to the country-home sections that always
       exist there (#watchlist/#alert in AssetPage); more opens the same
       menu panel as the header hamburger. */}
+  {/* Short bnav labels for all 97 langs (bnav-labels.ts, PR #935);
+      single-line ellipsised (.bnav-lab) so bar height is fixed. */}
   <nav class="bnav" aria-label={t(lang, "nav_main")}>
-    <a data-tab="home" class:list={{ on: slug === "" && !tail }} aria-current={slug === "" && !tail ? "page" : undefined} href={lh(url(lang, country.code))}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span class="bnav-l">{bnavLabels(lang).home}</span></a>
-    <a data-tab="markets" class:list={{ on: !(slug === "" && !tail) && !path.includes("/my-gold/") }} aria-current={!(slug === "" && !tail) && !path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#cats"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 15c3-6 6 2 9-4 2-4 4-3 7-5"/></svg><span class="bnav-l">{t(lang, "nav_all")}</span></a>
-    <a data-tab="watch" class:list={{ on: path.includes("/my-gold/") }} aria-current={path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#watchlist"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span class="bnav-l">{bnavLabels(lang).watch}</span></a>
-    <a data-tab="alerts" href={lh(url(lang, country.code, "gold")) + "#alert"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="bnav-l">{bnavLabels(lang).alerts}</span></a>
-    <button data-tab="more" data-bnav-more type="button" aria-expanded="false" aria-controls="mnav-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="bnav-l">{bnavLabels(lang).more}</span></button>
+    <a data-tab="home" class:list={{ on: slug === "" && !tail }} aria-current={slug === "" && !tail ? "page" : undefined} href={lh(url(lang, country.code))} title={bnavLabels(lang).home}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span class="bnav-lab bnav-l">{bnavLabels(lang).home}</span></a>
+    <a data-tab="markets" class:list={{ on: !(slug === "" && !tail) && !path.includes("/my-gold/") }} aria-current={!(slug === "" && !tail) && !path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#cats"} title={t(lang, "nav_all")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 15c3-6 6 2 9-4 2-4 4-3 7-5"/></svg><span class="bnav-lab bnav-l">{t(lang, "nav_all")}</span></a>
+    <a data-tab="watch" class:list={{ on: path.includes("/my-gold/") }} aria-current={path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#watchlist"} title={t(lang, "wl_title")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span class="bnav-lab bnav-l">{bnavLabels(lang).watch}</span></a>
+    <a data-tab="alerts" href={lh(url(lang, country.code, "gold")) + "#alert"} title={t(lang, "alerts_title")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="bnav-lab bnav-l">{bnavLabels(lang).alerts}</span></a>
+    <button data-tab="more" data-bnav-more type="button" aria-expanded="false" aria-controls="mnav-panel" title={t(lang, "cat_more")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="bnav-lab bnav-l">{bnavLabels(lang).more}</span></button>
   </nav>
   <script>
     // CSP 2026-12-20: apply the preloaded font CSS (see data-rp-fonts in
@@ -752,6 +758,22 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { unplace(); (document.activeElement as HTMLElement)?.blur(); } });
       trigger.addEventListener("click", () => { unplace(); trigger.blur(); });
     });
+    // Desktop nav scroller fade: world-language labels overflow the
+    // nowrap row and the cut item sat half off-screen with no cue it
+    // scrolls. Fade only the edge(s) that still have hidden items
+    // (CSS mask keyed off data-nav-fade, mirrored for RTL); no fade
+    // when everything fits or that end is reached.
+    const hdNav = document.querySelector<HTMLElement>(".hd-nav .nav");
+    if (hdNav) {
+      const syncNavFade = () => {
+        const max = hdNav.scrollWidth - hdNav.clientWidth;
+        const pos = Math.abs(hdNav.scrollLeft);
+        hdNav.dataset.navFade = max <= 4 ? "none" : pos <= 4 ? "end" : pos >= max - 4 ? "start" : "both";
+      };
+      hdNav.addEventListener("scroll", syncNavFade, { passive: true });
+      addEventListener("resize", syncNavFade);
+      syncNavFade();
+    }
     document.querySelector("[data-bnav-more]")?.addEventListener("click", (e) => { const wasHidden = mnavPanel?.hidden; if (wasHidden) mnavBtn?.click(); (e.currentTarget as HTMLElement).setAttribute("aria-expanded", String(!!wasHidden)); window.scrollTo({ top: 0, behavior: "smooth" }); });
     try { (() => {
       const strip = document.querySelector(".appstrip") as HTMLElement | null;
@@ -898,11 +920,15 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       const panel = dd.querySelector<HTMLElement>(".dd-p");
       if (!btn || !panel) continue;
       let items: HTMLElement[] = [];
-      const hydrate = () => { const js = document.querySelector(`script[data-dd-json="${panel.id === "dd-cc-panel" ? "country" : "lang"}"]`); if (!js) return; const rows = JSON.parse(js.textContent || "[]"); const cur = js.getAttribute("data-current"); const kind = js.getAttribute("data-dd-json"); const frag = document.createDocumentFragment(); for (const r of rows) { const a = document.createElement("a"); a.className = "dd-i"; if (kind === "country") { a.href = r[5]; a.dataset.pref = r[5]; a.dataset.search = `${r[1]} ${r[2] || r[1]} ${r[0]} ${r[3]} ${r[4]}`; if (r[0] === cur) a.setAttribute("aria-current", "true"); const fl = document.createElement("span"); fl.className = "dd-fl"; fl.setAttribute("aria-hidden", "true"); fl.textContent = String.fromCodePoint(...[...r[0]].map((c: string) => 127397 + c.charCodeAt(0))); const tx = document.createElement("span"); tx.className = "dd-tx"; tx.textContent = r[1]; const sm = document.createElement("small"); sm.textContent = `${r[4]} · ${r[3]}`; tx.appendChild(sm); a.append(fl, tx); if (r[0] === cur) { const ck = document.createElement("span"); ck.className = "dd-ck"; ck.setAttribute("aria-hidden", "true"); ck.textContent = "✓"; a.appendChild(ck); } } else { a.href = r[2]; a.dataset.pref = r[2]; a.dataset.search = `${r[1]} ${r[0]}`; if (r[0] === cur) a.setAttribute("aria-current", "true"); const tx = document.createElement("span"); tx.className = "dd-tx"; tx.lang = r[0]; tx.dir = "auto"; tx.textContent = r[1]; a.appendChild(tx); if (r[0] === cur) { const ck = document.createElement("span"); ck.className = "dd-ck"; ck.setAttribute("aria-hidden", "true"); ck.textContent = "✓"; a.appendChild(ck); } } frag.appendChild(a); } panel.appendChild(frag); js.remove(); items = [...panel.querySelectorAll<HTMLElement>(".dd-i")]; };
-      // Country panel only: a search box that live-filters the rendered
-      // rows by their data-search text (short name + full name + country
-      // and currency codes, in the page's own language — the filter reads
-      // rendered data, so it works identically in all 97 languages).
+      const hydrate = () => { const js = document.querySelector(`script[data-dd-json="${panel.id === "dd-cc-panel" ? "country" : "lang"}"]`); if (!js) return; const rows = JSON.parse(js.textContent || "[]"); const cur = js.getAttribute("data-current"); const kind = js.getAttribute("data-dd-json"); const frag = document.createDocumentFragment(); const dn = (type: string, locales: string[]) => { try { return new Intl.DisplayNames(locales, { type: type as any }); } catch { return null; } }; const langNames = kind === "lang" ? [dn("language", [cur || "en"]), dn("language", ["en"])] : []; const regionNames = kind === "country" ? dn("region", ["en"]) : null; const extra = (names: (Intl.DisplayNames | null)[], code: string) => names.map((n) => { try { return n?.of(code) || ""; } catch { return ""; } }).join(" "); for (const r of rows) { const a = document.createElement("a"); a.className = "dd-i"; if (kind === "country") { a.href = r[5]; a.dataset.pref = r[5]; a.dataset.search = `${r[1]} ${r[2] || r[1]} ${r[0]} ${r[3]} ${r[4]} ${extra([regionNames], r[0])}`; if (r[0] === cur) a.setAttribute("aria-current", "true"); const fl = document.createElement("span"); fl.className = "dd-fl"; fl.setAttribute("aria-hidden", "true"); fl.textContent = String.fromCodePoint(...[...r[0]].map((c: string) => 127397 + c.charCodeAt(0))); const tx = document.createElement("span"); tx.className = "dd-tx"; tx.textContent = r[1]; const sm = document.createElement("small"); sm.textContent = `${r[4]} · ${r[3]}`; tx.appendChild(sm); a.append(fl, tx); if (r[0] === cur) { const ck = document.createElement("span"); ck.className = "dd-ck"; ck.setAttribute("aria-hidden", "true"); ck.textContent = "✓"; a.appendChild(ck); } } else { a.href = r[2]; a.dataset.pref = r[2]; a.dataset.search = `${r[1]} ${r[0]} ${extra(langNames, r[0])}`; if (r[0] === cur) a.setAttribute("aria-current", "true"); const tx = document.createElement("span"); tx.className = "dd-tx"; tx.lang = r[0]; tx.dir = "auto"; tx.textContent = r[1]; a.appendChild(tx); if (r[0] === cur) { const ck = document.createElement("span"); ck.className = "dd-ck"; ck.setAttribute("aria-hidden", "true"); ck.textContent = "✓"; a.appendChild(ck); } } frag.appendChild(a); } panel.appendChild(frag); js.remove(); items = [...panel.querySelectorAll<HTMLElement>(".dd-i")]; };
+      // Both panels: a search box that live-filters the rendered rows by
+      // their data-search text. Country rows carry short + full name and
+      // country/currency codes in the page language; language rows carry
+      // the native name + code. Hydrate additionally derives, client-side
+      // via Intl.DisplayNames (zero payload), the English country name
+      // and each language's name in the page language and in English —
+      // searching "Egypt" on an Arabic page or "French"/"الفرنسية" for
+      // Français used to match nothing.
       const search = panel.querySelector<HTMLInputElement>(".dd-si");
       const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
       const visible = () => items.filter((i) => !i.classList.contains("dd-hide"));
@@ -931,10 +957,14 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       document.addEventListener("click", (e) => { if (!dd.contains(e.target as Node)) setOpen(false); });
       panel.addEventListener("click", (e) => {
         const a = (e.target as HTMLElement).closest<HTMLElement>(".dd-i");
+        // Only a country-page target (/{lang}/{cc}/...) is a remembered
+        // pref: the root redirect parses exactly that shape, so storing
+        // a language-only target (/fr/crypto/) would erase the reader's
+        // remembered country/language and be ignored at the root anyway.
         // 0250: separate tries — when storage access throws (blocked site
         // data), the cookie mirror must still be written; sharing one try
         // silently dropped the mirror the root-function gate depends on.
-        if (a?.dataset.pref?.startsWith("/")) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); } catch {} try { document.cookie = "pref=" + encodeURIComponent(a.dataset.pref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} }
+        if (a?.dataset.pref && /^\/[a-z-]+\/[a-z]{2}\//.test(a.dataset.pref)) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); } catch {} try { document.cookie = "pref=" + encodeURIComponent(a.dataset.pref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} }
       });
       // PageSpeed agent3 2026-12-16: mirror an existing localStorage pref
       // into a cookie (path only, no identifiers) one publish BEFORE any
@@ -1020,7 +1050,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     })();
   </script>
   <script is:inline>
-    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "text/plain" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "text/plain" }, credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} /* Empty-ad sweep (owner 2027-01-01, P0 fix): the ad loader is consent-gated, so with no consent / blocked network / loader error nothing ever collapsed the reserved slots and white boxes stayed forever. From 12s, an unfilled slot the loader never attempted collapses ONLY while in/near the viewport — the old one-shot sweep also killed every below-fold slot before the reader (or a late consent) ever reached it, and display:none then starved the loader's IntersectionObserver. Assigned/attempted slots are the loader's verdict, never the sweep's; a later consent un-hides swept slots in run() before assignment. */ setTimeout(function(){var sweep=function(){document.querySelectorAll(".adslot:not([data-ad-filled=\"1\"]):not([data-ad-done]):not([data-ad-assigned])").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight+600&&r.bottom>-600)el.setAttribute("data-ad-empty","1")})};sweep();setInterval(sweep,2000)},12000);
+    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "text/plain" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "text/plain" }, credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} /* Empty-ad sweep (owner 2027-01-01, P0 fix): the ad loader is consent-gated, so with no consent / blocked network / loader error nothing ever collapsed the reserved slots and white boxes stayed forever. From 12s, an unfilled slot the loader never attempted collapses ONLY while in/near the viewport — the old one-shot sweep also killed every below-fold slot before the reader (or a late consent) ever reached it, and display:none then starved the loader's IntersectionObserver. Assigned/attempted slots are the loader's verdict, never the sweep's; a later consent un-hides swept slots in run() before assignment. */ setTimeout(function(){var sweep=function(){document.querySelectorAll(".adslot:not([data-ad-filled=\"1\"]):not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred])").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight+600&&r.bottom>-600)el.setAttribute("data-ad-empty","1")})};sweep();setInterval(sweep,2000)},12000);
   </script>
   <div class="pwa" id="pwa" hidden>
     {/* Platform icons replace the old "download the app — tap here" text
