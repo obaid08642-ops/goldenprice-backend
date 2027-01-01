@@ -336,7 +336,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .nvp{position:relative}
 .nvd{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:min(236px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:72vh;overflow:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glassline);border-radius:14px;box-shadow:var(--glasssh);padding:8px;display:none;z-index:40}
 .nvp:nth-last-of-type(-n+2) .nvd{inset-inline-start:auto;inset-inline-end:0}
-.nvp:hover .nvd,.nvp:focus-within .nvd{display:grid}
+.nvp.rp-open .nvd{display:grid}/* JS-owned open state: hover/focus-within kept fixed panel stuck after scroll */
 /* Menu items must use the surface text token: the generic .nav a rule (header
    muted on navy) out-specifies a bare .nvi, which left dropdown text in
    --hdmut on --card (2.25:1 light / 5.28:1 dark). Scoping under .nvd wins. */
@@ -764,7 +764,7 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
    336px track itself goes and content recentres (audit fix — the
    track was reserved even when all units were empty). */
 .withrail{grid-template-columns:minmax(0,860px);justify-content:center;align-items:start}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,860px) 336px;gap:22px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,860px) 336px;gap:22px}
 .withrail>.railmain{order:0}
 .withrail>.adrail{order:1;grid-template-columns:162px 162px;gap:12px}
 .withrail>.adrail2{order:2}
@@ -878,10 +878,10 @@ th.n,td.n{width:1%}
    at 1480px the second column squeezed content by 6px. */
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1486px}
 .withrail{grid-template-columns:minmax(0,1000px)}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 336px;gap:24px}
-.withrail:has(>.adrail2 .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 162px;gap:24px}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])):has(>.adrail2 .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 336px 162px;gap:24px}
-.adrail2:has(.adslot:not([data-ad-empty="1"])){display:grid;gap:14px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,900px) 336px;gap:24px}
+.withrail:has(>.adrail2 .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,900px) 162px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))):has(>.adrail2 .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 336px 162px;gap:24px}
+.adrail2:has(.adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){display:grid;gap:14px}
 }
 .htiles{align-items:start}
 .htile{height:auto;align-self:start}
@@ -909,16 +909,16 @@ th.n,td.n{width:1%}
 @media(min-width:1600px){
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1634px}
 .withrail{grid-template-columns:minmax(0,1024px)}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,900px) 670px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,900px) 670px;gap:24px}
 .withrail>.adrail{grid-template-columns:162px 162px 322px;gap:12px}
 .adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{grid-column:3}
 .withrail .two{align-items:start}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])):has(>.adrail2 .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,760px) 670px 162px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))):has(>.adrail2 .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,760px) 670px 162px;gap:24px}
 }
 @media(min-width:1900px){
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1834px}
 .withrail{grid-template-columns:minmax(0,1200px)}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,1100px) 670px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,1100px) 670px;gap:24px}
 }
 
 /* PageSpeed/a11y audit 2026-12-16: tap targets >=44px (WCAG 2.5.8 AA is
@@ -1206,7 +1206,7 @@ tbody tr.hl td,tbody tr.hl th{background:var(--accbg);font-weight:700;box-shadow
 @media(min-width:768px) and (max-width:1023px){
   .hd-nav{display:block}.nav{display:flex}
   .top{grid-template-columns:1.5fr 1fr}.two{grid-template-columns:1fr 1fr}
-  .withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,1fr) 302px;gap:20px;align-items:start}
+  .withrail:has(>.adrail .adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned]))){grid-template-columns:minmax(0,1fr) 302px;gap:20px;align-items:start}
   .withrail>.railmain{order:0}.withrail>.adrail{order:1;display:grid;gap:14px;align-content:start}
   .m{padding:0 20px}
 }
@@ -1430,7 +1430,7 @@ tbody tr.hl td:first-child,tbody tr.hl th:first-child{box-shadow:inset 4px 0 0 #
    and no empty grid row; a filled owner widget is never clipped by the
    banner exact-height cap (native widgets choose their own height
    inside the fixed reserved slot; reserve already covers 320px). */
-.adrail:not(:has(.adslot:not([data-ad-empty="1"]))),.adrail2:not(:has(.adslot:not([data-ad-empty="1"]))){display:none}
+.adrail:not(:has(.adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned])))),.adrail2:not(:has(.adslot:not([data-ad-empty="1"]):is([data-ad-filled="1"],[data-ad-done="1"],:not([data-ad-assigned])))){display:none}
 .adslot[data-owner-snippet][data-ad-filled="1"]{height:auto !important;max-height:none !important}
 
 /* Full audit 2027-01-01: single-row mobile header, banner stack,

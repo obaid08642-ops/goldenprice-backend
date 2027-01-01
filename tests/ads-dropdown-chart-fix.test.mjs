@@ -9,18 +9,18 @@ test("consent: tcloaded without granted purposes never decides", () => {
   assert.match(s, /!state\.required&&!gpc/);
 });
 
-test("dropdowns open at top of full list, no touch autofocus", () => {
+test("dropdowns open with current row visible, no touch autofocus", () => {
   const s = read("web/src/layouts/Base.astro");
-  assert.match(s, /panel\.scrollTop = 0/);
+  assert.match(s, /curRow\.offsetTop - panel\.clientHeight \/ 2/);
   assert.match(s, /pointer:fine/);
-  assert.doesNotMatch(s, /aria-current.*scrollIntoView/);
+  assert.match(s, /aria-current="true"/);
 });
 
 test("footer languages own row; mega menu closes and clamps", () => {
   const s = read("web/src/layouts/Base.astro");
   assert.match(s, /class="ft-langs"/);
   assert.match(s, /mouseleave.*unplace/);
-  assert.match(s, /nvp:hover/);
+  assert.match(s, /rp-open/); assert.doesNotMatch(s, /nvp:hover/);
 });
 
 test("chart window anchored by time; poll preserves visible range", () => {
