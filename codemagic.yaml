@@ -59,6 +59,8 @@ workflows:
           fi
           python3 scripts/generate-assets.py || pip3 install --quiet pillow && python3 scripts/generate-assets.py
           for f in assets/icon.png assets/splash.png assets/splash-dark.png; do test -s "$f" || { echo "MISSING $f after generation — no committed fallback exists (see app/assets/README.md)"; exit 1; }; done
+          npx @capacitor/assets generate --android
+          node -e "const fs=require('fs');const v=require('./package.json').version;const code=Number(process.env.BUILD_NUMBER||1);let g=fs.readFileSync('android/app/build.gradle','utf8');g=g.replace(/versionCode \d+/,'versionCode '+code).replace(/versionName \"[^\"]*\"/,'versionName \"'+v+'\"');fs.writeFileSync('android/app/build.gradle',g);console.log('android',v,code)"
           npm run apply-native
           npx cap sync android
       - name: Build signed AAB
@@ -119,7 +121,8 @@ workflows:
           fi
           python3 scripts/generate-assets.py || pip3 install --quiet pillow && python3 scripts/generate-assets.py
           for f in assets/icon.png assets/splash.png assets/splash-dark.png; do test -s "$f" || { echo "MISSING $f after generation — no committed fallback exists (see app/assets/README.md)"; exit 1; }; done
-          npm run apply-native
+          npx @capacitor/assets generate --ios
+          IOS_BUILD_NUMBER=${BUILD_NUMBER:-1} npm run apply-native
           npx cap sync ios
           cd ios/App && pod install
       - name: Set up code signing

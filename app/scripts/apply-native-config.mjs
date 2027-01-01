@@ -171,7 +171,7 @@ export function patchAppBuildGradle(gradle) {
 // be signed with the production value — enabling the Push Notifications
 // capability in Xcode (owner step, docs/ios-launch.md) manages this,
 // verify it before archiving.
-export function iosEntitlements() {
+export function iosEntitlements(env = process.env) {
   const domains = APP_HOSTS.map((h) => `\t\t<string>applinks:${h}</string>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -182,22 +182,35 @@ export function iosEntitlements() {
 ${domains}
 \t</array>
 \t<key>aps-environment</key>
-\t<string>development</string>
+\t<string>${env.IOS_APS_ENVIRONMENT === "development" ? "development" : "production"}</string>
 </dict>
 </plist>
 `;
 }
 
 export function patchPbxproj(pbx) {
-  const src = String(pbx);
-  if (src.includes("CODE_SIGN_ENTITLEMENTS")) return { pbx: src, notes: [] };
+  let src = String(pbx);
+  const notes = [];
+  for (const [file, id] of [["GoogleService-Info.plist", "RPGSVC0000000000000001"], ["PrivacyInfo.xcprivacy", "RPPRIV0000000000000001"]]) {
+    if (!src.includes(file)) {
+      const buildId = id.replace(/1$/, "2");
+      src = src.replace("/* Begin PBXBuildFile section */",
+        `/* Begin PBXBuildFile section */\n\t\t${buildId} /* ${file} in Resources */ = {isa = PBXBuildFile; fileRef = ${id} /* ${file} */; };`);
+      src = src.replace("/* Begin PBXFileReference section */",
+        `/* Begin PBXFileReference section */\n\t\t${id} /* ${file} */ = {isa = PBXFileReference; lastKnownFileType = ${file.endsWith(".plist") ? "text.plist.xml" : "text.xml"}; path = ${file}; sourceTree = "<group>"; };`);
+      src = src.replace(/(\/\* Resources \*\/ = \{[^}]*files = \()/,
+        `$1\n\t\t\t\t${buildId} /* ${file} in Resources */,`);
+      notes.push(`added ${file} to App target resources`);
+    }
+  }
+  if (src.includes("CODE_SIGN_ENTITLEMENTS")) return { pbx: src, notes };
   if (!src.includes("PRODUCT_BUNDLE_IDENTIFIER")) {
     throw new Error("project.pbxproj: no PRODUCT_BUNDLE_IDENTIFIER to anchor CODE_SIGN_ENTITLEMENTS");
   }
   return {
     pbx: src.replace(/(\s*)PRODUCT_BUNDLE_IDENTIFIER/g,
       "$1CODE_SIGN_ENTITLEMENTS = App/App.entitlements;$1PRODUCT_BUNDLE_IDENTIFIER"),
-    notes: ["set CODE_SIGN_ENTITLEMENTS = App/App.entitlements"],
+    notes: [...notes, "set CODE_SIGN_ENTITLEMENTS = App/App.entitlements"],
   };
 }
 
@@ -274,6 +287,17 @@ export function patchAppDelegate(swift) {
     if (brace === -1) throw new Error("AppDelegate.swift: launch method has no body");
     out = `${out.slice(0, brace + 1)}\n        FirebaseApp.configure() // Radar Price FCM: before Capacitor bridge starts${out.slice(brace + 1)}`;
     notes.push("added FirebaseApp.configure() + FirebaseCore import");
+  }
+  if (out.includes("didRegisterForRemoteNotificationsWithDeviceToken") && !out.includes("Messaging.messaging().apnsToken")) {
+    if (!out.includes("import FirebaseMessaging")) {
+      out = out.replace("import FirebaseCore // Radar Price FCM (apply-native-config.mjs)",
+        "import FirebaseCore // Radar Price FCM (apply-native-config.mjs)\nimport FirebaseMessaging");
+    }
+    const at = out.indexOf("didRegisterForRemoteNotificationsWithDeviceToken");
+    const brace = out.indexOf("{", at);
+    if (brace === -1) throw new Error("AppDelegate.swift: APNs method has no body");
+    out = `${out.slice(0, brace + 1)}\n        Messaging.messaging().apnsToken = deviceToken // Radar Price FCM${out.slice(brace + 1)}`;
+    notes.push("injected APNs token forwarding into existing AppDelegate method");
   }
   if (!out.includes("didRegisterForRemoteNotificationsWithDeviceToken")) {
     const marker = "// Radar Price FCM: hand the APNs token to Firebase Messaging";
