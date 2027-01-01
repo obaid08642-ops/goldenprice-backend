@@ -26,7 +26,7 @@ const tpl = {
 };
 ---
 <div class="partner-slot" data-partner-slot={slot} data-page-type={pageType} data-lang={lang} data-api={API}
-  data-tpl-title={tpl.title} data-tpl-body={tpl.body} data-tpl-cta={tpl.cta} data-tpl-disclosure={tpl.disclosure}></div>
+  data-tpl-title={tpl.title} data-tpl-body={tpl.body} data-tpl-cta={tpl.cta} data-tpl-disclosure={tpl.disclosure}></div><noscript><style>.partner-slot{display:none!important}</style></noscript>
 {/* PageSpeed 2026-12-16: processed (not is:inline) script — Astro bundles
     component scripts and includes them once per page, instead of repeating
     this ~3.7 KB inline after every partner slot. It waits for
@@ -57,7 +57,7 @@ const tpl = {
     // was already looking at it (same owner rule as ad slots).
     const collapseEmpty = (el) => { el.hidden = true; };
     const api = els[0].dataset.api;
-    (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(api + "/api/partners", { credentials: "omit", signal: ctl.signal }); })() // 0300: hung partner config fetch never settled
+    (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 3000); return fetch(api + "/api/partners", { credentials: "omit", signal: ctl.signal }); })() // 0300: hung partner config fetch never settled
       .then((r) => (r.ok ? r.json() : null))
       .then((cfg) => {
         if (!cfg || !cfg.enabled) { els.forEach(collapseEmpty); return; }

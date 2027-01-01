@@ -79,7 +79,7 @@ test("wiring pins: routes, table, firing pass and app bell stay connected", () =
   const guards = read("web/scripts/run-postbuild-guards.mjs");
   for (const needle of [
     'app.post("/api/push/native-alerts"', 'app.get("/api/push/native-alerts"',
-    'app.delete("/api/push/native-alerts/:id"', "checkNativePriceAlerts().catch",
+    'app.delete("/api/push/native-alerts/:id"', "checkNativePriceAlerts()",
     // Phase 5: prefs/quiet/token-kind gates live inside checkNativeAlerts
     't.platform, t.token_kind',
   ]) assert.ok(server.includes(needle), `server.js missing ${needle}`);

@@ -115,7 +115,7 @@ function setCtx(api: string, lang: string, cc: string, prefs: NotifPrefs | null)
   if (!platform) return false;
   let base: URL;
   try { base = new URL(api); } catch { return false; }
-  if (base.protocol !== "https:" && base.protocol !== "http:") return false;
+  if (base.protocol !== "https:") return false;
   ctx = {
     url: `${base.href.replace(/\/+$/, "")}/api/push/register`,
     platform,
@@ -146,6 +146,8 @@ async function attachListeners(PushNotifications: any): Promise<void> {
       // set on a 2xx response. pendingKey closes that window, and a
       // failed POST clears flow so a later initPush() retries instead
       // of returning the completed flow for the rest of the session.
+      try { const prev = JSON.parse(localStorage.getItem("rp_push_reg") || "null");
+        if (prev && prev.key === key && Date.now() - prev.ts < 86400000) { sentKey = key; return; } } catch {}
       if (key === sentKey || key === pendingKey) return;
       pendingKey = key;
       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000); // 0300: hung register POST never settled
@@ -155,7 +157,7 @@ async function attachListeners(PushNotifications: any): Promise<void> {
         signal: ctl.signal,
         body: key,
       }).then((r) => {
-        if (r.ok) sentKey = key;
+        if (r.ok) { sentKey = key; try { localStorage.setItem("rp_push_reg", JSON.stringify({ key, ts: Date.now() })); } catch {} }
         else if (sentKey !== key) flow = null; // later init may retry
       }).catch(() => {
         if (sentKey !== key) flow = null; // later init may retry
@@ -165,6 +167,14 @@ async function attachListeners(PushNotifications: any): Promise<void> {
       });
     });
     PushNotifications.addListener("registrationError", () => { flow = null; }); // next init may retry
+    try { PushNotifications.addListener("pushNotificationReceived", (n: any) => {
+      const title = n?.title || n?.notification?.title || "Radar Price";
+      const body = n?.body || n?.notification?.body || "";
+      const el = document.createElement("div"); el.setAttribute("role","status");
+      el.style.cssText = "position:fixed;inset-inline:12px;top:calc(8px + env(safe-area-inset-top));z-index:2200;background:#141d33;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px rgb(0 0 0/.35)";
+      el.textContent = body ? `${title} — ${body}` : title;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 6000);
+    }); } catch {}
     // Notification tap -> the alert's asset page. Without this listener
     // a tap only foregrounds the shell on whatever page was last open,
     // losing the price the alert was about (the web-push worker already
@@ -214,6 +224,7 @@ function firebaseMessagingAdapter(): any | null {
       fm.addListener("notificationActionPerformed", (e: any) =>
         emit("pushNotificationActionPerformed", { notification: { data: e?.notification?.data || {} } }));
       fm.addListener("tokenReceived", (e: any) => { if (e?.token) emit("registration", { value: e.token }); });
+      fm.addListener("notificationReceived", (e: any) => emit("pushNotificationReceived", e?.notification || e));
     }
     fmAdapter = {
       addListener: (name: string, cb: (e: any) => void) => { (listeners[name] ||= []).push(cb); },
@@ -225,6 +236,7 @@ function firebaseMessagingAdapter(): any | null {
         else emit("registrationError", {});
       },
       unregister: async () => { if (typeof fm.deleteToken === "function") await fm.deleteToken(); },
+      removeAllDeliveredNotifications: async () => { if (typeof fm.removeAllDeliveredNotifications === "function") await fm.removeAllDeliveredNotifications(); },
     };
     return fmAdapter;
   } catch { return null; }
@@ -297,16 +309,16 @@ export async function enablePush(api: string, lang: string, cc: string, prefs: N
 // server through a silent re-register carrying the new prefs. Turning
 // the master off also unregisters the device after the disabled choice
 // is posted, so nothing can arrive even if a sender misbehaves.
-export async function syncPushPrefs(api: string, lang: string, cc: string, prefs: NotifPrefs): Promise<void> {
+export async function syncPushPrefs(api: string, lang: string, cc: string, prefs: NotifPrefs): Promise<boolean> {
   saveNotifPrefs(prefs);
-  if (!nativePlatform() || !setCtx(api, lang, cc, prefs)) return;
+  if (!nativePlatform() || !setCtx(api, lang, cc, prefs)) return false;
   const PushNotifications = await loadPlugin();
-  if (!PushNotifications) return;
+  if (!PushNotifications) return false;
   await attachListeners(PushNotifications);
   const perm = typeof PushNotifications.checkPermissions === "function"
     ? await PushNotifications.checkPermissions()
     : { receive: "prompt" };
-  if (perm.receive !== "granted") return; // nothing registered to update
+  if (perm.receive !== "granted") return false; // nothing registered to update
   sentKey = ""; // prefs changed: the payload differs, force the POST
   await PushNotifications.register();
   // Give the registration POST a bounded window to land before
@@ -315,7 +327,9 @@ export async function syncPushPrefs(api: string, lang: string, cc: string, prefs
   for (let i = 0; i < 50 && pendingKey; i++) await new Promise((r) => setTimeout(r, 100));
   if (!prefs.enabled && typeof PushNotifications.unregister === "function") {
     try { await PushNotifications.unregister(); } catch { /* server prefs already off */ }
+    lastToken = null; sentKey = ""; try { localStorage.removeItem("rp_push_reg"); } catch {}
   }
+  return !pendingKey && sentKey !== "";
 }
 
 // Last native token registered this session, or null. The price-alert

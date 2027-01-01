@@ -15,7 +15,7 @@
 // is not "follow") — the offline fallback failed exactly when needed.
 // "/offline" answers 200 directly; the bump purges the redirected
 // entry and stale NAV copies.
-const V = "pr-v9", NAV = "pr-nav-v9", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
+const V = "pr-v10", NAV = "pr-nav-v10", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => {
   // 0315: navigation preload — without it every SW-controlled navigation
@@ -34,7 +34,7 @@ self.addEventListener("push", (e) => {
   try { d = e.data ? e.data.json() : {}; } catch { /* malformed payload: show a generic alert */ }
   const title = typeof d.title === "string" && d.title ? d.title : "Radar Price";
   e.waitUntil(self.registration.showNotification(title, {
-    body: typeof d.body === "string" ? d.body : "",
+    body: typeof d.body === "string" ? d.body : "", tag: typeof d.tag === "string" ? d.tag : "radar-price", renotify: true,
     icon: "/icon-512.png",
     badge: "/favicon-192.png",
     // 0705: both canonical hosts are legitimate push targets — this same
@@ -43,6 +43,20 @@ self.addEventListener("push", (e) => {
     // click lost the asset page. Exact-host prefixes only, as before.
     data: { url: typeof d.url === "string" && (d.url.startsWith("https://radarprice.org/") || d.url.startsWith("https://world.radarprice.org/")) ? d.url : "/" },
   }));
+});
+self.addEventListener("pushsubscriptionchange", (e) => {
+  e.waitUntil((async () => {
+    try {
+      const keyRes = await fetch("/api/push/key"); if (!keyRes.ok) return;
+      const { key } = await keyRes.json(); if (!key) return;
+      const pad = "=".repeat((4 - key.length % 4) % 4);
+      const raw = atob((key + pad).replace(/-/g, "+").replace(/_/g, "/"));
+      const appKey = Uint8Array.from(raw, (c) => c.charCodeAt(0));
+      const sub = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey });
+      await fetch("/api/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subscription: sub.toJSON(), oldEndpoint: e.oldSubscription?.endpoint || "" }) });
+    } catch { /* next settings visit re-subscribes */ }
+  })());
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();

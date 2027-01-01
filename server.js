@@ -1543,7 +1543,7 @@ app.get("/api/health", (req, res) => {
   }
   const rates = { ready: !!RATES.updated, ageSec: RATES.updated ? Math.round((t - RATES.updated) / 1000) : null,
     currencies: Object.keys(RATES.rates || {}).length };
-  res.json({ ok: true, ts: t, data: { degraded: majors.BTC.stale || majors.ETH.stale || !rates.ready, majors, rates } });
+  res.json({ ok: true, ts: t, data: { degraded: majors.BTC.stale || majors.ETH.stale || !rates.ready || (rates.ageSec != null && rates.ageSec > 6*3600), majors, rates } });
 });
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
@@ -3392,23 +3392,20 @@ app.post("/api/admin/push/send", async (req, res) => {
   const type = NOTIF_TYPES.includes(b.type) ? b.type : "news";
   let rows;
   try {
-    rows = await dbSql`SELECT token, platform, lang, cc, prefs, token_kind FROM push_tokens ORDER BY updated_at DESC LIMIT 500`;
+    rows = await dbSql`SELECT token, platform, lang, cc, prefs, token_kind FROM push_tokens ORDER BY updated_at DESC`;
   } catch { return res.status(500).json({ ok: false, error: "failed" }); }
   const eligible = rows.filter((r) =>
     (!platform || r.platform === platform) && (!lang || r.lang === lang) && (!cc || r.cc === cc));
   const targets = eligible.filter((r) => canSend(r.prefs, type) && isFcmSendable(r)); // raw APNs rows never enter FCM
   const skippedKind = eligible.filter((r) => !isFcmSendable(r)).length;
-  const skippedPrefs = eligible.length - targets.length - skippedKind;
+  const skippedPrefs = Math.max(0, eligible.filter((r) => isFcmSendable(r) && !canSend(r.prefs, type)).length);
   let sent = 0, failed = 0, pruned = 0;
-  for (const r of targets) {
-    const out = await sendFcmPush({ token: r.token, title, body, url, type, badge: 1 });
-    if (out.ok) sent++;
-    else {
-      failed++;
-      if (out.invalidToken) {
-        try { await dbSql`DELETE FROM push_tokens WHERE token = ${r.token}`; pruned++; } catch {}
-      }
-    }
+  for (let i = 0; i < targets.length; i += 10) {
+    await Promise.all(targets.slice(i, i + 10).map(async (r) => {
+      const out = await sendFcmPush({ token: r.token, title, body, url, type, badge: 1 });
+      if (out.ok) sent++;
+      else { failed++; if (out.invalidToken) { try { await dbSql`DELETE FROM push_tokens WHERE token = ${r.token}`; pruned++; } catch {} } }
+    }));
   }
   res.json({ ok: true, type, targeted: targets.length, skippedPrefs, skippedKind, sent, failed, pruned });
 });
@@ -3439,7 +3436,14 @@ app.post("/api/push/subscribe", async (req, res) => {
   const b = req.body || {}, s = b.subscription || b, keys = s.keys || {};
   const endpoint = clean(s.endpoint, 1024), p256dh = clean(keys.p256dh, 256), auth = clean(keys.auth, 256);
   if (!validEndpoint(endpoint) || p256dh.length < 16 || auth.length < 8) return res.status(400).json({ ok: false, error: "invalid subscription" });
-  try { await savePushSubscription({ endpoint, p256dh, auth, lang: clean(b.lang, 5), cc: clean(b.cc, 2).toUpperCase() }); res.json({ ok: true, sub: subHashOf(endpoint) }); }
+  try { await savePushSubscription({ endpoint, p256dh, auth, lang: clean(b.lang, 5), cc: clean(b.cc, 2).toUpperCase() });
+    const old = clean(b.oldEndpoint, 1024);
+    if (old && old !== endpoint && validEndpoint(old)) {
+      await dbSql`UPDATE push_subscriptions n SET prefs = COALESCE(n.prefs, o.prefs), digest = o.digest, lang = COALESCE(NULLIF(n.lang,''), o.lang), cc = COALESCE(NULLIF(n.cc,''), o.cc) FROM push_subscriptions o WHERE n.endpoint = ${endpoint} AND o.endpoint = ${old}`.catch(() => {});
+      await dbSql`UPDATE push_alerts SET endpoint = ${endpoint}, sub_hash = ${subHashOf(endpoint)} WHERE endpoint = ${old}`.catch(() => {});
+      await dbSql`DELETE FROM push_subscriptions WHERE endpoint = ${old}`.catch(() => {});
+    }
+    res.json({ ok: true, sub: subHashOf(endpoint) }); }
   catch { res.status(500).json({ ok: false, error: "failed" }); }
 });
 app.post("/api/push/alerts", async (req, res) => {
@@ -3499,7 +3503,7 @@ app.post("/api/push/native-alerts", async (req, res) => {
     // are deliberately untouched: an explicit settings choice keeps
     // winning, and a token with no stored choice is treated at send time
     // exactly like a legacy web subscription (the alert was explicit).
-    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc, token_kind) VALUES (${a.token}, ${a.platform}, ${clean(a.lang, 5)}, ${a.cc}, ${classifyTokenKind({ platform: a.platform, token: a.token, declared: b.tokenKind })})
+    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc, token_kind) VALUES (${a.token}, ${a.platform}, ${clean(a.lang, 5)}, ${a.cc}, ${classifyTokenKind({ platform: a.platform, token: a.token, declared: b.tokenKind || a.kind })})
       ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, token_kind = EXCLUDED.token_kind, updated_at = now()`;
     const n = await dbSql`SELECT count(*)::int AS n FROM native_alerts WHERE token_hash = ${a.tokenHash} AND fired_at IS NULL`;
     if ((n[0]?.n || 0) >= MAX_NATIVE_ALERTS_PER_TOKEN) return res.status(400).json({ ok: false, error: "alert limit reached" });
@@ -3558,7 +3562,7 @@ async function checkPushAlerts() {
       : `${name} has crossed your target (${a.label || a.target}). This alert will not repeat.`;
     const payload = JSON.stringify({ title, body, url: `${site}${pushPath(lang, a.cc, a.sym)}` });
     try {
-      await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, payload);
+      await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, payload, { TTL: 3600, urgency: "high", topic: `alert-${a.sym}`.slice(0,32) });
       pushAttempts.delete(a.id); await markPushAlertFired(a.id).catch(() => {});
     } catch (e) {
       if (e && (e.statusCode === 404 || e.statusCode === 410)) { pushAttempts.delete(a.id); await deletePushSubscription(a.endpoint).catch(() => {}); } // subscription is gone for good
@@ -3653,7 +3657,7 @@ async function checkPushDigests() {
     const { title, body } = digestText(lang, parts.join(" · "));
     const payload = JSON.stringify({ title, body, url: `${site}${pushPath(lang, s.cc, use[0])}` });
     try {
-      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload);
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 43200, urgency: "normal", topic: "daily-digest" });
       digestAttempts.delete(akey); await markDigestSent(s.endpoint).catch(() => {});
     } catch (e) {
       if (e && (e.statusCode === 404 || e.statusCode === 410)) { digestAttempts.delete(akey); await deletePushSubscription(s.endpoint).catch(() => {}); } // subscription is gone for good
@@ -3662,6 +3666,29 @@ async function checkPushDigests() {
   }
 }
 
+const nativeDigestSent = new Set();
+async function checkNativeDigests() {
+  if (!fcmConfigured() || !dbSql || new Date().getUTCHours() < 6) return;
+  let rows; try { rows = await dbSql`SELECT token, lang, cc, prefs, token_kind, platform FROM push_tokens`; } catch { return; }
+  const overview = await getOverviewBody().catch(() => null); const items = overview?.items || {};
+  const movers = Object.entries(items).filter(([,v]) => v?.price != null && v?.changePct != null)
+    .sort((x,y) => Math.abs(y[1].changePct)-Math.abs(x[1].changePct)).slice(0,3).map(([s]) => s);
+  if (!movers.length) return;
+  const site = process.env.SITE_URL || "https://radarprice.org";
+  const today = new Date().toISOString().slice(0,10);
+  for (const r of rows) {
+    if (!isFcmSendable(r) || !canSend(r.prefs, "daily")) continue;
+    const key = `${r.token}:${today}`; if (nativeDigestSent.has(key)) continue;
+    const favs = prefsOf(r.prefs, true).favorites.filter((s) => BY_SYM[s] && items[s]?.price != null);
+    const use = favs.length ? favs.slice(0,3) : movers;
+    const parts = use.map((s) => `${BY_SYM[s]?.name || s} ${fmtDigestPrice(items[s].price)}`).join(" · ");
+    const lang = /^[a-z-]{2,8}$/.test(r.lang || "") ? r.lang : "en";
+    const { title, body } = digestText(lang, parts);
+    const out = await sendFcmPush({ token: r.token, title, body, url: `${site}${pushPath(lang, r.cc, use[0])}`, type: "daily", badge: 1 });
+    if (out.ok) nativeDigestSent.add(key);
+    else if (out.invalidToken) await dbSql`DELETE FROM push_tokens WHERE token = ${r.token}`.catch(() => {});
+  }
+}
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
 // Phase 6: privacy rights (deletion/export requests + admin execution).
 mountPrivacyRights({ app, sql: dbSql, okAdmin, okAdminPost, limited, clientIp, sendMail, clean, EMAIL_RE });
@@ -3708,13 +3735,13 @@ app.post("/api/newsletter/subscribe", async (req, res) => {
   const token = newOptInToken();
   try {
     await dbSql`INSERT INTO email_subscriptions (email, kind, lang, token) VALUES (${email}, 'newsletter', ${lang}, ${token})
-      ON CONFLICT (email, kind) DO UPDATE SET token = CASE WHEN email_subscriptions.confirmed_at IS NULL THEN EXCLUDED.token ELSE email_subscriptions.token END, unsubscribed_at = NULL`;
+      ON CONFLICT (email, kind) DO UPDATE SET token = EXCLUDED.token`;
   } catch { return res.status(500).json({ ok: false, error: "failed" }); }
   const confirmUrl = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/newsletter/confirm?token=${token}`;
   const m = optInEmail("newsletter", confirmUrl, lang);
   const unsubUrl = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/newsletter/unsubscribe?token=${token}`;
   if (RESEND_API_KEY) sendMail(email, m.subject, m.text + `\nUnsubscribe: ${unsubUrl}\n`, { listUnsubscribeUrl: unsubUrl }).catch(() => {});
-  res.json({ ok: true, delivery: "confirm-email" });
+  res.json({ ok: true, delivery: RESEND_API_KEY ? "confirm-email" : "pending-config" });
 });
 app.get("/api/newsletter/confirm", async (req, res) => {
   if (!dbSql) return res.status(503).type("text").send("Unavailable.");
@@ -3757,7 +3784,11 @@ async function checkPriceAlerts() {
     if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
     else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }
-}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkNativePriceAlerts().catch(() => {}); checkPushDigests().catch(() => {}); telegram.checkBrief().catch(() => {}).then(() => telegram.checkWeekly().catch(() => {})); telegram.checkTgAlerts().catch(() => {}); telegram.checkLocalAlerts().catch(() => {}); }, 5 * 60 * 1000);
+}let alertPassRunning = false;
+setInterval(() => { if (alertPassRunning) return; alertPassRunning = true;
+  Promise.allSettled([checkPriceAlerts(), checkPushAlerts(), checkNativePriceAlerts(), checkPushDigests(), checkNativeDigests(),
+    telegram.checkBrief().then(() => telegram.checkWeekly()), telegram.checkTgAlerts(), telegram.checkLocalAlerts()])
+    .finally(() => { alertPassRunning = false; }); }, 5 * 60 * 1000);
 
 // ---------- start ----------
 initDb().then((on) => {

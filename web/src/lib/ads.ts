@@ -1188,7 +1188,7 @@ export const MONETAG_INPAGE_ZONE = "";
 export const MONETAG_INPAGE_SRC = "";
 
 export const AD_NETWORKS: AdNetworkConfig[] = [
-  { name: "adsense", enabled: true, configured: true,
+  { name: "adsense", enabled: true, configured: Object.values(AD_SLOTS).some(Boolean),
     slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "feed", "wide", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"], sizes: ["responsive"], weight: 100 },
   { name: "adsterra", enabled: ADSTERRA_ENABLED, configured: true,
     slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2", "tabRail", "homeRail", "footWide", "small1", "tileNative"],

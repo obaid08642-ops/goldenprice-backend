@@ -98,7 +98,7 @@ export function buildFcmMessage({ token, title, body, url, badge, type, sym } = 
       // listener opens on tap (asset page, not app home).
       data,
       android: {
-        priority: "high",
+        priority: "high", ttl: data.type==="daily"||data.type==="news" ? "43200s" : "3600s",
         ...(data.sym ? { collapse_key: `price-alert-${data.sym}` } : {}),
         notification: {
           channel_id: "price_alerts",
@@ -107,7 +107,7 @@ export function buildFcmMessage({ token, title, body, url, badge, type, sym } = 
         },
       },
       apns: {
-        headers: { "apns-priority": "10", ...(data.sym ? { "apns-collapse-id": `price-alert-${data.sym}` } : {}) },
+        headers: { "apns-priority": "10", "apns-expiration": String(Math.floor(Date.now()/1000)+(data.type==="daily"||data.type==="news"?43200:3600)), ...(data.sym ? { "apns-collapse-id": `price-alert-${data.sym}` } : {}) },
         payload: { aps: { sound: "default", ...(badgeN !== null ? { badge: badgeN } : {}), ...(data.sym ? { "thread-id": `price-alert-${data.sym}` } : {}) } },
       },
     },

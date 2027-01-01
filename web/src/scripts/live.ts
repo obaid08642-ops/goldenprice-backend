@@ -1178,7 +1178,9 @@ if (page) {
         const pts = [...new Map((j.data || []).filter((d: any) => posNum(d.value) && posTime(d.ts)).map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value })).sort((a: { x: number }, b: { x: number }) => a.x - b.x).map((p: { x: number; v: number }) => [p.x, p] as [number, { x: number; v: number }])).values()]; // 1055: duplicate instants dedupe at ingestion (Map last-wins after the stable sort, the 1010 loadHistory / 1035 compare / 1045 ensureFull convention and the same winner chart.ts shape() picked downstream) — twins used to survive into tickPts, so aggregateCandles took a bucket open/high/low from the superseded twin, drawing a 1D candle no real tick supports, and twins alone passed the tickPts.length < 2 fallback gate; a duplicate-free payload is unchanged. 0535; 0555: bad ts -> tick dropped, never a NaN bucket width; 0600: aggregateCandles reads the span off the two END ticks and open/close off encounter order, and applySeries anchors the 1D window on tickPts[0] — a descending payload made the span negative (bucket width floored at 15 min, ~3x the candles) and swapped each bucket's open/close
         if (pts.length) tickPts = pts; // a failed/empty poll keeps the ticks already on screen
       } catch { /* keep previous ticks */ }
-      if (tickPts.length < 2) {
+      const tickSpanH = tickPts.length > 1 ? (tickPts[tickPts.length-1].x - tickPts[0].x) / 3600000 : 0;
+      const tickAgeH = tickPts.length ? (Date.now() - tickPts[tickPts.length-1].x) / 3600000 : 999;
+      if (tickPts.length < 12 || tickSpanH < 6 || tickAgeH > 2) {
         // No intraday ticks exist for this symbol yet (DB off, or the symbol
         // is newly tracked): fall back to the 1M daily view - real data, and
         // the range buttons are re-marked so the UI never claims a 1D chart
@@ -1374,6 +1376,8 @@ if (page) {
       // lit once this browser holds a subscription.
       if (!pushSec.hidden) bell.classList.add("on"); else if (!psub) bell.classList.remove("on");
       if (pushSec.hidden) return;
+      pushSec.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      pushSec.querySelector<HTMLElement>("input,select,button")?.focus({ preventScroll: true });
       try {
         if (!data) await load();
         const loc = data ? local(ctx(), asset, unit) : null, inp = $("push-target") as HTMLInputElement | null;

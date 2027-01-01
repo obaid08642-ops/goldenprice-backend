@@ -40,7 +40,7 @@ var queue={ads:[],analytics:[]};
 var state={ads:false,analytics:false,decided:false,region:null,required:true};
 var ran={ads:false,analytics:false};
 function stored(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");return s&&s.v===1?s:null}catch(e){return null}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,ads:!!state.ads,analytics:!!state.analytics,ts:Date.now(),region:state.region}))}catch(e){}}
+function save(src){try{localStorage.setItem(KEY,JSON.stringify({v:1,ads:!!state.ads,analytics:!!state.analytics,ts:Date.now(),region:state.region,src:src||"user"}))}catch(e){}}
 function gtagUpdate(){
   if(typeof window.gtag!=="function")return;
   window.gtag("consent","update",{
@@ -57,7 +57,7 @@ function flush(kind){
 function apply(reloadIfWithdrawn){
   var wasAds=ran.ads,wasAn=ran.analytics;
   gtagUpdate();flush("ads");flush("analytics");
-  document.documentElement.setAttribute("data-rp-consent",state.decided?(state.ads||state.analytics?"some":"denied"):"pending");
+  document.documentElement.setAttribute("data-rp-consent",state.decided?(state.ads||state.analytics?"some":"denied"):"pending");document.documentElement.setAttribute("data-rp-ads-consent",state.decided?(state.ads?"granted":"denied"):"pending");
   try{document.dispatchEvent(new CustomEvent("rp-consent",{detail:{ads:state.ads,analytics:state.analytics,region:state.region}}))}catch(e){}
   // Already-loaded network scripts cannot be unloaded; a withdrawal
   // after they ran only truly takes effect on a clean page.
@@ -155,7 +155,7 @@ function boot(region){
   // not required, so a known non-EEA region re-grants instead of
   // honouring that stale denial forever; EEA/unknown still honours
   // the stored choice, and GPC below still wins everywhere.
-  if(cur&&!state.required&&!gpc){state.ads=true;state.analytics=true;state.decided=true;apply(false);return}
+  if(cur&&cur.src!=="user"&&!state.required&&!gpc){state.ads=true;state.analytics=true;state.decided=true;apply(false);return}
   if(cur){state.ads=!!cur.ads;state.analytics=!!cur.analytics;state.decided=true;
     if(gpc){state.ads=false;state.analytics=false}
     apply(false);return}
