@@ -1184,7 +1184,7 @@ if (page) {
         // the range buttons are re-marked so the UI never claims a 1D chart
         // it cannot honestly draw.
         days = 30;
-        $("ranges")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", (x as HTMLElement).dataset.days === "30"));
+        $("ranges")?.querySelectorAll("button").forEach((x) => { const on = (x as HTMLElement).dataset.days === "30"; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
         return drawChart();
       }
     } else {
@@ -1643,7 +1643,7 @@ if (page) {
   }
   const onRange = document.querySelector("#ranges button.on") as HTMLElement | null;
   if (onRange?.dataset.days) days = +onRange.dataset.days;
-  $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", (x as HTMLElement).dataset.ctype === chartMode || (chartMode === "area" && (x as HTMLElement).dataset.ctype === "area")));
+  $("ctypes")?.querySelectorAll("button").forEach((x) => { const on = (x as HTMLElement).dataset.ctype === chartMode; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
   convert(); calc();
   // Boot refresh gate (§1.9): the first live load waits until the page's
   // largest paint has settled, so the fetch + repaint + chart cycle never

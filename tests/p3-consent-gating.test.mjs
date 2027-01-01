@@ -107,7 +107,7 @@ test("unknown region is consent-required (fail-safe)", async () => {
   assert.equal(window.rpConsent.state().required, true);
 });
 
-test("non-EEA default granted, but GPC and stored opt-out win", async () => {
+test("non-EEA default granted; GPC wins; stale stored denial re-grants outside EEA (2027-01-01 tcloaded poison)", async () => {
   const a = boot({ loc: "EG" });
   let n = 0; a.window.__rpOnConsent("ads", () => n++);
   await tick();
@@ -123,7 +123,7 @@ test("non-EEA default granted, but GPC and stored opt-out win", async () => {
   c.window.__rpOnConsent("ads", () => ads++);
   c.window.__rpOnConsent("analytics", () => an++);
   await tick();
-  assert.equal(ads, 0); assert.equal(an, 1);
+  assert.equal(ads, 1, "known non-EEA region overrides possibly-poisoned stored denial"); assert.equal(an, 1);
 });
 
 test("static wiring: every network loader is consent-gated in Base/ads", () => {

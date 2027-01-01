@@ -660,6 +660,14 @@ html.rp-app #rp-splash.rp-slow .rp-sphere,html.rp-app #rp-splash.rp-slow .rp-rad
 .adslot[data-ad-native]{height:calc(var(--adh,260px) + 40px)}
 @media(max-width:1023px){.adslot[data-ad-native]{height:calc(var(--adhm,260px) + 40px)}}
 .adslot[data-ad-empty="1"]:not([data-ad-filled="1"]){display:none}
+/* Consent denied: loader never runs; reserved slots/rail must not sit empty. */
+html[data-rp-consent="denied"] .adslot:not([data-ad-filled="1"]){display:none}
+html[data-rp-consent="denied"] .withrail{grid-template-columns:minmax(0,860px)!important}
+html[data-rp-consent="denied"] .adrail,html[data-rp-consent="denied"] .adrail2{display:none!important}
+.ft-langs{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 16px}
+.ft-langs a{flex:0 0 auto;width:auto}
+.nvd::before{content:"";position:absolute;top:-8px;inset-inline:0;height:8px}
+.nvd{max-height:min(72vh,560px)}
 .adslot .adlabel{position:absolute;top:6px;inset-inline-start:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);opacity:0;visibility:hidden}
 .adslot[data-ad-filled="1"] .adlabel{opacity:1;visibility:visible}
 .adslot ins{display:block;max-width:100%;margin-inline:auto}
