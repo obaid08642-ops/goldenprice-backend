@@ -572,7 +572,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     // Geo card needs no early fill: hidden until mismatch proven (2026-12-24).
   </script>
   <header class="hd"><div class="hd-in">
-    <a class="lg" href={lh(url(lang, country.code))}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" decoding="async" fetchpriority="low" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>
+    <a class="lg" href={lh(url(lang, country.code))}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" decoding="async" fetchpriority="low" />{brandName(lang)}<span class="lv" aria-hidden="true"><span class="lv-dot"></span></span></a>
 
     <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false" aria-controls="mnav-panel">☰</button>
     <div class="mnavp" id="mnav-panel" hidden>
@@ -591,7 +591,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       </div>
     </div>
     <div class="dd dd-cc" hidden={tail}>
-      <button class="dd-b" type="button" aria-expanded="false" aria-controls="dd-cc-panel">
+      <button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd-cc-panel">
         <span class="dd-fl" aria-hidden="true">{flagOf(country.code)}</span>
         <span class="dd-bt">{curCountry?.name}</span>
         <span class="dd-bc">{country.cur}</span>
@@ -602,7 +602,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       </div>
     </div>
     <div class="dd dd-lg">
-      <button class="dd-b" type="button" aria-expanded="false" aria-controls="dd-lg-panel">
+      <button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd-lg-panel">
         <span class="dd-bt">{curLang?.native}</span>
         <span class="dd-cv" aria-hidden="true">▾</span>
       </button>
@@ -658,7 +658,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   </section>
   <footer class="ft">
     <span>{t(lang, "footer_note")}</span>
-    <nav aria-label={t(lang, "footer_nav")}><a href={lh(`/${lang}/about/`)}>{t(lang, "about")}</a><a href={lh(`/${lang}/methodology/`)}>{t(lang, "methodology")}</a><a href={lh(`/${lang}/terms/`)}>{t(lang, "terms")}</a><a href={lh(`/${lang}/privacy/`)}>{t(lang, "privacy")}</a><a href={lh(`/${lang}/disclaimer/`)}>{t(lang, "disclaimer")}</a><a href={lh(`/${lang}/cookies/`)}>{t(lang, "cookies")}</a><a href="#" data-rp-consent-open>{t(lang, "consent_choices")}</a><a href={lh(`/${lang}/developers/`)}>{t(lang, "developers")}</a><a href={lh(`/${lang}/news/`)}>{t(lang, "nw_title")}</a>{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/compare/`)}>{lang === "ar" ? "المقارنات" : "Comparisons"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/partners/`)}>{lang === "ar" ? "الشركاء" : "Partners"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/status/`)}>{lang === "ar" ? "حالة الخدمة" : "Status"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/widget/`)}>{lang === "ar" ? "الودجت" : "Widget"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/karat-converter/`)}>{lang === "ar" ? "محول العيار" : "Karat converter"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/gold-savings/`)}>{lang === "ar" ? "هدف الادخار بالذهب" : "Gold savings goal"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/about/#press`)}>{lang === "ar" ? "للصحافة" : "Press"}</a>}<a href={lh(`/${lang}/my-gold/`)}>{t(lang, "mg_nav")}</a><a href={lh(`/${lang}/contact/`)}>{t(lang, "contact")}</a>{crossLangs.map((l) => <a href={l.href} hreflang={l.code} lang={l.code} dir={l.dir}>{l.native}</a>)}<a href="mailto:support@radarprice.org">support@radarprice.org</a></nav>
+    <nav aria-label={t(lang, "footer_nav")}><a href={lh(`/${lang}/about/`)}>{t(lang, "about")}</a><a href={lh(`/${lang}/methodology/`)}>{t(lang, "methodology")}</a><a href={lh(`/${lang}/terms/`)}>{t(lang, "terms")}</a><a href={lh(`/${lang}/privacy/`)}>{t(lang, "privacy")}</a><a href={lh(`/${lang}/disclaimer/`)}>{t(lang, "disclaimer")}</a><a href={lh(`/${lang}/cookies/`)}>{t(lang, "cookies")}</a><a href="#" data-rp-consent-open>{t(lang, "consent_choices")}</a><a href={lh(`/${lang}/developers/`)}>{t(lang, "developers")}</a><a href={lh(`/${lang}/news/`)}>{t(lang, "nw_title")}</a>{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/compare/`)}>{lang === "ar" ? "المقارنات" : "Comparisons"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/partners/`)}>{lang === "ar" ? "الشركاء" : "Partners"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/status/`)}>{lang === "ar" ? "حالة الخدمة" : "Status"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/widget/`)}>{lang === "ar" ? "الودجت" : "Widget"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/karat-converter/`)}>{lang === "ar" ? "محول العيار" : "Karat converter"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/gold-savings/`)}>{lang === "ar" ? "هدف الادخار بالذهب" : "Gold savings goal"}</a>}{(lang === "en" || lang === "ar") && <a href={lh(`/${lang}/about/#press`)}>{lang === "ar" ? "للصحافة" : "Press"}</a>}<a href={lh(`/${lang}/my-gold/`)}>{t(lang, "mg_nav")}</a><a href={lh(`/${lang}/contact/`)}>{t(lang, "contact")}</a><a href="mailto:support@radarprice.org">support@radarprice.org</a></nav><nav class="ft-langs" aria-label={t(lang, "language")}>{crossLangs.map((l) => <a href={l.href} hreflang={l.code} lang={l.code} dir={l.dir}>{l.native}</a>)}</nav>
     <div class="ft-soc">
       <a href={SOCIAL_LINKS.telegram} target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
       <a href={APP_LINKS.play || "#app"} target="_blank" rel="noopener" aria-label="Google Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg></a>
@@ -674,7 +674,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     <a data-tab="home" class:list={{ on: slug === "" && !tail }} aria-current={slug === "" && !tail ? "page" : undefined} href={lh(url(lang, country.code))}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span class="bnav-l">{bnavLabels(lang).home}</span></a>
     <a data-tab="markets" class:list={{ on: !(slug === "" && !tail) && !path.includes("/my-gold/") }} aria-current={!(slug === "" && !tail) && !path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#cats"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 15c3-6 6 2 9-4 2-4 4-3 7-5"/></svg><span class="bnav-l">{t(lang, "nav_all")}</span></a>
     <a data-tab="watch" class:list={{ on: path.includes("/my-gold/") }} aria-current={path.includes("/my-gold/") ? "page" : undefined} href={lh(url(lang, country.code)) + "#watchlist"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span class="bnav-l">{bnavLabels(lang).watch}</span></a>
-    <a data-tab="alerts" href={lh(url(lang, country.code)) + "#alert"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="bnav-l">{bnavLabels(lang).alerts}</span></a>
+    <a data-tab="alerts" href={lh(url(lang, country.code, "gold")) + "#alert"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="bnav-l">{bnavLabels(lang).alerts}</span></a>
     <button data-tab="more" data-bnav-more type="button" aria-expanded="false" aria-controls="mnav-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="bnav-l">{bnavLabels(lang).more}</span></button>
   </nav>
   <script>
@@ -742,9 +742,15 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         panel.style.top = `${Math.round(r.bottom + 6)}px`;
         const w = Math.min(panel.offsetWidth || 236, innerWidth - 24);
         panel.style.left = `${Math.max(12, Math.min(Math.round(r.left), innerWidth - w - 12))}px`;
+        panel.style.maxHeight = `${Math.max(160, innerHeight - r.bottom - 18)}px`;
       };
+      const unplace = () => { panel.classList.remove("rp-fixed"); panel.style.top = ""; panel.style.left = ""; panel.style.maxHeight = ""; };
       wrap.addEventListener("mouseenter", place);
       wrap.addEventListener("focusin", place);
+      wrap.addEventListener("mouseleave", unplace);
+      wrap.addEventListener("focusout", (e) => { if (!wrap.contains(e.relatedTarget as Node)) unplace(); });
+      wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { unplace(); (document.activeElement as HTMLElement)?.blur(); } });
+      trigger.addEventListener("click", () => { unplace(); trigger.blur(); });
     });
     document.querySelector("[data-bnav-more]")?.addEventListener("click", (e) => { const wasHidden = mnavPanel?.hidden; if (wasHidden) mnavBtn?.click(); (e.currentTarget as HTMLElement).setAttribute("aria-expanded", String(!!wasHidden)); window.scrollTo({ top: 0, behavior: "smooth" }); });
     try { (() => {
@@ -906,8 +912,13 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         panel.hidden = !open;
         btn.setAttribute("aria-expanded", String(open));
         if (open) {
-          panel.querySelector<HTMLElement>('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
-          if (search) search.focus({ preventScroll: true });
+          // Owner 2027-01-01: open at the TOP of the full list (97
+          // languages / 215 countries) — scrolling to the current row
+          // hid the start and read as a truncated list. Search focus
+          // only with a fine pointer: on touch the keyboard covered
+          // half the compact panel.
+          panel.scrollTop = 0;
+          if (search && matchMedia("(pointer:fine)").matches) search.focus({ preventScroll: true });
         } else resetFilter();
       };
       btn.addEventListener("click", () => setOpen(panel.hidden));
@@ -986,6 +997,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       if ("ResizeObserver" in window) new ResizeObserver(measureHd).observe(hd);
       else { addEventListener("resize", measureHd, { passive: true }); addEventListener("orientationchange", measureHd); }
       const busy = () =>
+        !!hd.querySelector(".nvp:hover,.nvp:focus-within") ||
         hd.contains(document.activeElement) ||
         !!hd.querySelector('[aria-expanded="true"]') ||
         !!document.querySelector(".mnavp:not([hidden])");
@@ -1008,7 +1020,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     })();
   </script>
   <script is:inline>
-    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "text/plain" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "text/plain" }, credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} /* Empty-ad sweep (owner 2027-01-01): the ad loader is consent-gated, so with no consent / blocked network / loader error nothing ever collapsed the reserved slots and white boxes stayed forever. At 12s every unfilled slot collapses; a later consent+fill un-hides it (markFilled removes data-ad-empty). */ setTimeout(function(){document.querySelectorAll(".adslot:not([data-ad-filled=\"1\"])").forEach(function(el){el.setAttribute("data-ad-empty","1")})},12000);
+    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "text/plain" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "text/plain" }, credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} /* Empty-ad sweep (owner 2027-01-01, P0 fix): the ad loader is consent-gated, so with no consent / blocked network / loader error nothing ever collapsed the reserved slots and white boxes stayed forever. From 12s, an unfilled slot the loader never attempted collapses ONLY while in/near the viewport — the old one-shot sweep also killed every below-fold slot before the reader (or a late consent) ever reached it, and display:none then starved the loader's IntersectionObserver. Assigned/attempted slots are the loader's verdict, never the sweep's; a later consent un-hides swept slots in run() before assignment. */ setTimeout(function(){var sweep=function(){document.querySelectorAll(".adslot:not([data-ad-filled=\"1\"]):not([data-ad-done]):not([data-ad-assigned])").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight+600&&r.bottom>-600)el.setAttribute("data-ad-empty","1")})};sweep();setInterval(sweep,2000)},12000);
   </script>
   <div class="pwa" id="pwa" hidden>
     {/* Platform icons replace the old "download the app — tap here" text
