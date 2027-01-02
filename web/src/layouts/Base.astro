@@ -507,9 +507,15 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       @page{margin:14mm}
       html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"]{--bg:#fff;--card:#fff;--fg:#111;--mut:#333;--line:#bbb;--acc:#111;--accbg:#fff;--thbg:#eee;--thfg:#111;--ink:#111;--onink:#fff;--hd:#fff;--onhd:#111;--hdmut:#333;color-scheme:light}
       body{background:#fff!important;color:#111!important}
-      body .hd,body .ft,body .appstrip,body .pwa,body .apppop,body #rp-splash,body .skip,body .tk,body .adslot,body .sr,body input[type="search"],body .chart-expand,body .bnav,body .geo,body #rp-consent,body .dd-p,body .rp-sheet-backdrop{display:none!important}
+      body .hd,body .ft,body .appstrip,body .pwa,body .apppop,body #rp-splash,body .skip,body .tk,body .adslot,body .sr,body input[type="search"],body .chart-expand,body .bnav,body .geo,body #rp-consent,body .dd-p,body .rp-sheet-backdrop,body .partner-slot,body .partner-fallback,body .share-row,body .hacts,body .rg,body .seg,body .mnavp,body .nvd,body #rp-exit-toast,body .pollbar{display:none!important}
       body{padding-bottom:0!important}
       body a{color:#111;text-decoration:none}
+      /* Post-#962 print audit: .globox is a hard-coded navy surface with
+         a lime value — with background graphics off (the browser
+         default) the global USD price printed lime-on-white (~1.3:1,
+         invisible). Print it as dark ink on white like every token. */
+      body .globox,body .pwrap.globox{background:#fff!important;border-color:#bbb!important}
+      body .globox .globv,body .globox .plabel.glob,body .globox .gunit{color:#111!important}
       body [data-updated]{display:inline-block!important;color:#111!important}
       body p.k.small{display:block!important;color:#111!important}
       body table{break-inside:auto}
@@ -719,11 +725,18 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       try { localStorage.setItem("theme", next); } catch {}
     });
     const mnavBtn = document.getElementById("mnav-btn"), mnavPanel = document.getElementById("mnav-panel");
-    mnavBtn?.addEventListener("click", () => { const js = document.querySelector("script[data-mnav-json]"); if (js) { const cats = JSON.parse(js.textContent || "[]"); const frag = document.createDocumentFragment(); for (const [label, links] of cats) { const det = document.createElement("details"); det.className = "mnc"; const sum = document.createElement("summary"); sum.textContent = label; det.appendChild(sum); const div = document.createElement("div"); div.className = "mnl"; for (const [name, href] of links) { const a = document.createElement("a"); a.href = href; a.textContent = name; div.appendChild(a); } det.appendChild(div); frag.appendChild(det); } mnavPanel!.appendChild(frag); js.remove(); } const open = mnavPanel!.hidden; mnavPanel!.hidden = !open; mnavBtn.setAttribute("aria-expanded", String(open)); });
+    // Post-#962 audit: the two triggers (header hamburger >=768px,
+    // bottom-nav More <=767px) each tracked aria-expanded separately
+    // and More could never close the panel (second tap scrolled to
+    // top with the panel still open and aria-expanded=false). One
+    // toggle owns both triggers' state.
+    const syncMnav = (open: boolean) => { mnavBtn?.setAttribute("aria-expanded", String(open)); document.querySelector("[data-bnav-more]")?.setAttribute("aria-expanded", String(open)); };
+    const toggleMnav = () => { const js = document.querySelector("script[data-mnav-json]"); if (js) { const cats = JSON.parse(js.textContent || "[]"); const frag = document.createDocumentFragment(); for (const [label, links] of cats) { const det = document.createElement("details"); det.className = "mnc"; const sum = document.createElement("summary"); sum.textContent = label; det.appendChild(sum); const div = document.createElement("div"); div.className = "mnl"; for (const [name, href] of links) { const a = document.createElement("a"); a.href = href; a.textContent = name; div.appendChild(a); } det.appendChild(div); frag.appendChild(det); } mnavPanel!.appendChild(frag); js.remove(); } const open = mnavPanel!.hidden; mnavPanel!.hidden = !open; syncMnav(open); return open; };
+    mnavBtn?.addEventListener("click", toggleMnav);
     // PageSpeed/a11y residual 2026-12-17 (0123): the mobile disclosure had
     // no Escape path (dropdowns and the app dialog both do) — Escape inside
     // the panel or on its button closes it and returns focus to the button.
-    const closeMnav = () => { if (mnavPanel && !mnavPanel.hidden) { mnavPanel.hidden = true; mnavBtn?.setAttribute("aria-expanded", "false"); document.querySelector("[data-bnav-more]")?.setAttribute("aria-expanded", "false"); mnavBtn?.focus(); } };
+    const closeMnav = () => { if (mnavPanel && !mnavPanel.hidden) { mnavPanel.hidden = true; syncMnav(false); const more = document.querySelector<HTMLElement>("[data-bnav-more]"); (mnavBtn && mnavBtn.offsetParent ? mnavBtn : more)?.focus(); } };
     mnavPanel?.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMnav(); });
     mnavBtn?.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMnav(); });
     // SW immediate-update (2026-12-22, restored after #756 regressed it and
@@ -798,7 +811,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       addEventListener("resize", syncNavFade);
       syncNavFade();
     }
-    document.querySelector("[data-bnav-more]")?.addEventListener("click", (e) => { const wasHidden = mnavPanel?.hidden; if (wasHidden) mnavBtn?.click(); (e.currentTarget as HTMLElement).setAttribute("aria-expanded", String(!!wasHidden)); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.querySelector("[data-bnav-more]")?.addEventListener("click", () => { if (toggleMnav()) window.scrollTo({ top: 0, behavior: "smooth" }); });
     try { (() => {
       const strip = document.querySelector(".appstrip") as HTMLElement | null;
       const bar = document.getElementById("pwa");

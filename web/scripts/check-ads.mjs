@@ -36,12 +36,12 @@ const headers = read("public/_headers");
 // every banner slot (2026-12-13, #596). Rebuild the emitted string
 // with template-literal semantics and syntax-check it; never run it.
 {
-  const m = ads.match(/export const AD_LOADER_JS = `([\s\S]*?)`;/);
-  if (!m) bad("AD_LOADER_JS template not found in ads.ts");
+  const m = ads.match(/const AD_LOADER_RAW = `([\s\S]*?)`;/);
+  if (!m) bad("AD_LOADER_RAW template not found in ads.ts");
   else {
     try {
       const tpl = m[1].replace(/\$\{[^}]*\}/g, "0");
-      const emitted = Function("return `" + tpl + "`")();
+      const emitted = Function("return `" + tpl + "`")().replace(/\/\*[\s\S]*?\*\//g, "");
       new Function(emitted);
     } catch (e) {
       bad(`AD_LOADER_JS emitted script does not parse: ${e.message}`);

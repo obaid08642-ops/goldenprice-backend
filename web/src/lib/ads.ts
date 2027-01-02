@@ -166,6 +166,30 @@ const AD_LABELS: Record<string, [string, string]> = {
   kn: ["ಜಾಹೀರಾತು", "ಜಾಹೀರಾತನ್ನು ಬಿಟ್ಟುಬಿಡಿ"], sw: ["Tangazo", "Ruka tangazo"],
   az: ["Reklam", "Reklamı keç"], uz: ["Reklama", "Reklamani o'tkazib yuborish"],
   kk: ["Жарнама", "Жарнаманы өткізіп жіберу"], fil: ["Ad", "Laktawan ang ad"],
+  // Post-#962 audit: 49/97 languages fell back to the English label
+  // (visible + aria) inside a non-English page. High-confidence labels
+  // for the next 36; the remaining low-resource languages (bal, gn,
+  // mad, om, qu, rw, sn, ti, xh, zu, ny) keep the declared English
+  // fallback until the full retranslation batch supplies dict keys.
+  ca: ["Publicitat", "Salta l'anunci"], et: ["Reklaam", "Jäta reklaam vahele"],
+  lt: ["Reklama", "Praleisti reklamą"], lv: ["Reklāma", "Izlaist reklāmu"],
+  sl: ["Oglas", "Preskoči oglas"], sq: ["Reklamë", "Kalo reklamën"],
+  hy: ["Գովազդ", "Բաց թողնել գովազդը"], ka: ["რეკლამა", "რეკლამის გამოტოვება"],
+  km: ["ការផ្សាយពាណិជ្ជកម្ម", "រំលងការផ្សាយពាណិជ្ជកម្ម"], lo: ["ໂຄສະນາ", "ຂ້າມໂຄສະນາ"],
+  my: ["ကြော်ငြာ", "ကြော်ငြာကို ကျော်ပါ"], ne: ["विज्ञापन", "विज्ञापन छोड्नुहोस्"],
+  si: ["වෙළඳ දැන්වීම", "දැන්වීම මඟ හරින්න"], as: ["বিজ্ঞাপন", "বিজ্ঞাপন এৰি যাওক"],
+  or: ["ବିଜ୍ଞାପନ", "ବିଜ୍ଞାପନ ଛାଡ଼ନ୍ତୁ"], mn: ["Зар сурталчилгаа", "Зар алгасах"],
+  ky: ["Жарнама", "Жарнаманы өткөрүп жиберүү"], tg: ["Реклама", "Рекламаро гузаред"],
+  tk: ["Reklama", "Reklamany geç"], tt: ["Реклама", "Рекламаны үткәреп җибәрү"],
+  ku: ["Reklam", "Reklamê derbas bike"], ckb: ["ڕیکلام", "ڕیکلامەکە تێپەڕێنە"],
+  ps: ["اعلان", "اعلان پرېږده"], sd: ["اشتهار", "اشتهار ڇڏيو"],
+  am: ["ማስታወቂያ", "ማስታወቂያውን ዝለል"], ht: ["Piblisite", "Sote piblisite a"],
+  ha: ["Talla", "Tsallake talla"], ig: ["Mgbasa ozi", "Mafee mgbasa ozi"],
+  yo: ["Ìpolówó", "Fò ìpolówó"], mg: ["Dokam-barotra", "Avelao ny dokam-barotra"],
+  so: ["Xayeysiis", "Ka bood xayeysiiska"], ceb: ["Anunsyo", "Laktawi ang anunsyo"],
+  hil: ["Anunsyo", "Laktawan ang anunsyo"], ilo: ["Anunsio", "Laktawan ti anunsio"],
+  jv: ["Iklan", "Liwati iklan"], su: ["Iklan", "Langkungan iklan"],
+  min: ["Iklan", "Lewati iklan"],
 };
 export const adLabel = (lang?: string | null): string =>
   AD_LABELS[lang?.toLowerCase() ?? ""]?.[0] ?? "Advertisement";
@@ -596,7 +620,13 @@ export const adsensePassback = (name: AdSlotName) => {
    to end the forced-reflow interleave PageSpeed flagged. AdSense
    slots now carry the plan reserve like every other network, so the
    exact-height cap covers them when unit ids are pasted. */
-export const AD_LOADER_JS = `(function(){if(window.__rpAds)return;window.__rpAds=1;var aclibReady=null,used={},queues={adsterra:[],adcash:[]},active={adsterra:0,adcash:0},QLIMIT={adsterra:1,adcash:3};/* Speed 2027-01-02: bounded concurrency per network. Adsterra banners stay serial (global atOptions cross-wire rule); Adcash runBanner is per-zone and runs 3-wide; owner widgets already activate in parallel. */
+// Speed audit post-#962: the loader ships inline on EVERY page, and
+// 13.9 KB of its 48.1 KB was block comments (16.0 KB gzip -> 9.7 KB
+// stripped, measured). Comments stay in source for maintainers; the
+// emitted string drops them. Safe only while no string/regex literal
+// inside the loader contains a comment marker — check-ads parses the
+// stripped emission and frontend-post962.test pins the invariant.
+const AD_LOADER_RAW = `(function(){if(window.__rpAds)return;window.__rpAds=1;var aclibReady=null,used={},queues={adsterra:[],adcash:[]},active={adsterra:0,adcash:0},QLIMIT={adsterra:1,adcash:3};/* Speed 2027-01-02: bounded concurrency per network. Adsterra banners stay serial (global atOptions cross-wire rule); Adcash runBanner is per-zone and runs 3-wide; owner widgets already activate in parallel. */
 /* Perf 2026-12-20: waitAttempt poll 200->350ms, finalWatch 500->1000ms
    (MutationObserver still catches fill instantly) — fewer forced-reflow
    DOM reads (filled/scrub/badText) competing with LCP/TBT on mobile.
@@ -803,6 +833,7 @@ function contain(){if(window.__rpContain||!("MutationObserver" in window)||!docu
 function guardSlot(el){if(el.__rpGuard||!("MutationObserver" in window))return;el.__rpGuard=1;el.__rpCls=el.className;el.__rpVars={adh:el.style.getPropertyValue("--adh"),adhm:el.style.getPropertyValue("--adhm"),adw:el.style.getPropertyValue("--adw")};var bad=["height","min-height","max-height","width","min-width","max-width","margin","margin-top","margin-bottom","margin-left","margin-right","transform","position","top","left","right","bottom","inset"];var mo=new MutationObserver(function(){if(el.__rpGuarding)return;el.__rpGuarding=1;if(el.className!==el.__rpCls)el.className=el.__rpCls;bad.forEach(function(k){if(el.style.getPropertyValue(k))el.style.removeProperty(k)});var v=el.__rpVars||{};[["--adh",v.adh],["--adhm",v.adhm],["--adw",v.adw]].forEach(function(pair){if(pair[1]&&el.style.getPropertyValue(pair[0])!==pair[1])el.style.setProperty(pair[0],pair[1])});el.__rpGuarding=0});mo.observe(el,{attributes:true,attributeFilter:["style","class"]})}
 function warmHosts(){try{var hosts=[];function add(h){if(hosts.indexOf(h)<0)hosts.push(h)}if(document.querySelector('.adslot[data-ad-network="adsterra"],.adslot[data-ad-sizes]'))add("${ADSTERRA_TAG_HOST}");if(document.querySelector(".adslot[data-adcash-sizes]")){add("https://acscdn.com");ensureAclib()}if(document.querySelector('.adslot[data-ad-network="jubna"]')){add("https://static.jubnaadserve.com");add("https://app.jubnaadserve.com")}if(document.querySelector('.adslot[data-ad-network="evadav"]'))add("https://curoax.com");hosts.forEach(function(h){var l=document.createElement("link");l.rel="preconnect";l.href=h;l.crossOrigin="anonymous";document.head.appendChild(l)})}catch(e){}}
 function start(){contain();/* Resize/rotate across a layout breakpoint (510/768/1024) after assignment left pruned strip/rail slots collapsed forever and mobile/desktop plans stale (post-941 audit). Re-run assignment for not-done collapsed slots only; used-key caps above keep repeats <=2 and native once. */var bucket=function(){var w=window.innerWidth;return w<510?0:w<768?1:w<1024?2:3},lastBucket=bucket(),resizeT=0;window.addEventListener("resize",function(){clearTimeout(resizeT);resizeT=setTimeout(function(){var b=bucket();if(b===lastBucket)return;lastBucket=b;MOBILE509=window.matchMedia?window.matchMedia("(max-width:509px)").matches:window.innerWidth<=509;if(window.__rpAdsRun)window.__rpAdsRun()},400)});[].slice.call(document.querySelectorAll(".adslot")).forEach(guardSlot);warmHosts();run()}/* Speed 2027-01-02 (owner: ads slow): the loader script sits at end of body after every slot and only executes after ads consent, so start immediately — the old LCP-entry wait (+150ms, 1200ms cap) plus requestIdleCallback (300ms timeout) delayed first fill by up to ~1.5s after consent for LCP protection. Consent gating is unchanged (Base.astro __rpOnConsent); no network is contacted before consent, warmHosts included. */if(document.body)start();else document.addEventListener("DOMContentLoaded",start)})();`;
+export const AD_LOADER_JS = AD_LOADER_RAW.replace(/\/\*[\s\S]*?\*\//g, "");
 
 // ---------------------------------------------------------------------------
 // Adcash (owner account, Website ID 1678328) — ACTIVE, Display zones only.

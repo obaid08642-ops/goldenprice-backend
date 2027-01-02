@@ -42,11 +42,11 @@ ok(/\.geo \.geo-x\{[^}]*min-width:48px[^}]*min-height:48px/.test(css), "geo X to
 // Contain v7: relocation only, pinning stays banned, loader parses.
 for (const banned of ["2147483000", "__rpPinned", "__rpClose", "function pin(n)", "function refix(n)", "function creative(n)"])
   ok(!ads.includes(banned), `pinning returned: ${banned}`);
-const m = ads.match(/export const AD_LOADER_JS = `([\s\S]*?)`;/);
-ok(!!m, "AD_LOADER_JS template not found");
+const m = ads.match(/const AD_LOADER_RAW = `([\s\S]*?)`;/);
+ok(!!m, "AD_LOADER_RAW template not found");
 let emitted = "";
 if (m) {
-  emitted = Function("return `" + m[1].replace(/\$\{[^}]*\}/g, "0") + "`")();
+  emitted = Function("return `" + m[1].replace(/\$\{[^}]*\}/g, "0") + "`")().replace(/\/\*[\s\S]*?\*\//g, "");
   try { new Function(emitted); } catch (e) { ok(false, `emitted loader does not parse: ${e.message}`); }
 }
 ok(emitted.includes("function relocate(n)"), "contain v7 relocate missing from emitted loader");
