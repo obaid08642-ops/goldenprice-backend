@@ -79,6 +79,7 @@ function harness() {
     if (q.includes("dunning_since = COALESCE")) { const r = rows.get(vals[0]); if (r) r.dunning_since ??= new Date(); return Promise.resolve([]); }
     if (q.includes("auto_renew = false WHERE subscription_id")) { for (const r of rows.values()) if (r.subscription_id === vals[0]) r.auto_renew = false; return Promise.resolve([]); }
     if (q.includes("save_paused_at = now()")) { const r = rows.get(vals[2]); Object.assign(r, { status: "approved", expires_at: vals[0], save_paused_at: new Date() }); return Promise.resolve([]); }
+    if (q.includes("lower(email)")) { for (const r of rows.values()) if (r.email.toLowerCase() === String(vals[0]).toLowerCase() && r.id !== vals[1] && r.status === "approved") r.save_discount_pct = 0; return Promise.resolve([]); }
     if (q.includes("SET save_discount_pct")) { const r = rows.get(vals[2]); r.save_discount_pct = vals[0]; return Promise.resolve([]); }
     if (q.includes("SET plan = 'free'")) { const r = rows.get(vals[1]); Object.assign(r, { plan: "free", auto_renew: false }); return Promise.resolve([]); }
     if (q.includes("SET auto_renew = false, note")) { const r = rows.get(vals[1]); r.auto_renew = false; return Promise.resolve([]); }

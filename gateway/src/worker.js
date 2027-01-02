@@ -394,6 +394,10 @@ export default {
       return finish(unauthorized("api_key_not_active", "key not active (pending, expired or disabled)"));
     }
 
+    // A synced record with non-array scopes (corrupt KV row): a string
+    // "all" would substring-match .includes() on the local route and
+    // grant country scope. Deny-by-default shape, like inScope.
+    if (!Array.isArray(rec.scopes)) rec = { ...rec, scopes: [] };
     const priceM = path.match(/^\/v1\/price\/([^/]+)$/);
     const chartM = path.match(/^\/v1\/chart\/([^/]+)$/);
     const sym = (priceM || chartM)?.[1]?.toUpperCase();

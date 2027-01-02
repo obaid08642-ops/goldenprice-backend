@@ -114,6 +114,11 @@ export const CHURN_SAVE_ACTIONS = ["pause", "discount", "annual", "downgrade", "
 export function churnSaveEffect(row, action, now = Date.now()) {
   if (!CHURN_SAVE_ACTIONS.includes(action)) return { ok: false, error: "unknown action" };
   if (!row || row.plan === "free") return { ok: false, error: "no paid plan" };
+  // Only a live/expired paid row may claim a save offer. A disabled
+  // (refunded/chargeback), rejected or awaiting-payment row could
+  // otherwise "pause" itself back to status=approved +30 days free.
+  if (row.status && row.status !== "approved" && row.status !== "expired")
+    return { ok: false, error: "plan is not active" };
   if (action === "pause") {
     const last = row.save_paused_at ? new Date(row.save_paused_at).getTime() : 0;
     if (now - last < 365 * DAY) return { ok: false, error: "pause already used this year" };
