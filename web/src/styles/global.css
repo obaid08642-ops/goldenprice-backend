@@ -1557,7 +1557,11 @@ html[data-rp-ads-consent="denied"] .adpair:not(:has(.adslot[data-ad-filled="1"])
    4) Premium finish: gold selection (navy ink, both themes) and
       balanced headings / pretty paragraphs (no orphan last words). */
 html{scroll-padding-top:124px}
-@media(max-width:900px){html{scroll-padding-top:66px}}
+/* Tablet 768-900px keeps the nav row (768-1023 layer above re-shows
+   .hd-nav), so its header is brand+nav like desktop; only <=767px
+   is the single 58px row. The <=900px 66px offset hid anchor
+   targets under the tablet nav row. */
+@media(max-width:767px){html{scroll-padding-top:66px}}
 @media(max-width:767px){
   input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="color"]),select,textarea{font-size:16px}
 }

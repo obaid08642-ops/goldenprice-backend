@@ -869,7 +869,7 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS_M
 // Ads P0 2027-01-01 contract: sweep/prune/passback/track/partner fixes.
 {
   const base = read("src/layouts/Base.astro");
-  if (!base.includes(":not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred])") || !base.includes("r.top<window.innerHeight+600") || !base.includes("setInterval(sweep,2000)},8000)"))
+  if (!base.includes(":not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred])") || !base.includes("r.top<window.innerHeight+600") || !base.includes("sweepIv=setInterval(sweep,2000)},8000)") || !base.includes("clearInterval(sweepIv)"))
     bad("8s sweep kills below-fold slots or lost again");
   for (const marker of ["designed={pair1:1,pair2:1,footWide:1,small1:1,sec1:1",
       "function ownerPassback(el)", "__rpNativeOk", 'data-ad-assigned","1"',

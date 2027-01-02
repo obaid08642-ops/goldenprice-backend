@@ -26,7 +26,10 @@
 // 2027-01-02 post-956 audit: pr-v16 -> pr-v17 (cached NAV referenced
 // the pre-validation app-feel chunk; purge so pending-deeplink replay
 // validates its target).
-const V = "pr-v17", NAV = "pr-nav-v17", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
+// 2027-01-02 post-958 ads/UI-UX audit: pr-v17 -> pr-v18 (queued-slot
+// un-collapse + fresh reserve per attempt, AdSense IO gate, sweep
+// self-stop — all inline-loader/Base behaviour in cached NAV copies).
+const V = "pr-v18", NAV = "pr-nav-v18", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => {
   // 0315: navigation preload — without it every SW-controlled navigation

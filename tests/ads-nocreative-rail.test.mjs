@@ -109,7 +109,7 @@ test("rail/placeholder: SSR pending everywhere, filled-or-pending selectors", ()
 
 test("SW bump + CSP report-only Jubna/jQuery hosts; laws intact", () => {
   const sw = read("web/public/sw.js");
-  assert.ok(sw.includes('const V = "pr-v17", NAV = "pr-nav-v17"'));
+  assert.ok(sw.includes('const V = "pr-v18", NAV = "pr-nav-v18"'));
   const headers = read("web/public/_headers");
   const reportOnly = headers.split("\n").find((l) => l.includes("Content-Security-Policy-Report-Only"));
   for (const host of ["https://app.jubnaadserve.com", "https://b-cdn.jubnaadserve.com", "https://ajax.googleapis.com"])

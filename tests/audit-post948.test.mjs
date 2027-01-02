@@ -28,7 +28,7 @@ test("sw: push resubscribe targets the API origin, version bumped", () => {
   assert.ok(sw.includes('fetch("https://api.radarprice.org/api/push/key")'));
   assert.ok(sw.includes('fetch("https://api.radarprice.org/api/push/subscribe"'));
   assert.ok(!sw.includes('fetch("/api/push/'), "no relative /api/push fetch on site origin");
-  assert.ok(sw.includes('const V = "pr-v17", NAV = "pr-nav-v17"'));
+  assert.ok(sw.includes('const V = "pr-v18", NAV = "pr-nav-v18"'));
 });
 
 test("notifications: bounded fetches, subscribe checked, rollback, normalize", async () => {
@@ -79,7 +79,8 @@ test("ads: VAST fetch bounded; sweep skips hidden + already-empty", async () => 
   assert.match(html, /setTimeout\(function\(\)\{ctl\.abort\(\)\},8000\)/);
   const base = read("web/src/layouts/Base.astro");
   assert.match(base, /var sweep=function\(\)\{if\(document\.hidden\)return;/);
-  assert.ok(base.includes(':not([data-ad-empty])").forEach'));
+  // Post-958: candidates bound to a var so the sweep can stop itself.
+  assert.ok(base.includes(':not([data-ad-empty])");if(!cand.length&&sweepIv)'));
 });
 
 test("db: lookup indexes exist for token/endpoint/client columns", () => {

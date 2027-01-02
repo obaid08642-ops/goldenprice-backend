@@ -24,5 +24,6 @@ test("empty ad reserve verdicts patient; rail track filled-or-pending (2027-01-0
   assert.match(ads, /__rpDeadline=Date\.now\(\)\+8000/);
   assert.match(ads, /un-swept/); assert.doesNotMatch(ads, /swept-skip/);
   assert.ok(css.includes(':is([data-ad-filled="1"],[data-ad-pending="1"])'));
-  assert.match(base, /setInterval\(sweep,2000\)\},8000\)/);
+  assert.match(base, /sweepIv=setInterval\(sweep,2000\)\},8000\)/);
+  assert.match(base, /clearInterval\(sweepIv\)/);
 });

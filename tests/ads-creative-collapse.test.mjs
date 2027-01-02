@@ -23,7 +23,10 @@ test("loader: no-node timeout passbacks, Adcash deadlock, owner onerror", () => 
   assert.ok(ads.includes('n.onerror=function(){el.__rpErr=true}'));
   assert.ok(ads.includes('(key.indexOf("evadav:")===0||/:native$/.test(key))?1:2'));
   assert.ok(ads.includes("armReserve(el,!!(tried&&tried.__n))"));
-  assert.ok(ads.includes("Date.now()<(job.el.__rpReserveAt||Infinity)"));
+  // Post-958: pump un-collapses queued slots unconditionally (the old
+  // reserve-deadline gate filled late serial slots inside display:none).
+  assert.ok(!ads.includes("Date.now()<(job.el.__rpReserveAt||Infinity)"));
+  assert.ok(ads.includes('job.el.getAttribute("data-ad-empty")==="1"&&job.el.getAttribute("data-ad-filled")!=="1"){job.el.removeAttribute("data-ad-empty")'));
 });
 
 test("gaps: rail track reset pending/denied, noscript, print, pair", () => {
