@@ -132,7 +132,7 @@ export function nativeAlertPayload(alert, name, url, badge) {
     url,
     type: "alerts",
     sym: alert.sym,
-    ...(Number.isFinite(Number(badge)) ? { badge: Number(badge) } : {}),
+    ...(badge != null && badge !== "" && Number.isFinite(Number(badge)) ? { badge: Number(badge) } : {}),
   };
 }
 

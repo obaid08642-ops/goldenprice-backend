@@ -130,6 +130,10 @@ export function verifySnapshotSignature(doc, secret) {
  *  (cap minus 2% reserve) with headroom; 30 s as it approaches; 60 s
  *  past it or when month-to-date burn is far ahead of the calendar. */
 export function chooseCadenceSec({ projectedBytes = 0, bytes = 0, now = new Date(), capBytes = SNAPSHOT_CAP_BYTES } = {}) {
+  // NaN figures made every comparison below false and chose the FASTEST
+  // cadence — the exact opposite of egress safety. Unknown burn = slow.
+  if (!Number.isFinite(projectedBytes) || !Number.isFinite(bytes) ||
+      !Number.isFinite(capBytes) || capBytes <= 0) return 60;
   const usable = capBytes * (1 - SNAPSHOT_RESERVE_FRACTION);
   const start = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1);
   const end = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1);
@@ -202,6 +206,7 @@ export class SnapshotPusher {
     this.failures = 0;
     this.skippedUnchanged = 0;
     this.bytesMonth = 0;
+    this.pushesMonth = 0;
     this.bytesMonthKey = null;
     this.lastPushAt = null;
     this.lastSuccessAt = null;
@@ -242,7 +247,9 @@ export class SnapshotPusher {
 
   account(bytes) {
     const monthKey = new Date(this.now()).toISOString().slice(0, 7);
-    if (monthKey !== this.bytesMonthKey) { this.bytesMonthKey = monthKey; this.bytesMonth = 0; }
+    if (monthKey !== this.bytesMonthKey) {
+      this.bytesMonthKey = monthKey; this.bytesMonth = 0; this.pushesMonth = 0;
+    }
     this.bytesMonth += bytes;
     try { this.onEgress(bytes, "snapshot-push"); } catch {}
   }
@@ -305,6 +312,7 @@ export class SnapshotPusher {
       this.lastSuccessAt = nowMs;
       this.lastError = null;
       this.pushes++;
+      this.pushesMonth++;
       return { pushed: true, seq, bytes: gz.length, cadenceSec: this.cadenceSec };
     } catch (e) {
       this.failures++;
@@ -340,7 +348,9 @@ export class SnapshotPusher {
   status() {
     const eg = this.egressStatus() || {};
     const capBytes = eg.capBytes || SNAPSHOT_CAP_BYTES;
-    const avgBytes = this.pushes ? Math.round(this.bytesMonth / Math.max(1, this.pushes)) : null;
+    // bytesMonth resets monthly; dividing by lifetime pushes understated
+    // the average (and the month projection) after every rollover.
+    const avgBytes = this.pushesMonth ? Math.round(this.bytesMonth / this.pushesMonth) : null;
     return {
       enabled: !!this.cfg.configured,
       killed: !!this.cfg.killed,

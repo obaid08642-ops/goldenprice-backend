@@ -16,26 +16,41 @@ export const SUPPRESS_EVENTS = { "email.bounced": "bounce", "email.complained": 
 export function verifySvix(secret, headers, rawBody, nowSec = Math.floor(Date.now() / 1000)) {
   if (!secret || !headers) return false;
   const id = headers["svix-id"], ts = headers["svix-timestamp"], sig = headers["svix-signature"];
-  if (!id || !ts || !sig || Math.abs(nowSec - Number(ts)) > 300) return false;
+  // Number("junk") is NaN and NaN > 300 is false: a non-numeric
+  // timestamp used to sail through the replay window.
+  if (!id || !sig || !/^\d+$/.test(String(ts || "")) ||
+      Math.abs(nowSec - Number(ts)) > 300) return false;
   const key = Buffer.from(String(secret).replace(/^whsec_/, ""), "base64");
   const expected = crypto.createHmac("sha256", key).update(`${id}.${ts}.${rawBody}`).digest("base64");
   return String(sig).split(" ").some((part) => {
-    const v = part.split(",")[1] || "";
+    const [version, v = ""] = part.split(",");
+    if (version !== "v1") return false;
     const a = Buffer.from(v), b = Buffer.from(expected);
     return a.length === b.length && crypto.timingSafeEqual(a, b);
   });
 }
-/** Extract {email, reason} from a Resend webhook payload, or null. */
-export function suppressionFromEvent(payload) {
+/** Extract [{email, reason}] from a Resend webhook payload: data.to is
+ *  an array, and suppressing only to[0] left every other bounced /
+ *  complaining recipient mailable. */
+export function suppressionsFromEvent(payload) {
   const reason = SUPPRESS_EVENTS[payload?.type];
-  if (!reason) return null;
-  const to = payload?.data?.to;
-  const email = normalizeEmail(Array.isArray(to) ? to[0] : to);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return null;
+  if (!reason) return [];
   // Soft/transient bounces must not permanently suppress a real inbox.
   const bounceType = String(payload?.data?.bounce?.type || "").toLowerCase();
-  if (reason === "bounce" && bounceType && bounceType !== "permanent" && bounceType !== "hard") return null;
-  return { email, reason };
+  if (reason === "bounce" && bounceType && bounceType !== "permanent" && bounceType !== "hard") return [];
+  const to = payload?.data?.to;
+  const list = Array.isArray(to) ? to : [to];
+  const out = [];
+  for (const raw of list.slice(0, 50)) {
+    const email = normalizeEmail(raw);
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !out.some((s) => s.email === email))
+      out.push({ email, reason });
+  }
+  return out;
+}
+/** First suppression or null (legacy single-recipient shape). */
+export function suppressionFromEvent(payload) {
+  return suppressionsFromEvent(payload)[0] || null;
 }
 
 let tableReady = null;
@@ -83,9 +98,10 @@ export function mountEmailSuppression({ app, sql, okAdmin, okAdminPost, expressT
     if (!secret) return res.status(503).json({ ok: false, error: "webhook not configured" });
     if (!verifySvix(secret, req.headers, raw)) return res.status(401).json({ ok: false });
     let payload; try { payload = JSON.parse(raw); } catch { return res.status(400).json({ ok: false }); }
-    const s = suppressionFromEvent(payload);
-    if (s && sql) await suppressEmail(sql, s.email, s.reason).catch((e) => console.error("suppress", e.message));
-    res.json({ ok: true, suppressed: !!s });
+    const list = suppressionsFromEvent(payload);
+    if (sql) for (const s of list)
+      await suppressEmail(sql, s.email, s.reason).catch((e) => console.error("suppress", e.message));
+    res.json({ ok: true, suppressed: list.length > 0, count: list.length });
   });
   app.get("/api/admin/email-suppressions", async (req, res) => {
     if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });

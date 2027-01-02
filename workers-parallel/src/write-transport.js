@@ -66,6 +66,46 @@ function classify(status, body, headers) {
   throw new TransportError(`write endpoint ${status} (fatal)`, { status, retryable: false });
 }
 
+// Read a contract body (a few hundred bytes) with a hard cap, racing
+// the abort signal so even a body source that ignores the signal
+// cannot outlive the caller's timeout.
+async function readBodyCapped(res, cap, signal) {
+  const read = (async () => {
+    if (res.body && typeof res.body.getReader === "function") {
+      const reader = res.body.getReader();
+      const chunks = [];
+      let total = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > cap) { try { await reader.cancel(); } catch {} throw new Error("body too large"); }
+        chunks.push(value);
+      }
+      const buf = new Uint8Array(total);
+      let off = 0;
+      for (const c of chunks) { buf.set(c, off); off += c.byteLength; }
+      return new TextDecoder().decode(buf);
+    }
+    if (typeof res.text === "function") {
+      const text = await res.text();
+      if (text.length > cap) throw new Error("body too large");
+      return text;
+    }
+    const body = await res.json();
+    return JSON.stringify(body);
+  })();
+  if (!signal) return read;
+  let onAbort;
+  const aborted = new Promise((_, reject) => {
+    onAbort = () => reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+    if (signal.aborted) onAbort();
+    else signal.addEventListener("abort", onAbort, { once: true });
+  });
+  try { return await Promise.race([read, aborted]); }
+  finally { signal.removeEventListener?.("abort", onAbort); }
+}
+
 export function createHttpTransport({
   url, token = null, fetchFn = fetch, timeoutMs = 10_000, kind = "http",
 } = {}) {
@@ -88,16 +128,27 @@ export function createHttpTransport({
           signal: controller.signal,
         });
       } catch (e) {
+        clearTimeout(timer);
         const timedOut = e && e.name === "AbortError";
         throw new TransportError(
           timedOut ? `write endpoint timeout after ${timeoutMs}ms` : `write endpoint unreachable: ${e.message || e}`,
           { retryable: true },
         );
+      }
+      // The timer must cover the BODY read too: it was cleared as soon
+      // as headers arrived, so a slow-drip body hung the batch forever
+      // past timeoutMs, and res.json() buffered it without a byte cap.
+      let body = null;
+      try {
+        const text = await readBodyCapped(res, 64 * 1024, controller.signal);
+        try { body = JSON.parse(text); } catch { body = null; }
+      } catch (e) {
+        if (controller.signal.aborted)
+          throw new TransportError(`write endpoint timeout after ${timeoutMs}ms`, { retryable: true });
+        body = null; // unreadable/oversize body: classify by status alone
       } finally {
         clearTimeout(timer);
       }
-      let body = null;
-      try { body = await res.json(); } catch { body = null; }
       return classify(res.status, body, res.headers);
     },
   };

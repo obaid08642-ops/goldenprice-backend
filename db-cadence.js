@@ -309,22 +309,43 @@ export class WindowFlusher {
     this.timer?.unref?.();
   }
   async flushNow(reason = "manual") {
-    if (this.inflight) return this.inflight;
+    if (this.inflight) {
+      // A caller that needs exactness NOW (force tick, shutdown, stats)
+      // joining an in-flight window flush used to resolve when that
+      // flush finished — but items queued after its batches left the
+      // queues were not in it, so "force" ticks waited a full window
+      // and shutdown could exit with them still queued. Ask the
+      // in-flight flush for one more pass over what arrived meanwhile.
+      if (reason !== "window") this._extraPass = true;
+      return this.inflight;
+    }
     if (this.timer) { this.clearTimer(this.timer); this.timer = null; }
     this.inflight = (async () => {
       let flushed = 0;
-      for (const [name, q] of this.queues) {
-        if (!q.size()) continue;
-        try { flushed += await q.flush(reason); }
-        catch (e) {
-          // The queue hook is responsible for re-queueing its items; record
-          // and keep flushing the other queues in this wake.
-          this.failures++;
-          this.lastError = `${name}: ${e?.message || e}`;
+      let failed = new Set();
+      // Extra passes only on explicit request (above), capped so a
+      // continuous producer cannot keep shutdown/force looping, and a
+      // queue that just failed is never tight-retried in the same wake.
+      for (let pass = 0; pass < 5; pass++) {
+        this._extraPass = false;
+        const skip = failed;
+        failed = new Set();
+        for (const [name, q] of this.queues) {
+          if (skip.has(name) || !q.size()) continue;
+          try { flushed += await q.flush(reason); }
+          catch (e) {
+            // The queue hook is responsible for re-queueing its items; record
+            // and keep flushing the other queues in this wake.
+            this.failures++;
+            failed.add(name);
+            this.lastError = `${name}: ${e?.message || e}`;
+          }
         }
+        this.flushes++;
+        this.lastFlushAt = this.now();
+        if (!this._extraPass) break;
+        if (![...this.queues].some(([name, q]) => !failed.has(name) && q.size())) break;
       }
-      this.flushes++;
-      this.lastFlushAt = this.now();
       return flushed;
     })();
     try { return await this.inflight; }
