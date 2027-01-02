@@ -118,6 +118,28 @@ export function creditCostFor(pathname, body) {
   if (p === "/v1/local") return CREDIT_COSTS.rates;
   return CREDIT_COSTS.single; // /v1/price/:sym, /v1/usage, anything else key-gated
 }
+/** Canonical stored scope form. validateScopes upper-cases cc: for its
+ *  dataset check, so "cc:eg" validated — then was stored verbatim while
+ *  every later check (origin local routes, gateway) looks for "cc:EG",
+ *  leaving a paid Local key whose country scope could never match.
+ *  Ingestion (clients.js) and key sync normalise through here:
+ *  cc:/sym: values upper-case, kind: lower-case, "ALL" -> "all". */
+export function normalizeScopes(scopes) {
+  if (!Array.isArray(scopes)) return [];
+  const out = [];
+  for (const raw of scopes) {
+    if (typeof raw !== "string") continue;
+    const s = raw.trim();
+    if (!s) continue;
+    const lower = s.toLowerCase();
+    if (lower === "all") out.push("all");
+    else if (lower.startsWith("cc:")) out.push("cc:" + s.slice(3).trim().toUpperCase());
+    else if (lower.startsWith("sym:")) out.push("sym:" + s.slice(4).trim().toUpperCase());
+    else if (lower.startsWith("kind:")) out.push("kind:" + s.slice(5).trim().toLowerCase());
+    else out.push(s);
+  }
+  return out;
+}
 export const KINDS = ["precious", "industrial", "energy", "agri", "crypto", "stock", "index", "forex"];
 /** scopes: ["all"] | ["kind:crypto", ...] | ["sym:GOLD", ...]; returns null when valid or an error string */
 export function validateScopes(plan, scopes, bySym, localCountries = []) {

@@ -2,7 +2,7 @@
 // Free activates only after email-code verification + abuse/budget guards; paid only after verified payment.
 import crypto from "node:crypto";
 import { sql, dailyHistory, recordApiHit, recordApiBytes, pendingApiUsage } from "./db.js";
-import { PLANS, planOf, KINDS, validateScopes, inScope, CREDIT_COSTS, creditCostFor, effectiveLimits, PLAN_CREDIT_EFFECTIVE_AT } from "./plans.js";
+import { PLANS, planOf, KINDS, validateScopes, normalizeScopes, inScope, CREDIT_COSTS, creditCostFor, effectiveLimits, PLAN_CREDIT_EFFECTIVE_AT } from "./plans.js";
 import { checkCaps, pruneWindow, windowSum, gzipJson, boundedSet, touchEntry, readResponseBodyCapped } from "./api-limits.js";
 import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor, registryDescriptor } from "./mcp-tools.js";
 import { assetSource } from "./data-sources.js";
@@ -160,7 +160,7 @@ export function planDays(raw) {
   const d = Math.floor(Number(raw));
   return Number.isFinite(d) && d >= 1 ? Math.min(d, 3650) : null;
 }
-export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail, sqlImpl = sql, fetchImpl = fetch }) {
+export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail, sqlImpl = sql, fetchImpl = fetch }) {
   app.use(bodyParseErrorHandler);
   // Every query in this module goes through `db` (the injected sqlImpl):
   // production passes nothing and gets db.js's sql, tests pass a fake and
@@ -192,7 +192,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!need(res)) return;
     if (limited(clientIp(req), "keys", 5, 24 * 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
     const email = clean(b.email, 200).toLowerCase();
-    const scopes = (Array.isArray(b.scopes) ? b.scopes : []).map((x) => clean(x, 40));
+    const scopes = normalizeScopes((Array.isArray(b.scopes) ? b.scopes : []).map((x) => clean(x, 40)));
     if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "invalid email" });
     if (isDisposableEmail(email)) return res.status(400).json({ ok: false, error: "disposable email addresses are not accepted — use a permanent email" });
     const bad = validateScopes("free", scopes, BY_SYM, LOCAL_COUNTRIES);
@@ -305,6 +305,11 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   }
   // ---- admin ----
   const adm = (fn) => async (req, res) => { if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" }); if (!need(res)) return; try { await fn(req, res); } catch (e) { console.error("admin clients error", e.message || e); res.status(500).json({ error: "failed" }); } };
+  // Mutations go through okAdminPost: with ADMIN_MFA_REQUIRED=1 the raw
+  // token alone must not approve/issue/revoke keys (this module only
+  // received okAdmin, so every client mutation bypassed the MFA gate
+  // server.js enforces on its own admin POSTs). Reads stay on okAdmin.
+  const admPost = (fn) => async (req, res) => { if (!(okAdminPost || okAdmin)(req)) return res.status(401).json({ error: "unauthorized" }); if (!need(res)) return; try { await fn(req, res); } catch (e) { console.error("admin clients error", e.message || e); res.status(500).json({ error: "failed" }); } };
   app.get("/api/admin/clients", adm(async (req, res) => {
     const st = clean(req.query.status, 20);
     const rows = st && st !== "all" ? await db`SELECT id, email, purpose, requested_plan, requested_scopes, status, plan, scopes, created_at, approved_at, expires_at, provider, note, (api_key_hash IS NOT NULL OR api_key IS NOT NULL) AS has_key, api_key_prefix, key_rotated_at, issued_via, email_verified_at, COALESCE((SELECT sum(hits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS hits30, COALESCE((SELECT sum(credits) FROM api_hits h WHERE h.client_id = api_clients.id AND h.day > CURRENT_DATE - 30),0)::int AS credits30 FROM api_clients WHERE status = ${st} ORDER BY id DESC LIMIT 200`
@@ -323,9 +328,9 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     summary.budget = { ...gatewayBudget(env), ...(await freeCounts()) };
     res.json({ clients: rows, plans: PLANS, summary });
   }));
-  app.post("/api/admin/clients/:id/approve", adm(async (req, res) => {
+  app.post("/api/admin/clients/:id/approve", admPost(async (req, res) => {
     const id = Number(req.params.id), plan = planOf(req.body?.plan) ? req.body.plan : "free";
-    const scopes = (Array.isArray(req.body?.scopes) ? req.body.scopes : []).map((s) => clean(s, 40));
+    const scopes = normalizeScopes((Array.isArray(req.body?.scopes) ? req.body.scopes : []).map((s) => clean(s, 40)));
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ error: bad });
     const days = planDays(req.body?.days);
@@ -337,20 +342,20 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (env.RESEND_API_KEY) sendMail(cur.email, "Your API key is ready", fresh ? `Your ${PLANS[plan].name} API key:\n${fresh}\n\nBase URL: https://api.radarprice.org\nHeader: x-api-key: ${fresh}\n` : `Your ${PLANS[plan].name} API plan is approved. Your existing key stays valid; rotate it from the developers page if you lost it.\n`).catch(() => {});
     res.json({ ok: true, key: fresh, keyAlreadyIssued: !fresh });
   }));
-  app.post("/api/admin/clients/:id/rotate", adm(async (req, res) => {
+  app.post("/api/admin/clients/:id/rotate", admPost(async (req, res) => {
     const row = (await db`SELECT id, email, status, api_key, api_key_hash FROM api_clients WHERE id = ${Number(req.params.id)}`)[0];
     if (!row) return res.status(404).json({ error: "not found" });
     const out = await rotateKey(row);
     res.json({ ok: true, key: out.key, keyPrefix: keyPrefix(out.key), prevValidUntil: out.prevValidUntil });
   }));
-  app.post("/api/admin/clients/:id/reject", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'rejected', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
-  app.post("/api/admin/clients/:id/disable", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
-  app.post("/api/admin/clients/:id/suspend", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note || "suspended by owner", 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true, status: "disabled" }); }));
-  app.post("/api/admin/clients/:id/revoke", adm(async (req, res) => { await db`UPDATE api_clients SET status = 'revoked', api_key = NULL, api_key_hash = NULL, prev_api_key_hash = NULL, prev_expires_at = NULL, note = ${clean(req.body?.note || "revoked by owner", 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true, status: "revoked" }); }));
+  app.post("/api/admin/clients/:id/reject", admPost(async (req, res) => { await db`UPDATE api_clients SET status = 'rejected', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
+  app.post("/api/admin/clients/:id/disable", admPost(async (req, res) => { await db`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
+  app.post("/api/admin/clients/:id/suspend", admPost(async (req, res) => { await db`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note || "suspended by owner", 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true, status: "disabled" }); }));
+  app.post("/api/admin/clients/:id/revoke", admPost(async (req, res) => { await db`UPDATE api_clients SET status = 'revoked', api_key = NULL, api_key_hash = NULL, prev_api_key_hash = NULL, prev_expires_at = NULL, note = ${clean(req.body?.note || "revoked by owner", 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true, status: "revoked" }); }));
   // Manual issuance by owner: create key for any email/plan, optionally email it.
-  app.post("/api/admin/clients/issue", adm(async (req, res) => {
+  app.post("/api/admin/clients/issue", admPost(async (req, res) => {
     const email = clean(req.body?.email, 200).toLowerCase(), plan = planOf(req.body?.plan) ? req.body.plan : "free";
-    const scopes = (Array.isArray(req.body?.scopes) ? req.body.scopes : []).map((x) => clean(x, 40));
+    const scopes = normalizeScopes((Array.isArray(req.body?.scopes) ? req.body.scopes : []).map((x) => clean(x, 40)));
     if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "invalid email" });
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ error: bad });
@@ -477,12 +482,23 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const row = await clientRow(Number(id));
     if (!row) return "unknown-client";
     if (!(await claimEvent(provider, eventRef, Number(id), "refund", Number(amount) || null, currency || null))) return "duplicate";
-    const price = PLANS[row.plan]?.price || PLANS[row.requested_plan]?.price || 0;
+    // Refund math is period-aware: the price bought periodDays() of
+    // access. Comparing an annual refund against the MONTHLY list price
+    // disabled the key on any refund >= one month (a half-annual refund
+    // killed ~300 remaining paid days), and the 30-day subtraction
+    // under-shortened annual partials by 12x.
+    const refundPlan = planOf(row.plan) ? row.plan : row.requested_plan;
+    // Denominator is what was actually captured (a churn-save discount
+    // means a full refund is 70% of list — against list it read as a
+    // partial and left free weeks). Ledger first, list price fallback.
+    const captured = await db`SELECT amount FROM payment_events WHERE client_id = ${Number(id)} AND kind = 'capture' ORDER BY id DESC LIMIT 1`.catch(() => []);
+    const price = Number(captured[0]?.amount) > 0 ? Number(captured[0].amount)
+      : periodPrice(refundPlan, row.billing_period);
     const refunded = Number(amount);
     const now = Date.now();
     const curExp = row.expires_at ? new Date(row.expires_at).getTime() : now;
     let until = curExp;
-    if (price > 0 && Number.isFinite(refunded) && refunded > 0) until = curExp - Math.round(30 * 864e5 * Math.min(1, refunded / price));
+    if (price > 0 && Number.isFinite(refunded) && refunded > 0) until = curExp - Math.round(periodDays(row.billing_period) * 864e5 * Math.min(1, refunded / price));
     else until = now; // unknown amount: fail closed, access ends now
     if (until <= now || (price > 0 && refunded >= price)) {
       await db`UPDATE api_clients SET status = 'disabled', expires_at = ${new Date(now)}, note = 'payment refunded/chargeback' WHERE id = ${Number(id)}`;
@@ -507,7 +523,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const email = clean(b.email, 200), plan = clean(b.plan, 20), provider = b.provider === "crypto" ? "crypto" : "card";
     const period = periodOf(clean(b.period, 10)), wantAutoRenew = b.autoRenew === true && provider === "card";
     const paypalPlanId = wantAutoRenew ? env[paypalPlanEnvName(plan, period)] : null;
-    const scopes = (Array.isArray(b.scopes) ? b.scopes : []).map((s) => clean(s, 40));
+    const scopes = normalizeScopes((Array.isArray(b.scopes) ? b.scopes : []).map((s) => clean(s, 40)));
     if (!EMAIL_RE.test(email) || !planOf(plan) || plan === "free") return res.status(400).json({ ok: false, error: "invalid input" });
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ ok: false, error: bad });
@@ -1215,11 +1231,14 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!dir || !Number.isFinite(target) || target <= 0) return res.status(400).json({ error: "dir above|below and positive target required" });
     if (!db) return res.status(503).json({ error: "storage unavailable" });
     const cap = WEBHOOK_CAPS[req.apiClient.plan] ?? 3;
-    const [{ n }] = await db`SELECT count(*)::int AS n FROM webhook_alerts WHERE client_id = ${req.apiClient.id} AND active`;
-    if (n >= cap) return res.status(429).json({ error: `webhook alert cap reached (${cap} on your plan)` });
     const secret = newWebhookSecret();
+    // Cap counted inside the INSERT: count-then-insert let parallel
+    // creates all read n<cap and all land, exceeding the plan cap.
     const [row] = await db`INSERT INTO webhook_alerts (client_id, url, secret, sym, dir, target, repeat)
-      VALUES (${req.apiClient.id}, ${url}, ${secret}, ${sym}, ${dir}, ${target}, ${!!b.repeat}) RETURNING id, created_at`;
+      SELECT ${req.apiClient.id}, ${url}, ${secret}, ${sym}, ${dir}, ${target}, ${!!b.repeat}
+      WHERE (SELECT count(*) FROM webhook_alerts WHERE client_id = ${req.apiClient.id} AND active) < ${cap}
+      RETURNING id, created_at`;
+    if (!row) return res.status(429).json({ error: `webhook alert cap reached (${cap} on your plan)` });
     res.status(201).json({ id: Number(row.id), url, symbol: sym, dir, target, repeat: !!b.repeat, secret,
       signature: "x-radar-signature: t=<unix>,v1=HMAC_SHA256(secret, t + '.' + body)", createdAt: row.created_at });
   });

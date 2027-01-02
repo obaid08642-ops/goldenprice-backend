@@ -1413,6 +1413,14 @@ export function mountTelegram(deps) {
     const secret = req.headers["x-telegram-bot-api-secret-token"];
     if (!secret || !safeEq(secret, SECRET)) return res.status(403).json({ error: "forbidden" });
     if (limited(clientIp(req), "telegram", 1200, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
+    // Per-chat bound too: the IP above is Telegram's shared egress, so
+    // one abusive chat could burn the whole hourly budget (and drive
+    // unbounded sendMessage/overview work) for every other user.
+    const chatId = req.body?.callback_query?.message?.chat?.id ?? req.body?.message?.chat?.id;
+    if (chatId != null && limited(`chat:${chatId}`, "telegram-chat", 120, 3600 * 1000)) {
+      res.json({ ok: true }); // ack + drop: never make Telegram retry spam
+      return;
+    }
     res.json({ ok: true }); // ack first — Telegram only needs the 200
     if (req.body?.callback_query) handleCallback(req.body.callback_query).catch((e) => console.error("telegram callback error", e.message || e));
     else handleUpdate(req.body).catch((e) => console.error("telegram update error", e.message || e));

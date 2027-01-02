@@ -81,6 +81,15 @@ export async function exportByEmail(sql, email) {
   // address subscribed). Token is a credential: never exported.
   const subscriptions = await sql`SELECT id, email, kind, lang, confirmed_at, unsubscribed_at, created_at
     FROM email_subscriptions WHERE lower(email) = ${e} ORDER BY id`;
+  // Invoices carry the email + amounts (the customer's own billing
+  // records) and webhook alerts their endpoint URLs; both were missing
+  // from export. The webhook secret is a credential: never selected.
+  const invoices = await sql`SELECT number, kind, plan, period, amount, currency, net, vat, issued_at
+    FROM invoices WHERE lower(email) = ${e} ORDER BY id`;
+  const webhookAlerts = clients.length
+    ? await sql`SELECT id, url, sym, dir, target, repeat, active, created_at
+        FROM webhook_alerts WHERE client_id = ANY(${clients.map((c) => c.id)}::int[]) ORDER BY id`
+    : [];
   return {
     exportedAt: new Date().toISOString(),
     email: e,
@@ -90,6 +99,8 @@ export async function exportByEmail(sql, email) {
     priceAlerts: alerts,
     contactMessages: contact,
     emailSubscriptions: subscriptions,
+    invoices,
+    webhookAlerts: webhookAlerts.map(({ secret, ...w }) => w),
     notEmailLinked:
       "Push tokens, web-push subscriptions and Telegram alert chat ids are not linked to an email address and cannot be exported by email; they contain only a device/chat identifier plus alert settings and language/country.",
   };
@@ -102,19 +113,30 @@ export async function deleteByEmail(sql, email) {
   const e = String(email || "").trim().toLowerCase();
   const clients = await sql`SELECT id FROM api_clients WHERE lower(email) = ${e}`;
   const ids = clients.map((c) => c.id);
-  let usage = 0, paymentsUnlinked = 0;
+  let usage = 0, paymentsUnlinked = 0, webhookAlerts = 0, retentionEvents = 0;
   if (ids.length) {
     usage = (await sql`DELETE FROM api_hits WHERE client_id = ANY(${ids}::int[]) RETURNING 1`).length;
     paymentsUnlinked = (await sql`UPDATE payment_events SET client_id = NULL
       WHERE client_id = ANY(${ids}::int[]) RETURNING 1`).length;
+    // Explicit, not just the FK cascade, so the completion summary
+    // counts them; retention dedupe rows are client-linked too.
+    webhookAlerts = (await sql`DELETE FROM webhook_alerts
+      WHERE client_id = ANY(${ids}::int[]) RETURNING 1`).length;
+    retentionEvents = (await sql`DELETE FROM retention_events
+      WHERE client_id = ANY(${ids}::int[]) RETURNING 1`).length;
   }
+  // Invoices are accounting records: keep number/amounts, strip the
+  // identity (email + client link), like the payment ledger unlink.
+  const invoicesAnonymized = (await sql`UPDATE invoices SET email = NULL, client_id = NULL
+    WHERE lower(email) = ${e} RETURNING 1`).length;
   const apiClients = (await sql`DELETE FROM api_clients WHERE lower(email) = ${e} RETURNING 1`).length;
   const legacyKeys = (await sql`DELETE FROM api_keys WHERE lower(email) = ${e} RETURNING 1`).length;
   const alerts = (await sql`DELETE FROM alerts WHERE lower(email) = ${e} RETURNING 1`).length;
   const contact = (await sql`DELETE FROM contact_messages WHERE lower(email) = ${e} RETURNING 1`).length;
   const subscriptions = (await sql`DELETE FROM email_subscriptions WHERE lower(email) = ${e} RETURNING 1`).length;
   return { apiClients, apiUsageDays: usage, legacyApiKeys: legacyKeys, priceAlerts: alerts,
-    contactMessages: contact, emailSubscriptions: subscriptions, paymentEventsUnlinked: paymentsUnlinked };
+    contactMessages: contact, emailSubscriptions: subscriptions, paymentEventsUnlinked: paymentsUnlinked,
+    invoicesAnonymized, webhookAlerts, retentionEvents };
 }
 
 // Identifier-based deletion for data with no email link.
@@ -209,6 +231,11 @@ export function mountPrivacyRights({ app, sql, okAdmin, okAdminPost, limited, cl
     const rows = await sql`SELECT * FROM privacy_requests WHERE id = ${Number(id) || 0}`;
     const row = rows[0];
     if (!row || row.status === "completed" || row.status === "rejected") return null;
+    // The confirmation email promises 30 days; the token itself never
+    // expired (only pending-row retention eventually removed it, and a
+    // verified row was exempt from that). Enforce the promised window.
+    const createdMs = row.created_at ? new Date(row.created_at).getTime() : NaN;
+    if (!Number.isFinite(createdMs) || Date.now() - createdMs > 30 * 864e5) return null;
     if (!timingEq(sha256(String(token || "")), row.token_hash || "")) return null;
     if (row.status === "pending") {
       await sql`UPDATE privacy_requests SET status = 'verified', verified_at = now() WHERE id = ${row.id}`;

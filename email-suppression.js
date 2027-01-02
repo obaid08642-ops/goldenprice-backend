@@ -76,7 +76,7 @@ export async function suppressEmail(sql, email, reason, source = "resend") {
 
 /** Resend webhook + admin list. Raw body needed for Svix: server.js
  *  registers express.text for this path before JSON parsing. */
-export function mountEmailSuppression({ app, sql, okAdmin, expressText }) {
+export function mountEmailSuppression({ app, sql, okAdmin, okAdminPost, expressText }) {
   app.post("/api/email/resend-webhook", expressText, async (req, res) => {
     const secret = process.env.RESEND_WEBHOOK_SECRET;
     const raw = typeof req.body === "string" ? req.body : "";
@@ -95,7 +95,8 @@ export function mountEmailSuppression({ app, sql, okAdmin, expressText }) {
     res.json({ count: rows.length, rows });
   });
   app.post("/api/admin/email-suppressions/remove", async (req, res) => {
-    if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+    // Mutation: post gate (ADMIN_MFA_REQUIRED), like server.js admin POSTs.
+    if (!(okAdminPost || okAdmin)(req)) return res.status(401).json({ error: "unauthorized" });
     if (!sql) return res.status(503).json({ error: "storage unavailable" });
     const e = normalizeEmail(req.body?.email);
     await sql`DELETE FROM email_suppressions WHERE email = ${e}`;
