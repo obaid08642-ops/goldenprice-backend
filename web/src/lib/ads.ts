@@ -191,7 +191,7 @@ export const adSlotHtml = (
   }
   if (net === "adsterra") return adsterraSlotHtml(name, lang);
   if (net === "adcash") return adcashSlotHtml(name, lang);
-  if (net && isOwnerSnippetNetwork(net)) return ownerSlotHtml(net, name, lang);
+  if (net && isOwnerSnippetNetwork(net)) return ownerSlotHtml(net, name, lang, pageKey);
   return "";
 };
 
@@ -596,7 +596,7 @@ export const adsensePassback = (name: AdSlotName) => {
    to end the forced-reflow interleave PageSpeed flagged. AdSense
    slots now carry the plan reserve like every other network, so the
    exact-height cap covers them when unit ids are pasted. */
-export const AD_LOADER_JS = `(function(){if(window.__rpAds)return;window.__rpAds=1;var aclibReady=null,used={},queues={adsterra:[],adcash:[]},busy={};
+export const AD_LOADER_JS = `(function(){if(window.__rpAds)return;window.__rpAds=1;var aclibReady=null,used={},queues={adsterra:[],adcash:[]},active={adsterra:0,adcash:0},QLIMIT={adsterra:1,adcash:3};/* Speed 2027-01-02: bounded concurrency per network. Adsterra banners stay serial (global atOptions cross-wire rule); Adcash runBanner is per-zone and runs 3-wide; owner widgets already activate in parallel. */
 /* Perf 2026-12-20: waitAttempt poll 200->350ms, finalWatch 500->1000ms
    (MutationObserver still catches fill instantly) — fewer forced-reflow
    DOM reads (filled/scrub/badText) competing with LCP/TBT on mobile.
@@ -653,11 +653,12 @@ function chooseMobile(els){var slots=els.filter(function(el){return!el.getAttrib
 function altPick(el,tried){var pick=null;if(MOBILE509){var cands=mobileOpts(el);for(var pass=0;pass<2;pass++)for(var j=0;j<cands.length;j++){var c=cands[j],k=(c.net==="adcash"?"c:":"a:")+c.id;if(pass===0&&tried[c.net])continue;if((used[k]||0)<2){used[k]=(used[k]||0)+1;return c}}return null}var order=tried.adcash&&!tried.adsterra?["adsterra","adcash"]:["adcash","adsterra"];for(var i=0;i<2;i++){pick=order[i]==="adcash"?pickSize(el,"data-adcash-sizes","c:"):pickSize(el,"data-ad-sizes","a:");if(pick){pick.net=order[i];return pick}}return null}
 function clearCreative(el){[].slice.call(el.children).forEach(function(n){if(n.className!=="adlabel")n.remove()});el.removeAttribute("data-ad-filled");el.__rpMsg=0;el.__rpSeenFrame=0;el.__rpFrameGoneAt=0}
 function attemptBudget(el){if(!el.__rpDeadline)return 8000;return Math.max(800,Math.min(8000,el.__rpDeadline-Date.now()))}
-function waitAttempt(el,cb,timeoutMs,onSeen){armWatch(el);var t0=Date.now(),tick=0,seen=false;var iv=every(350,function(){/* Queue release: once a creative node exists the tag has read atOptions, so the next serial slot may start instead of waiting out an 8s verdict (Phase A rule). */if(onSeen&&!seen&&el.querySelector("iframe,img,[id^=container-]")){seen=true;onSeen()}var bad=((++tick%3===0)&&scrub(el))||badText(el);if(filled(el)){stopEvery(iv);cb("filled");return}if(bad){stopEvery(iv);cb("undefined");return}if(suspect(el)){stopEvery(iv);cb("nofill");return}if(el.__rpErr){stopEvery(iv);cb("error");return}var now=Date.now(),settling=false,fs=el.querySelectorAll("iframe");for(var i=0;i<fs.length;i++)if(fs[i].__rpLoadAt&&now-fs[i].__rpLoadAt<900)settling=true;if(now-t0>=timeoutMs&&!(settling&&now-t0<timeoutMs+1500)){stopEvery(iv);cb(filled(el)?"filled":"timeout")}})}
+function waitAttempt(el,cb,timeoutMs,onSeen){armWatch(el);var t0=Date.now(),tick=0,seen=false,finished=false,mo=null;function finish(r){if(finished)return;finished=true;stopEvery(iv);if(mo)mo.disconnect();cb(r)}function check(poll){if(finished)return;/* Queue release: once a creative node exists the tag has read atOptions, so the next serial slot may start instead of waiting out an 8s verdict (Phase A rule). Speed 2027-01-02: a MutationObserver runs this check the moment the node lands instead of on the next 350ms poll (avg +175ms saved per serial slot, and proven no-fill passbacks immediately); the poll stays as backstop for load+700ms settle timing. */if(onSeen&&!seen&&el.querySelector("iframe,img,[id^=container-]")){seen=true;onSeen()}var bad=(((poll&&++tick%3===0)||!poll)&&scrub(el))||badText(el);if(filled(el)){finish("filled");return}if(bad){finish("undefined");return}if(suspect(el)){finish("nofill");return}if(el.__rpErr){finish("error");return}var now=Date.now(),settling=false,fs=el.querySelectorAll("iframe");for(var i=0;i<fs.length;i++)if(fs[i].__rpLoadAt&&now-fs[i].__rpLoadAt<900)settling=true;if(now-t0>=timeoutMs&&!(settling&&now-t0<timeoutMs+1500))finish(filled(el)?"filled":"timeout")}var iv=every(350,function(){check(true)});if("MutationObserver" in window){mo=new MutationObserver(function(){check(false)});mo.observe(el,{childList:true,subtree:true})}check(false)}
 function settle(el,tried,result){if(result==="filled"){markFilled(el);return}/* 2027-01-02: a mere timeout is not a no-fill verdict — clearing the creative here destroyed slow Jubna/Adsterra fills seconds before they rendered. Keep it, collapse the reserve at its hard deadline, and let finalWatch un-hide a late fill for 60s. Only proven nofill/error/undefined passbacks below. */if(result==="timeout"&&el.querySelector("iframe,img,[id^=container-]")){tele(el,"timeout-keep");finalWatch(el);return}var alt=(tried.__n||0)>=3?null:altPick(el,tried);if(!alt&&el.getAttribute("data-ad-native")&&!tried.banner){tried.banner=1;alt=pickSize(el,"data-ad-sizes","a:");if(alt)alt.net="adsterra"}if(alt){clearCreative(el);el.__rpErr=false;enqueue(el,alt,tried);return}if(el.getAttribute("data-ad-filled")==="1"){markFilled(el);return}collapse(el,true);finalWatch(el)}
-function fillCash(el,pick,tried,done){fit(el,pick);armWatch(el);function run(){if(!window.aclib||typeof window.aclib.runBanner!=="function"){tele(el,"adcash-lib-missing");done();settle(el,tried,"error");return}el.__rpDeadline=Date.now()+8000;armReserve(el);armWatch(el);var s=document.createElement("script");s.type="text/javascript";s.text="aclib.runBanner({zoneId:'"+pick.id+"'});";el.appendChild(s);var released=false;function release(){if(!released){released=true;done()}}waitAttempt(el,function(r){release();settle(el,tried,r)},attemptBudget(el),release)}if(window.aclib){run();return}if(!aclibReady){aclibReady=new Promise(function(res){var l=document.createElement("script");l.id="aclib";l.type="text/javascript";l.src="${ADCASH_LIB_URL}";l.onload=l.onerror=function(){res()};document.head.appendChild(l);setTimeout(res,3500)})}aclibReady.then(run)}
+function ensureAclib(){if(window.aclib)return Promise.resolve();if(!aclibReady){aclibReady=new Promise(function(res){var l=document.createElement("script");l.id="aclib";l.type="text/javascript";l.src="${ADCASH_LIB_URL}";l.onload=l.onerror=function(){res()};document.head.appendChild(l);setTimeout(res,3500)})}return aclibReady}
+function fillCash(el,pick,tried,done){fit(el,pick);armWatch(el);function run(){if(!window.aclib||typeof window.aclib.runBanner!=="function"){tele(el,"adcash-lib-missing");done();settle(el,tried,"error");return}el.__rpDeadline=Date.now()+8000;armReserve(el);armWatch(el);var s=document.createElement("script");s.type="text/javascript";s.text="aclib.runBanner({zoneId:'"+pick.id+"'});";el.appendChild(s);var released=false;function release(){if(!released){released=true;done()}}waitAttempt(el,function(r){release();settle(el,tried,r)},attemptBudget(el),release)}if(window.aclib){run();return}ensureAclib().then(run)}
 function fill(el,pick,tried,done){el.__rpDeadline=Date.now()+8000;armReserve(el);el.__rpPick=pick;tried.__n=(tried.__n||0)+1;el.__rpMsg=0;el.__rpSeenFrame=0;el.__rpFrameGoneAt=0;armWatch(el);if(pick.native)tried.native=1;else tried[pick.net]=1;el.setAttribute("data-ad-network",pick.net);if(pick.net==="adcash"){fillCash(el,pick,tried,done);return}if(pick.native){var nc=el.querySelector("[data-ad-native-container]");if(nc)nc.id=nc.getAttribute("data-ad-native-container");var n=document.createElement("script");n.async=true;n.setAttribute("data-cfasync","false");n.src=el.getAttribute("data-ad-native");n.onerror=function(){el.__rpErr=true};el.appendChild(n);done();waitAttempt(el,function(r){settle(el,tried,r)},attemptBudget(el));return}fit(el,pick);window.atOptions={key:pick.id,format:"iframe",height:pick.h,width:pick.w,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="${ADSTERRA_TAG_HOST}/22/"+pick.id;s.onerror=function(){el.__rpErr=true};el.appendChild(s);var released=false;function release(){if(!released){released=true;done()}}waitAttempt(el,function(r){release();settle(el,tried,r)},attemptBudget(el),release)}
-function pump(net){if(busy[net]||!queues[net].length)return;var job=queues[net].shift();/* Sweep-vs-queue (2027-01-02): a queued assigned slot swept empty while waiting its serial turn was discarded here, losing the fill. Un-sweep and fill it; the sweep also exempts assigned slots now. */if(job.el.getAttribute("data-ad-empty")==="1"&&job.el.getAttribute("data-ad-filled")!=="1"&&Date.now()<(job.el.__rpReserveAt||Infinity)){job.el.removeAttribute("data-ad-empty");job.el.setAttribute("data-ad-pending","1");tele(job.el,"un-swept")}busy[net]=true;job.el.setAttribute("data-ad-done","1");fill(job.el,job.pick,job.tried,function(){busy[net]=false;pump(net)})}
+function pump(net){while(active[net]<QLIMIT[net]&&queues[net].length){var job=queues[net].shift();/* Sweep-vs-queue (2027-01-02): a queued assigned slot swept empty while waiting its serial turn was discarded here, losing the fill. Un-sweep and fill it; the sweep also exempts assigned slots now. */if(job.el.getAttribute("data-ad-empty")==="1"&&job.el.getAttribute("data-ad-filled")!=="1"&&Date.now()<(job.el.__rpReserveAt||Infinity)){job.el.removeAttribute("data-ad-empty");job.el.setAttribute("data-ad-pending","1");tele(job.el,"un-swept")}active[net]++;job.el.setAttribute("data-ad-done","1");fill(job.el,job.pick,job.tried,function(){active[net]--;pump(net)})}}
 function enqueue(el,pick,tried){el.setAttribute("data-ad-assigned","1");el.setAttribute("data-ad-done","1");armReserve(el,!!(tried&&tried.__n));queues[pick.net].push({el:el,pick:pick,tried:tried||{}});pump(pick.net)}
 function slotName(el){return el.getAttribute("data-ad-slot-name")||""}
 function inRail(el){return !!(el.closest&&el.closest(".adrail,.adrail2"))}
@@ -676,7 +677,7 @@ function ownerPassback(el){var alt=altPick(el,{owner:1});if(alt){clearCreative(e
 function jubnaRescan(){try{if(window.DMF$JB&&typeof window.DMF$JB._main==="function")window.DMF$JB._main()}catch(e){}}
 function activateOwner(el){el.setAttribute("data-ad-assigned","1");el.setAttribute("data-ad-done","1");var key=el.getAttribute("data-owner-key")||"";if((used[key]||0)>=((key.indexOf("evadav:")===0||/:native$/.test(key))?1:2)){tele(el,"unassigned");ownerPassback(el);return}var ow=+el.getAttribute("data-owner-w")||0;if(ow&&el.clientWidth&&el.clientWidth<ow-2){tele(el,"owner-too-wide");ownerPassback(el);return}used[key]=(used[key]||0)+1;var t=el.querySelector("template");if(!t){ownerPassback(el);return}var frag=t.content.cloneNode(true);t.remove();var isJubna=el.getAttribute("data-ad-network")==="jubna";var jubnaAlready=!!document.querySelector('script[src*="jubnaadserve.com/api/widget.js"]');[].slice.call(frag.querySelectorAll("script")).forEach(function(sc){var src=sc.getAttribute("src")||"";if(isJubna&&src.indexOf("jubnaadserve.com/api/widget.js")>=0&&jubnaAlready){sc.remove();return}var n=document.createElement("script");[].slice.call(sc.attributes).forEach(function(a){n.setAttribute(a.name,a.value)});n.text=sc.textContent;n.onerror=function(){el.__rpErr=true};if(isJubna)n.onload=function(){jubnaRescan()};if(sc.parentNode)sc.parentNode.replaceChild(n,sc)});/* Script-only owner snippets (Evadav native) ship no container, so filled() had no in-slot child to judge: wrap in a measurable container inside the fixed slot. */if(!frag.querySelector("div")){var box=document.createElement("div");box.className="rp-owner-container";box.setAttribute("data-owner-container","1");while(frag.firstChild)box.appendChild(frag.firstChild);frag.appendChild(box)}el.appendChild(frag);tele(el,"assigned");if(isJubna){jubnaRescan();setTimeout(jubnaRescan,600);setTimeout(jubnaRescan,1800)}el.__rpDeadline=Date.now()+10000;armReserve(el);waitAttempt(el,function(r){if(r==="filled"){markFilled(el);return}if(r==="timeout"&&el.querySelector("iframe,img,a")){tele(el,"owner-timeout-keep");finalWatch(el);return}tele(el,"owner-nofill");ownerPassback(el)},10000)}
 function activateAdsense(el){if(el.__rpAdsense)return;el.__rpAdsense=1;el.setAttribute("data-ad-assigned","1");el.setAttribute("data-ad-done","1");armReserve(el);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}var loadAt=0,seen=null;var iv=setInterval(function(){var f=el.querySelector("iframe");if(f&&!f.title)f.title=el.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){markFilled(el);clearInterval(iv)}},250);/* 7s verdict with NO viewport condition (2027-01-02): a below-fold AdSense slot kept its reserve + rail track indefinitely because the verdict only fired in view. */setTimeout(function(){if(el.getAttribute("data-ad-filled")==="1")return;clearInterval(iv);tele(el,"adsense-nofill");var alt=altPick(el,{adsense:1});if(alt){clearCreative(el);el.removeAttribute("data-ad-network");enqueue(el,alt,{adsense:1})}else collapse(el,true)},7000);setTimeout(function(){clearInterval(iv)},60000)}
-function run(){if(window.Capacitor)return;window.__rpAdsRun=run;[].slice.call(document.querySelectorAll('.adslot[data-ad-empty="1"]:not([data-ad-done]):not([data-ad-deferred])')).forEach(function(el){el.removeAttribute("data-ad-empty");el.setAttribute("data-ad-pending","1")});var els=densityCap(prune([].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred]),.adslot[data-ad-network="adcash"]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred]),.adslot[data-ad-network="adsense"]:not([data-ad-done]):not([data-ad-deferred]),.adslot[data-owner-snippet]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred])')).filter(function(el){return el.getAttribute("data-ad-filled")!=="1"})));els.filter(function(el){return el.getAttribute("data-ad-network")==="adsense"}).forEach(activateAdsense);var ownerEls=els.filter(function(el){return el.hasAttribute("data-owner-snippet")});ownerEls.forEach(function(el){el.setAttribute("data-ad-assigned","1")});var jobs=chooseAll(els.filter(function(el){return !el.hasAttribute("data-owner-snippet")&&el.getAttribute("data-ad-network")!=="adsense"}));jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);if(e.target.hasAttribute("data-owner-snippet"))activateOwner(e.target);else{var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)});ownerEls.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)activateOwner(el);else io.observe(el)})}else{jobs.forEach(function(j){enqueue(j.el,j.pick,{})});ownerEls.forEach(activateOwner)}}
+function run(){if(window.Capacitor)return;window.__rpAdsRun=run;[].slice.call(document.querySelectorAll('.adslot[data-ad-empty="1"]:not([data-ad-done]):not([data-ad-deferred])')).forEach(function(el){el.removeAttribute("data-ad-empty");el.setAttribute("data-ad-pending","1")});var els=densityCap(prune([].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred]),.adslot[data-ad-network="adcash"]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred]),.adslot[data-ad-network="adsense"]:not([data-ad-done]):not([data-ad-deferred]),.adslot[data-owner-snippet]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred])')).filter(function(el){return el.getAttribute("data-ad-filled")!=="1"})));els.filter(function(el){return el.getAttribute("data-ad-network")==="adsense"}).forEach(activateAdsense);var ownerEls=els.filter(function(el){return el.hasAttribute("data-owner-snippet")});ownerEls.forEach(function(el){el.setAttribute("data-ad-assigned","1")});var jobs=chooseAll(els.filter(function(el){return !el.hasAttribute("data-owner-snippet")&&el.getAttribute("data-ad-network")!=="adsense"}));jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});/* Speed 2027-01-02: first/near slots (top within viewport+1000px) start immediately in top order across every network in parallel, not one IO callback later; the approach range widens 600->1000px so scrolling readers meet started slots. Below that, IO lazy-loads as before. */jobs.sort(function(a,b){return a.el.getBoundingClientRect().top-b.el.getBoundingClientRect().top});ownerEls.sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top});var nearTop=window.innerHeight+1000;if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);if(e.target.hasAttribute("data-owner-snippet"))activateOwner(e.target);else{var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}}})},{rootMargin:"1000px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<nearTop)enqueue(j.el,j.pick,{});else io.observe(j.el)});ownerEls.forEach(function(el){if(el.getBoundingClientRect().top<nearTop)activateOwner(el);else io.observe(el)})}else{jobs.forEach(function(j){enqueue(j.el,j.pick,{})});ownerEls.forEach(activateOwner)}}
 /* CLS 2026-12-20 (world desktop 0.160 after #680; local probe CLS 0.0007
    with no US fill, simulated in-flow body injection of 150px measured
    CLS 0.087, ~276px = 0.160): the remaining fill-dependent shift class
@@ -800,7 +801,8 @@ function run(){if(window.Capacitor)return;window.__rpAdsRun=run;[].slice.call(do
    now exempt; foreign-link relocation still applies elsewhere. */
 function contain(){if(window.__rpContain||!("MutationObserver" in window)||!document.body)return;window.__rpContain=1;var rootBad=["margin","margin-top","margin-bottom","margin-left","margin-right","padding","padding-top","padding-bottom","padding-left","padding-right","transform","position","top","left","right","bottom","inset","width","height","min-height","max-height"];var stripping=false;function stripRoot(n){if(stripping)return;var hit=rootBad.filter(function(k){return n.style.getPropertyValue(k)});if(!hit.length)return;stripping=true;hit.forEach(function(k){n.style.removeProperty(k)});stripping=false}function ours(n){var id=n.id||"",cls=typeof n.className==="string"?n.className:"";return /^(main|geo|ticker|search|pwa|apppop|app|rp-|wl-|watchlist|brief|analysis|cats|push-)/.test(id)||/(^|\\s)(hd|m|geo|tk|sr|card|adslot|adrail|adrail2|partner-slot|partner-card|appstrip|pwa|apppop|ft|skip|vslot|tiles|top|stack|homeintro|dd|dd-i|dd-p|mnavp|bnav|nvd|mnl|nav)(\\s|$)/.test(cls)}function crossUrl(u){return !!u&&((/^https?:\\/\\//.test(u)&&u.indexOf(location.protocol+"//"+location.host+"/")!==0)||(/^\\/\\//.test(u)&&u.indexOf("//"+location.host+"/")!==0))}function mediaEls(n){var els=n.querySelectorAll?[n].concat([].slice.call(n.querySelectorAll("iframe,img,video,embed,object,source"))):[n];if(n.shadowRoot&&n.shadowRoot.querySelectorAll)els=els.concat([].slice.call(n.shadowRoot.querySelectorAll("iframe,img,video,embed,object,source")));return els}function foreignMedia(n){var els=mediaEls(n);for(var i=0;i<els.length;i++){var e=els[i];if(e.tagName==="IFRAME"&&e.getAttribute&&e.getAttribute("srcdoc"))return true;if(crossUrl(e.src||e.poster||"")||crossUrl((e.getAttribute&&e.getAttribute("srcset")||"").split(",")[0].trim().split(" ")[0]))return true}return false}function foreign(n){if(foreignMedia(n))return true;var els=n.querySelectorAll?[n].concat([].slice.call(n.querySelectorAll("a"))):[n];for(var i=0;i<els.length;i++)if(crossUrl(els[i].href||""))return true;return false}function relocate(n){if(!n||n.nodeType!==1||ours(n))return;if(typeof initial!=="undefined"&&initial.indexOf(n)>=0)return;var tag=n.tagName;if(tag==="SCRIPT"||tag==="STYLE"||tag==="LINK"||tag==="META")return;var pos="";try{pos=getComputedStyle(n).position}catch(e){}if(pos==="fixed"||pos==="absolute")return;if(!(n.offsetHeight>=40))return;if(!foreign(n))return;var slots=document.querySelectorAll(".adslot"),host=null;for(var i=0;i<slots.length;i++){var s=slots[i];if(s.getAttribute("data-ad-filled")==="1"||s.offsetHeight<40)continue;if(s.getBoundingClientRect().top>window.innerHeight+600){host=s;break}}if(host){host.appendChild(n);host.setAttribute("data-ad-filled","1");host.removeAttribute("data-ad-empty");host.removeAttribute("data-ad-pending")}else if(n.parentNode===document.body&&n!==document.body.lastElementChild){document.body.appendChild(n)}else if(n.parentNode&&n.parentNode!==document.body){document.body.appendChild(n)}}var initial=[].slice.call(document.body.children||[]);var mainEl=document.getElementById?document.getElementById("main"):null;if(mainEl)initial=initial.concat([].slice.call(mainEl.children||[]));function rootOf(n){var cur=n;while(cur&&cur.parentNode&&cur.parentNode!==document.body&&cur.parentNode!==document.documentElement&&cur.parentNode.id!=="main")cur=cur.parentNode;return cur&&cur.parentNode&&(cur.parentNode===document.body||cur.parentNode===document.documentElement||cur.parentNode.id==="main")?cur:null}var tracked=[],ro=null;function exemptBox(n){return !!(n.closest&&n.closest(".adslot,.partner-slot,.vslot,.card,.dd-p,.mnavp,.bnav,#brief,#analysis,#cats,#hero,#chartbox"))}function track(n){if(!n||n.nodeType!==1||ours(n)||exemptBox(n)||tracked.indexOf(n)>=0)return;if(tracked.length>=64)tracked.shift();tracked.push(n);if(ro)try{ro.observe(n)}catch(e){}}function judgeDeep(n){if(!n||n.nodeType!==1||ours(n)||exemptBox(n))return;if(n.offsetHeight>=40&&foreign(n))relocate(n)}function judge(n){if(!n||n.nodeType!==1)return;var r=rootOf(n);if(r&&initial.indexOf(r)<0&&!ours(r)){track(r);relocate(r);return}track(n);judgeDeep(n)}if("ResizeObserver" in window){ro=new ResizeObserver(function(es){es.forEach(function(e){judge(e.target)})});tracked.forEach(function(n){try{ro.observe(n)}catch(e){}})}if(document.addEventListener)document.addEventListener("load",function(){tracked.slice().forEach(judge)},true);var mo=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="attributes"){if(m.target===document.body||m.target===document.documentElement)stripRoot(m.target);else judge(m.target)}else{judge(m.target);for(var i=0;i<m.addedNodes.length;i++){var a=m.addedNodes[i];if(a&&a.tagName==="STYLE")tracked.slice().forEach(judge);else judge(a)}}})});mo.observe(document.body,{attributes:true,attributeFilter:["style","class","src","href","width","height","hidden"],childList:true,subtree:true});mo.observe(document.documentElement,{attributes:true,attributeFilter:["style"],childList:true})}
 function guardSlot(el){if(el.__rpGuard||!("MutationObserver" in window))return;el.__rpGuard=1;el.__rpCls=el.className;el.__rpVars={adh:el.style.getPropertyValue("--adh"),adhm:el.style.getPropertyValue("--adhm"),adw:el.style.getPropertyValue("--adw")};var bad=["height","min-height","max-height","width","min-width","max-width","margin","margin-top","margin-bottom","margin-left","margin-right","transform","position","top","left","right","bottom","inset"];var mo=new MutationObserver(function(){if(el.__rpGuarding)return;el.__rpGuarding=1;if(el.className!==el.__rpCls)el.className=el.__rpCls;bad.forEach(function(k){if(el.style.getPropertyValue(k))el.style.removeProperty(k)});var v=el.__rpVars||{};[["--adh",v.adh],["--adhm",v.adhm],["--adw",v.adw]].forEach(function(pair){if(pair[1]&&el.style.getPropertyValue(pair[0])!==pair[1])el.style.setProperty(pair[0],pair[1])});el.__rpGuarding=0});mo.observe(el,{attributes:true,attributeFilter:["style","class"]})}
-function start(){contain();/* Resize/rotate across a layout breakpoint (510/768/1024) after assignment left pruned strip/rail slots collapsed forever and mobile/desktop plans stale (post-941 audit). Re-run assignment for not-done collapsed slots only; used-key caps above keep repeats <=2 and native once. */var bucket=function(){var w=window.innerWidth;return w<510?0:w<768?1:w<1024?2:3},lastBucket=bucket(),resizeT=0;window.addEventListener("resize",function(){clearTimeout(resizeT);resizeT=setTimeout(function(){var b=bucket();if(b===lastBucket)return;lastBucket=b;MOBILE509=window.matchMedia?window.matchMedia("(max-width:509px)").matches:window.innerWidth<=509;if(window.__rpAdsRun)window.__rpAdsRun()},400)});[].slice.call(document.querySelectorAll(".adslot")).forEach(guardSlot);var done=false;function go(){if(done)return;done=true;if("requestIdleCallback" in window)requestIdleCallback(run,{timeout:300});else setTimeout(run,100)}if("PerformanceObserver" in window){try{var po=new PerformanceObserver(function(l){if(l.getEntries().length){po.disconnect();setTimeout(go,150)}});po.observe({type:"largest-contentful-paint",buffered:true})}catch(e){}}setTimeout(go,1200)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();`;
+function warmHosts(){try{var hosts=[];function add(h){if(hosts.indexOf(h)<0)hosts.push(h)}if(document.querySelector('.adslot[data-ad-network="adsterra"],.adslot[data-ad-sizes]'))add("${ADSTERRA_TAG_HOST}");if(document.querySelector(".adslot[data-adcash-sizes]")){add("https://acscdn.com");ensureAclib()}if(document.querySelector('.adslot[data-ad-network="jubna"]')){add("https://static.jubnaadserve.com");add("https://app.jubnaadserve.com")}if(document.querySelector('.adslot[data-ad-network="evadav"]'))add("https://curoax.com");hosts.forEach(function(h){var l=document.createElement("link");l.rel="preconnect";l.href=h;l.crossOrigin="anonymous";document.head.appendChild(l)})}catch(e){}}
+function start(){contain();/* Resize/rotate across a layout breakpoint (510/768/1024) after assignment left pruned strip/rail slots collapsed forever and mobile/desktop plans stale (post-941 audit). Re-run assignment for not-done collapsed slots only; used-key caps above keep repeats <=2 and native once. */var bucket=function(){var w=window.innerWidth;return w<510?0:w<768?1:w<1024?2:3},lastBucket=bucket(),resizeT=0;window.addEventListener("resize",function(){clearTimeout(resizeT);resizeT=setTimeout(function(){var b=bucket();if(b===lastBucket)return;lastBucket=b;MOBILE509=window.matchMedia?window.matchMedia("(max-width:509px)").matches:window.innerWidth<=509;if(window.__rpAdsRun)window.__rpAdsRun()},400)});[].slice.call(document.querySelectorAll(".adslot")).forEach(guardSlot);warmHosts();run()}/* Speed 2027-01-02 (owner: ads slow): the loader script sits at end of body after every slot and only executes after ads consent, so start immediately — the old LCP-entry wait (+150ms, 1200ms cap) plus requestIdleCallback (300ms timeout) delayed first fill by up to ~1.5s after consent for LCP protection. Consent gating is unchanged (Base.astro __rpOnConsent); no network is contacted before consent, warmHosts included. */if(document.body)start();else document.addEventListener("DOMContentLoaded",start)})();`;
 
 // ---------------------------------------------------------------------------
 // Adcash (owner account, Website ID 1678328) — ACTIVE, Display zones only.
@@ -1137,19 +1139,51 @@ export const OWNER_SLOT_SIZES: Partial<Record<AdSlotName, string[]>> = {
   bottom: ["native", "300x250", "336x280", "728x90"],
   tileNative: ["native", "300x250", "336x280"],
 };
-/** First valid owner snippet fitting this slot, or null. */
-export const ownerSnippetFor = (n: OwnerSnippetNetwork, slot: AdSlotName) => {
+/** Per-page owner-widget usage (build-time): widget key -> attempts.
+    Repeat cap is 2 per widget, 1 for native (loader enforces the same
+    caps client-side; assigning past them only passbacked in the
+    loader, so markup diversity never attempted — owner 2027-01-02). */
+const ownerWidgetUse = new Map<string, Record<string, number>>();
+const ownerWidgetCap = (key: string): number => (key === "native" ? 1 : 2);
+/** Valid owner snippet fitting this slot, or null. Without a pageKey:
+    first fitting snippet (existence/legacy callers). With a pageKey:
+    the least-used fitting widget still under its repeat cap on that
+    page (preference order breaks ties), or null when every fitting
+    widget is capped — pickNetwork then assigns another network
+    instead of a duplicate widget that can only blank/passback.
+    Peeking here never records; ownerSlotHtml records the attempt. */
+export const ownerSnippetFor = (n: OwnerSnippetNetwork, slot: AdSlotName, pageKey = "") => {
   if (!OWNER_KILL[n]) return null;
+  const fitsList: { size: string; key: string; html: string }[] = [];
   for (const size of OWNER_SLOT_SIZES[slot] ?? [])
     for (const [key, html] of Object.entries(OWNER_ZONE_SNIPPETS[n]))
       if ((key === size || key.startsWith(size + "#")) && ownerSnippetOk(html))
-        return { size, key, html };
-  return null;
+        fitsList.push({ size, key, html });
+  if (!fitsList.length) return null;
+  if (!pageKey) return fitsList[0];
+  const use = ownerWidgetUse.get(`${pageKey}|${n}`) ?? {};
+  let best: (typeof fitsList)[number] | null = null;
+  let bestScore = Number.POSITIVE_INFINITY;
+  fitsList.forEach((f, i) => {
+    const usedCount = use[f.key] ?? 0;
+    if (usedCount >= ownerWidgetCap(f.key)) return;
+    const score = usedCount / ownerWidgetCap(f.key) + i * 0.01;
+    if (score < bestScore) { bestScore = score; best = f; }
+  });
+  return best;
 };
-/** Fixed reserved markup for one owner-snippet slot; "" when none. */
-export const ownerSlotHtml = (n: OwnerSnippetNetwork, name: AdSlotName, lang?: string | null): string => {
-  const found = ownerSnippetFor(n, name);
+/** Fixed reserved markup for one owner-snippet slot; "" when none.
+    With a pageKey the chosen widget attempt is recorded for the
+    per-page repeat caps above. */
+export const ownerSlotHtml = (n: OwnerSnippetNetwork, name: AdSlotName, lang?: string | null, pageKey = ""): string => {
+  const found = ownerSnippetFor(n, name, pageKey);
   if (!found) return "";
+  if (pageKey) {
+    const mapKey = `${pageKey}|${n}`;
+    const use = ownerWidgetUse.get(mapKey) ?? {};
+    use[found.key] = (use[found.key] ?? 0) + 1;
+    ownerWidgetUse.set(mapKey, use);
+  }
   const plan = AD_SLOT_PLAN[name];
   const native = found.size === "native";
   const [w, h] = native ? [300, 320] : found.size.split("x").map(Number);
@@ -1322,12 +1356,75 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
     slots: ["bottom", "tileNative", "feed", "sec1", "sec2", "sec3", "sec4", "pair1", "pair2"], sizes: ["native"], weight: 25 },
 ];
 
-/** Rail/bottom are performance/native rotation slots: full weight there,
-    passback share elsewhere (see registry comment). */
-const slotWeight = (net: AdNetworkConfig, slot: AdSlotName): number =>
-  net.name === "adsterra" && (slot === "rail" || slot === "rail2" || slot === "rail3" || slot === "rail4" || slot === "rail5" || slot === "rail6" || slot === "rail7" || slot === "bottom" || slot === "tabRail" || slot === "homeRail" || slot === "tileNative")
-    ? 100
-    : net.weight;
+/** Balanced per-page assignment (owner 2027-01-02: ads slow, few, and
+    mostly one network on both domains; world gold markup carried zero
+    Jubna). The old independent per-slot hash roll (Adsterra weight 100
+    on rail/bottom/strip vs 25 elsewhere) could hand one network most
+    of a page and another none, and it assigned past each network's
+    real attempted inventory (repeat cap 2 per banner key/zone/widget,
+    native 1), so the excess only passbacked into Adsterra/Adcash in
+    the loader — markup diversity that never attempted. pickNetwork
+    now does weighted round-robin per page: each network's share
+    target is sqrt(attempted-inventory cap), a hard per-page cap stops
+    assignment at that inventory, and the deficit score guarantees
+    every serving network with an eligible slot is attempted on the
+    page (Jubna world included) while no network exceeds its cap.
+    Caps are derived from the configured units, so pasting an extra
+    placement raises that network's cap with no other change.
+    AdSense stays primary where a unit id exists (registry comment);
+    its unit ids are still 0/29 (owner), so it is not counted here. */
+export const networkPageCap = (name: AdNetworkName): number => {
+  if (name === "adsterra")
+    return Object.keys(ADSTERRA_BANNERS).length * 2 + 1
+      + Object.entries(ADSTERRA_EXTRA_KEYS)
+        .filter(([, v]) => !!v)
+        .reduce((sum, [k]) => sum + (k.startsWith("native") ? 1 : 2), 0);
+  if (name === "adcash")
+    return (Object.keys(ADCASH_ZONES).length
+      + Object.values(ADCASH_EXTRA_ZONES).filter(Boolean).length) * 2;
+  if (isOwnerSnippetNetwork(name))
+    return Object.entries(OWNER_ZONE_SNIPPETS[name])
+      .filter(([, html]) => ownerSnippetOk(html))
+      .reduce((sum, [k]) => sum + (k === "native" ? 1 : 2), 0);
+  return Number.POSITIVE_INFINITY;
+};
+
+/** Per-page assignment counts (build-time; pages render sequentially
+    in DOM order, so counts are the page's running distribution). */
+const pageAssign = new Map<string, Record<string, number>>();
+/** Test/simulation hook: forget one page's (or every page's) counts. */
+export const resetAdPageAssignment = (pageKey?: string): void => {
+  if (pageKey === undefined) { pageAssign.clear(); ownerWidgetUse.clear(); return; }
+  for (const k of [...pageAssign.keys()])
+    if (k.startsWith(`${pageKey}|`)) pageAssign.delete(k);
+  for (const k of [...ownerWidgetUse.keys()])
+    if (k.startsWith(`${pageKey}|`)) ownerWidgetUse.delete(k);
+};
+const assignCounts = (pageKey: string): Record<string, number> => {
+  let counts = pageAssign.get(pageKey);
+  if (!counts) {
+    if (pageAssign.size > 20000) pageAssign.delete(pageAssign.keys().next().value as string);
+    counts = {};
+    pageAssign.set(pageKey, counts);
+  }
+  return counts;
+};
+
+/** Slot-fit preference multiplier on the deficit score: native slots
+    prefer native-capable networks, tall native widgets (Evadav/
+    Revcontent, one per page) are deferred from the early section
+    breaks toward feed/pair/bottom, and the exact-size rail/strip
+    mildly prefers Adsterra. Preference never overrides the hard cap
+    or the every-network-attempted deficit guarantee. */
+const slotPreference = (net: AdNetworkConfig, slot: AdSlotName): number => {
+  const nativeNet = ["adsterra", "jubna", "evadav", "revcontent"].includes(net.name);
+  if (slot === "bottom" || slot === "tileNative") return nativeNet ? 1.6 : 0.7;
+  if ((net.name === "evadav" || net.name === "revcontent")
+    && (slot === "sec1" || slot === "sec2")) return 0.45;
+  if (net.name === "adsterra" && ["rail", "rail2", "rail3", "rail4", "rail5",
+    "rail6", "rail7", "tabRail", "homeRail"].includes(slot)) return 1.25;
+  return 1;
+};
 
 const hashStr = (s: string): number => {
   let h = 2166136261;
@@ -1381,18 +1478,46 @@ export const pickNetwork = (
   const candidates = AD_NETWORKS.filter(
     (n) =>
       n.enabled && n.configured && allowed.has(n.name) &&
-      n.slots.includes(slot) && slotWeight(n, slot) > 0 &&
+      n.slots.includes(slot) && n.weight > 0 &&
       (n.name !== "adsense" || (!!AD_SLOTS[slot] && adsSupported(lang))) &&
-      (!isOwnerSnippetNetwork(n.name) || !!ownerSnippetFor(n.name, slot)),
+      (!isOwnerSnippetNetwork(n.name) || !!ownerSnippetFor(n.name, slot, pageKey)),
   );
   if (!candidates.length) return null;
-  const total = candidates.reduce((sum, n) => sum + slotWeight(n, slot), 0);
-  let roll = hashStr(`${pageKey}|${slot}|${weekBucket()}`) % total;
-  for (const n of candidates) {
-    roll -= slotWeight(n, slot);
-    if (roll < 0) return n.name;
-  }
-  return candidates[candidates.length - 1].name;
+  const counts = assignCounts(`${pageKey}|${weekBucket()}`);
+  const take = (name: AdNetworkName): AdNetworkName => {
+    counts[name] = (counts[name] ?? 0) + 1;
+    return name;
+  };
+  // AdSense primary where its unit id exists (dormant at 0/29).
+  if (candidates.some((n) => n.name === "adsense")) return take("adsense");
+  const underCap = candidates.filter(
+    (n) => (counts[n.name] ?? 0) < networkPageCap(n.name));
+  // Every candidate at its attempted-inventory cap: render nothing
+  // rather than a slot that can only duplicate a key/zone and blank.
+  if (!underCap.length) return null;
+  let best = Number.POSITIVE_INFINITY;
+  const scored = underCap.map((n) => {
+    // Per-page/slot jitter (±20% on the target) so the same slot is
+    // not handed to the same network on every page, and late slots
+    // are not starved by caps exhausted in a fixed early order; the
+    // deficit + hard cap still bound every page's distribution.
+    // Score is count/target (not (count+1)/target): at count 0 every
+    // candidate ties and the hash tie-break rotates the first slots,
+    // instead of the largest-cap network winning every first slot.
+    const jitter = 0.8 + 0.4
+      * ((hashStr(`${pageKey}|${n.name}|${slot}|${weekBucket()}`) % 1000) / 1000);
+    const pref = slotPreference(n, slot);
+    const score = (counts[n.name] ?? 0)
+      / (Math.sqrt(networkPageCap(n.name)) * pref * jitter)
+      + (1 - pref) * 0.1;
+    if (score < best) best = score;
+    return { n, score };
+  });
+  const tied = scored.filter((x) => x.score <= best + 1e-9).map((x) => x.n);
+  // Deterministic per page/slot/week tie-break so the first slots do
+  // not land on the same network on every page.
+  const chosen = tied[hashStr(`${pageKey}|${slot}|${weekBucket()}`) % tied.length];
+  return take(chosen.name);
 };
 
 // ---------------------------------------------------------------------------

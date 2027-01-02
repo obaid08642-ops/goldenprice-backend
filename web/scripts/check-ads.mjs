@@ -250,7 +250,7 @@ for (const [label, slice] of [["adsterra", plan],
 // on scroll): per-network queues, 1200px early fill, filled-creative
 // detection with a 12s grace + MutationObserver un-hide, per-page size
 // dedupe, and frame chrome only on data-ad-filled.
-for (const marker of ['rootMargin:"600px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "7000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"',
+for (const marker of ['rootMargin:"1000px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "7000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"',
   // #586 capped every attempt at 3000ms (was 8000 desktop): pin the
   // exact budget function so a silent revert to the slow path fails.
   "function attemptBudget(el){if(!el.__rpDeadline)return 8000;return Math.max(800,Math.min(8000,el.__rpDeadline-Date.now()))}"])
@@ -286,7 +286,7 @@ if (css.includes(".withrail>.adrail{order:-1}"))
 for (const marker of ["function nofillText", "function watchFrame",
     "function armWatch", "function suspect", "__rpLoadAt",
     "Date.now()-n.__rpLoadAt>=700", "el.__rpMsg", "sizeOk(el,n)",
-    'cb("nofill")', "(tried.__n||0)>=3",
+    'finish("nofill")', "(tried.__n||0)>=3",
     'collapse(el,true);finalWatch(el)'])
   if (!ads.includes(marker)) bad(`loader lost blank-white guard ${marker}`);
 if (ads.includes('src.indexOf("javascript:")!==0)return true'))
@@ -556,8 +556,8 @@ if (!/bottom: \[\{ net: "adsterra", size: "300x250" \}, \{ net: "adcash", size: 
 if (!/railL: \[\]/.test(mobilePlan)) bad("railL mobile plan must stay empty (distinct inventory only)");
 for (const marker of ["MOBILE509", '"(max-width:509px)"', "chooseMobile",
     "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+8000",
-    "attemptBudget", 'rootMargin:"600px"',
-    "getBoundingClientRect().top<window.innerHeight"])
+    "attemptBudget", 'rootMargin:"1000px"',
+    "getBoundingClientRect().top<nearTop"])
   if (!ads.includes(marker)) bad(`loader lost phase3 mobile behaviour ${marker}`);
 // 2026-12-15 fill fix: the per-attempt deadline starts when fill()
 // actually starts, not at enqueue — serial per-network queues meant
@@ -597,22 +597,29 @@ if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
 // pull-up at the viewport edge, desktop 0.159/0.161) and the loader
 // start is idle-deferred so ad scripts stop competing with LCP paint.
 for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+600",
-    "requestIdleCallback(run,{timeout:300})",
+    // Speed 2027-01-02 (owner: ads slow): loader starts immediately
+    // after consent (no LCP-entry wait, no idle deferral — up to
+    // ~1.5s of first-fill delay removed), preconnects/preloads the
+    // serving hosts post-consent, and runs bounded concurrency
+    // (Adsterra serial for atOptions, Adcash 3-wide, owner parallel).
+    "function warmHosts()", "function ensureAclib()",
+    "QLIMIT={adsterra:1,adcash:3}", "if(document.body)start()",
     // CLS 2026-12-20 (world desktop 0.160 after #680): body-level
-    // in-flow injection containment + slot inline-geometry scrub +
-    // LCP-gated loader start must not regress.
+    // in-flow injection containment + slot inline-geometry scrub
+    // must not regress.
     "function contain()", "function guardSlot(el)", "__rpContain",
     "el.__rpCls",
     // Contain v6 2026-12-22: pinning REMOVED (it froze first-party
     // markets/partner/header over the page in v2-v5); only the
     // body/html push-down geometry strip remains.
     "function stripRoot(n)", "rootBad",
-    'po.observe({type:"largest-contentful-paint",buffered:true})',
-    "setTimeout(go,1200)", "el.__rpVars",
+    "el.__rpVars",
     "Pinning is therefore REMOVED entirely"])
   if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);
 if (/top>window\.innerHeight\)/.test(ads))
   bad("loader collapses at the viewport edge again (CLS grid pull-up)");
+if (ads.includes("requestIdleCallback(run") || ads.includes("setTimeout(go,1200)"))
+  bad("loader start regained LCP/idle deferral (owner 2027-01-02: ads slow)");
 // LCP 2026-12-21 (mobile 2.9/3.0s after #686): menu data JSON must stay
 // at end of body, after the page slot — in the header it cost ~20KB of
 // inert parse before <main>/hero on every page.
@@ -944,7 +951,7 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS_M
   for (const host of ["https://app.jubnaadserve.com", "https://b-cdn.jubnaadserve.com", "https://ajax.googleapis.com"])
     if (!headers.includes(host)) bad(`CSP report-only missing ${host}`);
   const swV2 = /const V = "pr-v(\d+)"/.exec(swText);
-  if (!swV2 || Number(swV2[1]) < 14) bad("sw.js below pr-v14 (repeat visitors keep old loader)");
+  if (!swV2 || Number(swV2[1]) < 15) bad("sw.js below pr-v15 (repeat visitors keep old loader)");
 }
 // Post-941 audit contract 2027-01-02: repeat caps count earlier run()
 // assignments (no third banner / second native on partner rerun),
@@ -965,6 +972,22 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS_M
     if (!seg.includes("https://fundingchoicesmessages.google.com"))
       bad(`CSP ${dir} missing Funding Choices CMP host`);
   }
+}
+// Balanced assignment contract 2027-01-02 (owner: few ads, mostly one
+// network, world Jubna zero): weighted round-robin per page with hard
+// attempted-inventory caps (repeat 2, native 1) derived from the
+// configured units, per-page owner-widget caps, and the immediate
+// parallel loader start. AdSense 0/29 stays uncounted/dormant.
+{
+  for (const marker of ["export const networkPageCap", "resetAdPageAssignment",
+      "ownerWidgetUse", "Math.sqrt(networkPageCap(n.name))",
+      "const jitter = 0.8 + 0.4", "ownerSnippetFor(n.name, slot, pageKey)",
+      "ownerSlotHtml(net, name, lang, pageKey)"])
+    if (!ads.includes(marker)) bad(`balanced assignment lost ${marker}`);
+  const slotSrc = read("src/components/AdSlot.astro");
+  if (!slotSrc.includes("ownerSlotHtml(net, name, lang, pageKey)")
+      || !slotSrc.includes("#partner-fallback"))
+    bad("AdSlot lost per-page owner-widget accounting / fallback bucket");
 }
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

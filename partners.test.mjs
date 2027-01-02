@@ -84,4 +84,51 @@ assert.equal(pubCrypto.placements.crypto.primary, "tradingview");
 assert.equal(pubCrypto.placements.crypto.secondary, "ledger");
 assert.ok(pubCrypto.partners.ledger.titleAr.includes("شريكنا") && pubCrypto.partners.ledger.ctaEn.includes("Click here"));
 
+
+// Promotion (owner 2027-01-02): TradingView is the top card under the
+// chart. Default gold/fx/stock primaries (BullionVault/Wise/
+// StockAnalysis) ship disabled with no link, so the TradingView
+// secondary is promoted to primary and cleared from secondary (no
+// duplicate lower button).
+for (const pt of ["gold", "fx", "stock"]) {
+  assert.equal(defPub.placements[pt].primary, "tradingview", `${pt} primary promoted`);
+  assert.equal(defPub.placements[pt].secondary, "", `${pt} secondary cleared after promotion`);
+}
+// Stored live config shape (2027-01-02 /api/partners): primary unset,
+// secondary tradingview -> promoted on gold/fx/stock.
+({ config } = sanitizePartnerConfig({
+  enabled: true,
+  partners: { tradingview: { enabled: true, link: "https://www.tradingview.com/?aff_id=REAL" } },
+  placements: {
+    gold: { primary: "", secondary: "tradingview" },
+    fx: { primary: "", secondary: "tradingview" },
+    stock: { primary: "", secondary: "tradingview" },
+    tradable: { primary: "tradingview", secondary: "" },
+    crypto: { primary: "tradingview", secondary: "" },
+  },
+}));
+const pubPromoted = publicPartnerConfig(config);
+for (const pt of ["gold", "fx", "stock", "tradable", "crypto"]) {
+  assert.equal(pubPromoted.placements[pt].primary, "tradingview", `${pt} primary`);
+  assert.equal(pubPromoted.placements[pt].secondary, "", `${pt} no duplicate secondary`);
+}
+// Available primary keeps the top slot; secondary is NOT promoted.
+({ config } = sanitizePartnerConfig({
+  enabled: true,
+  partners: {
+    tradingview: { enabled: true, link: "https://www.tradingview.com/?aff_id=REAL" },
+    bullionvault: { enabled: true, link: "https://www.bullionvaultaffiliate.com/OWNER/en" },
+  },
+  placements: { gold: { primary: "bullionvault", secondary: "tradingview" } },
+}));
+assert.equal(publicPartnerConfig(config).placements.gold.primary, "bullionvault");
+assert.equal(publicPartnerConfig(config).placements.gold.secondary, "tradingview");
+// Neither available -> both empty (no card, fallback ad slot shows).
+({ config } = sanitizePartnerConfig({ enabled: true, partners: {}, placements: { gold: { primary: "bullionvault", secondary: "goldbroker" } } }));
+assert.deepEqual(publicPartnerConfig(config).placements.gold, { primary: "", secondary: "" });
+// Poisoned stored ids never promote through Object.prototype.
+const poisoned = defaultPartnerConfig();
+poisoned.placements.gold = { primary: "", secondary: "constructor" };
+assert.deepEqual(publicPartnerConfig(poisoned).placements.gold, { primary: "", secondary: "" });
+
 console.log("partners.test.mjs OK");

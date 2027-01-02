@@ -62,10 +62,25 @@ test("rotation actually reaches Jubna/Adcash in the new spaces", () => {
       if (n) (seen[s] ??= new Set()).add(n);
     }
   }
-  for (const s of ["small1", "mid", "side", "feed2", "rail3"])
+  for (const s of ["mid", "side", "feed2", "rail3"])
     assert.ok(seen[s]?.has("jubna"), `jubna never picked for ${s}`);
-  assert.ok(seen.bottom?.has("adcash"), "adcash never picked for bottom");
-  assert.ok(seen.tileNative?.has("adcash"), "adcash never picked for tileNative");
+  // small1 is slot 28/29 in this synthetic all-slots order: under the
+  // 2027-01-02 per-page caps Jubna (cap 7) is exhausted before it, by
+  // design. On a real page where small1 arrives earlier it is picked.
+  const smallSeen = new Set();
+  for (let i = 0; i < 50; i++)
+    smallSeen.add(ads.pickNetwork("small1", "en", `/en/us/small-${i}/`));
+  assert.ok(smallSeen.has("jubna"), "jubna never picked for early small1");
+  // Native slots prefer native networks under balanced assignment;
+  // Adcash remains reachable there (and as loader passback) when it
+  // is the deficit network, e.g. first slot of a page.
+  for (const s of ["bottom", "tileNative"]) {
+    const seq = new Set();
+    for (let i = 0; i < 15; i++)
+      seq.add(ads.pickNetwork(s, "en", `/en/us/seq-${s}/`));
+    assert.ok(seq.has("adcash"), `adcash never picked for ${s} sequence`);
+    assert.ok(seq.has("adsterra") && seq.has("jubna"), `${s} native nets`);
+  }
   // railL stays distinct-inventory only: no snippet = no markup.
   assert.equal(ads.pickNetwork("railL", "en", "/en/us/gold/"), null);
   // AdSense never picked while unit ids are 0/29.

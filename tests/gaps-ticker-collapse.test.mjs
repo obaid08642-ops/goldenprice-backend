@@ -7,8 +7,12 @@ test("transient gaps: reserve collapses at 3.5s, verdict unchanged", () => {
   assert.ok(ads.includes("el.__rpReserveAt=Date.now()+3500"));
   assert.ok(!ads.includes("el.__rpReserveAt=Date.now()+7000"));
   assert.ok(ads.includes("__rpDeadline=Date.now()+8000")); // fill verdict intact
-  assert.ok(ads.includes("requestIdleCallback(run,{timeout:300})"));
-  assert.ok(ads.includes("setTimeout(go,1200)"));
+  // Speed 2027-01-02: no LCP/idle start deferral (up to ~1.5s removed);
+  // loader starts immediately after consent, hosts warmed post-consent.
+  assert.ok(!ads.includes("requestIdleCallback(run"));
+  assert.ok(!ads.includes("setTimeout(go,1200)"));
+  assert.ok(ads.includes("if(document.body)start()"));
+  assert.ok(ads.includes("function warmHosts()"));
 });
 test("ticker: not a black band, empty ticker hidden", () => {
   assert.ok(css.includes(".tk{background:color-mix(in srgb,var(--accbg) 55%,var(--card));color:var(--fg)}"));
