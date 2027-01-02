@@ -58,9 +58,13 @@ if (sec) {
     for (const b of typeBoxes) if (b) b.disabled = !prefs.enabled;
     if (favList) {
       const favs = watchlist();
+      // Proper escaping (the old strip left ' and backtick, and the
+      // dictionary labels went into innerHTML / aria-label raw: a
+      // translation containing a quote broke the attribute).
+      const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
       favList.innerHTML = favs.length
-        ? favs.map((s) => `<li><span>${s.replace(/[<>&"]/g, "")}</span> <button type="button" class="btn ghost" data-nt-fav="${s.replace(/[<>&"]/g, "")}" aria-label="${txt("wlRemove", "Remove")}: ${s.replace(/[<>&"]/g, "")}">×</button></li>`).join("")
-        : `<li>${txt("wlEmpty", "")}</li>`;
+        ? favs.map((s) => `<li><span>${esc(s)}</span> <button type="button" class="btn ghost" data-nt-fav="${esc(s)}" aria-label="${esc(txt("wlRemove", "Remove"))}: ${esc(s)}">×</button></li>`).join("")
+        : `<li>${esc(txt("wlEmpty", ""))}</li>`;
     }
   };
 

@@ -152,6 +152,14 @@ export function convertPriceCurrency(entry, price, cur, rates) {
   } catch (e) { throw Object.assign(e, { status: 400 }); }
 }
 
+/** Admin plan duration: whole days, 1..3650, else null (= no expiry).
+ *  Unbounded input overflowed the ::int cast on approve (500) and made
+ *  an Invalid Date on issue; fractional 0.5 truncated to 0 days in the
+ *  cast, expiring the key the moment it was approved. */
+export function planDays(raw) {
+  const d = Math.floor(Number(raw));
+  return Number.isFinite(d) && d >= 1 ? Math.min(d, 3650) : null;
+}
 export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail, sqlImpl = sql, fetchImpl = fetch }) {
   app.use(bodyParseErrorHandler);
   // Every query in this module goes through `db` (the injected sqlImpl):
@@ -313,7 +321,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const scopes = (Array.isArray(req.body?.scopes) ? req.body.scopes : []).map((s) => clean(s, 40));
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ error: bad });
-    const days = Number(req.body?.days) > 0 ? Number(req.body.days) : null;
+    const days = planDays(req.body?.days);
     const cur = (await db`SELECT email, api_key, api_key_hash FROM api_clients WHERE id = ${id}`)[0];
     if (!cur) return res.status(404).json({ error: "not found" });
     const fresh = cur.api_key_hash || cur.api_key ? null : newKey();
@@ -339,7 +347,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "invalid email" });
     const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ error: bad });
-    const days = Number(req.body?.days) > 0 ? Number(req.body.days) : null;
+    const days = planDays(req.body?.days);
     const key = newKey(), token = crypto.randomBytes(16).toString("hex");
     const r = await db`INSERT INTO api_clients (email, canonical_email, purpose, requested_plan, requested_scopes, scopes, status, plan, status_token_hash, api_key_hash, api_key_prefix, approved_at, email_verified_at, issued_via, expires_at) VALUES (${email}, ${canonicalEmail(email)}, ${clean(req.body?.purpose, 400)}, ${plan}, ${scopes}, ${scopes}, 'approved', ${plan}, ${hashStatusToken(token)}, ${hashApiKey(key)}, ${keyPrefix(key)}, now(), now(), 'manual-admin', ${days ? new Date(Date.now() + days * 864e5) : null}) RETURNING id`;
     keyCache.clear(); negCache.clear();

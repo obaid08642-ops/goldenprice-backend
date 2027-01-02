@@ -112,7 +112,14 @@ export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPl
     try {
       const App = plugin("App");
       const info = await (App?.getInfo?.() as Promise<{ version?: string }> | undefined);
-      const res = await fetch("/app-version.json", { cache: "no-store" });
+      // Bounded: an unbounded fetch on a hung connection never settled,
+      // so the visit counter / in-app-review block below (same async)
+      // never ran either. AbortController for older WebViews.
+      const ctl = new AbortController();
+      const tm = setTimeout(() => ctl.abort(), 5000);
+      let res: Response;
+      try { res = await fetch("/app-version.json", { cache: "no-store", signal: ctl.signal }); }
+      finally { clearTimeout(tm); }
       if (info?.version && res.ok) {
         const remote = await res.json();
         const decision = updateDecision(info.version, remote);
@@ -123,9 +130,17 @@ export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPl
         if (storeUrl && decision !== "none" && (decision === "required" || Date.now() - snoozed > 7 * 86400000)) {
           const bar = document.createElement("div");
           bar.id = "rp-update"; bar.setAttribute("role", "alertdialog");
-          bar.innerHTML = `<span>${document.documentElement.lang === "ar" ? "يتوفر تحديث للتطبيق" : "An app update is available"}</span> <a href="${storeUrl}" target="_blank" rel="noopener">${document.documentElement.lang === "ar" ? "تحديث" : "Update"}</a>`;
+          // DOM build, not innerHTML interpolation of the remote-config
+          // store URL (allow-listed in storeUpdateUrl, defence in depth).
+          const ar = document.documentElement.lang === "ar";
+          const msg = document.createElement("span");
+          msg.textContent = ar ? "يتوفر تحديث للتطبيق" : "An app update is available";
+          const link = document.createElement("a");
+          link.href = storeUrl; link.target = "_blank"; link.rel = "noopener";
+          link.textContent = ar ? "تحديث" : "Update";
+          bar.append(msg, document.createTextNode(" "), link);
           if (decision === "optional") {
-            const x = document.createElement("button");
+            const x = document.createElement("button"); x.type = "button";
             x.textContent = "×"; x.setAttribute("aria-label", "Dismiss");
             x.onclick = () => { store.set("rp_update_snooze", String(Date.now())); bar.remove(); };
             bar.appendChild(x);

@@ -35,6 +35,18 @@ export function aggregateAdEvents(events) {
 }
 
 export function mountAdTelemetry({ app, sql, okAdmin, limited, clientIp }) {
+  // DDL once per process, not on every beacon batch: CREATE TABLE IF
+  // NOT EXISTS per POST was a DB round-trip (and a Neon wake) ahead of
+  // every insert, and the inserts themselves ran one query per
+  // aggregate row (up to 50 sequential queries per batch). Memoised
+  // promise, cleared on failure so a transient error retries; the
+  // rows land in ONE unnest upsert (db.js bulk pattern).
+  let tableReady = null;
+  const ensureTable = () => (tableReady ??= sql`CREATE TABLE IF NOT EXISTS ad_telemetry_daily (
+        day DATE NOT NULL, event TEXT NOT NULL, slot TEXT NOT NULL, network TEXT NOT NULL DEFAULT '',
+        page TEXT NOT NULL DEFAULT 'home', lang TEXT NOT NULL DEFAULT '', n BIGINT NOT NULL DEFAULT 0,
+        PRIMARY KEY (day, event, slot, network, page, lang))`
+    .catch((e) => { tableReady = null; throw e; }));
   app.post("/api/ad-telemetry", async (req, res) => {
     if (limited(clientIp(req), "ad-telemetry", 120, 3600 * 1000)) return res.status(429).json({ ok: false });
     const rows = aggregateAdEvents(validateAdEvents(req.body));
@@ -42,14 +54,14 @@ export function mountAdTelemetry({ app, sql, okAdmin, limited, clientIp }) {
     if (!rows.length) return res.json({ ok: true, stored: 0 });
     if (!sql) return res.json({ ok: true, stored: 0, note: "storage unavailable" });
     try {
-      await sql`CREATE TABLE IF NOT EXISTS ad_telemetry_daily (
-        day DATE NOT NULL, event TEXT NOT NULL, slot TEXT NOT NULL, network TEXT NOT NULL DEFAULT '',
-        page TEXT NOT NULL DEFAULT 'home', lang TEXT NOT NULL DEFAULT '', n BIGINT NOT NULL DEFAULT 0,
-        PRIMARY KEY (day, event, slot, network, page, lang))`;
-      for (const r of rows)
-        await sql`INSERT INTO ad_telemetry_daily (day,event,slot,network,page,lang,n)
-          VALUES (CURRENT_DATE, ${r.ev}, ${r.slot}, ${r.net}, ${r.page}, ${r.lang}, ${r.n})
-          ON CONFLICT (day,event,slot,network,page,lang) DO UPDATE SET n = ad_telemetry_daily.n + EXCLUDED.n`;
+      await ensureTable();
+      const col = (k) => rows.map((r) => r[k]);
+      await sql`INSERT INTO ad_telemetry_daily (day,event,slot,network,page,lang,n)
+        SELECT CURRENT_DATE, ev, slot, net, page, lang, n
+        FROM unnest(${col("ev")}::text[], ${col("slot")}::text[], ${col("net")}::text[],
+          ${col("page")}::text[], ${col("lang")}::text[], ${col("n")}::bigint[])
+          AS t(ev, slot, net, page, lang, n)
+        ON CONFLICT (day,event,slot,network,page,lang) DO UPDATE SET n = ad_telemetry_daily.n + EXCLUDED.n`;
       res.json({ ok: true, stored: rows.reduce((t, r) => t + r.n, 0) });
     } catch (e) { console.error("ad telemetry", e.message || e); res.status(500).json({ ok: false }); }
   });
