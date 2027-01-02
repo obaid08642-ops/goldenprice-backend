@@ -93,6 +93,9 @@ const PARALLEL_GUARDS = [
   // and costs meta-description lengthening. No dist reads.
   "check-404-i18n.mjs",
   "check-costs-meta.mjs",
+  // Source-level design/UI-UX contract (audit post-#956): anchor offset,
+  // iOS input-zoom floor, dark skeleton, V3 shape pins. No dist reads.
+  "check-design-uiux.mjs",
 ];
 
 // Guard-wiring closure: every scripts/check-*.mjs must be accounted for
