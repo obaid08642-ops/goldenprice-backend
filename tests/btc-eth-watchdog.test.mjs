@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
-  MAJOR_PUBLISH_MS, STREAM_FRESH_MS, STREAM_SILENCE_MS, MAJOR_STALE_MS,
+  MAJOR_PUBLISH_MS, STREAM_FRESH_MS, STREAM_SILENCE_MS, MAJOR_STALE_MS, MAJOR_FALLBACK_TRIGGER_MS,
   streamEntryFresh, streamSilent, majorNeedsFallback, fallbackDue, reconnectDelayMs,
   runMajorsFallbackLegs, parseKrakenMajorsTicker,
 } from "../crypto-watchdog.js";
@@ -17,6 +17,9 @@ const NOW = Date.UTC(2026, 11, 24, 12, 0, 0);
 test("cadence constants match the advertised 15 s publish and 60 s stale window", () => {
   assert.equal(MAJOR_PUBLISH_MS, 15_000);
   assert.equal(MAJOR_STALE_MS, 60_000);
+  // Fallback fires one publish tick before stale, never after it.
+  assert.equal(MAJOR_FALLBACK_TRIGGER_MS, 45_000);
+  assert.equal(MAJOR_FALLBACK_TRIGGER_MS + MAJOR_PUBLISH_MS, MAJOR_STALE_MS);
   assert.ok(STREAM_FRESH_MS < MAJOR_STALE_MS);
   assert.ok(STREAM_SILENCE_MS < MAJOR_STALE_MS + MAJOR_PUBLISH_MS);
 });
@@ -39,11 +42,17 @@ test("socket silence watchdog fires on message/pong silence and connect hang", (
   assert.equal(streamSilent(0, NOW - 5000, NOW), false); // still connecting
 });
 
-test("fallback is immediate once a stored major ages past 60 s", () => {
+test("fallback fires preemptively at 45 s, before the 60 s stale window", () => {
   const frozen = { price: 90000, at: NOW - 21 * 60_000 };
+  // Live 2027-01-02 post-#942: trigger-after-stale made BTC/ETH read
+  // stale and health degraded ~15-20 s of every ~75 s cycle while
+  // the stream was dead. The refresh must start inside the window.
+  assert.equal(majorNeedsFallback({ price: 90000, t: NOW - 44_000 }, frozen, NOW), false);
+  assert.equal(majorNeedsFallback({ price: 90000, t: NOW - 45_000 }, frozen, NOW), false);
+  assert.equal(majorNeedsFallback({ price: 90000, t: NOW - 46_000 }, frozen, NOW), true);
+  assert.equal(majorNeedsFallback({ price: 90000, t: NOW - 59_000 }, frozen, NOW), true);
   assert.equal(majorNeedsFallback({ price: 90000, t: NOW - 61_000 }, frozen, NOW), true);
   assert.equal(majorNeedsFallback(null, frozen, NOW), true);
-  assert.equal(majorNeedsFallback({ price: 90000, t: NOW - 59_000 }, frozen, NOW), false);
   // A fresh stream value never triggers the REST fallback.
   assert.equal(majorNeedsFallback({ price: 1, t: NOW - 3600_000 }, { price: 90000, at: NOW - 1000 }, NOW), false);
 });
