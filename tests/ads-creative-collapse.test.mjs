@@ -21,7 +21,7 @@ test("loader: no-node timeout passbacks, Adcash deadlock, owner onerror", () => 
   assert.ok(ads.includes('result==="timeout"&&el.querySelector("iframe,img,[id^=container-]")'));
   assert.ok(ads.includes("adcash-lib-missing"));
   assert.ok(ads.includes('n.onerror=function(){el.__rpErr=true}'));
-  assert.ok(ads.includes('key.indexOf("evadav:")===0?1:2'));
+  assert.ok(ads.includes('(key.indexOf("evadav:")===0||/:native$/.test(key))?1:2'));
   assert.ok(ads.includes("armReserve(el,!!(tried&&tried.__n))"));
   assert.ok(ads.includes("Date.now()<(job.el.__rpReserveAt||Infinity)"));
 });

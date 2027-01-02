@@ -115,7 +115,7 @@ test("SW bump + CSP report-only Jubna/jQuery hosts; laws intact", () => {
   for (const host of ["https://app.jubnaadserve.com", "https://b-cdn.jubnaadserve.com", "https://ajax.googleapis.com"])
     assert.ok(reportOnly.includes(host), host);
   // Fixed slots only: no banned formats, repeat max 2, native once.
-  assert.ok(loader.includes("(used[key]||0)>=(key.indexOf(\"evadav:\")===0?1:2)"));
+  assert.ok(loader.includes("(used[key]||0)>=((key.indexOf(\"evadav:\")===0||/:native$/.test(key))?1:2)"));
   assert.ok(loader.includes("__rpNativeOk"));
   assert.doesNotThrow(() => new Function(loader));
 });

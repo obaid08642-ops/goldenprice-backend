@@ -164,7 +164,7 @@ if (sec) {
           await refreshPermission();
           return;
         }
-        await postWebPrefs();
+        if (!(await postWebPrefs())) { render(); setStatus(txt("pushErr", ""), false); return; }
       }
       render();
       await refreshPermission();

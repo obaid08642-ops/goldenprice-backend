@@ -595,7 +595,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         <a href={lh(`/${lang}/developers/`)}>{t(lang, "nav_dev")}</a>
       </div>
     </div>
-    <div class="dd dd-cc" hidden={tail}>
+    <div class="dd dd-cc">
       <button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd-cc-panel">
         <span class="dd-fl" aria-hidden="true">{flagOf(country.code)}</span>
         <span class="dd-bt">{curCountry?.name}</span>
@@ -978,7 +978,12 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         // 0250: separate tries — when storage access throws (blocked site
         // data), the cookie mirror must still be written; sharing one try
         // silently dropped the mirror the root-function gate depends on.
-        if (a?.dataset.pref && /^\/[a-z-]+\/[a-z]{2}\//.test(a.dataset.pref)) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); } catch {} try { document.cookie = "pref=" + encodeURIComponent(a.dataset.pref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} }
+        // Cross-domain rows (49/97 languages, most countries on world)
+        // carry ABSOLUTE hrefs to the other host; the old relative-only
+        // test silently never remembered those choices, so the root
+        // redirect sent the reader back to the previous language/country.
+        const prefPath = a?.dataset.pref?.replace(/^https:\/\/(?:world\.)?radarprice\.org(?=\/)/, "");
+        if (prefPath && /^\/[a-z-]+\/[a-z]{2}\//.test(prefPath)) { try { localStorage.setItem("pref", JSON.stringify({ path: prefPath })); } catch {} try { document.cookie = "pref=" + encodeURIComponent(prefPath) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} }
       });
       // PageSpeed agent3 2026-12-16: mirror an existing localStorage pref
       // into a cookie (path only, no identifiers) one publish BEFORE any

@@ -888,7 +888,7 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS_M
   const adcashE = entries.find((e) => e.name === "adcash");
   if (!adcashE || !adcashE.slots.includes('"bottom"') || !adcashE.slots.includes('"tileNative"'))
     bad("adcash lost bottom/tileNative");
-  for (const marker of ["(used[key]||0)>=(key.indexOf(\"evadav:\")===0?1:2)", "data-owner-w", "owner-too-wide",
+  for (const marker of ["(used[key]||0)>=((key.indexOf(\"evadav:\")===0||/:native$/.test(key))?1:2)", "rail2: [\"300x250\", \"336x280\"", "data-owner-w", "owner-too-wide",
       "adsensePassback", "adsense-nofill", "window.__rpAdsRun=run",
       "data-ad-deferred", 'el.getAttribute("data-ad-network")!=="adsense"'])
     if (!ads.includes(marker)) bad(`deep ads loader lost ${marker}`);
