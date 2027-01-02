@@ -1116,8 +1116,13 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
         // Always prefetch: whether pref/dismissal suppresses the card
         // depends on the IP country itself (live.ts, 2026-12-26), so the
         // trace must run even for returning visitors.
-        window.__rpGeoTrace = fetch("/cdn-cgi/trace").then(function (r) { return r.text(); });
-        window.__rpGeoTrace.catch(function () {});
+        // Consumption round 2: one trace per session, not per page —
+        // consent caches the region in sessionStorage (rp_region) and
+        // live.ts reuses it; only prefetch when unknown this session.
+        var __rpRegion = null; try { __rpRegion = sessionStorage.getItem("rp_region"); } catch (e) {}
+        if (!(__rpRegion && /^[A-Z]{2}$/.test(__rpRegion)) && !window.__rpGeoTrace)
+          window.__rpGeoTrace = fetch("/cdn-cgi/trace").then(function (r) { return r.text(); });
+        if (window.__rpGeoTrace) window.__rpGeoTrace.catch(function () {});
       } catch (e) { /* storage/fetch unavailable: live.ts falls back to its own fetch; card stays hidden on failure */ }
     </script>
     <div class="tk" id="ticker" set:html={renderTicker(c)} />

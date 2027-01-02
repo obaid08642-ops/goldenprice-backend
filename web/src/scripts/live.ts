@@ -132,7 +132,12 @@ if (page) {
       // cannot be aborted, so it is raced against the budget instead; the
       // fallback path keeps the original abort-controlled fetch (local dev,
       // prefetch blocked).
-      const early = (window as any).__rpGeoTrace as Promise<string> | undefined;
+      // Consumption round 2: consent already resolved the IP country
+      // into sessionStorage rp_region this session — reuse it instead
+      // of a second /cdn-cgi/trace fetch per page.
+      let cachedLoc = "";
+      try { const r = sessionStorage.getItem("rp_region"); if (r && /^[A-Z]{2}$/.test(r)) cachedLoc = r; } catch { /* storage blocked */ }
+      const early = cachedLoc ? Promise.resolve(`loc=${cachedLoc}`) : (window as any).__rpGeoTrace as Promise<string> | undefined;
       const txt = early
         ? await Promise.race([early, new Promise<never>((_, rej) => setTimeout(() => rej(new Error("geo trace timeout")), 1500))])
         : await (async () => {
@@ -1675,6 +1680,7 @@ if (page) {
     // catch up immediately on return; consecutive failures back off
     // ×2 up to 5 min, resetting on the first success.
     let pollTimer: ReturnType<typeof setTimeout> | undefined;
+    let preDataFails = 0; // consumption round 2: pre-data retry ladder (see tick)
     // Scale (2026-12-21): the schedule was exact — every client that
     // landed together (push alert, market open, backend wake) polled in
     // lockstep forever, and the deterministic x2 backoff / flat 10 s
@@ -1693,9 +1699,15 @@ if (page) {
       if (document.hidden) return;
       const ok = await load();
       // Until the first payload lands (chart undrawn, hero build-time)
-      // retry at a flat 10 s spanning a backend cold wake instead of
-      // backing off x2 to 5 min; backoff applies only once data exists.
-      pollDelay = ok ? POLL_MS : !data ? 10_000 : Math.min(pollDelay * 2, 300_000);
+      // retry at a flat 10 s spanning a backend cold wake (~1 min)
+      // instead of backing off x2 to 5 min. Consumption round 2: the
+      // flat 10 s used to run FOREVER during an outage — every open
+      // tab hammering a 504ing origin 360x/hour. After 6 flat retries
+      // it now backs off 20/40/60 s (cap), still recovering within a
+      // minute of the origin returning.
+      if (ok) { pollDelay = POLL_MS; preDataFails = 0; }
+      else if (!data) { preDataFails++; pollDelay = preDataFails <= 6 ? 10_000 : Math.min(10_000 * 2 ** (preDataFails - 6), 60_000); }
+      else pollDelay = Math.min(pollDelay * 2, 300_000);
       schedule();
     };
     schedule();
