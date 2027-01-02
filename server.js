@@ -770,9 +770,9 @@ async function fromScrapeSite(site, metal) {
 // fresh t forever, so a silently dead (half-open) socket froze BTC/ETH
 // for 21–26 minutes while stale stayed false (measured live 2026-12-24).
 // Now: publish only freshly received values, ping + silence watchdog
-// force-reconnects a dead socket with backoff, and a stored major older
-// than 60 s triggers the REST fallback on the next tick instead of
-// waiting for the ~12-minute rotation to come back around.
+// force-reconnects a dead socket with backoff, and a stored major
+// 45 s old triggers the REST fallback preemptively — one tick before
+// the 60 s stale window — instead of waiting for the rotation.
 const wsPrices = new Map(); // "BTCUSDT" -> { price, at }
 let wsSocket = null, wsLastSeenAt = 0, wsStartedAt = 0, wsAttempt = 0, wsReconnectTimer = null;
 function scheduleWsReconnect(symbols) {
@@ -860,7 +860,8 @@ function fetchMajorsFallback() {
 // Publish the streamed majors every 15 s — the advertised cadence. Only
 // freshly received values are published (with their receipt stamp); a
 // silent socket is terminated for reconnect, and a major whose stored
-// value ages past 60 s falls back to REST on this same tick.
+// value ages past the 45 s trigger falls back to REST on this same
+// tick, landing the refresh before the 60 s stale window.
 function publishMajors() {
   const t = now();
   if (wsSocket && streamSilent(wsLastSeenAt, wsStartedAt, t)) {
@@ -943,8 +944,9 @@ async function updateCrypto() {
   try {
     if (src.startsWith("binancews:")) {
       // Fresh stream values only — a stale entry must not be republished
-      // with a new stamp; if a major is past the 60 s window, the REST
-      // fallback runs now instead of waiting for its rotation turn.
+      // with a new stamp; if a major is past the 45 s preemptive
+      // trigger, the REST fallback runs now instead of waiting for
+      // its rotation turn or for the 60 s stale window.
       const t = now();
       let needFallback = false;
       for (const [sym, pair] of [["BTC", "BTCUSDT"], ["ETH", "ETHUSDT"]]) {

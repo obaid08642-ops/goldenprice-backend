@@ -14,12 +14,17 @@
 //      four legs, so a REST fallback landed at best every ~12 minutes.
 // Rules below: a stream value is publishable only while it is freshly
 // received; socket silence past the watchdog window forces a reconnect;
-// and a stored major older than 60 s triggers the REST fallback
-// immediately on the next 15 s tick, not on the rotation's turn.
+// and the REST fallback fires preemptively once a stored major is
+// 45 s old — one publish tick BEFORE the 60 s stale window — not on
+// the rotation's turn. Triggering only after 60 s guaranteed a
+// stale/degraded flap every cycle while the stream was dead (live
+// 2027-01-02 post-#942: BTC/ETH stale + health degraded for
+// ~15-20 s of every ~75 s cycle, stream age null throughout).
 export const MAJOR_PUBLISH_MS = 15_000; // the advertised cadence — kept, now enforced
 export const STREAM_FRESH_MS = 30_000; // publish only values received within 30 s
 export const STREAM_SILENCE_MS = 45_000; // no message/pong for 45 s => socket is dead, reconnect
-export const MAJOR_STALE_MS = 60_000; // stored major older than 60 s => stale:true + immediate fallback
+export const MAJOR_STALE_MS = 60_000; // stored major older than 60 s => stale:true
+export const MAJOR_FALLBACK_TRIGGER_MS = MAJOR_STALE_MS - MAJOR_PUBLISH_MS; // 45 s: refresh one tick before stale
 export const FALLBACK_MIN_GAP_MS = 30_000; // fallback attempts at most every 30 s while stale
 export const RECONNECT_BASE_MS = 1_000;
 export const RECONNECT_MAX_MS = 30_000;
@@ -41,15 +46,18 @@ export function streamSilent(lastSeenAt, startedAt, now = Date.now()) {
   return !finitePos(ref) || now - ref > STREAM_SILENCE_MS;
 }
 
-// Immediate-fallback decision for one major, evaluated on every publish
-// tick: fall back when the stream cannot publish AND the stored value is
-// missing or older than the 60 s stale window. A fresh stream value or a
-// still-young stored value (e.g. just written by the fallback itself)
-// never triggers it.
+// Preemptive-fallback decision for one major, evaluated on every
+// publish tick: fall back when the stream cannot publish AND the
+// stored value is missing or older than the 45 s trigger — one tick
+// before it would read stale, so a working leg lands the refresh
+// inside the 60 s window instead of after it. A fresh stream value
+// or a still-young stored value (e.g. just written by the fallback
+// itself) never triggers it; if every leg fails the major still
+// goes honestly stale at 60 s.
 export function majorNeedsFallback(stored, streamEntry, now = Date.now()) {
   if (streamEntryFresh(streamEntry, now)) return false;
   if (!stored || !finitePos(stored.t)) return true;
-  return now - stored.t > MAJOR_STALE_MS;
+  return now - stored.t > MAJOR_FALLBACK_TRIGGER_MS;
 }
 
 // Fallback attempt pacing: single-flight is the caller's job; this only
