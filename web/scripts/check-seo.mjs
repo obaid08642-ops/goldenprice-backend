@@ -156,8 +156,14 @@ for (const h of ["X-Content-Type-Options", "Cache-Control"]) if (!headers.includ
 // floors (mobile Accessibility 96 was exactly these).
 if (!/Strict-Transport-Security: max-age=(63072000|[7-9]\d{7}|\d{9,})/.test(headers))
   fail("_headers HSTS max-age below the two-year floor");
-if (!headers.includes("report-uri https://api.radarprice.org/csp-report") || !headers.includes('Reporting-Endpoints: csp-endpoint="https://api.radarprice.org/csp-report"'))
-  fail("_headers: CSP report-only must collect violations at api /csp-report (report-uri + Reporting-Endpoints)");
+// CSP reporting removed 2027-01-02: report-uri/report-to flooded the
+// Render backend (11,864 reports/28 h of known trusted-types + ad-host
+// residue). Pin the absence so it cannot silently return; the
+// report-only policy and the enforced subset below stay required.
+if (headers.includes("report-uri") || headers.includes("report-to") || headers.includes("Reporting-Endpoints"))
+  fail("_headers: CSP reporting directives must stay removed (Render /csp-report flood, 2027-01-02)");
+if (!headers.includes("Content-Security-Policy-Report-Only:"))
+  fail("_headers lost the report-only CSP policy (console visibility)");
 if (!headers.includes("Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'; script-src-attr 'none'; form-action 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src 'self' https://fonts.gstatic.com data: blob:; media-src 'self' https://api.radarprice.org https: blob:"))
   fail("_headers lost the enforced CSP subset (script-src-attr 'none' + form-action/manifest/img/font/media — collector-clean directives)");
 // Disabled-network hosts stay out of BOTH CSP headers (2026-12-20):

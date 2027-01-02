@@ -26,7 +26,7 @@ upstream = typed(SVG, "image/svg+xml; charset=utf-8", 200,
 let r = await onRequest(req(`${B}/embed/badge.svg?variant=spot&sym=GOLD`));
 ok("badge svg 200", r.status === 200 && (await r.text()) === SVG);
 ok("badge type kept", r.headers.get("content-type") === "image/svg+xml; charset=utf-8");
-ok("badge cache kept", r.headers.get("cache-control") === "public, max-age=300, s-maxage=300, stale-while-revalidate=600");
+ok("badge cache kept+augmented", r.headers.get("cache-control") === "public, max-age=300, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400");
 ok("badge sandbox", r.headers.get("content-security-policy") === "sandbox");
 ok("badge nosniff", r.headers.get("x-content-type-options") === "nosniff");
 

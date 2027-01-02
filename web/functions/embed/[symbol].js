@@ -48,6 +48,8 @@ function canonicalEmbedQuery(pathname, params) {
   return qs ? `?${qs}` : "";
 }
 
+import { SHARED_CACHE_CONTROL, sharedCacheControl, edgeCacheLookup, edgeCacheStore } from "../_lib/edge-cache.js";
+
 export async function onRequest(context) {
   // Read-only embed, same discipline as widget.js: no body-less writes
   // forwarded, no error or Set-Cookie in the public cache, and a backend
@@ -62,7 +64,19 @@ export async function onRequest(context) {
   // domain. Exactly one segment, per the route shape above.
   if (!/^\/embed\/[^/]+$/.test(url.pathname))
     return new Response("not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
-  const target = "https://goldenprice-backend.onrender.com" + url.pathname + canonicalEmbedQuery(url.pathname, url.searchParams);
+  const canonicalQs = canonicalEmbedQuery(url.pathname, url.searchParams);
+  const target = "https://goldenprice-backend.onrender.com" + url.pathname + canonicalQs;
+  // Edge cache (see ../_lib/edge-cache.js): key is the canonical
+  // path+query; the hit must carry the same content type the fresh
+  // 200 gate below demands (HTML, or SVG on badge.svg only), so a
+  // stored body can never cross that split. Only validated 200s are
+  // stored; conditional/auth requests bypass lookup in the helper.
+  const edge = await edgeCacheLookup(context, url.pathname + canonicalQs,
+    (r) => (url.pathname === "/embed/badge.svg"
+      ? /^image\/svg\+xml\s*(?:;|$)/i
+      : /^(?:text\/html|application\/xhtml\+xml)\s*(?:;|$)/i)
+      .test((r.headers.get("content-type") || "").trim()));
+  if (edge.hit) return edge.hit;
   let res;
   try {
     // 0305: bounded wait, same 15 s budget as the client read fetches —
@@ -263,13 +277,20 @@ export async function onRequest(context) {
     headers.set("content-security-policy", "sandbox");
     headers.set("x-content-type-options", "nosniff");
   }
-  if (res.status === 200) { if (!headers.has("cache-control")) headers.set("cache-control", "public, max-age=300"); }
+  if (res.status === 200) {
+    // Shared-cache policy: pinned when upstream sent none, upstream
+    // max-age respected (as s-maxage too) when it did, untouched when
+    // upstream forbade shared caching (private/no-store/no-cache —
+    // edgeCacheStore then stores nothing either).
+    const shared = sharedCacheControl(headers.get("cache-control"));
+    if (shared) headers.set("cache-control", shared);
+  }
   // 0315: force no-store on errors — an upstream error carrying its own
   // public cache-control used to ride it (the absent-only set above
   // never fired), pinning a broken embed/script in shared caches.
   // 0320: a 304 is not an error — it refreshes the client's stored copy,
   // so it keeps the upstream cache-control (or the same 300 s default).
-  else if (res.status === 304) { if (!headers.has("cache-control")) headers.set("cache-control", "public, max-age=300"); }
+  else if (res.status === 304) { if (!headers.has("cache-control")) headers.set("cache-control", SHARED_CACHE_CONTROL); }
   else headers.set("cache-control", "no-store");
   // 0305: null-body statuses (204/205/304) throw in the Response
   // constructor when handed the proxied stream — 0218 fixed this in
@@ -316,5 +337,5 @@ export async function onRequest(context) {
   let off = 0;
   for (const c of chunks) { body.set(c, off); off += c.byteLength; }
   headers.set("content-length", String(total));
-  return new Response(body, { status: res.status, headers });
+  return edgeCacheStore(context, edge, new Response(body, { status: res.status, headers }));
 }

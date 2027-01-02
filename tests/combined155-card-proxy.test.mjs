@@ -37,7 +37,7 @@ const MIB = 1024 * 1024;
 reset(); upstream = png();
 let r = await onRequest(req());
 ok("normal 200", r.status === 200 && (await r.text()) === "PNGDATA");
-ok("img cache-control", r.headers.get("cache-control") === "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400");
+ok("img cache-control", r.headers.get("cache-control") === "public, max-age=300, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400");
 ok("bare target", fetchCalls[0].target === `${B}/api/card/eg/gold.png`);
 ok("fresh+stale puts", puts.length === 2 && puts[0] === "https://card-cache.internal/img/api/card/eg/gold.png" && puts[1] === "https://card-cache.internal/stale/api/card/eg/gold.png");
 

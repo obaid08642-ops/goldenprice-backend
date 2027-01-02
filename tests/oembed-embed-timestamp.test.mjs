@@ -108,7 +108,7 @@ assert.ok(seen.target.startsWith("https://goldenprice-backend.onrender.com/oembe
 assert.ok(!seen.target.includes("junk"), "canonical query drops invented params");
 assert.equal(res.headers.get("set-cookie"), null);
 assert.equal(res.headers.get("x-frame-options"), null);
-assert.equal(res.headers.get("cache-control"), "public, max-age=300");
+assert.equal(res.headers.get("cache-control"), "public, max-age=300, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400");
 globalThis.fetch = async () => new Response(JSON.stringify({ error: "no" }),
   { status: 404, headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
 res = await proxy.onRequest({ request: new Request("https://radarprice.org/oembed?url=x") });

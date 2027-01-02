@@ -22,7 +22,7 @@ const js = (body = "console.log(1)", init = {}) =>
 fetchCalls = []; upstream = js();
 let r = await onRequest(req());
 ok("normal 200", r.status === 200 && (await r.text()) === "console.log(1)");
-ok("default cache", r.headers.get("cache-control") === "public, max-age=300");
+ok("default cache", r.headers.get("cache-control") === "public, max-age=300, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400");
 ok("bare target", fetchCalls[0].target === "https://goldenprice-backend.onrender.com/widget.js");
 
 // 2: invented query is stripped before the backend (cache key canonical).

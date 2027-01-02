@@ -56,6 +56,8 @@
 // multi-crawler sweep of the ~19.7k-page catalogue would burn the
 // 100k/day Workers quota that /v1 and /mcp also live on — the failure
 // mode that deleted the old always-on _middleware.
+import { sharedCacheControl } from "../../_lib/edge-cache.js";
+
 const BACKEND = "https://goldenprice-backend.onrender.com";
 const CRAWLER_UA = /whatsapp|facebookexternalhit|facebookcatalog|meta-externalagent|twitterbot|telegrambot|slackbot|discordbot|linkedinbot|pinterestbot|redditbot|skypeuripreview|vkshare|embedly|iframely|bluesky|mastodon/i;
 
@@ -457,14 +459,18 @@ export async function onRequest(context) {
   out.delete("age");
   out.delete("content-encoding");
   if (variant === "img" && res.status === 200) {
-    out.set("cache-control", "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400");
+    out.set("cache-control", "public, max-age=300, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400");
   } else if (variant === "img" && res.status === 404) {
     out.set("cache-control", "public, max-age=600");
   } else if (variant === "img" && [429, 502, 503].includes(res.status)) {
     out.set("cache-control", "public, max-age=60");
     if (!out.has("retry-after")) out.set("retry-after", "120");
-  } else if (res.status === 200 && !out.has("cache-control")) {
-    out.set("cache-control", "public, max-age=300");
+  } else if (res.status === 200) {
+    // html/share 200: same shared-cache policy as the sibling proxies
+    // (pinned when upstream sent none, upstream max-age respected as
+    // s-maxage too, untouched when upstream forbade shared caching).
+    const shared = sharedCacheControl(out.get("cache-control"));
+    if (shared) out.set("cache-control", shared);
   } else if (res.status !== 200) {
     // html/share errors are not the img variant's deliberate negative
     // caching: never pin them in a public cache for 5 minutes. 0315:
@@ -536,7 +542,11 @@ export async function onRequest(context) {
     out.set("content-length", String(total));
   }
   const response = new Response(body, { status: res.status, headers: out });
-  if (cache && res.status === 200) {
+  // Never edge-store a 200 whose final policy forbids shared caching
+  // (an upstream private/no-store html/share document used to enter
+  // the edge cache here despite its own header).
+  const finalCc = (out.get("cache-control") || "").toLowerCase();
+  if (cache && res.status === 200 && !/(^|,)\s*(private|no-store|no-cache)\b/.test(finalCc)) {
     const puts = [cache.put(cacheKey, response.clone())];
     if (staleKey) {
       // The stale copy carries its own 24 h TTL in its stored headers;
