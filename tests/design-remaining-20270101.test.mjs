@@ -37,8 +37,9 @@ ok(base.includes("bnavLabels(lang).home"), "home label wired");
 ok(css.includes(".bnav-l{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"), "one-line tab labels");
 ok(css.includes(".bnav a,.bnav button{height:54px"), "fixed tab-bar height");
 
-// 3. Desktop nav wraps, never scrolls items off-screen.
-ok(css.includes(".hd-nav .nav{flex-wrap:wrap;overflow:visible"), "nav row wraps");
+// 3. Desktop nav is ONE nowrap scroller row (post-#941 audit: wrap grew
+//    the sticky header to a third row and deadened the fade mask).
+ok(css.includes(".hd-nav .nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}"), "nav one-row scroller");
 
 // 4. Consent pending owns the bottom edge.
 ok(css.includes('html[data-rp-consent="pending"] .geo'), "geo waits for consent");

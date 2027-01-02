@@ -1106,7 +1106,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl} edgeFresh={edgeFresh}>
   <main class="m" id="main" tabindex="-1" data-boot={boot}>
     {/* Geo suggestion card: hidden (info) until live.ts proves IP country != page country; fixed bottom, no in-flow reserve (owner 2026-12-24). */}
-    <div class="geo show info" id="geo" data-cc={country.code}><span id="geo-text" role="status">{cn} · {country.cur}</span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button><button class="geo-x" id="geo-x" type="button" aria-label={t(lang, "dismiss")}>×</button></div>
+    <div class="geo show info" id="geo" data-cc={country.code}><span id="geo-text" role="status">{cn} · {country.cur}</span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button><button class="geo-x" id="geo-x" type="button" aria-label={t(lang, "dismiss")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <script is:inline>
       // Start the geo-suggestion country lookup during parse so the
       // bottom card can appear promptly on mismatch; guarded by the
@@ -1153,9 +1153,9 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
           <div id="hero" set:html={renderHero(c)} />
           <div class="chartbox" id="chartbox">
             <div class="rg" id="ranges">
-              <button data-days="1" class="on" type="button">{t(lang, "r1d")}</button><button data-days="7" type="button">{t(lang, "r1w")}</button><button data-days="30" type="button">{t(lang, "r1m")}</button><button data-days="365" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button>
+              <button data-days="1" class="on" type="button" aria-pressed="true">{t(lang, "r1d")}</button><button data-days="7" type="button" aria-pressed="false">{t(lang, "r1w")}</button><button data-days="30" type="button" aria-pressed="false">{t(lang, "r1m")}</button><button data-days="365" type="button" aria-pressed="false">{t(lang, "r1y")}</button><button data-days="1825" type="button" aria-pressed="false">{t(lang, "r5y")}</button><button data-days="3650" type="button" aria-pressed="false">{t(lang, "rall")}</button>
             </div>
-            <div class="rg" id="ctypes"><button data-ctype="area" class="on" type="button">{t(lang, "ct_line")}</button><button data-ctype="candles" type="button">{t(lang, "ct_candles")}</button></div>
+            <div class="rg" id="ctypes"><button data-ctype="area" class="on" type="button" aria-pressed="true">{t(lang, "ct_line")}</button><button data-ctype="candles" type="button" aria-pressed="false">{t(lang, "ct_candles")}</button></div>
             <button id="chart-expand" class="chart-expand" type="button" data-expand={t(lang, "chart_expand")} data-close={t(lang, "chart_close")} aria-label={t(lang, "chart_expand")} title={t(lang, "chart_expand")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg></button>
             <div id="chart" role="img" aria-label={title}><div aria-hidden="true" style="height:100%;border-radius:12px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 52px),linear-gradient(105deg,transparent 40%,color-mix(in srgb,var(--acc) 14%,transparent) 50%,transparent 60%)"></div></div>
             <div class="fs-price" id="fs-price" aria-hidden="true"></div>
@@ -1423,7 +1423,7 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
         <div class="conv"><label>{t(lang, "cmp_a")}<select id="cmp-a">{CORE.filter((x) => hasPrice(data, x) && hasFx(x)).map((x) => <option value={x.slug} selected={x.slug === "gold"}>{assetName(lang, x)}</option>)}</select></label>
           <label>{t(lang, "cmp_b")}<select id="cmp-b">{CORE.filter((x) => hasPrice(data, x) && hasFx(x)).map((x) => <option value={x.slug} selected={x.slug === "silver"}>{assetName(lang, x)}</option>)}</select></label></div>
         <div class="conv-out"><span class="k">{t(lang, "cmp_ratio")} · {t(lang, "cmp_now")}</span><div class="big n" id="cmp-now"></div></div>
-        <div class="rg" id="ranges"><button data-days="30" type="button">{t(lang, "r1m")}</button><button data-days="365" class="on" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button></div>
+        <div class="rg" id="ranges"><button data-days="30" type="button" aria-pressed="false">{t(lang, "r1m")}</button><button data-days="365" class="on" type="button" aria-pressed="true">{t(lang, "r1y")}</button><button data-days="1825" type="button" aria-pressed="false">{t(lang, "r5y")}</button><button data-days="3650" type="button" aria-pressed="false">{t(lang, "rall")}</button></div>
         <div id="chart" role="img" aria-label={title}><div aria-hidden="true" style="height:100%;border-radius:12px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 52px),linear-gradient(105deg,transparent 40%,color-mix(in srgb,var(--acc) 14%,transparent) 50%,transparent 60%)"></div></div></section>
     )}
 

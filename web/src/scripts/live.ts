@@ -444,6 +444,9 @@ if (page) {
   // default-unit card.
   const shareBtn = $("share-btn") as HTMLButtonElement | null;
   if (shareBtn && boot.view === "asset") {
+    // Native sheet = no disclosure: aria-expanded/controls would promise
+    // a row that never opens. Without it the button is the disclosure.
+    if (navigator.share) { shareBtn.removeAttribute("aria-expanded"); shareBtn.removeAttribute("aria-controls"); }
     shareBtn.addEventListener("click", async () => {
       const q = new URLSearchParams({ lang: boot.lang });
       // Karat context (gold only — the only asset with karats): #gc-k is
@@ -472,14 +475,13 @@ if (page) {
       }
       // No native share sheet: the X/Telegram/Facebook intents live
       // behind this button as a disclosure (they were an always-visible
-      // row duplicating it); toggling also copies the card link below.
+      // row duplicating it). Toggle ONLY: also auto-copying the link and
+      // flashing a check on the label duplicated the action confusingly.
       const shareRow = $("share-row");
-      if (shareRow) { shareRow.hidden = !shareRow.hidden; shareBtn.setAttribute("aria-expanded", String(!shareRow.hidden)); }
+      if (shareRow) { shareRow.hidden = !shareRow.hidden; shareBtn.setAttribute("aria-expanded", String(!shareRow.hidden)); return; }
       try {
         await navigator.clipboard.writeText(shareUrl);
         track("share", { method: "clipboard", asset: asset.sym });
-        const span = shareBtn.querySelector("span");
-        if (span) { const old = span.textContent; span.textContent = "✓"; setTimeout(() => { span.textContent = old; }, 1600); }
       } catch { /* clipboard unavailable */ }
     });
   }
