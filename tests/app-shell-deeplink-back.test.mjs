@@ -35,7 +35,7 @@ initAppShell();
 initAppShell(); // idempotent: second call must not stack listeners
 await new Promise((r) => setTimeout(r, 0)); // let getLaunchUrl resolve
 
-is("App plugin requested once", calls.registered, ["App"]);
+is("each plugin requested once (App + app-feel bars)", calls.registered, ["App", "StatusBar", "NavigationBar"]);
 is("backButton listener once", (calls.listeners.backButton || []).length, 1);
 is("appUrlOpen listener once", (calls.listeners.appUrlOpen || []).length, 1);
 is("cold launch deep link opens asset page", window.location.href, "https://radarprice.org/ar/eg/gold/");

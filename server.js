@@ -57,7 +57,7 @@ import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
 import { isOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "./cadence.js";
 import { sql as dbSql, dbHealth, flushDbBatches, DB_WINDOW_MS } from "./db.js";
 import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, confirmAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, markPushAlertCrossed, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, setPushPrefs, pushPrefsState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential, insertAdminAudit, listAdminAudit } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, markAlertCrossed, cancelAlert, confirmAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, markPushAlertCrossed, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, markTgAlertCrossed, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, setPushPrefs, pushPrefsState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential, insertAdminAudit, listAdminAudit } from "./db.js";
 import { mailFrom, optInEmail, newOptInToken } from "./retention.js";
 import webpush from "web-push";
 import { sendFcmPush, fcmConfigured, radarPushUrl, tokenKindFor } from "./fcm-push.js";
@@ -473,6 +473,15 @@ function put(symbol, price, unit = "usd", src = "unknown", force = false, atMs =
 function get(symbol) {
   return cache.prices[symbol] || null;
 }
+// Bounded, type-safe ?list= parsing (post-950): an unbounded list made
+// /api/crypto|metals|energy build an arbitrarily large response from
+// one query string, and ?list[]=x (array via qs) crashed .split into
+// a 500. Cap 50, dedupe, drop empties/oversized tokens.
+function parseSymbolList(raw, fallback) {
+  const s = typeof raw === "string" && raw ? raw : fallback;
+  return [...new Set(s.split(",").map((x) => x.trim().toUpperCase()).filter((x) => x && x.length <= 20))].slice(0, 50);
+}
+const withStale = (v, sym) => ({ ...publicEntry(v), stale: !(typeof v?.t === "number" && v.t > 0 && v.t <= Date.now() + 5 * 60 * 1000) || Date.now() - v.t > staleWindowMs(v, sym) });
 
 // ---------- metals sanity rules ----------
 // Canonical units: industrial metals USD/metric ton, precious USD/troy oz, uranium USD/lb.
@@ -1351,7 +1360,7 @@ updateEnergy();
 app.get("/api/history/:symbol", async (req, res) => {
   if (limited(clientIp(req), "history", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
-  const days = Math.min(36500, Number(req.query.days || 365));
+  const days = Math.min(36500, Math.max(1, Number(req.query.days) || 365));
   try {
     const rows = await dailyHistory(symbol, days);
     if (rows && rows.length) { res.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600"); return res.json({ symbol, source: "db", history: rows }); }
@@ -1419,10 +1428,10 @@ app.get("/api/history/:symbol/on/:date", async (req, res) => {
 app.get("/api/chart/:symbol", async (req, res) => {
   if (limited(clientIp(req), "chart", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
-  const days = Math.min(dbEnabled ? 3650 : 90, Number(req.query.days || 30));
+  const days = Math.min(dbEnabled ? 3650 : 90, Math.max(1, Number(req.query.days) || 30));
   try {
     let rows = await dailyHistory(symbol, days);
-    const maxPts = Math.min(1500, Number(req.query.points || 400));
+    const maxPts = Math.min(1500, Math.max(1, Number(req.query.points) || 400));
     if (rows && rows.length > maxPts) { const step = rows.length / maxPts; rows = rows.filter((_, i) => Math.floor(i % step) === 0 || i === rows.length - 1); }
     if (rows && rows.length) { res.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600"); return res.json({ symbol, source: "db", data: rows }); }
   } catch (e) { console.error("chart db error", e.message || e); }
@@ -1438,7 +1447,7 @@ app.get("/api/ticks/:symbol", async (req, res) => {
   if (limited(clientIp(req), "ticks", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
   try {
-    const rows = await recentTicks(symbol, Math.min(720, Number(req.query.hours || 24)));
+    const rows = await recentTicks(symbol, Math.min(720, Math.max(1, Number(req.query.hours) || 24)));
     if ((!rows || !rows.length) && !BY_SYM[symbol] && !(cache.prices && cache.prices[symbol]))
       return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
     res.set("Cache-Control", "public, max-age=15, s-maxage=30, stale-while-revalidate=60"); res.json({ symbol, data: rows || [] });
@@ -1462,10 +1471,12 @@ app.get("/api/symbols", async (req, res) => {
 // date. No reference row = null, never 0; unknown symbol = 404, matching
 // /api/history; malformed/zero/negative period = 400.
 app.get("/api/change/:symbol", async (req, res) => {
+  if (limited(clientIp(req), "change", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
   const period = String(req.query.period || "24h");
   const m = period.match(/^(\d+)(h|d)$/);
-  if (!m || Number(m[1]) <= 0) return res.status(400).json({ error: "period must look like 24h or 30d" });
+  if (!m || Number(m[1]) <= 0 || (m[2] === "d" ? Number(m[1]) : Math.ceil(Number(m[1]) / 24)) > 3650)
+    return res.status(400).json({ error: "period must look like 24h or 30d (max 3650d)" });
   if (!BY_SYM[symbol] && !(cache.prices && cache.prices[symbol]))
     return res.status(404).set("Cache-Control", "no-store").json({ error: "unknown symbol" });
   const days = m[2] === "d" ? Number(m[1]) : Math.ceil(Number(m[1]) / 24);
@@ -1670,12 +1681,12 @@ app.get("/api/forecasts", (req, res) => {
 app.get("/api/gold", (req, res) => {
   const v = get("GOLD");
   if (!v) return res.status(404).json({ error: "Not found" });
-  res.json(publicEntry(v));
+  res.json(withStale(v, "GOLD"));
 });
 app.get("/api/silver", (req, res) => {
   const v = get("SILVER");
   if (!v) return res.status(404).json({ error: "Not found" });
-  res.json(publicEntry(v));
+  res.json(withStale(v, "SILVER"));
 });
 app.get("/api/crypto", (req, res) => {
   // Same shared-cache window as /api/freshness + /api/overview: the
@@ -1684,9 +1695,7 @@ app.get("/api/crypto", (req, res) => {
   // already said delayed — the exact contradiction #850 removed from
   // overview, still live here (header verified 2026-12-25).
   res.set("Cache-Control", "public, max-age=0, s-maxage=10, stale-while-revalidate=30");
-  const list = (req.query.list || "BTC,ETH,BNB,ADA,SOL,XRP,DOGE,LTC,DOT,LINK,SLX")
-    .split(",")
-    .map((s) => s.trim().toUpperCase());
+  const list = parseSymbolList(req.query.list, "BTC,ETH,BNB,ADA,SOL,XRP,DOGE,LTC,DOT,LINK,SLX");
   const out = {};
   for (const s of list) {
     const v = get(s);
@@ -1696,15 +1705,16 @@ app.get("/api/crypto", (req, res) => {
 });
 app.get("/api/crypto/bitcoin", (req, res) => { res.set("Cache-Control", "public, max-age=0, s-maxage=10, stale-while-revalidate=30"); const v = get("BTC"); if (!v) return res.status(404).json({ error: "Not found" }); res.json({ ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, "BTC") }); });
 app.get("/api/crypto/ethereum", (req, res) => { res.set("Cache-Control", "public, max-age=0, s-maxage=10, stale-while-revalidate=30"); const v = get("ETH"); if (!v) return res.status(404).json({ error: "Not found" }); res.json({ ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v, "ETH") }); });
-app.get("/api/crypto/silverx", (req, res) => { const v = get("SLX"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
+app.get("/api/crypto/silverx", (req, res) => { const v = get("SLX"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(withStale(v, "SLX")); });
 
 app.get("/api/fx", (req, res) => {
-  const from = (req.query.from || "USD").toUpperCase();
-  const to = (req.query.to || "EGP").toUpperCase();
+  const from = (typeof req.query.from === "string" && req.query.from ? req.query.from : "USD").toUpperCase().slice(0, 10);
+  const to = (typeof req.query.to === "string" && req.query.to ? req.query.to : "EGP").toUpperCase().slice(0, 10);
   const v = get(`FX_${from}_${to}`);
-  if (v) return res.json({ from, to, ...publicEntry(v) });
+  if (v) return res.json({ from, to, ...withStale(v, `FX_${from}_${to}`) });
   const rf = RATES.rates[from], rt = RATES.rates[to];
-  if (rf && rt) return res.json({ from, to, price: rt / rf, unit: "fx", src: "rates-cross", t: RATES.updated || null });
+  if (rf && rt) return res.json({ from, to, price: rt / rf, unit: "fx", src: "rates-cross", t: RATES.updated || null,
+    stale: !RATES.updated || Date.now() - RATES.updated > 36 * 3600 * 1000 });
   return res.status(404).json({ error: "Not found" });
 });
 
@@ -2803,9 +2813,7 @@ app.post("/api/admin/video-migrate", async (req, res) => {
   } catch (e) { console.error("video-migrate error", e.code || e.message || e); res.status(502).json({ ok: false, error: "migration failed" }); }
 });
 app.get("/api/metals", (req, res) => {
-  const list = (req.query.list || "platinum,palladium,copper,aluminum,nickel,zinc,lead,tin,iron,steel,cobalt,lithium,uranium")
-    .split(",")
-    .map((s) => s.trim().toUpperCase());
+  const list = parseSymbolList(req.query.list, "PLATINUM,PALLADIUM,COPPER,ALUMINUM,NICKEL,ZINC,LEAD,TIN,IRON,STEEL,COBALT,LITHIUM,URANIUM");
   const out = {};
   for (const m of list) {
     const v = get(m);
@@ -2817,20 +2825,20 @@ app.get("/api/metals/:metal", (req, res) => {
   const metal = String(req.params.metal || "").toUpperCase();
   const v = get(metal);
   if (!v) return res.status(404).json({ error: "Not found" });
-  res.json(publicEntry(v));
+  res.json(withStale(v, metal));
 });
 
 app.get("/api/energy", (req, res) => {
-  const list = (req.query.list || "wti,brent,natgas").split(",").map((s) => s.trim().toUpperCase());
+  const list = parseSymbolList(req.query.list, "WTI,BRENT,NATGAS");
   const out = {};
   for (const n of list) {
-    { const v = get(n); out[n] = v ? publicEntry(v) : { error: "Not found" }; }
+    { const v = get(n); out[n] = v ? withStale(v, n) : { error: "Not found" }; }
   }
   res.json(out);
 });
-app.get("/api/oilgas/wti", (req, res) => { const v = get("WTI"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
-app.get("/api/oilgas/brent", (req, res) => { const v = get("BRENT"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
-app.get("/api/oilgas/gas", (req, res) => { const v = get("NATGAS"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
+app.get("/api/oilgas/wti", (req, res) => { const v = get("WTI"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(withStale(v, "WTI")); });
+app.get("/api/oilgas/brent", (req, res) => { const v = get("BRENT"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(withStale(v, "BRENT")); });
+app.get("/api/oilgas/gas", (req, res) => { const v = get("NATGAS"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(withStale(v, "NATGAS")); });
 
 // Staleness windows live in data-quality.js (staleWindowMs, imported
 // above) — monthly points are stamped with their data month, so their
@@ -3294,14 +3302,18 @@ async function checkAlerts() {
   if (!bad.length || !RESEND_API_KEY || !ALERT_EMAIL) return;
   const key = bad.map((x) => x.symbol + ":" + x.state).join(",");
   if (key === lastAlertKey && Date.now() - lastAlertAt < 24 * 3600 * 1000) return;
-  lastAlertKey = key; lastAlertAt = Date.now();
   const lines = bad.map((x) => `- ${x.symbol}: ${x.state}${x.ageHours ? ` (${x.ageHours}h old, source ${x.src})` : ""}`).join("\n");
-  await sendMail(ALERT_EMAIL, `Radar Price: ${bad.length} price(s) need attention`, `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n`).catch((e) => console.error("alert email failed", e.message || e));
+  // Stamp dedupe only on success (freshness monitor already did): a
+  // failed send used to suppress the same incident set for 24 h.
+  const ok = await sendMail(ALERT_EMAIL, `Radar Price: ${bad.length} price(s) need attention`, `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n`).catch((e) => { console.error("alert email failed", e.message || e); return false; });
+  if (ok) { lastAlertKey = key; lastAlertAt = Date.now(); }
 }
 setInterval(() => checkAlerts().catch(() => {}), 60 * 60 * 1000);
 app.post("/api/admin/refresh", (req, res) => {
   if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   const what = String(req.body?.what || "all").toLowerCase();
+  if (!["all", "gold", "silver", "crypto", "fx", "metals", "energy"].includes(what))
+    return res.status(400).json({ ok: false, error: "unknown refresh target" }); // was ok:true doing nothing
   const tasks = [];
   if (what === "all" || what === "gold") tasks.push(updateGold());
   if (what === "all" || what === "silver") tasks.push(updateSilver_originalRotation());
@@ -3751,27 +3763,37 @@ async function checkPushDigests() {
   }
 }
 
-const nativeDigestSent = new Set();
+const nativeDigestAttempts = new Map(); // token:UTC-date -> backoff (pruned to today each pass)
 async function checkNativeDigests() {
   if (!fcmConfigured() || !dbSql || new Date().getUTCHours() < 6) return;
-  let rows; try { rows = await dbSql`SELECT token, lang, cc, prefs, token_kind, platform FROM push_tokens`; } catch { return; }
+  // DB dedupe (push_tokens.last_digest_date, twin of web digest): the
+  // old in-memory Set re-sent the digest after every restart, grew
+  // unbounded, and a failed send retried every 5 min all day.
+  let rows; try { rows = await dbSql`SELECT token, lang, cc, prefs, token_kind, platform FROM push_tokens WHERE last_digest_date IS NULL OR last_digest_date < (now() AT TIME ZONE 'UTC')::date`; } catch { return; }
   const overview = await getOverviewBody().catch(() => null); const items = overview?.items || {};
   const movers = Object.entries(items).filter(([,v]) => v?.price != null && v?.changePct != null)
     .sort((x,y) => Math.abs(y[1].changePct)-Math.abs(x[1].changePct)).slice(0,3).map(([s]) => s);
   if (!movers.length) return;
   const site = process.env.SITE_URL || "https://radarprice.org";
   const today = new Date().toISOString().slice(0,10);
+  for (const k of nativeDigestAttempts.keys()) if (!k.endsWith(`:${today}`)) nativeDigestAttempts.delete(k);
   for (const r of rows) {
     if (!isFcmSendable(r) || !canSend(r.prefs, "daily")) continue;
-    const key = `${r.token}:${today}`; if (nativeDigestSent.has(key)) continue;
+    const key = `${r.token}:${today}`;
+    if (!attemptDue(nativeDigestAttempts, key)) continue;
     const favs = prefsOf(r.prefs, true).favorites.filter((s) => BY_SYM[s] && items[s]?.price != null);
     const use = favs.length ? favs.slice(0,3) : movers;
     const parts = use.map((s) => `${BY_SYM[s]?.name || s} ${fmtDigestPrice(items[s].price)}`).join(" · ");
     const lang = /^[a-z-]{2,8}$/.test(r.lang || "") ? r.lang : "en";
     const { title, body } = digestText(lang, parts);
     const out = await sendFcmPush({ token: r.token, title, body, url: `${site}${pushPath(lang, r.cc, use[0])}`, type: "daily", badge: 1 });
-    if (out.ok) nativeDigestSent.add(key);
-    else if (out.invalidToken) await dbSql`DELETE FROM push_tokens WHERE token = ${r.token}`.catch(() => {});
+    if (out.ok) {
+      clearAttempts(nativeDigestAttempts, key);
+      await dbSql`UPDATE push_tokens SET last_digest_date = (now() AT TIME ZONE 'UTC')::date WHERE token = ${r.token}`.catch(() => {});
+    } else if (out.invalidToken) {
+      clearAttempts(nativeDigestAttempts, key);
+      await dbSql`DELETE FROM push_tokens WHERE token = ${r.token}`.catch(() => {});
+    } else recordAttemptFailure(nativeDigestAttempts, key, { category: out.category || "transient", retryAfterMs: out.retryAfterMs });
   }
 }
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
@@ -3788,7 +3810,7 @@ if (process.env.GATEWAY_SECRET) {
     getRates: () => ({ ...RATES, source: "Radar Price" }), CATALOG })
     .catch((e) => console.error("gateway mount", e));
 } else console.log("gateway: GATEWAY_SECRET unset, internal endpoints not mounted");
-const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG, kvGet, kvSet, getWeeklyBrief: () => buildWeeklyBrief({ getOverview: getOverviewBody, dailyHistory, catalog: CATALOG, bySym: BY_SYM }), tgAlerts: { add: addTgAlert, count: countTgAlerts, active: activeTgAlerts, markFired: markTgAlertFired, list: listTgAlerts, remove: deleteTgAlert }, tgLocalAlerts: { add: addTgLocalAlert, count: countTgLocalAlerts, active: activeTgLocalAlerts, markSent: markTgLocalAlertSent, retire: retireTgLocalAlert, list: listTgLocalAlerts, remove: deleteTgLocalAlert } });
+const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG, kvGet, kvSet, getWeeklyBrief: () => buildWeeklyBrief({ getOverview: getOverviewBody, dailyHistory, catalog: CATALOG, bySym: BY_SYM }), tgAlerts: { add: addTgAlert, count: countTgAlerts, active: activeTgAlerts, markFired: markTgAlertFired, markCrossed: markTgAlertCrossed, list: listTgAlerts, remove: deleteTgAlert }, tgLocalAlerts: { add: addTgLocalAlert, count: countTgLocalAlerts, active: activeTgLocalAlerts, markSent: markTgLocalAlertSent, retire: retireTgLocalAlert, list: listTgLocalAlerts, remove: deleteTgLocalAlert } });
 // Brief card first: its literal /api/card/brief/today.png route must win over /api/card/:cc/:file.
 mountBriefCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES });
 mountCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, dailyHistory, getCacheHistory: () => cache.history });
@@ -3847,14 +3869,25 @@ app.post("/api/newsletter/unsubscribe", async (req, res) => {
   res.json({ ok: true });
 });
 app.post("/api/alerts/cancel", async (req, res) => { await cancelAlert(clean(req.query.token || req.body?.token, 64)).catch(() => 0); res.json({ ok: true }); });
-const alertAttempts = new Map(); // alert id -> failed delivery attempts (in-memory; resets on deploy)
+const alertAttempts = new Map(); // alert id -> {count, retryAt} backoff (alert-attempts.js; cap = cooldown, never death)
 async function checkPriceAlerts() {
-  if (!RESEND_API_KEY) return;
+  // No RESEND early-return: crossings latch even while mail is
+  // unconfigured (twin of checkPushAlerts/checkNativePriceAlerts).
   let list; try { list = await activeAlerts(); } catch { return; }
+  const nowMs = Date.now();
   for (const a of list) {
     const p = cache.prices[a.sym]?.price;
-    if (p == null || !((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target))) continue;
-    if ((alertAttempts.get(a.id) || 0) >= 10) continue; // delivery keeps failing (e.g. unverified sender domain): stop retrying, errors logged below
+    const crossedNow = p != null && ((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target));
+    const latchMs = a.crossed_at ? new Date(a.crossed_at).getTime() : NaN;
+    if (!crossedNow && !Number.isFinite(latchMs)) continue;
+    if (Number.isFinite(latchMs) && nowMs - latchMs > LATCH_MAX_AGE_MS) {
+      clearAttempts(alertAttempts, a.id);
+      await markAlertFired(a.id).catch(() => {}); // retire: too stale to deliver
+      continue;
+    }
+    if (!Number.isFinite(latchMs)) await markAlertCrossed(a.id).catch(() => {});
+    if (!RESEND_API_KEY) continue; // latched above; delivers once mail lands
+    if (!attemptDue(alertAttempts, a.id, nowMs)) continue;
     const site = process.env.SITE_URL || "https://radarprice.org";
     const name = BY_SYM[a.sym]?.name || a.sym;
     const cancel = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/alerts/cancel?token=${a.token}`;
@@ -3866,8 +3899,8 @@ async function checkPriceAlerts() {
       ? `${name} تجاوز هدفك (${a.label || a.target}).\n\nلن يتكرر هذا التنبيه. للإلغاء: ${cancel}\n${site}`
       : `${name} has crossed your target (${a.label || a.target}).\n\nThis alert will not repeat. Cancel/ignore: ${cancel}\n${site}`;
     const ok = await sendMail(a.email, subject, body, { listUnsubscribeUrl: cancel }).catch((e) => { console.error("alert mail error", a.id, e?.message || e); return false; });
-    if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
-    else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
+    if (ok) { clearAttempts(alertAttempts, a.id); await markAlertFired(a.id).catch(() => {}); }
+    else recordAttemptFailure(alertAttempts, a.id, { nowMs, category: "transient" });
   }
 }let alertPassRunning = false;
 setInterval(() => { if (alertPassRunning) return; alertPassRunning = true;

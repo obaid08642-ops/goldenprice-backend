@@ -63,8 +63,10 @@ const ipMiss = new Map(), ipCredits = new Map();
 function ipWindow(map, ip, now, add, cap) {
   let e = map.get(ip);
   if (!e || now - e.t >= 60000) { e = { t: now, n: 0 }; if (map.size > 50000) map.clear(); map.set(ip, e); }
-  if (e.n + add > cap) return false;
-  e.n += add; return true;
+  if (add > 0 && e.n + add > cap) return false;
+  // Refunds (add<0) clamp at 0: a refund landing in a fresh window
+  // used to drive the count negative, granting extra credits/IP.
+  e.n = Math.max(0, e.n + add); return true;
 }
 // Negative key cache: well-formed unknown keys answer 401 for 60s
 // without a KV read (null KV reads are billed against 100k/day).

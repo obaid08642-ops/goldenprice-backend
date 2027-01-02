@@ -26,6 +26,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "url";
 import { collectObservations } from "./local-history.js";
 import { loadLocalCountry } from "./local-data.js";
+import { attemptDue, recordAttemptFailure, clearAttempts } from "./alert-attempts.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
@@ -1285,7 +1286,7 @@ export function mountTelegram(deps) {
       const cur = await localCurrent(a, overview, rates);
       const decision = localAlertDecision(a, cur);
       if (!decision.fire) continue;
-      if ((localAlertAttempts.get(a.id) || 0) >= 10) continue;
+      if (!attemptDue(localAlertAttempts, a.id)) continue; // cap = cooldown, never death
       const lang = a.lang || "en";
       const { text, url } = buildLocalAlertText({ lang, cc: a.cc, series: a.series, grams: a.grams, mode: a.mode, dir: a.dir, target: a.target, prev: a.last_value, cur });
       try {
@@ -1293,16 +1294,16 @@ export function mountTelegram(deps) {
           chat_id: Number(a.chat_id), text, parse_mode: "HTML", disable_web_page_preview: false,
           reply_markup: { inline_keyboard: [[{ text: uiFor(lang).open_page, url }]] },
         });
-        localAlertAttempts.delete(a.id);
+        clearAttempts(localAlertAttempts, a.id);
         await localStore.markSent(a.id, cur.value, cur.cur, a.mode === "threshold").catch(() => {});
       } catch (e) {
         const m = String(e?.message || e);
         if (/forbidden|blocked|chat not found/i.test(m)) {
-          localAlertAttempts.delete(a.id);
+          clearAttempts(localAlertAttempts, a.id);
           await localStore.retire(a.id).catch(() => {});
           console.error("telegram local alert retired (chat unreachable)", a.id, m);
         } else {
-          recordAlertAttempt(localAlertAttempts, a.id);
+          recordAttemptFailure(localAlertAttempts, a.id, { category: /too many requests|retry after/i.test(m) ? "quota" : "transient" });
           console.error("telegram local alert send error", a.id, m);
         }
       }
@@ -1553,10 +1554,20 @@ export function mountTelegram(deps) {
     try { overview = await getOverview(); } catch { return; }
     const items = overview?.items || {};
     const rates = getRates()?.rates || {};
+    const nowMs = Date.now();
     for (const a of list) {
       const item = items[a.sym];
-      if (!alertCrossed(a.dir, Number(a.target), item?.price)) continue;
-      if ((tgAlertAttempts.get(a.id) || 0) >= 10) continue;
+      // Crossing latch (twin of push/native/email): a latched alert
+      // stays due through a recross; stale latches retire unsent.
+      const latchMs = a.crossed_at ? new Date(a.crossed_at).getTime() : NaN;
+      if (!alertCrossed(a.dir, Number(a.target), item?.price) && !Number.isFinite(latchMs)) continue;
+      if (Number.isFinite(latchMs) && nowMs - latchMs > 7 * 24 * 3600 * 1000) {
+        clearAttempts(tgAlertAttempts, a.id);
+        await alertStore.markFired(a.id).catch(() => {});
+        continue;
+      }
+      if (!Number.isFinite(latchMs) && alertStore.markCrossed) await alertStore.markCrossed(a.id).catch(() => {});
+      if (!attemptDue(tgAlertAttempts, a.id, nowMs)) continue; // cap = 24h cooldown, never death
       const meta = CATALOG.find((c) => c.sym === a.sym);
       const lang = a.lang || "en";
       const ui = uiFor(lang);
@@ -1569,16 +1580,16 @@ export function mountTelegram(deps) {
           chat_id: Number(a.chat_id), text, parse_mode: "HTML", disable_web_page_preview: false,
           ...(reply ? { reply_markup: { inline_keyboard: [[{ text: ui.open_page, url: reply.url }]] } } : {}),
         });
-        tgAlertAttempts.delete(a.id);
+        clearAttempts(tgAlertAttempts, a.id);
         await alertStore.markFired(a.id).catch(() => {});
       } catch (e) {
         const m = String(e?.message || e);
         if (/forbidden|blocked|chat not found/i.test(m)) { // the chat is gone for good — retire the alert
-          tgAlertAttempts.delete(a.id);
+          clearAttempts(tgAlertAttempts, a.id);
           await alertStore.markFired(a.id).catch(() => {});
           console.error("telegram alert retired (chat unreachable)", a.id, m);
         } else {
-          recordAlertAttempt(tgAlertAttempts, a.id);
+          recordAttemptFailure(tgAlertAttempts, a.id, { nowMs, category: /too many requests|retry after/i.test(m) ? "quota" : "transient" });
           console.error("telegram alert send error", a.id, m);
         }
       }

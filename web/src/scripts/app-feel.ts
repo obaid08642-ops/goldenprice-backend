@@ -13,8 +13,14 @@ const store = {
 };
 
 export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPlatform?: () => string }): void {
+  // Cache lookups: paintBars re-registered StatusBar twice per theme
+  // change (and broke the app-shell guard on main, 31/32).
+  const pluginCache = new Map<string, Plugin | null>();
   const plugin = (name: string): Plugin | null => {
-    try { return cap.registerPlugin?.(name) ?? null; } catch { return null; }
+    if (!pluginCache.has(name)) {
+      try { pluginCache.set(name, cap.registerPlugin?.(name) ?? null); } catch { pluginCache.set(name, null); }
+    }
+    return pluginCache.get(name) ?? null;
   };
   const platform = cap.getPlatform?.() || "";
 
