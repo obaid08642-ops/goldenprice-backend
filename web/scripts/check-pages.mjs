@@ -168,9 +168,17 @@ const langLocHosts = new Set([...fileHosts.values()].flatMap((s) => [...s]));
 if (langLocHosts.size !== 1) fail("sitemaps", `sitemap child <loc>s span ${langLocHosts.size} hosts (${[...langLocHosts].join(", ") || "none"}) — one build's sitemap children must use exactly one host`);
 const buildHost = langLocHosts.size === 1 ? [...langLocHosts][0] : null;
 
+// Compiled-regex cache (speed, 2027-01-02): attr() used to compile two
+// fresh RegExps per call over ~19.9k pages. Patterns unchanged.
+const attrRes = new Map();
 const attr = (tag, name) => {
   // (?<![-\w]) so data-name=/data-rel=/data-href= never satisfy name/rel/href.
-  const m = tag.match(new RegExp(`(?<![-\\w])${name}\\s*=\\s*"([^"]*)"`, "i")) || tag.match(new RegExp(`(?<![-\\w])${name}\\s*=\\s*'([^']*)'`, "i"));
+  let res = attrRes.get(name);
+  if (!res) {
+    res = [new RegExp(`(?<![-\\w])${name}\\s*=\\s*"([^"]*)"`, "i"), new RegExp(`(?<![-\\w])${name}\\s*=\\s*'([^']*)'`, "i")];
+    attrRes.set(name, res);
+  }
+  const m = tag.match(res[0]) || tag.match(res[1]);
   return m ? m[1] : null;
 };
 

@@ -33,8 +33,16 @@ const dist = process.argv[2] || new URL("../dist", import.meta.url).pathname;
 if (!existsSync(dist)) { console.error(`check-card-domain: no dist at ${dist} — build first`); process.exit(1); }
 let scanned = 0;
 const CARD_PROPS = new Set(["og:image", "og:image:url", "og:image:secure_url", "twitter:image", "twitter:image:src"]);
+// Compiled-regex cache (speed, 2027-01-02): attr() used to compile a
+// fresh RegExp per call over ~19.9k pages. Pattern unchanged.
+const attrRes = new Map();
 const attr = (tag, name) => {
-  const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(tag);
+  let re = attrRes.get(name);
+  if (!re) {
+    re = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+    attrRes.set(name, re);
+  }
+  const m = re.exec(tag);
   return m ? (m[1] ?? m[2] ?? m[3] ?? "") : null;
 };
 const leaks = (html) => {
