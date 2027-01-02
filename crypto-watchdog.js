@@ -64,3 +64,50 @@ export function reconnectDelayMs(attempt) {
   const n = Number.isInteger(attempt) && attempt > 0 ? attempt : 0;
   return Math.min(RECONNECT_MAX_MS, RECONNECT_BASE_MS * 2 ** n);
 }
+
+// Sequential fallback legs (2027-01-02): one attempt now walks the
+// legs IN ORDER until both majors are written, instead of trying a
+// single alternating leg and waiting out the 30 s pacing for the
+// next — a dead first leg no longer costs a full pacing window while
+// BTC/ETH sit stale. Each leg returns the symbols it actually wrote
+// (array/Set) or true for both; a partial leg (one major) does not
+// stop the walk, the next leg fills the gap. A throwing or empty leg
+// is reported via onLegFailure(legIndex, error|null) and the walk
+// continues. Returns true only when BTC and ETH are both written.
+export async function runMajorsFallbackLegs(legs, onLegFailure = null) {
+  const written = new Set();
+  const list = Array.isArray(legs) ? legs : [];
+  for (let i = 0; i < list.length; i++) {
+    try {
+      const got = await list[i]();
+      if (got === true) { written.add("BTC"); written.add("ETH"); }
+      else if (got) for (const sym of got) if (sym === "BTC" || sym === "ETH") written.add(sym);
+      if (written.has("BTC") && written.has("ETH")) return true;
+      if (onLegFailure) onLegFailure(i, null);
+    } catch (e) {
+      if (onLegFailure) onLegFailure(i, e);
+    }
+  }
+  return written.has("BTC") && written.has("ETH");
+}
+
+// Keyless public-ticker leg payload parser. The envelope reports
+// failures as HTTP 200 with a non-empty `error` array, and result
+// keys use internal pair names (XXBTZUSD / XETHZUSD), never the
+// requested XBTUSD / ETHUSD — so iterate the result and match the
+// pair, reading c[0] (last trade price, a string). Throws on an
+// error envelope so the leg counts as failed, not silently empty.
+export function parseKrakenMajorsTicker(payload) {
+  const errors = payload?.error;
+  if (Array.isArray(errors) && errors.length) throw new Error(`ticker error: ${errors.join("; ")}`);
+  const out = {};
+  const result = payload?.result;
+  if (!result || typeof result !== "object") return out;
+  for (const [pair, ticker] of Object.entries(result)) {
+    const price = Number(Array.isArray(ticker?.c) ? ticker.c[0] : NaN);
+    if (!finitePos(price)) continue;
+    if (/XBT|BTC/.test(pair) && /USD/.test(pair)) out.BTC = price;
+    else if (/ETH/.test(pair) && /USD/.test(pair)) out.ETH = price;
+  }
+  return out;
+}

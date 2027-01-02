@@ -42,10 +42,10 @@ import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
 import { buildOpenApiSpec } from "./openapi-spec.js";
 import { classifyStatus, priceModel, publicEntry, publicSrc, staleWindowMs, validTimestamp, evaluateWrite } from "./data-quality.js";
-import { validateFxTable, fxTablesAgree, fxSourceUpdatedAt } from "./fx-table.js";
+import { validateFxTable, fxTablesAgree, fxSourceUpdatedAt, fxHealthState } from "./fx-table.js";
 import { forecastSummary } from "./forecast-honesty.js";
 import { sourceRegistry } from "./data-sources.js";
-import { MAJOR_PUBLISH_MS, fallbackDue, majorNeedsFallback, reconnectDelayMs, streamEntryFresh, streamSilent } from "./crypto-watchdog.js";
+import { MAJOR_PUBLISH_MS, fallbackDue, majorNeedsFallback, reconnectDelayMs, streamEntryFresh, streamSilent, runMajorsFallbackLegs, parseKrakenMajorsTicker } from "./crypto-watchdog.js";
 import { buildBrief, buildWeeklyBrief } from "./brief.js";
 import { singleFlight } from "./single-flight.js";
 import { getNews } from "./news.js";
@@ -618,9 +618,9 @@ async function fromFrankfurter(base, quote) {
 }
 
 // coin gecko simple
-async function fromCoinGecko(ids) {
+async function fromCoinGecko(ids, retries = 1) {
   const url = `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd`;
-  const j = await getJSON(url);
+  const j = await getJSON(url, {}, retries);
   const out = {};
   ids.split(",").forEach((id) => {
     const v = Number(j?.[id]?.usd);
@@ -629,10 +629,19 @@ async function fromCoinGecko(ids) {
   if (!Object.keys(out).length) throw new Error("CG no prices");
   return out;
 }
-async function fromCoinCapBatch(ids) {
-  const j = await getJSON(`https://api.coincap.io/v2/assets?ids=${ids.join(",")}`);
+async function fromCoinCapBatch(ids, retries = 1) {
+  const j = await getJSON(`https://api.coincap.io/v2/assets?ids=${ids.join(",")}`, {}, retries);
   const out = {};
   for (const a of j?.data || []) { const v = Number(a?.priceUsd); if (v) out[a.id] = v; }
+  return out;
+}
+// Keyless public ticker for the majors fallback (no account/key):
+// one request carries both pairs; the parser owns the envelope and
+// internal pair-name quirks (crypto-watchdog.js).
+async function fromKrakenMajors() {
+  const j = await getJSON("https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD", {}, 0);
+  const out = parseKrakenMajorsTicker(j);
+  if (!Object.keys(out).length) throw new Error("ticker no prices");
   return out;
 }
 async function fromCoinCap(id) {
@@ -805,45 +814,46 @@ startBinanceWS();
 // which is what the silence watchdog below detects.
 setInterval(() => { try { if (wsSocket?.readyState === WebSocket.OPEN) wsSocket.ping(); } catch {} }, 20 * 1000).unref?.();
 
-// Immediate REST fallback for the majors (existing rotation legs, reused
-// out of turn): single-flight, paced, alternating legs per attempt so one
-// dead leg cannot block recovery. Returns true when a price was written.
-let majorsFallbackInflight = null, majorsFallbackLastAt = 0, majorsFallbackLeg = 0;
+// Immediate REST fallback for the majors: single-flight, paced, and
+// one attempt walks every leg sequentially until BOTH majors are
+// written (2027-01-02) — the old one-alternating-leg-per-attempt rule
+// made a dead leg cost a full 30 s pacing window before the next leg
+// was even tried, and with both rotation legs failing there was no
+// third path. Legs run with retries=0: the next leg IS the retry, so
+// a hung leg cannot stack its own retry delay in front of recovery.
+// Only prices put() actually accepts count as written (a jump-gate
+// hold is not a recovery). Returns true when both majors were written.
+let majorsFallbackInflight = null, majorsFallbackLastAt = 0;
 // Fallback outcomes were silent (catch -> false): live 2026-12-25 the
 // majors aged to 95 s / stale while /api/health said ok:true and nothing
 // anywhere recorded that the REST legs were failing. Count attempts /
-// failures / last success so /api/health can state it (neutral fields
-// only — provider names never leave in a public payload).
-const majorsFallbackStats = { attempts: 0, failures: 0, lastAttemptAt: 0, lastSuccessAt: 0, lastFailureAt: 0 };
+// failures / leg failures / last success so /api/health can state it
+// (neutral fields only — provider names never leave in a public payload).
+const majorsFallbackStats = { attempts: 0, failures: 0, legAttempts: 0, legFailures: 0, lastAttemptAt: 0, lastSuccessAt: 0, lastFailureAt: 0 };
 function fetchMajorsFallback() {
   if (majorsFallbackInflight) return majorsFallbackInflight;
   majorsFallbackLastAt = now();
   majorsFallbackStats.attempts++;
   majorsFallbackStats.lastAttemptAt = majorsFallbackLastAt;
-  const leg = majorsFallbackLeg++ % 2;
-  majorsFallbackInflight = (async () => {
-    try {
-      if (leg === 0) {
-        const j = await fromCoinGecko("bitcoin,ethereum");
-        let wrote = false;
-        if (j.BITCOIN) { put("BTC", j.BITCOIN, "usd", "coingecko"); wrote = true; }
-        if (j.ETHEREUM) { put("ETH", j.ETHEREUM, "usd", "coingecko"); wrote = true; }
-        return wrote;
-      }
-      const cc = await fromCoinCapBatch(["bitcoin", "ethereum"]);
-      let wrote = false;
-      if (cc.bitcoin) { put("BTC", cc.bitcoin, "usd", "coincap"); wrote = true; }
-      if (cc.ethereum) { put("ETH", cc.ethereum, "usd", "coincap"); wrote = true; }
-      return wrote;
-    } catch (e) {
-      console.warn(`majors fallback leg ${leg} failed: ${e?.message || e}`);
-      return false;
-    } finally { majorsFallbackInflight = null; }
-  })().then((wrote) => {
+  const writeMajors = (prices, src) => {
+    const wrote = [];
+    if (prices.BTC && put("BTC", prices.BTC, "usd", src)) wrote.push("BTC");
+    if (prices.ETH && put("ETH", prices.ETH, "usd", src)) wrote.push("ETH");
+    return wrote;
+  };
+  const legs = [
+    async () => { const j = await fromCoinGecko("bitcoin,ethereum", 0); return writeMajors({ BTC: j.BITCOIN, ETH: j.ETHEREUM }, "coingecko"); },
+    async () => { const cc = await fromCoinCapBatch(["bitcoin", "ethereum"], 0); return writeMajors({ BTC: cc.bitcoin, ETH: cc.ethereum }, "coincap"); },
+    async () => writeMajors(await fromKrakenMajors(), "kraken"),
+  ];
+  majorsFallbackInflight = runMajorsFallbackLegs(legs.map((leg) => async () => { majorsFallbackStats.legAttempts++; return leg(); }), (leg, e) => {
+    majorsFallbackStats.legFailures++;
+    console.warn(`majors fallback leg ${leg} failed: ${e?.message || e || "no usable prices"}`);
+  }).then((wrote) => {
     if (wrote) majorsFallbackStats.lastSuccessAt = now();
     else { majorsFallbackStats.failures++; majorsFallbackStats.lastFailureAt = now(); }
     return wrote;
-  });
+  }).finally(() => { majorsFallbackInflight = null; });
   return majorsFallbackInflight;
 }
 
@@ -1531,20 +1541,41 @@ app.get("/openapi.json", (req, res) => {
   res.send(OPENAPI_SPEC_JSON);
 });
 app.get("/api/health", (req, res) => {
-  // Public liveness only (Phase 1 M10): ok + data-degraded signal for
-  // BTC/ETH majors. Egress accounting, DB cadence/queue stats,
-  // cross-check divergences and flatline/FX alerts are internals and
-  // now live on the admin-gated /api/admin/health instead.
+  // Public liveness + data-degraded signal. Egress accounting, DB
+  // cadence/queue stats, cross-check divergences and flatline/FX
+  // alerts are internals on the admin-gated /api/admin/health.
+  // Neutral majors stream/fallback ages and counters ARE public
+  // (2027-01-02): a stale BTC/ETH with no visible stream age or
+  // fallback outcome was undiagnosable from outside. Provider names
+  // never appear here. FX degraded is fxHealthState's exact rule
+  // (!ready, received > 12 h, or source > 36 h — a daily table's
+  // source age alone no longer degrades health for most of the day).
   const t = Date.now();
   const majors = {};
   for (const sym of ["BTC", "ETH"]) {
     const v = cache.prices[sym] || null;
     const m = priceModel(sym, v, t);
-    majors[sym] = { ageSec: v?.t ? Math.round((t - v.t) / 1000) : null, stale: m.stale, status: m.dataStatus };
+    majors[sym] = { ageSec: v?.t ? Math.max(0, Math.round((t - v.t) / 1000)) : null, stale: m.stale, status: m.dataStatus };
   }
-  const rates = { ready: !!RATES.updated, ageSec: RATES.updated ? Math.round((t - RATES.updated) / 1000) : null,
-    currencies: Object.keys(RATES.rates || {}).length };
-  res.json({ ok: true, ts: t, data: { degraded: majors.BTC.stale || majors.ETH.stale || !rates.ready || (rates.ageSec != null && rates.ageSec > 6*3600), majors, rates } });
+  const fx = fxHealthState(RATES, t);
+  const rates = { ready: fx.ready, ageSec: fx.ageSec, sourceAgeSec: fx.sourceAgeSec,
+    receivedAgeSec: fx.receivedAgeSec, currencies: fx.currencies };
+  const ageSecOf = (stamp) => (stamp ? Math.max(0, Math.round((t - stamp) / 1000)) : null);
+  const majorsFallback = {
+    attempts: majorsFallbackStats.attempts,
+    failures: majorsFallbackStats.failures,
+    legAttempts: majorsFallbackStats.legAttempts,
+    legFailures: majorsFallbackStats.legFailures,
+    lastAttemptAgeSec: ageSecOf(majorsFallbackStats.lastAttemptAt),
+    lastSuccessAgeSec: ageSecOf(majorsFallbackStats.lastSuccessAt),
+    lastFailureAgeSec: ageSecOf(majorsFallbackStats.lastFailureAt),
+  };
+  res.json({ ok: true, ts: t, data: {
+    degraded: majors.BTC.stale || majors.ETH.stale || fx.degraded,
+    majors, rates,
+    majorsStreamAgeSec: ageSecOf(wsLastSeenAt),
+    majorsFallback,
+  } });
 });
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.

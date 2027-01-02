@@ -7,6 +7,7 @@ import fs from "node:fs";
 import {
   MAJOR_PUBLISH_MS, STREAM_FRESH_MS, STREAM_SILENCE_MS, MAJOR_STALE_MS,
   streamEntryFresh, streamSilent, majorNeedsFallback, fallbackDue, reconnectDelayMs,
+  runMajorsFallbackLegs, parseKrakenMajorsTicker,
 } from "../crypto-watchdog.js";
 import { classifyStatus, priceModel, staleWindowMs, updateIntervalSec } from "../data-quality.js";
 import { BY_SYM } from "../catalog.js";
@@ -85,4 +86,62 @@ test("server wiring: receipt stamps, watchdog, immediate fallback, no bare repub
   assert.match(server, /put\(sym, entry\.price, "usd", "binancews", false, entry\.at\)/);
   assert.doesNotMatch(server, /if \(btc\) put\("BTC", btc/); // old frozen republish
   assert.doesNotMatch(server, /wsPrices\.set\(d\.s, Number\(d\.c\)\)/); // old bare-price store
+});
+
+test("fallback legs run sequentially in one attempt until both majors are written", async () => {
+  const order = [];
+  const failures = [];
+  const ok = await runMajorsFallbackLegs([
+    async () => { order.push(0); throw new Error("leg0 down"); },
+    async () => { order.push(1); return ["BTC"]; }, // partial: must not stop the walk
+    async () => { order.push(2); return ["BTC", "ETH"]; },
+    async () => { order.push(3); return ["BTC", "ETH"]; },
+  ], (leg, e) => failures.push([leg, e?.message || null]));
+  assert.equal(ok, true);
+  assert.deepEqual(order, [0, 1, 2]); // stops at first complete success, no pacing wait between legs
+  assert.deepEqual(failures, [[0, "leg0 down"], [1, null]]);
+  // First leg complete: later legs never run.
+  let ran = 0;
+  assert.equal(await runMajorsFallbackLegs([
+    async () => ["ETH", "BTC"],
+    async () => { ran++; return true; },
+  ]), true);
+  assert.equal(ran, 0);
+  // Every leg failing/empty/partial is one failed attempt, not a success.
+  assert.equal(await runMajorsFallbackLegs([
+    async () => { throw new Error("down"); },
+    async () => [],
+    async () => ["ETH"],
+  ]), false);
+  assert.equal(await runMajorsFallbackLegs([]), false);
+});
+
+test("keyless ticker parser: internal pair keys, c[0] last price, error envelope throws", () => {
+  const payload = { error: [], result: {
+    XXBTZUSD: { c: ["97412.50000", "0.01000000"] },
+    XETHZUSD: { c: ["3412.25000", "1.50000000"] },
+  } };
+  assert.deepEqual(parseKrakenMajorsTicker(payload), { BTC: 97412.5, ETH: 3412.25 });
+  // Failures arrive as HTTP 200 with a non-empty error array.
+  assert.throws(() => parseKrakenMajorsTicker({ error: ["EQuery:Unknown asset pair"] }), /ticker error/);
+  // Poisoned / missing shapes yield no prices (leg failure), never NaN writes.
+  assert.deepEqual(parseKrakenMajorsTicker(null), {});
+  assert.deepEqual(parseKrakenMajorsTicker({ error: [], result: { XXBTZUSD: { c: ["x"] }, XETHZUSD: {} } }), {});
+  assert.deepEqual(parseKrakenMajorsTicker({ error: [], result: { XXBTZEUR: { c: ["90000"] } } }), {}); // USD pairs only
+});
+
+test("server wiring: sequential legs incl. keyless ticker, neutral health stats, no provider names public", () => {
+  const server = fs.readFileSync(new URL("../server.js", import.meta.url), "utf8");
+  assert.match(server, /runMajorsFallbackLegs\(legs\.map/);
+  assert.match(server, /api\.kraken\.com\/0\/public\/Ticker\?pair=XBTUSD,ETHUSD/);
+  assert.match(server, /fromCoinGecko\("bitcoin,ethereum", 0\)/); // next leg is the retry
+  assert.match(server, /fromCoinCapBatch\(\["bitcoin", "ethereum"\], 0\)/);
+  assert.match(server, /majorsFallbackStats\.legFailures\+\+/);
+  assert.doesNotMatch(server, /majorsFallbackLeg\+\+ % 2/); // one-alternating-leg rule gone
+  const health = server.slice(server.indexOf('app.get("/api/health"'), server.indexOf('app.get("/api/freshness"'));
+  assert.match(health, /majorsStreamAgeSec: ageSecOf\(wsLastSeenAt\)/);
+  assert.match(health, /majorsFallback,/);
+  assert.match(health, /legAttempts: majorsFallbackStats\.legAttempts/);
+  assert.match(health, /lastSuccessAgeSec/);
+  assert.doesNotMatch(health, /coingecko|coincap|kraken|binance/i); // neutral public fields only
 });
