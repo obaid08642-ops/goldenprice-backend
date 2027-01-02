@@ -594,7 +594,7 @@ html.rp-app .hd,html.rp-app .ft,html.rp-app button,html.rp-app a{-webkit-user-se
 html.rp-app #rp-skel-nav:not([hidden]){display:block;position:fixed;inset:0;z-index:1999;background:var(--bg);padding:84px 16px 16px}
 html.rp-app #rp-splash.rp-slow .rp-sphere,html.rp-app #rp-splash.rp-slow .rp-radar{display:none}
 .rp-skel{width:min(92vw,560px);margin:24px auto 0;display:grid;gap:12px}
-.rp-sk{border-radius:12px;background:linear-gradient(100deg,rgba(20,29,51,.10) 40%,rgba(20,29,51,.20) 50%,rgba(20,29,51,.10) 60%);background-size:200% 100%;animation:rp-shimmer 1.4s ease-in-out infinite}
+.rp-sk{border-radius:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--fg) 10%,transparent) 40%,color-mix(in srgb,var(--fg) 22%,transparent) 50%,color-mix(in srgb,var(--fg) 10%,transparent) 60%);background-size:200% 100%;animation:rp-shimmer 1.4s ease-in-out infinite}
 .rp-sk-hero{height:150px}.rp-sk-line{height:18px}.rp-sk-line.w70{width:70%}.rp-sk-line.w50{width:50%}
 .rp-sk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rp-sk-tile{height:92px}
 @keyframes rp-shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
@@ -1541,3 +1541,26 @@ html[data-rp-ads-consent="denied"] .adpair:not(:has(.adslot[data-ad-filled="1"])
 .dd-ck{display:inline-flex;flex:none}.dd-ck svg{width:16px;height:16px;display:block}
 .pw-x svg,.apppop-x svg,.geo-x svg{width:18px;height:18px;display:block;margin:auto}
 .ft-langs-h{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:var(--fg)}
+
+/* ===== Design/UI-UX/speed audit post-#956 (2027-01-02, code+HTTP) =====
+   1) Anchor jumps (#gold-calc/#zakat/#units chips, #press, TOC links)
+      landed under the sticky header: only #main had scroll-margin.
+      scroll-padding on the scroller clears every target at once —
+      58px brand row + 57px nav row + breathing room on desktop,
+      58px single row where the nav row is hidden (<=900px).
+   2) iOS Safari auto-zooms on focus when a field's font is <16px:
+      calculator/form fields inherit their 13px label, dropdown search
+      is 14px (only the rp-app shell had the 16px floor). Web mobile
+      gets the same floor; labels keep the V3 13px scale.
+   3) Skeleton shimmer was navy rgba(20,29,51,*) — near-invisible on
+      the dark card. Theme ink via color-mix keeps both themes legible.
+   4) Premium finish: gold selection (navy ink, both themes) and
+      balanced headings / pretty paragraphs (no orphan last words). */
+html{scroll-padding-top:124px}
+@media(max-width:900px){html{scroll-padding-top:66px}}
+@media(max-width:767px){
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="color"]),select,textarea{font-size:16px}
+}
+::selection{background:#e9c766;color:#141d33}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}

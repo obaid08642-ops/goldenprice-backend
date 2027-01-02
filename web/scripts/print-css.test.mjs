@@ -20,7 +20,7 @@ pin("light tokens win over dark", block.includes('html:root:not([data-theme="lig
 pin("white bg dark text", block.includes("body{background:#fff!important;color:#111!important}"));
 // Interactive chrome dropped: header/footer, app banner+popup, splash,
 // skip link, ticker, ads, search form+inputs, chart expand button.
-for (const sel of [".hd", ".ft", ".appstrip", ".pwa", ".apppop", "#rp-splash", ".skip", ".tk", ".adslot", ".sr", 'input[type="search"]', ".chart-expand"])
+for (const sel of [".hd", ".ft", ".appstrip", ".pwa", ".apppop", "#rp-splash", ".skip", ".tk", ".adslot", ".sr", 'input[type="search"]', ".chart-expand", ".bnav", ".geo", "#rp-consent", ".dd-p", ".rp-sheet-backdrop"])
   pin(`print hides ${sel}`, block.includes(`body ${sel}`) && block.includes("display:none!important"));
 // What a printed price sheet must keep: the figure's own stamp and source.
 pin("price stamp kept", block.includes("body [data-updated]{display:inline-block!important"));
@@ -30,4 +30,4 @@ pin("row break avoid", block.includes("body tr{break-inside:avoid"));
 pin("thead repeats", block.includes("body thead{display:table-header-group}"));
 
 if (fails) process.exit(1);
-console.log("print-css: OK (20 pins)");
+console.log("print-css: OK (25 pins)");
