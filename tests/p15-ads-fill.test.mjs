@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import * as adsLib from "../web/src/lib/ads.ts";
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const ads = read("web/src/lib/ads.ts");
 const slot = read("web/src/components/AdSlot.astro");
@@ -26,9 +27,12 @@ test("owner-snippet networks config-wired, empty = off, banned refused", () => {
   assert.ok(ads.includes("<template>${found.html}</template>"), "inert until consent loader");
   assert.ok(ads.includes("function activateOwner(el)"));
   assert.ok(slot.includes("ownerSlotHtml"), "AdSlot renders owner networks");
-  // No snippet pasted yet (owner codes only, never invented).
-  const map = ads.split("OWNER_ZONE_SNIPPETS")[1].split("isOwnerSnippetNetwork")[0];
-  assert.ok(!/https:\/\//.test(map), "snippets must stay empty until owner codes arrive");
+  // No snippet pasted yet for the empty networks, on EITHER domain map
+  // (owner codes only, never invented). Jubna/Evadav are the serving
+  // exceptions, asserted in ads-post941-audit.test.mjs.
+  for (const map of [adsLib.OWNER_ZONE_SNIPPETS_MAIN, adsLib.OWNER_ZONE_SNIPPETS_WORLD])
+    for (const n of ["clickadu", "mondiad", "bitmedia", "coinzilla", "medianet", "revcontent"])
+      assert.ok(Object.values(map[n]).every((v) => v === ""), `${n} snippet must stay empty until owner codes arrive`);
 });
 
 test("adsense rail+bottom registered; pair1 adsense inside pair", () => {

@@ -402,8 +402,9 @@ if (!ads.includes("static.jubnaadserve.com/api/widget.js") || !headers.includes(
   bad("Jubna widget/CSP host missing");
 // Evadav Native world-only (owner screenshot 2027-01-01): snippet must
 // stay build-gated to world and its host in CSP; Monetag stays rejected.
-if (!ads.includes("curoax.com/na/") || !ads.includes("ADSTERRA_IS_WORLD ? '<script async src=\"https://curoax.com/na/"))
-  bad("Evadav native snippet missing or not world-gated");
+if (!ads.includes("curoax.com/na/") || !ads.includes("OWNER_ZONE_SNIPPETS_WORLD") ||
+    !/OWNER_ZONE_SNIPPETS_MAIN[\s\S]*?evadav: \{ "native": "" \}/.test(ads))
+  bad("Evadav native snippet missing or not world-only (empty on main)");
 if (!headers.includes("https://curoax.com"))
   bad("Evadav CSP host missing");
 // CSP hosts follow the kill switch (2026-12-20, same contract as
@@ -855,7 +856,7 @@ for (const marker of ["OWNER_ZONE_SNIPPETS", "ownerSnippetOk", "ownerSlotHtml",
   "extraIds(ADCASH_EXTRA_ZONES", 'ADSTERRA_EXTRA_KEYS["native#2"]',
   "if(MOBILE509)return mobileOpts(el)"])
   if (!ads.includes(marker)) bad(`Phase 15 ads wiring lost ${marker}`);
-if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")[1].split("isOwnerSnippetNetwork")[0].replace(/"\d+x\d+(#\d+)?":/g, "").replace(/"(clickadu|mondiad|bitmedia|coinzilla|medianet|revcontent|jubna|evadav|native)":/g, "").replace(/evadav: \{[\s\S]*?\},\n  jubna:/,"jubna:").replace(/jubna: \{[\s\S]*?\},\n\};/,"};")))
+if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS_MAIN")[1].split("isOwnerSnippetNetwork")[0].replace(/"\d+x\d+(#\d+)?":/g, "").replace(/"(clickadu|mondiad|bitmedia|coinzilla|medianet|revcontent|jubna|evadav|native)":/g, "").replace(/evadav: \{[\s\S]*?\},\n  jubna:/g,"jubna:").replace(/jubna: \{[\s\S]*?\},\n\};/g,"};")))
   bad("owner snippet pasted without review: add ads.txt line + CSP host in same PR and update this guard");
 // Ads P0 2027-01-01 contract: sweep/prune/passback/track/partner fixes.
 {
@@ -943,7 +944,27 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS")
   for (const host of ["https://app.jubnaadserve.com", "https://b-cdn.jubnaadserve.com", "https://ajax.googleapis.com"])
     if (!headers.includes(host)) bad(`CSP report-only missing ${host}`);
   const swV2 = /const V = "pr-v(\d+)"/.exec(swText);
-  if (!swV2 || Number(swV2[1]) < 11) bad("sw.js below pr-v11 (repeat visitors keep old loader)");
+  if (!swV2 || Number(swV2[1]) < 13) bad("sw.js below pr-v13 (repeat visitors keep old loader)");
+}
+// Post-941 audit contract 2027-01-02: repeat caps count earlier run()
+// assignments (no third banner / second native on partner rerun),
+// resize across a layout breakpoint retries collapsed slots, every
+// per-website inventory config is domain-split (Adsterra extras,
+// Adcash base+extra zones, owner snippets), Funding Choices CMP host
+// is in the CSP report-only script/frame allowlists.
+{
+  for (const marker of ["(cands[i].native?(used[k]||0)>=1:(used[k]||0)>=2)",
+      "(used[k]||0)+(matchOf[k]?1:0)>=2", "lastBucket", "window.__rpAdsRun)window.__rpAdsRun()",
+      "ADSTERRA_EXTRA_KEYS_MAIN", "ADSTERRA_EXTRA_KEYS_WORLD",
+      "ADCASH_ZONES_MAIN", "ADCASH_ZONES_WORLD",
+      "ADCASH_EXTRA_ZONES_MAIN", "ADCASH_EXTRA_ZONES_WORLD",
+      "OWNER_ZONE_SNIPPETS_MAIN", "OWNER_ZONE_SNIPPETS_WORLD"])
+    if (!ads.includes(marker)) bad(`post-941 ads audit fix lost ${marker}`);
+  for (const dir of ["script-src", "frame-src"]) {
+    const seg = csp.split(";").find((x) => x.trim().startsWith(dir)) || "";
+    if (!seg.includes("https://fundingchoicesmessages.google.com"))
+      bad(`CSP ${dir} missing Funding Choices CMP host`);
+  }
 }
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

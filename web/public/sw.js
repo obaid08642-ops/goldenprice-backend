@@ -8,6 +8,8 @@
 // cached old loader. Any future loader-behaviour change must bump V/NAV
 // in the same PR. 2027-01-02: pr-v10 -> pr-v12 for the no-creative/
 // empty-rail loader fix (verdict budgets, pending rail, Jubna rescan).
+// 2027-01-02 post-941 audit: pr-v12 -> pr-v13 (rerun repeat caps,
+// resize-breakpoint slot retry).
 // 2026-12-23: bumped pr-v7 -> pr-v8 and the offline shell entry is now
 // "/offline", not "/offline.html": the edge 308-redirects the .html
 // path to the extensionless one on both hosts, so cache.addAll stored
@@ -16,7 +18,7 @@
 // is not "follow") — the offline fallback failed exactly when needed.
 // "/offline" answers 200 directly; the bump purges the redirected
 // entry and stale NAV copies.
-const V = "pr-v12", NAV = "pr-nav-v12", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
+const V = "pr-v13", NAV = "pr-nav-v13", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => {
   // 0315: navigation preload — without it every SW-controlled navigation

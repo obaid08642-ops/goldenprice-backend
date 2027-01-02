@@ -67,7 +67,9 @@ test("Jubna single-instance rescan + Evadav container; world/apex widgets wired"
   assert.ok(css.includes(".adslot .rp-owner-container"));
   // World 3 widgets + apex 4, domain-split in source.
   for (const id of ["d0ef8fa7d6fe2ab90b2f568c86ce9963", "66522723683493f8695da2377f5f75d6", "c5a099a2cecfcb0d491380e1112bfda8"])
-    assert.ok(src.includes(`ADSTERRA_IS_WORLD ? '<div class="JC-WIDGET-DMROOT" data-widget-id="${id}"`), id);
+    assert.ok(src.split("OWNER_ZONE_SNIPPETS_WORLD")[1].split("OWNER_ZONE_SNIPPETS =")[0].includes(`data-widget-id="${id}"`), id);
+  for (const id of ["d0ef8fa7d6fe2ab90b2f568c86ce9963", "66522723683493f8695da2377f5f75d6", "c5a099a2cecfcb0d491380e1112bfda8"])
+    assert.ok(!src.split("OWNER_ZONE_SNIPPETS_MAIN")[1].split("OWNER_ZONE_SNIPPETS_WORLD")[0].includes(id), `world id leaked into main map: ${id}`);
   for (const id of ["881d3b4dcd8d9be94d8c46bef48d9d44", "24b2a3a84592bd5ef7fad924a88f825c", "73141587075443bd331fd4ff2a3c5b22", "e61404c19b3373274beb7e92b9bec5a6"])
     assert.ok(src.includes(`data-widget-id="${id}"`), id);
   // Rotation reaches Jubna on main build (world adds Evadav, cap 5).
@@ -107,7 +109,7 @@ test("rail/placeholder: SSR pending everywhere, filled-or-pending selectors", ()
 
 test("SW bump + CSP report-only Jubna/jQuery hosts; laws intact", () => {
   const sw = read("web/public/sw.js");
-  assert.ok(sw.includes('const V = "pr-v12", NAV = "pr-nav-v12"'));
+  assert.ok(sw.includes('const V = "pr-v13", NAV = "pr-nav-v13"'));
   const headers = read("web/public/_headers");
   const reportOnly = headers.split("\n").find((l) => l.includes("Content-Security-Policy-Report-Only"));
   for (const host of ["https://app.jubnaadserve.com", "https://b-cdn.jubnaadserve.com", "https://ajax.googleapis.com"])
