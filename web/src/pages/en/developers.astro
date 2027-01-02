@@ -70,6 +70,7 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a
 ---
 <Base lang="en" country={country} slug="" path="/en/developers/" alternates={alternates} title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1" data-boot={boot}>
+    <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{title}</h1>
       <p>Use our prices in your app, spreadsheet, bot or website. JSON over HTTPS, 5 years of daily history, 166 currencies. Get a free key instantly below (email verification); paid plans raise the limits, and Pro, Business and Local unlock every category — including the industrial, farm, stock and index prices most APIs do not sell.</p>
       <p>Base URL: <code>{pubApi}</code> · OpenAPI spec: <a href="/openapi.json"><code>/openapi.json</code></a></p></section>
@@ -138,6 +139,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
       </ul>
       <p class="k small">Honest limits: this is not an open-data licence. Prices are indicative and may be delayed; no plan offers tick-by-tick data or a guaranteed maximum data age, and no plan by itself grants commercial-use or redistribution rights (see the <a href="/en/terms/">terms</a>). Free keys are instant after email verification and we ask free-tier users to credit Radar Price with a link; local retail figures are labelled estimates or dated researched values, never a shop quote. How every figure is computed: <a href="/en/methodology/">methodology</a> · feed freshness: <a href="/en/status/">service status</a>.</p></section>
 
+    </div><aside class="adrail"><AdSlot name="rail" lang="en" /><AdSlot name="rail2" lang="en" /></aside></div>
     <AdSlot name="small1" lang="en" />
     <section class="card faq"><h2>Frequently asked questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
     <AdSlot name="bottom" lang="en" />
