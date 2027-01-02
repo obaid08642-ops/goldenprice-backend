@@ -7,8 +7,11 @@ const headers = read("web/public/_headers");
 
 test("Evadav Native wired world-only from owner screenshot code", () => {
   const src = "https://curoax.com/na/waWQiOjEyNDQxNTEsInNpZCI6MTgzNDUyMywid2lkIjo3NTM1NTYsInNyYyI6Mn0=eyJ.js";
-  assert.ok(ads.includes(`ADSTERRA_IS_WORLD ? '<script async src="${src}"></script>' : ""`),
-    "snippet exact and empty on main build");
+  const worldMap = ads.split("OWNER_ZONE_SNIPPETS_WORLD")[1].split("OWNER_ZONE_SNIPPETS =")[0];
+  const mainMap = ads.split("OWNER_ZONE_SNIPPETS_MAIN")[1].split("OWNER_ZONE_SNIPPETS_WORLD")[0];
+  assert.ok(worldMap.includes(`'<script async src="${src}"></script>'`), "snippet exact in world map");
+  assert.ok(mainMap.includes('evadav: { "native": "" }') && !mainMap.includes("curoax"),
+    "empty on main build (apex code owed)");
   assert.ok(ads.includes('ownerNetReady("evadav")'), "registry derives from snippet");
   const entry = ads.split('{ name: "evadav"')[1].split("},")[0];
   assert.ok(entry.includes('"bottom"') && entry.includes('"tileNative"'));

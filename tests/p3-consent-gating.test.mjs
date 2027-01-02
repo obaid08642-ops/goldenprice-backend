@@ -50,6 +50,9 @@ function boot({ loc = "DE", stored = null, gpc = false, traceFails = false } = {
       ? Promise.reject(new Error("no trace"))
       : Promise.resolve({ text: () => Promise.resolve(`fl=1\nloc=${loc}\n`) }),
     setTimeout: (fn) => { timers.push(fn); return timers.length; },
+    setInterval: (fn) => { timers.push(fn); return timers.length; },
+    clearInterval: () => {},
+    clearTimeout: () => {},
     CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail; } },
     location: { reloads: 0, reload() { this.reloads++; } },
     console,

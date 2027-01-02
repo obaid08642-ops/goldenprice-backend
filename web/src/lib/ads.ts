@@ -664,7 +664,7 @@ function adjacent(a,b){try{var r=document.createRange();r.setStartAfter(a);r.set
 function rank(el){var n=slotName(el);if(window.innerWidth>=1024)return n==="wide"?5:n==="bottom"?4:3;return n==="bottom"?5:n==="rail2"?1:n==="rail"?0:3}
 function prune(els){var kept=[],designed={pair1:1,pair2:1,footWide:1,small1:1,sec1:1,sec2:1,sec3:1,sec4:1,tileNative:1};els.forEach(function(el){var n=slotName(el);if((n==="rail"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024){collapse(el,true);return}if((n==="rail3"||n==="rail4")&&window.innerWidth<768){collapse(el,true);return}if(n==="tabRail"&&window.innerWidth<768){collapse(el,true);return}var prev=kept[kept.length-1];if(prev&&adjacent(prev,el)){var exempt=(slotName(prev)==="side"&&n==="side2")||designed[slotName(prev)]||designed[n]||(window.innerWidth>=768&&(inRail(prev)||inRail(el)));if(!exempt){if(rank(el)>rank(prev)){collapse(prev,true);kept[kept.length-1]=el;return}collapse(el,true);return}}kept.push(el)});return kept}
 function allOpts(el){var out=[];var pref=el.getAttribute("data-ad-network");function order(o){return o.sort(function(a,b){return (a.net===pref?0:1)-(b.net===pref?0:1)})}if(el.getAttribute("data-ad-native")){if(el.__rpNativeOk!==false)out.push({net:"adsterra",native:true,w:300,h:250,id:el.getAttribute("data-ad-native-key")||"native"});var navail=el.clientWidth||el.__rpPreW||0;opts(el,"data-ad-sizes").forEach(function(o){if(o.w<=navail&&fitsH(el,o.h))out.push({net:"adsterra",w:o.w,h:o.h,id:o.id})});opts(el,"data-adcash-sizes").forEach(function(o){if(o.w<=navail&&fitsH(el,o.h))out.push({net:"adcash",w:o.w,h:o.h,id:o.id})});return order(out)}if(MOBILE509)return mobileOpts(el);var avail=el.clientWidth||el.__rpPreW||0;opts(el,"data-ad-sizes").forEach(function(o){if(o.w<=avail&&fitsH(el,o.h))out.push({net:"adsterra",w:o.w,h:o.h,id:o.id})});opts(el,"data-adcash-sizes").forEach(function(o){if(o.w<=avail&&fitsH(el,o.h))out.push({net:"adcash",w:o.w,h:o.h,id:o.id})});return order(out)}
-function chooseAll(els){var nativeSeen={};els.slice().sort(function(a,b){return (slotName(a)==="bottom"?0:1)-(slotName(b)==="bottom"?0:1)}).forEach(function(el){var nk=el.getAttribute("data-ad-native-key");if(nk){el.__rpNativeOk=!nativeSeen[nk];nativeSeen[nk]=1}});var prio=function(el){var n=slotName(el);return n==="rail"||n==="homeRail"?0:n==="rail2"||n==="tabRail"?1:(n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")?3:2};var slots=els.slice().sort(function(a,b){return prio(a)-prio(b)||els.indexOf(a)-els.indexOf(b)});var matchOf={},slotPick={};function key(c){return(c.net==="adcash"?"c:":"a:")+c.id}function tryAssign(el,seen){var cands=allOpts(el);for(var i=0;i<cands.length;i++){var k=key(cands[i]);if(seen[k]||used[k])continue;seen[k]=1;if(!matchOf[k]||tryAssign(matchOf[k],seen)){matchOf[k]=el;slotPick[els.indexOf(el)]=cands[i];return true}}return false}slots.forEach(function(el){tryAssign(el,{})});/* Owner 2027-01-01: repeat each existing banner key/zone at most twice per page (native excluded: duplicate container), rest collapse. */var match2={};function tryAssign2(el,seen){var cands=allOpts(el);for(var i=0;i<cands.length;i++){if(cands[i].native)continue;var k=key(cands[i]);if(seen[k])continue;seen[k]=1;if(!match2[k]||tryAssign2(match2[k],seen)){match2[k]=el;slotPick[els.indexOf(el)]=cands[i];return true}}return false}slots.forEach(function(el){if(!slotPick[els.indexOf(el)])tryAssign2(el,{})});var jobs=[];els.forEach(function(el,i){var p=slotPick[i];if(!p){collapse(el,true);tele(el,"unassigned");return}used[key(p)]=(used[key(p)]||0)+1;el.setAttribute("data-ad-assigned","1");tele(el,"assigned");jobs.push({el:el,pick:p})});jobs.forEach(function(j){if(!j.pick.native)fit(j.el,j.pick)});return jobs}
+function chooseAll(els){var nativeSeen={};els.slice().sort(function(a,b){return (slotName(a)==="bottom"?0:1)-(slotName(b)==="bottom"?0:1)}).forEach(function(el){var nk=el.getAttribute("data-ad-native-key");if(nk){el.__rpNativeOk=!nativeSeen[nk];nativeSeen[nk]=1}});var prio=function(el){var n=slotName(el);return n==="rail"||n==="homeRail"?0:n==="rail2"||n==="tabRail"?1:(n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")?3:2};var slots=els.slice().sort(function(a,b){return prio(a)-prio(b)||els.indexOf(a)-els.indexOf(b)});var matchOf={},slotPick={};function key(c){return(c.net==="adcash"?"c:":"a:")+c.id}function tryAssign(el,seen){var cands=allOpts(el);for(var i=0;i<cands.length;i++){var k=key(cands[i]);if(seen[k]||(cands[i].native?(used[k]||0)>=1:(used[k]||0)>=2))continue;seen[k]=1;if(!matchOf[k]||tryAssign(matchOf[k],seen)){matchOf[k]=el;slotPick[els.indexOf(el)]=cands[i];return true}}return false}slots.forEach(function(el){tryAssign(el,{})});/* Owner 2027-01-01: repeat each existing banner key/zone at most twice per page (native excluded: duplicate container), rest collapse. 2027-01-02 post-941 audit: caps count used[] from earlier run() calls too (partner-deferred rerun) — phase 1 used to exclude any used key and phase 2 ignored used[], so a rerun could assign a third instance (and a second native). */var match2={};function tryAssign2(el,seen){var cands=allOpts(el);for(var i=0;i<cands.length;i++){if(cands[i].native)continue;var k=key(cands[i]);if(seen[k]||(used[k]||0)+(matchOf[k]?1:0)>=2)continue;seen[k]=1;if(!match2[k]||tryAssign2(match2[k],seen)){match2[k]=el;slotPick[els.indexOf(el)]=cands[i];return true}}return false}slots.forEach(function(el){if(!slotPick[els.indexOf(el)])tryAssign2(el,{})});var jobs=[];els.forEach(function(el,i){var p=slotPick[i];if(!p){collapse(el,true);tele(el,"unassigned");return}used[key(p)]=(used[key(p)]||0)+1;el.setAttribute("data-ad-assigned","1");tele(el,"assigned");jobs.push({el:el,pick:p})});jobs.forEach(function(j){if(!j.pick.native)fit(j.el,j.pick)});return jobs}
 function densityCap(els){var h=Math.max(document.documentElement.scrollHeight||0,document.body?document.body.scrollHeight:0);var per=MOBILE509?600:500;var cap=Math.max(4,Math.floor(h/per)+2);var railNames={rail:1,rail2:1,rail3:1,rail4:1,rail5:1,rail6:1,rail7:1,railL:1,tabRail:1,homeRail:1};var inContent=els.filter(function(el){return!railNames[slotName(el)]});if(inContent.length<=cap)return els;var dropOrder=["sec4","pair2","small1","sec3","feed3","sec2","pair1","sec1","feed2","tileNative","footWide"];var excess=inContent.length-cap,drop={};dropOrder.forEach(function(n){if(excess<=0)return;inContent.forEach(function(el){if(excess>0&&slotName(el)===n){drop[els.indexOf(el)]=1;excess--}})});return els.filter(function(el,i){if(drop[i]){collapse(el,true);tele(el,"density-collapse");return false}return true})}
 function ownerPassback(el){var alt=altPick(el,{owner:1});if(alt){clearCreative(el);el.removeAttribute("data-owner-snippet");enqueue(el,alt,{owner:1});return}collapse(el,true);finalWatch(el)}
 /* Jubna single-instance (2027-01-02): widget.js guards on window.DMF$JB
@@ -799,7 +799,7 @@ function run(){if(window.Capacitor)return;window.__rpAdsRun=run;[].slice.call(do
    now exempt; foreign-link relocation still applies elsewhere. */
 function contain(){if(window.__rpContain||!("MutationObserver" in window)||!document.body)return;window.__rpContain=1;var rootBad=["margin","margin-top","margin-bottom","margin-left","margin-right","padding","padding-top","padding-bottom","padding-left","padding-right","transform","position","top","left","right","bottom","inset","width","height","min-height","max-height"];var stripping=false;function stripRoot(n){if(stripping)return;var hit=rootBad.filter(function(k){return n.style.getPropertyValue(k)});if(!hit.length)return;stripping=true;hit.forEach(function(k){n.style.removeProperty(k)});stripping=false}function ours(n){var id=n.id||"",cls=typeof n.className==="string"?n.className:"";return /^(main|geo|ticker|search|pwa|apppop|app|rp-|wl-|watchlist|brief|analysis|cats|push-)/.test(id)||/(^|\\s)(hd|m|geo|tk|sr|card|adslot|adrail|adrail2|partner-slot|partner-card|appstrip|pwa|apppop|ft|skip|vslot|tiles|top|stack|homeintro|dd|dd-i|dd-p|mnavp|bnav|nvd|mnl|nav)(\\s|$)/.test(cls)}function crossUrl(u){return !!u&&((/^https?:\\/\\//.test(u)&&u.indexOf(location.protocol+"//"+location.host+"/")!==0)||(/^\\/\\//.test(u)&&u.indexOf("//"+location.host+"/")!==0))}function mediaEls(n){var els=n.querySelectorAll?[n].concat([].slice.call(n.querySelectorAll("iframe,img,video,embed,object,source"))):[n];if(n.shadowRoot&&n.shadowRoot.querySelectorAll)els=els.concat([].slice.call(n.shadowRoot.querySelectorAll("iframe,img,video,embed,object,source")));return els}function foreignMedia(n){var els=mediaEls(n);for(var i=0;i<els.length;i++){var e=els[i];if(e.tagName==="IFRAME"&&e.getAttribute&&e.getAttribute("srcdoc"))return true;if(crossUrl(e.src||e.poster||"")||crossUrl((e.getAttribute&&e.getAttribute("srcset")||"").split(",")[0].trim().split(" ")[0]))return true}return false}function foreign(n){if(foreignMedia(n))return true;var els=n.querySelectorAll?[n].concat([].slice.call(n.querySelectorAll("a"))):[n];for(var i=0;i<els.length;i++)if(crossUrl(els[i].href||""))return true;return false}function relocate(n){if(!n||n.nodeType!==1||ours(n))return;if(typeof initial!=="undefined"&&initial.indexOf(n)>=0)return;var tag=n.tagName;if(tag==="SCRIPT"||tag==="STYLE"||tag==="LINK"||tag==="META")return;var pos="";try{pos=getComputedStyle(n).position}catch(e){}if(pos==="fixed"||pos==="absolute")return;if(!(n.offsetHeight>=40))return;if(!foreign(n))return;var slots=document.querySelectorAll(".adslot"),host=null;for(var i=0;i<slots.length;i++){var s=slots[i];if(s.getAttribute("data-ad-filled")==="1"||s.offsetHeight<40)continue;if(s.getBoundingClientRect().top>window.innerHeight+600){host=s;break}}if(host){host.appendChild(n);host.setAttribute("data-ad-filled","1");host.removeAttribute("data-ad-empty");host.removeAttribute("data-ad-pending")}else if(n.parentNode===document.body&&n!==document.body.lastElementChild){document.body.appendChild(n)}else if(n.parentNode&&n.parentNode!==document.body){document.body.appendChild(n)}}var initial=[].slice.call(document.body.children||[]);var mainEl=document.getElementById?document.getElementById("main"):null;if(mainEl)initial=initial.concat([].slice.call(mainEl.children||[]));function rootOf(n){var cur=n;while(cur&&cur.parentNode&&cur.parentNode!==document.body&&cur.parentNode!==document.documentElement&&cur.parentNode.id!=="main")cur=cur.parentNode;return cur&&cur.parentNode&&(cur.parentNode===document.body||cur.parentNode===document.documentElement||cur.parentNode.id==="main")?cur:null}var tracked=[],ro=null;function exemptBox(n){return !!(n.closest&&n.closest(".adslot,.partner-slot,.vslot,.card,.dd-p,.mnavp,.bnav,#brief,#analysis,#cats,#hero,#chartbox"))}function track(n){if(!n||n.nodeType!==1||ours(n)||exemptBox(n)||tracked.indexOf(n)>=0)return;if(tracked.length>=64)tracked.shift();tracked.push(n);if(ro)try{ro.observe(n)}catch(e){}}function judgeDeep(n){if(!n||n.nodeType!==1||ours(n)||exemptBox(n))return;if(n.offsetHeight>=40&&foreign(n))relocate(n)}function judge(n){if(!n||n.nodeType!==1)return;var r=rootOf(n);if(r&&initial.indexOf(r)<0&&!ours(r)){track(r);relocate(r);return}track(n);judgeDeep(n)}if("ResizeObserver" in window){ro=new ResizeObserver(function(es){es.forEach(function(e){judge(e.target)})});tracked.forEach(function(n){try{ro.observe(n)}catch(e){}})}if(document.addEventListener)document.addEventListener("load",function(){tracked.slice().forEach(judge)},true);var mo=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="attributes"){if(m.target===document.body||m.target===document.documentElement)stripRoot(m.target);else judge(m.target)}else{judge(m.target);for(var i=0;i<m.addedNodes.length;i++){var a=m.addedNodes[i];if(a&&a.tagName==="STYLE")tracked.slice().forEach(judge);else judge(a)}}})});mo.observe(document.body,{attributes:true,attributeFilter:["style","class","src","href","width","height","hidden"],childList:true,subtree:true});mo.observe(document.documentElement,{attributes:true,attributeFilter:["style"],childList:true})}
 function guardSlot(el){if(el.__rpGuard||!("MutationObserver" in window))return;el.__rpGuard=1;el.__rpCls=el.className;el.__rpVars={adh:el.style.getPropertyValue("--adh"),adhm:el.style.getPropertyValue("--adhm"),adw:el.style.getPropertyValue("--adw")};var bad=["height","min-height","max-height","width","min-width","max-width","margin","margin-top","margin-bottom","margin-left","margin-right","transform","position","top","left","right","bottom","inset"];var mo=new MutationObserver(function(){if(el.__rpGuarding)return;el.__rpGuarding=1;if(el.className!==el.__rpCls)el.className=el.__rpCls;bad.forEach(function(k){if(el.style.getPropertyValue(k))el.style.removeProperty(k)});var v=el.__rpVars||{};[["--adh",v.adh],["--adhm",v.adhm],["--adw",v.adw]].forEach(function(pair){if(pair[1]&&el.style.getPropertyValue(pair[0])!==pair[1])el.style.setProperty(pair[0],pair[1])});el.__rpGuarding=0});mo.observe(el,{attributes:true,attributeFilter:["style","class"]})}
-function start(){contain();[].slice.call(document.querySelectorAll(".adslot")).forEach(guardSlot);var done=false;function go(){if(done)return;done=true;if("requestIdleCallback" in window)requestIdleCallback(run,{timeout:300});else setTimeout(run,100)}if("PerformanceObserver" in window){try{var po=new PerformanceObserver(function(l){if(l.getEntries().length){po.disconnect();setTimeout(go,150)}});po.observe({type:"largest-contentful-paint",buffered:true})}catch(e){}}setTimeout(go,1200)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();`;
+function start(){contain();/* Resize/rotate across a layout breakpoint (510/768/1024) after assignment left pruned strip/rail slots collapsed forever and mobile/desktop plans stale (post-941 audit). Re-run assignment for not-done collapsed slots only; used-key caps above keep repeats <=2 and native once. */var bucket=function(){var w=window.innerWidth;return w<510?0:w<768?1:w<1024?2:3},lastBucket=bucket(),resizeT=0;window.addEventListener("resize",function(){clearTimeout(resizeT);resizeT=setTimeout(function(){var b=bucket();if(b===lastBucket)return;lastBucket=b;MOBILE509=window.matchMedia?window.matchMedia("(max-width:509px)").matches:window.innerWidth<=509;if(window.__rpAdsRun)window.__rpAdsRun()},400)});[].slice.call(document.querySelectorAll(".adslot")).forEach(guardSlot);var done=false;function go(){if(done)return;done=true;if("requestIdleCallback" in window)requestIdleCallback(run,{timeout:300});else setTimeout(run,100)}if("PerformanceObserver" in window){try{var po=new PerformanceObserver(function(l){if(l.getEntries().length){po.disconnect();setTimeout(go,150)}});po.observe({type:"largest-contentful-paint",buffered:true})}catch(e){}}setTimeout(go,1200)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();`;
 
 // ---------------------------------------------------------------------------
 // Adcash (owner account, Website ID 1678328) — ACTIVE, Display zones only.
@@ -819,11 +819,23 @@ function start(){contain();[].slice.call(document.querySelectorAll(".adslot")).f
 export const ADCASH_ENABLED = true;
 export const ADCASH_WEBSITE_ID = "1678328";
 
-export const ADCASH_ZONES = {
+export const ADCASH_ZONES_MAIN = {
   "300x250": { width: 300, height: 250, zoneId: "12549694" },
   "728x90": { width: 728, height: 90, zoneId: "12549702" },
   "250x250": { width: 250, height: 250, zoneId: "12549710" },
 } as const;
+// OWNER CODES OWED (post-941 audit): world.radarprice.org has no Adcash
+// website/zones of its own yet, so the world build interim-serves the
+// SAME three apex zones below. Replace these three ids with the world
+// site's own 300x250 / 728x90 / 250x250 Display zone ids when issued;
+// nothing else changes. Never add Autotag/pop/push zones here.
+export const ADCASH_ZONES_WORLD = {
+  "300x250": { width: 300, height: 250, zoneId: "12549694" },
+  "728x90": { width: 728, height: 90, zoneId: "12549702" },
+  "250x250": { width: 250, height: 250, zoneId: "12549710" },
+} as const;
+export const ADCASH_ZONES = ADSTERRA_IS_WORLD
+  ? ADCASH_ZONES_WORLD : ADCASH_ZONES_MAIN;
 
 export type AdcashZoneSize = keyof typeof ADCASH_ZONES;
 
@@ -941,17 +953,33 @@ export const CLICKADU_RAILL_ZONE = "";
 // Phase 3 owner-placement config (empty id = renders nothing, no box).
 // Owner creates distinct placements in each panel and pastes ids here;
 // exact list: docs/ADS-OWNER-PLACEMENTS.md. Never invent an id.
-// AdSense: 12 responsive units by position type go in AD_SLOTS above
-// (side/rail/sec/pair/wide/foot/bottom/small/tablet/home/news/legal).
-export const ADSTERRA_EXTRA_KEYS: Record<string, string> = {
+// AdSense: 29 responsive unit ids (one per AD_SLOTS slot name, 0/29
+// pasted) go in AD_SLOTS above; exact list docs/ADS-OWNER-PLACEMENTS.md.
+// Domain-split like the base keys (post-941 audit): extra placements are
+// issued per approved website, so an apex extra must never ship in the
+// world build (and vice versa). Paste each domain's extras in its map.
+export const ADSTERRA_EXTRA_KEYS_MAIN: Record<string, string> = {
   "300x250#2": "", "300x250#3": "", "300x250#4": "",
   "320x50#2": "", "320x50#3": "", "160x300#2": "",
   "160x600#2": "", "468x60#2": "", "native#2": "",
 };
-export const ADCASH_EXTRA_ZONES: Record<string, string> = {
+export const ADSTERRA_EXTRA_KEYS_WORLD: Record<string, string> = {
+  "300x250#2": "", "300x250#3": "", "300x250#4": "",
+  "320x50#2": "", "320x50#3": "", "160x300#2": "",
+  "160x600#2": "", "468x60#2": "", "native#2": "",
+};
+export const ADSTERRA_EXTRA_KEYS = ADSTERRA_IS_WORLD
+  ? ADSTERRA_EXTRA_KEYS_WORLD : ADSTERRA_EXTRA_KEYS_MAIN;
+export const ADCASH_EXTRA_ZONES_MAIN: Record<string, string> = {
   "320x50": "", "468x60": "", "300x250#2": "", "728x90#2": "",
   "160x600": "", "160x300": "",
 };
+export const ADCASH_EXTRA_ZONES_WORLD: Record<string, string> = {
+  "320x50": "", "468x60": "", "300x250#2": "", "728x90#2": "",
+  "160x600": "", "160x300": "",
+};
+export const ADCASH_EXTRA_ZONES = ADSTERRA_IS_WORLD
+  ? ADCASH_EXTRA_ZONES_WORLD : ADCASH_EXTRA_ZONES_MAIN;
 export const CLICKADU_ZONES: Record<string, string> = {
   "300x250#1": "", "300x250#2": "", "300x100#1": "", "300x100#2": "", "728x90": "",
 };
@@ -1008,28 +1036,42 @@ export const cashSizeAttr = (name: AdSlotName): string => {
 // Banned-format snippets are refused in code, never rendered.
 export type OwnerSnippetNetwork =
   | "clickadu" | "mondiad" | "bitmedia" | "coinzilla" | "medianet" | "revcontent" | "jubna" | "evadav";
-export const OWNER_ZONE_SNIPPETS: Record<OwnerSnippetNetwork, Record<string, string>> = {
+// Domain-split snippet maps (post-941 audit): every network approves
+// radarprice.org and world.radarprice.org as separate websites, so a
+// snippet pasted for one domain must never ship in the other build.
+// Paste each domain's code in its own map; empty = that network off
+// on that domain. Jubna: apex 4/4 widgets, world 3/4 (no world
+// 300x100 widget yet — owner code owed). Evadav Native: world only
+// (wid 753556); apex native code owed, empty on main. Push/popunder
+// formats are NOT wired for either.
+export const OWNER_ZONE_SNIPPETS_MAIN: Record<OwnerSnippetNetwork, Record<string, string>> = {
   clickadu: { "300x250#1": "", "300x250#2": "", "300x100#1": "", "300x100#2": "", "728x90": "" },
   mondiad: { "300x250": "", "300x100": "", "468x60": "", "250x250": "", "728x90": "", "120x600": "", "native": "" },
   bitmedia: { "125x125": "", "180x150": "", "200x200": "", "250x100": "", "300x100": "", "320x100": "", "120x600": "", "160x600": "", "300x600": "", "336x280": "", "970x90": "", "300x250": "" },
   coinzilla: { "728x90": "", "300x250": "", "320x50": "", "native": "" },
   medianet: { "728x90": "", "300x250": "", "320x50": "" },
   revcontent: { "native": "" },
-  // Evadav Native owner widget 2027-01-01 (world.radarprice.org only,
-  // screenshot code; wid 753556): fixed native slot, consent-gated
-  // template. Empty on the main build so the main domain never ships
-  // the world unit. Push/Popunder formats are NOT wired.
-  evadav: { "native": ADSTERRA_IS_WORLD ? '<script async src="https://curoax.com/na/waWQiOjEyNDQxNTEsInNpZCI6MTgzNDUyMywid2lkIjo3NTM1NTYsInNyYyI6Mn0=eyJ.js"></script>' : "" },
-  // Jubna owner widgets 2027-01-01, domain-specific like Adsterra:
-  // radarprice.org keeps its four widgets; world.radarprice.org uses
-  // its own three (Text -> native bottom/tile, Banner -> wide/sec/feed
-  // 728x90 slot, Compac -> pair 300x250 slot; no world 300x100).
-  // Fixed reserved slots only, consent-gated template, never overlay.
-  jubna: { "native": ADSTERRA_IS_WORLD ? '<div class="JC-WIDGET-DMROOT" data-widget-id="66522723683493f8695da2377f5f75d6"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>' : '<div class="JC-WIDGET-DMROOT" data-widget-id="881d3b4dcd8d9be94d8c46bef48d9d44"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
-    "728x90": ADSTERRA_IS_WORLD ? '<div class="JC-WIDGET-DMROOT" data-widget-id="d0ef8fa7d6fe2ab90b2f568c86ce9963"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>' : '<div class="JC-WIDGET-DMROOT" data-widget-id="24b2a3a84592bd5ef7fad924a88f825c"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
-    "300x100": ADSTERRA_IS_WORLD ? "" : '<div class="JC-WIDGET-DMROOT" data-widget-id="73141587075443bd331fd4ff2a3c5b22"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
-    "300x250": ADSTERRA_IS_WORLD ? '<div class="JC-WIDGET-DMROOT" data-widget-id="c5a099a2cecfcb0d491380e1112bfda8"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>' : '<div class="JC-WIDGET-DMROOT" data-widget-id="e61404c19b3373274beb7e92b9bec5a6"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>' },
+  evadav: { "native": "" },
+  jubna: { "native": '<div class="JC-WIDGET-DMROOT" data-widget-id="881d3b4dcd8d9be94d8c46bef48d9d44"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "728x90": '<div class="JC-WIDGET-DMROOT" data-widget-id="24b2a3a84592bd5ef7fad924a88f825c"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "300x100": '<div class="JC-WIDGET-DMROOT" data-widget-id="73141587075443bd331fd4ff2a3c5b22"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "300x250": '<div class="JC-WIDGET-DMROOT" data-widget-id="e61404c19b3373274beb7e92b9bec5a6"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>' },
 };
+export const OWNER_ZONE_SNIPPETS_WORLD: Record<OwnerSnippetNetwork, Record<string, string>> = {
+  clickadu: { "300x250#1": "", "300x250#2": "", "300x100#1": "", "300x100#2": "", "728x90": "" },
+  mondiad: { "300x250": "", "300x100": "", "468x60": "", "250x250": "", "728x90": "", "120x600": "", "native": "" },
+  bitmedia: { "125x125": "", "180x150": "", "200x200": "", "250x100": "", "300x100": "", "320x100": "", "120x600": "", "160x600": "", "300x600": "", "336x280": "", "970x90": "", "300x250": "" },
+  coinzilla: { "728x90": "", "300x250": "", "320x50": "", "native": "" },
+  medianet: { "728x90": "", "300x250": "", "320x50": "" },
+  revcontent: { "native": "" },
+  evadav: { "native": '<script async src="https://curoax.com/na/waWQiOjEyNDQxNTEsInNpZCI6MTgzNDUyMywid2lkIjo3NTM1NTYsInNyYyI6Mn0=eyJ.js"></script>' },
+  jubna: { "native": '<div class="JC-WIDGET-DMROOT" data-widget-id="66522723683493f8695da2377f5f75d6"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "728x90": '<div class="JC-WIDGET-DMROOT" data-widget-id="d0ef8fa7d6fe2ab90b2f568c86ce9963"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>',
+    "300x100": "",
+    "300x250": '<div class="JC-WIDGET-DMROOT" data-widget-id="c5a099a2cecfcb0d491380e1112bfda8"></div><script type="text/javascript" async="async" src="https://static.jubnaadserve.com/api/widget.js"></script>' },
+};
+export const OWNER_ZONE_SNIPPETS = ADSTERRA_IS_WORLD
+  ? OWNER_ZONE_SNIPPETS_WORLD : OWNER_ZONE_SNIPPETS_MAIN;
 export const isOwnerSnippetNetwork = (n: string): n is OwnerSnippetNetwork =>
   n in OWNER_ZONE_SNIPPETS;
 /** A snippet may render only if https, fixed banner/native, no banned
@@ -1462,7 +1504,6 @@ export const CANDIDATE_NETWORKS = {
   coinzilla: { enabled: false, verificationMeta: "", zoneIds: {} as Record<string, string>, formats: ["300x250", "728x90", "320x50", "native"] },
   aads: { enabled: false, verificationFile: "", unitIds: {} as Record<string, string>, formats: ["300x250", "728x90", "320x50"] },
   medianet: { enabled: false, verificationMeta: "", unitIds: {} as Record<string, string>, formats: ["300x250", "728x90", "320x50"] },
-  jubna: { enabled: true, verificationMeta: "", widgetId: "881d3b4dcd8d9be94d8c46bef48d9d44", formats: ["native", "300x250", "728x90"] },
 } as const;
 export const candidateReady = (n: keyof typeof CANDIDATE_NETWORKS): boolean => {
   const c = CANDIDATE_NETWORKS[n] as { enabled: boolean };

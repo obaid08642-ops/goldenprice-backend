@@ -48,6 +48,8 @@ test("chart draw race: stale range/poll cannot paint", () => {
 
 test("Jubna world widgets are world-build only, main ids kept", () => {
   for (const id of ["d0ef8fa7d6fe2ab90b2f568c86ce9963", "66522723683493f8695da2377f5f75d6", "c5a099a2cecfcb0d491380e1112bfda8"])
-    assert.ok(ads.includes(`ADSTERRA_IS_WORLD ? '<div class="JC-WIDGET-DMROOT" data-widget-id="${id}"`), id);
+    assert.ok(ads.split("OWNER_ZONE_SNIPPETS_WORLD")[1].split("OWNER_ZONE_SNIPPETS =")[0].includes(`data-widget-id="${id}"`), id);
+  for (const id of ["d0ef8fa7d6fe2ab90b2f568c86ce9963", "66522723683493f8695da2377f5f75d6", "c5a099a2cecfcb0d491380e1112bfda8"])
+    assert.ok(!ads.split("OWNER_ZONE_SNIPPETS_MAIN")[1].split("OWNER_ZONE_SNIPPETS_WORLD")[0].includes(id), `world id leaked into main map: ${id}`);
   assert.ok(ads.includes('data-widget-id="881d3b4dcd8d9be94d8c46bef48d9d44"'));
 });
