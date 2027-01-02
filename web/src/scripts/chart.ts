@@ -271,6 +271,12 @@ export function wireChartFullscreen() {
     track("chart_fullscreen");
   });
   document.addEventListener("fullscreenchange", sync);
+  // The .fsx fixed-overlay fallback has no browser Escape handling
+  // (unlike native fullscreen): without this the only exit was
+  // finding the expand button again under the overlay.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && target.classList.contains("fsx")) { target.classList.remove("fsx"); sync(); btn.focus(); }
+  });
 }
 
 // ---- series lifecycle -----------------------------------------------------------

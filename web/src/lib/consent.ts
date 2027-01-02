@@ -90,7 +90,11 @@ var banner=null;
 function strings(){return window.__rpConsentStrings||{}}
 function hideBanner(){if(banner){banner.remove();banner=null}}
 function showBanner(){
-  if(banner||window.Capacitor)return;
+  // No Capacitor exclusion: in the app shell the footer Privacy
+  // choices link called showBanner() and nothing appeared, and an
+  // EEA app visitor with no Funding Choices surface could never
+  // decide at all (queue sealed, analytics/ads pending forever).
+  if(banner)return;
   var s=strings();
   banner=document.createElement("div");
   banner.id="rp-consent";banner.setAttribute("role","dialog");

@@ -65,7 +65,7 @@ test("loader: rerun repeat caps count used[], resize retries collapsed slots", (
   assert.ok(src.includes("(cands[i].native?(used[k]||0)>=1:(used[k]||0)>=2)"));
   assert.ok(src.includes("(used[k]||0)+(matchOf[k]?1:0)>=2"));
   // Owner widgets keep max 2 (Evadav native max 1) in activateOwner.
-  assert.ok(src.includes('(used[key]||0)>=(key.indexOf("evadav:")===0?1:2)'));
+  assert.ok(src.includes('(used[key]||0)>=((key.indexOf("evadav:")===0||/:native$/.test(key))?1:2)'));
   // Rotate/resize across 510/768/1024 retries not-done collapsed slots.
   assert.ok(src.includes("lastBucket"));
   assert.ok(src.includes("w<510?0:w<768?1:w<1024?2:3"));
