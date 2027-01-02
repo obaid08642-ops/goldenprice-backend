@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="description" content="You are offline. Live prices need a connection; pages you already visited may still open." />
 <meta name="theme-color" content="#141d33" />
@@ -11,9 +11,9 @@
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <title>Radar Price — offline</title>
 <style>
-  body { font-family: system-ui, sans-serif; background: #141d33; color: #f0ead8; display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; /* 0320: mobile browser chrome made 100vh taller than the visible area, pushing the retry button below the fold */ margin: 0; }
+  body { font-family: system-ui, sans-serif; background: #141d33; color: #f0ead8; display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; /* mobile browser chrome made 100vh taller than the visible area, pushing the retry button below the fold */ margin: 0; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); box-sizing: border-box; }
   main { text-align: center; padding: 2rem; max-width: 26rem; }
-  .mark { width: 54px; height: 54px; margin: 0 auto 1rem; border-radius: 50%; border: 2px solid #e9c766; display: grid; place-items: center; color: #e9c766; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; }
+  .mark { width: 54px; height: 54px; margin: 0 auto 1rem; border-radius: 50%; border: 2px solid #e9c766; display: grid; place-items: center; color: #e9c766; font-weight: 700; font-size: 1.05rem; }
   h1 { font-size: 1.4rem; margin: .2rem 0 .6rem; }
   p { opacity: .85; line-height: 1.5; margin: 0 0 1.4rem; }
   button { min-height: 48px; min-width: 48px; background: #e9c766; color: #141d33; border: 0; border-radius: .6rem; padding: .7rem 1.4rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
@@ -26,12 +26,33 @@
 <body>
 <main id="main">
   <div class="mark" aria-hidden="true">RP</div>
-  <h1>You are offline</h1>
-  <p>Live prices need a connection. Pages you already visited may still open; everything else will load as soon as you are back online.</p>
+  <h1 id="h">You are offline</h1>
+  <p id="sub">Live prices need a connection. Pages you already visited may still open; everything else will load as soon as you are back online.</p>
   <button type="button" id="retry">Try again</button>
-<!-- No onclick: enforced CSP script-src-attr 'none' (_headers /*) blocks inline handlers; bind here instead. -->
-<script>document.getElementById("retry").addEventListener("click",function(){location.reload()});</script>
-  <div class="home"><a href="/">Go to the homepage</a></div>
+  <div class="home"><a id="home" href="/">Go to the homepage</a></div>
 </main>
+<script>
+  // Post-#964: this page was English-only with no way back except a
+  // manual tap. Localize ar/en from the browser language (the two
+  // apex languages; other languages keep English rather than a
+  // guessed translation) and reload automatically when the network
+  // returns, like the app shell's offline page. No inline handlers:
+  // enforced CSP script-src-attr 'none' blocks them.
+  (function () {
+    if ((navigator.language || "").toLowerCase().indexOf("ar") === 0) {
+      document.documentElement.lang = "ar";
+      document.documentElement.dir = "rtl";
+      document.title = "رادار الأسعار — غير متصل";
+      document.getElementById("h").textContent = "أنت غير متصل بالإنترنت";
+      document.getElementById("sub").textContent = "الأسعار الحية تحتاج اتصالًا بالإنترنت. الصفحات التي زرتها من قبل قد تفتح، وكل شيء آخر سيحمّل فور عودة الاتصال.";
+      document.getElementById("retry").textContent = "حاول مرة أخرى";
+      document.getElementById("home").textContent = "الذهاب إلى الصفحة الرئيسية";
+    }
+    var going = false;
+    function go() { if (going) return; going = true; location.reload(); }
+    document.getElementById("retry").addEventListener("click", go);
+    window.addEventListener("online", go);
+  })();
+</script>
 </body>
 </html>

@@ -32,7 +32,7 @@ export const gateAdsHtml = (html: string): string => {
   return `<script>window.__rpOnConsent&&window.__rpOnConsent("ads",function(){${inner}});</script>`;
 };
 
-export const CONSENT_JS = `(function(){
+const CONSENT_JS_RAW = `(function(){
 if(window.__rpConsentInit)return;window.__rpConsentInit=1;
 var EEA=${JSON.stringify(EEA_UK_CH)};
 var KEY=${JSON.stringify(CONSENT_STORAGE_KEY)};
@@ -235,3 +235,11 @@ else{
   setTimeout(function(){finish(null)},2500);
 }
 })();`;
+
+// Speed audit post-#964: this script is inlined on every page; the
+// maintainer comments above (~2.7 KB, ~1.2 KB gzip) shipped verbatim
+// in every HTML document. Strip full-line // comments at emission
+// (same pattern as the ad loader in lib/ads.ts); the raw template
+// keeps them for maintainers. Line-anchored, so string/regex
+// literals containing // mid-line are untouched.
+export const CONSENT_JS = CONSENT_JS_RAW.replace(/^\s*\/\/.*$/gm, "");
