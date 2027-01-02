@@ -280,6 +280,14 @@ export async function initDb() {
   // price that crosses back before delivery cannot lose the alert.
   await sql`ALTER TABLE native_alerts ADD COLUMN IF NOT EXISTS crossed_at TIMESTAMPTZ`;
   await sql`ALTER TABLE push_alerts ADD COLUMN IF NOT EXISTS crossed_at TIMESTAMPTZ`;
+  // Post-950: email + Telegram twins get the same latch (they alone
+  // re-derived the crossing each pass, so a recross during a mail/bot
+  // outage or attempt-cap death lost the alert forever), and native
+  // digest dedupe moves to the DB (was an in-memory Set: duplicate
+  // digest after every restart, unbounded growth, no send backoff).
+  await sql`ALTER TABLE alerts ADD COLUMN IF NOT EXISTS crossed_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE tg_alerts ADD COLUMN IF NOT EXISTS crossed_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE push_tokens ADD COLUMN IF NOT EXISTS last_digest_date DATE`;
   await sql`CREATE INDEX IF NOT EXISTS push_subscriptions_sub ON push_subscriptions (sub_hash)`;
   const unhashed = await sql`SELECT endpoint FROM push_subscriptions WHERE sub_hash IS NULL`;
   for (const r of unhashed) await sql`UPDATE push_subscriptions SET sub_hash = ${crypto.createHash("sha256").update(String(r.endpoint)).digest("hex")} WHERE endpoint = ${r.endpoint}`;
@@ -582,10 +590,11 @@ export async function keyActive(key) { if (!sql) return false; const r = await s
 // mutation below updates/invalidates its snapshot immediately, so a new
 // alert can fire on the next evaluation and a fired/cancelled one cannot
 // fire twice. Only the 90-day expiry boundary can lag by one window.
-const emailAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND confirmed_at IS NOT NULL AND created_at > now() - interval '90 days'` });
+const emailAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, email, sym, dir, target, label, lang, token, crossed_at FROM alerts WHERE fired_at IS NULL AND confirmed_at IS NOT NULL AND created_at > now() - interval '90 days'` });
 export async function addAlert(a) { if (!sql) return false; await sql`INSERT INTO alerts (email, sym, dir, target, label, lang, token) VALUES (${a.email}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.token})`; emailAlertsCache.invalidate(); return true; }
 export async function activeAlerts() { if (!sql) return []; return emailAlertsCache.get(); } // alerts expire after 90 days
 export async function markAlertFired(id) { if (!sql) return; await sql`UPDATE alerts SET fired_at = now() WHERE id = ${id}`; emailAlertsCache.removeWhere((a) => a.id === id); }
+export async function markAlertCrossed(id) { if (!sql) return; await sql`UPDATE alerts SET crossed_at = COALESCE(crossed_at, now()) WHERE id = ${id} AND fired_at IS NULL`; emailAlertsCache.invalidate(); }
 export async function confirmAlert(token) { if (!sql) return 0; const n = (await sql`UPDATE alerts SET confirmed_at = COALESCE(confirmed_at, now()) WHERE token = ${token} AND fired_at IS NULL RETURNING 1`).length; if (n) emailAlertsCache.invalidate(); return n; }
 export async function cancelAlert(token) { if (!sql) return 0; const n = (await sql`DELETE FROM alerts WHERE token = ${token} AND fired_at IS NULL RETURNING 1`).length; if (n) emailAlertsCache.invalidate(); return n; }
 
@@ -622,11 +631,12 @@ export async function deletePushSubscription(endpoint) { if (!sql) return; await
 // 90-day expiry). Targets are stored in the canonical (USD) price, exactly like
 // the other twins; label keeps the user-facing amount text the subscriber
 // typed (e.g. "4,300 EGP/gram" or "$3,000 / ounce").
-const tgAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, chat_id, sym, dir, target, label, lang, cc FROM tg_alerts WHERE active AND created_at > now() - interval '90 days'` });
+const tgAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, chat_id, sym, dir, target, label, lang, cc, crossed_at FROM tg_alerts WHERE active AND created_at > now() - interval '90 days'` });
 export async function addTgAlert(a) { if (!sql) return false; await sql`INSERT INTO tg_alerts (chat_id, sym, dir, target, label, lang, cc) VALUES (${a.chatId}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.cc})`; tgAlertsCache.invalidate(); return true; }
 export async function countTgAlerts(chatId) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM tg_alerts WHERE chat_id = ${chatId} AND active`; return r[0]?.n || 0; }
 export async function activeTgAlerts() { if (!sql) return []; return tgAlertsCache.get(); } // same 90-day expiry as the other alert twins
 export async function markTgAlertFired(id) { if (!sql) return; await sql`UPDATE tg_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; tgAlertsCache.removeWhere((a) => a.id === id); }
+export async function markTgAlertCrossed(id) { if (!sql) return; await sql`UPDATE tg_alerts SET crossed_at = COALESCE(crossed_at, now()) WHERE id = ${id} AND active`; tgAlertsCache.invalidate(); }
 export async function listTgAlerts(chatId) { if (!sql) return []; return sql`SELECT id, sym, dir, target, label, created_at FROM tg_alerts WHERE chat_id = ${chatId} AND active ORDER BY id DESC LIMIT 20`; }
 export async function deleteTgAlert(id, chatId) { if (!sql) return 0; const n = (await sql`DELETE FROM tg_alerts WHERE id = ${id} AND chat_id = ${chatId} RETURNING 1`).length; if (n) tgAlertsCache.removeWhere((a) => a.id === id); return n; }
 
