@@ -1390,7 +1390,7 @@ if (page) {
       // lit once this browser holds a subscription.
       if (!pushSec.hidden) bell.classList.add("on"); else if (!psub) bell.classList.remove("on");
       if (pushSec.hidden) return;
-      pushSec.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      pushSec.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); // post-#964: JS smooth scroll ignored reduced-motion
       pushSec.querySelector<HTMLElement>("input,select,button")?.focus({ preventScroll: true });
       try {
         if (!data) await load();

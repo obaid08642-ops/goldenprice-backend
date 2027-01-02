@@ -1591,3 +1591,21 @@ p{text-wrap:pretty}
       nav. dvh + a header/bottom-nav allowance keeps it on screen. */
 .card.prose{margin-inline:auto;width:100%}
 .mnavp{max-height:min(74dvh,calc(100dvh - 124px))}
+
+/* ===== Frontend audit post-#964 (2027-01-02, code+computation) =====
+   1) Letter-spacing on cursive/Indic scripts: Chrome/Firefox now skip
+      tracking between joined Arabic letters, but Safari/WebKit (the
+      owner's iPhone) still applies it — .plabel/.adlabel/h1 tracking
+      breaks Arabic words apart there, and negative h1/.p tracking
+      overlaps them. Reset tracking for Arabic-script and Devanagari
+      languages; Latin/CJK tracking is untouched.
+   2) Country/language dropdown filter had no empty state: a no-match
+      query left a blank panel. Live count chip in the search row +
+      explicit empty row at zero results. */
+:lang(ar) *,:lang(bal) *,:lang(ckb) *,:lang(fa) *,:lang(ps) *,:lang(sd) *,:lang(ur) *,:lang(hi) *,:lang(mr) *,:lang(ne) *{letter-spacing:normal!important}
+.dd-s{display:flex;align-items:center;gap:8px}
+.dd-s .dd-si{flex:1;min-width:0}
+.dd-count{flex:none;min-width:2ch;text-align:center;font-size:12px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.dd-count:empty{display:none}
+.dd-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 12px;color:var(--mut);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.dd-empty svg{width:26px;height:26px;opacity:.65}

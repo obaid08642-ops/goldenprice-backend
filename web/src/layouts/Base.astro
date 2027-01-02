@@ -324,11 +324,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <script is:inline set:html={CONSENT_JS} />
   <script is:inline>(function(){function signalGooglefcPresent(){if(!window.frames["googlefcPresent"]){if(document.body){var iframe=document.createElement("iframe");iframe.style.cssText="width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;";iframe.style.display="none";iframe.name="googlefcPresent";document.body.appendChild(iframe)}else{setTimeout(signalGooglefcPresent,0)}}}signalGooglefcPresent()})();</script>
   <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-3802691403744261?ers=1"></script>
+  {/* PageSpeed 2026-12-16: gtag.js loads on first interaction/idle so it
+      never competes with first paint; the stub above queues events.
+      Comments live in Astro comments, not is:inline scripts, which ship
+      verbatim in every page (post-#964 speed audit). */}
   <script is:inline>
-    // PageSpeed 2026-12-16: gtag.js (~70 KB third-party) no longer competes
-    // with first paint. The consent/dataLayer stub above stays inline and
-    // queues events; the library loads at window load or after 3 s,
-    // whichever comes first, so measurement semantics are unchanged.
     (function () {
       var done = false;
       function load() {
@@ -338,9 +338,6 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         s.src = "https://www.googletagmanager.com/gtag/js?id=G-VHDQWFSFRM";
         document.head.appendChild(s);
       }
-      // Agent4 2026-12-16: load in an idle slice after window load so
-      // gtag's long task cannot land inside the first INP window;
-      // 5 s idle timeout + 8 s hard cap keep measurement bounded.
       var arm = function () {
         ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (ev) {
           window.addEventListener(ev, load, { once: true, passive: true });
@@ -360,15 +357,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       empty: no unit can render, so pagead2 would be dead weight (and a
       third-party script) on every page for nothing. Pasting the first
       unit id lights the loader up with no further change. */}
+  {/* PageSpeed 2026-12-16: defer pagead2 to an idle slice after load
+      (8 s hard cap); slot push() calls queue meanwhile. Zero effect
+      while AD_SLOTS is empty (block not emitted then). */}
   {!noAds && adsSupported(lang) && Object.values(AD_SLOTS).some((v) => v) && (
   <script is:inline>
-    // PageSpeed 2026-12-16: when the first AdSense unit id is pasted
-    // into AD_SLOTS, do not let pagead2 compete with first paint the
-    // way gtag used to. Slot push() calls queue on window.adsbygoogle
-    // before the library arrives (standard AdSense pattern), so
-    // deferring the library to an idle slice after load only delays
-    // fill start, bounded by the 8 s hard cap. Zero effect while
-    // AD_SLOTS is empty (this whole block is not emitted then).
     if (!window.Capacitor) {
       var __rpAdsenseDone = false;
       var __rpAdsenseLoad = function () {
@@ -396,12 +389,10 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       (same window.Capacitor detection as the GA/AdSense gates above) so the
       loading-splash overlay below can display. Web visitors never get the
       class and never see the overlay. */}
+  {/* Zoom unlocked everywhere (pinch zoom is an accessibility
+      requirement, app shell included); only the rp-app marker class
+      remains for app-only styling. */}
   <script is:inline>
-    // Zoom unlocked everywhere (Phase 3 slice C accessibility): the
-    // 2026-12-25 app-only viewport zoom lock
-    // is removed — pinch zoom is an accessibility requirement, in the
-    // Capacitor shell exactly as on the web. Only the rp-app marker
-    // class remains for app-only styling.
     if (window.Capacitor) document.documentElement.classList.add("rp-app");
   </script>
   {/* Search-engine verification — the owner's real codes (sent 2026-11-29). Google is also verified via the Cloudflare DNS TXT record carrying the same token. Baidu/Naver metas are added only if the owner registers there. */}
@@ -461,48 +452,27 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       carry body/html specificity so they win over global.css regardless of
       bundle order. Filled-ad rules are untouched: empty collapse stays
       keyed on data-ad-empty without data-ad-filled (global.css). */}
+  {/* Inline-style notes (post-#964: comments moved out of the shipped
+      style block): muted tokens darkened for WCAG AA margin; ticker edge
+      fade inset; 48px touch floors restated with body specificity so
+      they beat global.css; install banner overlays (no CLS padding);
+      chart skeleton height reserve; print block drops interactive
+      chrome, dark ink on white, globox printed dark (lime-on-white
+      was ~1.3:1), table headers repeat. */}
   <style is:global>
-    /* 4) Small grey text -> WCAG AA with margin: darken the muted tokens
-       (light --mut #565040 was 7.56:1 on --bg; #4a4436 is 9.11:1, dark
-       #cdc5ae 9.83:1 on --card; header muted likewise on the navy bar). */
     html:root{--mut:#4a4436;--hdmut:#cec09e}
     @media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--mut:#cdc5ae;--hdmut:#b3a888}}
     html:root[data-theme="dark"]{--mut:#cdc5ae;--hdmut:#b3a888}
     body #chart .c-readout .cr-d{opacity:.92}
-    /* 2) Ticker edge clipping: inset the marquee and widen the edge fade
-       mask. Animation/RTL keyframes and the duplicated .tk-in tracks are
-       unchanged, so the loop stays seamless in both directions. */
     body .tk{padding-inline:20px;mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
     @media (prefers-reduced-motion:reduce){body .tk{mask-image:none;-webkit-mask-image:none}}
-    /* 3) Touch targets >=44px: range buttons were ~36px wide (1D/1W/1M),
-       ticker links ~20px tall, footer links ~36px on the live tree. */
-    /* 48px, not 44: these body-prefixed rules beat global.css by
-       specificity, so at 44px they silently undid the 48px floor there
-       (measured live 2026-12-21: ticker/range/footer/nav all computed
-       44px, Accessibility mobile 96 in one PageSpeed run). */
     body .rg button,body .seg button{min-width:48px;min-height:48px}
     body .tk a.tk-i{display:inline-flex;align-items:center;min-height:48px}
     body .ft a{min-height:48px;min-width:48px;display:inline-flex;align-items:center}
     body .nav a,body .mnl a{min-height:48px;min-width:48px}
-    /* 5) Install banner is a fixed overlay (.pwa in global.css): CLS
-       2026-12-19 removed the body.pwa-on in-flow padding (152px added
-       12 s after load shifted the whole page end). The bar now overlays
-       the corner with no layout shift; dismissal (rp_pwa_x) and the
-       12 s show delay are in the hub script below. */
-    /* 7) Chart skeleton reserve (markup is AssetPage.astro chartbox/#chart;
-       global.css already fixes #chart height — restated here so the box
-       can never collapse to 0 before the chart library paints). */
     body .chartbox #chart{height:260px;min-height:220px}
     @media(max-width:900px){body .chartbox #chart{height:240px}}
     body .chartbox:fullscreen #chart,body .chartbox.fsx #chart{height:auto}
-    /* 8) Print (audit 2026-12-24): no print CSS existed anywhere, so
-       printing emitted nav/search/ads/app banner on the dark theme.
-       One block here covers every Base consumer. Chrome that only
-       makes sense interactively is dropped; the price's own stamp
-       ([data-updated] chip, render.ts) and the source line
-       (p.k.small, AssetPage) stay, in dark ink on white. Token
-       overrides carry html:root:not([data-theme="light"]) so they
-       beat global.css's dark-scheme and data-theme="dark" tokens. */
     @media print{
       @page{margin:14mm}
       html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"]{--bg:#fff;--card:#fff;--fg:#111;--mut:#333;--line:#bbb;--acc:#111;--accbg:#fff;--thbg:#eee;--thfg:#111;--ink:#111;--onink:#fff;--hd:#fff;--onhd:#111;--hdmut:#333;color-scheme:light}
@@ -510,15 +480,12 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       body .hd,body .ft,body .appstrip,body .pwa,body .apppop,body #rp-splash,body .skip,body .tk,body .adslot,body .sr,body input[type="search"],body .chart-expand,body .bnav,body .geo,body #rp-consent,body .dd-p,body .rp-sheet-backdrop,body .partner-slot,body .partner-fallback,body .share-row,body .hacts,body .rg,body .seg,body .mnavp,body .nvd,body #rp-exit-toast,body .pollbar{display:none!important}
       body{padding-bottom:0!important}
       body a{color:#111;text-decoration:none}
-      /* Post-#962 print audit: .globox is a hard-coded navy surface with
-         a lime value — with background graphics off (the browser
-         default) the global USD price printed lime-on-white (~1.3:1,
-         invisible). Print it as dark ink on white like every token. */
       body .globox,body .pwrap.globox{background:#fff!important;border-color:#bbb!important}
       body .globox .globv,body .globox .plabel.glob,body .globox .gunit{color:#111!important}
       body [data-updated]{display:inline-block!important;color:#111!important}
       body p.k.small{display:block!important;color:#111!important}
-      body table{break-inside:auto}
+      body .tbl{overflow:visible;max-height:none}
+      body table{break-inside:auto;width:100%}
       body tr{break-inside:avoid;page-break-inside:avoid}
       body thead{display:table-header-group}
       body tfoot{display:table-footer-group}
@@ -575,7 +542,6 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       window.addEventListener("rp:boot", hide);
       window.addEventListener("load", function () { setTimeout(hide, 350); });
       setTimeout(hide, 3500);
-      // Slow first paint: swap the frozen logo for the skeleton shape.
       setTimeout(function () {
         if (done) return;
         var sk = document.getElementById("rp-skel-boot");
@@ -622,7 +588,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         <span class="dd-cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="dd-p" id="dd-cc-panel" role="group" aria-label={t(lang, "country")} hidden>
-        <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "search_country")} aria-label={t(lang, "search_country")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /></div>
+        <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "search_country")} aria-label={t(lang, "search_country")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /><span class="dd-count" role="status" aria-label={t(lang, "search_country")}></span></div><div class="dd-empty" hidden aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="dd-empty-n"></span></div>
       </div>
     </div>
     <div class="dd dd-lg">
@@ -631,7 +597,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         <span class="dd-cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="dd-p" id="dd-lg-panel" role="group" aria-label={t(lang, "language")} hidden>
-        <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "language")} aria-label={t(lang, "language")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /></div>
+        <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "language")} aria-label={t(lang, "language")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /><span class="dd-count" role="status" aria-label={t(lang, "language")}></span></div><div class="dd-empty" hidden aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="dd-empty-n"></span></div>
       </div>
     </div>
     <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")} aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg></button>
@@ -717,6 +683,10 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     const themeBtn = document.getElementById("theme-btn");
     const syncThemePressed = () => { const dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; themeBtn?.setAttribute("aria-pressed", String(dark)); };
     syncThemePressed();
+    // Post-#964: with no manual choice the CSS follows the OS scheme,
+    // but aria-pressed was only synced at boot/click — an OS dark-mode
+    // flip mid-session left the toggle announcing the wrong state.
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemePressed);
     themeBtn?.addEventListener("click", () => {
       const dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
       const next = dark ? "light" : "dark";
@@ -778,12 +748,13 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         panel.style.maxHeight = `${Math.max(160, innerHeight - r.bottom - 18)}px`;
       };
       const unplace = () => { wrap.classList.remove("rp-open"); trigger.setAttribute("aria-expanded", "false"); panel.classList.remove("rp-fixed"); panel.style.top = ""; panel.style.left = ""; panel.style.maxHeight = ""; };
-      const open = () => { document.querySelectorAll(".nvp.rp-open").forEach((w) => { if (w !== wrap) w.classList.remove("rp-open"); }); wrap.classList.add("rp-open"); trigger.setAttribute("aria-expanded", "true"); place(); };
+      let suppressFocusOpen = false;
+      const open = () => { document.querySelectorAll(".nvp.rp-open").forEach((w) => { if (w !== wrap) { w.classList.remove("rp-open"); w.querySelector(".nvt")?.setAttribute("aria-expanded", "false"); const p2 = w.querySelector(".nvd") as HTMLElement | null; p2?.classList.remove("rp-fixed"); if (p2) { p2.style.top = ""; p2.style.left = ""; p2.style.maxHeight = ""; } } }); wrap.classList.add("rp-open"); trigger.setAttribute("aria-expanded", "true"); place(); };
       wrap.addEventListener("mouseenter", open);
-      wrap.addEventListener("focusin", open);
+      wrap.addEventListener("focusin", () => { if (suppressFocusOpen) { suppressFocusOpen = false; return; } open(); });
       wrap.addEventListener("mouseleave", unplace);
       wrap.addEventListener("focusout", (e) => { if (!wrap.contains(e.relatedTarget as Node)) unplace(); });
-      wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { unplace(); (document.activeElement as HTMLElement)?.blur(); } });
+      wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { unplace(); suppressFocusOpen = true; trigger.focus(); } });
       trigger.addEventListener("click", (e) => { if (matchMedia("(hover: none)").matches && !wrap.classList.contains("rp-open")) { e.preventDefault(); open(); return; } unplace(); trigger.blur(); });
       // Stuck-menu fix (browser audit): the panel is position:fixed, so
       // scrolling/resizing moved the trigger away while the panel stayed
@@ -811,7 +782,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       addEventListener("resize", syncNavFade);
       syncNavFade();
     }
-    document.querySelector("[data-bnav-more]")?.addEventListener("click", () => { if (toggleMnav()) window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.querySelector("[data-bnav-more]")?.addEventListener("click", () => { if (toggleMnav()) window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
     try { (() => {
       const strip = document.querySelector(".appstrip") as HTMLElement | null;
       const bar = document.getElementById("pwa");
@@ -969,7 +940,9 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       const search = panel.querySelector<HTMLInputElement>(".dd-si");
       const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
       const visible = () => items.filter((i) => !i.classList.contains("dd-hide"));
-      const resetFilter = () => { if (search) search.value = ""; for (const i of items) i.classList.remove("dd-hide"); };
+      const countEl = panel.querySelector<HTMLElement>(".dd-count");
+      const emptyRow = panel.querySelector<HTMLElement>(".dd-empty");
+      const resetFilter = () => { if (search) search.value = ""; for (const i of items) i.classList.remove("dd-hide"); if (countEl) countEl.textContent = ""; if (emptyRow) emptyRow.hidden = true; };
       const setOpen = (open: boolean) => {
         if (open) hydrate();
         panel.hidden = !open;
@@ -1027,6 +1000,13 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         const q = norm(search.value.trim());
         folded ??= items.map((i) => norm(i.dataset.search ?? ""));
         items.forEach((i, ix) => i.classList.toggle("dd-hide", !!q && !folded![ix].includes(q)));
+        // Post-#964: a no-match filter left a blank panel with no
+        // feedback (visual or screen-reader) and Enter silently did
+        // nothing. Show the live result count (language-neutral
+        // numerals) and an explicit empty row at zero.
+        const visCount = q ? visible().length : items.length;
+        if (countEl) countEl.textContent = q ? String(visCount) : "";
+        if (emptyRow) { emptyRow.hidden = visCount !== 0; const en = emptyRow.querySelector(".dd-empty-n"); if (en) en.textContent = `0 / ${items.length}`; }
       });
       dd.addEventListener("keydown", (e) => {
         if (e.key === "Escape") { setOpen(false); btn.focus(); return; }
@@ -1094,8 +1074,15 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       addEventListener("hashchange", () => hd.classList.remove("hd-hide"));
     })();
   </script>
+  {/* Hit beacon + empty-ad sweep (owner 2027-01-01 P0): with no consent /
+      blocked network / loader error nothing collapsed reserved slots and
+      white boxes stayed forever. From 8 s, an unfilled slot the loader
+      never attempted collapses only in/near the viewport; assigned slots
+      are the loader's verdict, never the sweep's; a later consent
+      un-hides swept slots in run(). The 2 s sweep stops itself once no
+      unattempted candidate remains. */}
   <script is:inline>
-    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "text/plain" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "text/plain" }, credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} /* Empty-ad sweep (owner 2027-01-01, P0 fix): the ad loader is consent-gated, so with no consent / blocked network / loader error nothing ever collapsed the reserved slots and white boxes stayed forever. From 12s, an unfilled slot the loader never attempted collapses ONLY while in/near the viewport — the old one-shot sweep also killed every below-fold slot before the reader (or a late consent) ever reached it, and display:none then starved the loader's IntersectionObserver. Assigned/attempted slots are the loader's verdict, never the sweep's; a later consent un-hides swept slots in run() before assignment. Post-958: the 2s sweep stops itself once no unattempted candidate remains (it queried the DOM forever on every page); a later consent/resize rerun assigns through run(), which never needed the sweep. */ setTimeout(function(){var sweepIv=0;var sweep=function(){if(document.hidden)return;var cand=document.querySelectorAll(".adslot:not([data-ad-filled=\"1\"]):not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred]):not([data-ad-empty])");if(!cand.length&&sweepIv){clearInterval(sweepIv);return}cand.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight+600&&r.bottom>-600){el.removeAttribute("data-ad-pending");el.setAttribute("data-ad-empty","1")}})};sweep();document.querySelectorAll(".partner-slot:not([hidden])").forEach(function(el){if(!el.children.length){el.hidden=true;var fb=el.nextElementSibling;if(el.dataset.partnerSlot==="primary"&&fb&&fb.classList.contains("partner-fallback")){fb.hidden=false;var ad=fb.querySelector(".adslot");if(ad)ad.removeAttribute("data-ad-deferred");if(window.__rpAdsRun)window.__rpAdsRun()}}});sweepIv=setInterval(sweep,2000)},8000);
+    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "text/plain" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "text/plain" }, credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} setTimeout(function(){var sweepIv=0;var sweep=function(){if(document.hidden)return;var cand=document.querySelectorAll(".adslot:not([data-ad-filled=\"1\"]):not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred]):not([data-ad-empty])");if(!cand.length&&sweepIv){clearInterval(sweepIv);return}cand.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight+600&&r.bottom>-600){el.removeAttribute("data-ad-pending");el.setAttribute("data-ad-empty","1")}})};sweep();document.querySelectorAll(".partner-slot:not([hidden])").forEach(function(el){if(!el.children.length){el.hidden=true;var fb=el.nextElementSibling;if(el.dataset.partnerSlot==="primary"&&fb&&fb.classList.contains("partner-fallback")){fb.hidden=false;var ad=fb.querySelector(".adslot");if(ad)ad.removeAttribute("data-ad-deferred");if(window.__rpAdsRun)window.__rpAdsRun()}}});sweepIv=setInterval(sweep,2000)},8000);
   </script>
   <div class="pwa" id="pwa" hidden>
     {/* Platform icons replace the old "download the app — tap here" text
