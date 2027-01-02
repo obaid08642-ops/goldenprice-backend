@@ -1579,3 +1579,15 @@ p{text-wrap:pretty}
       a 48px button with 5px breathing room each side. */
 @media(min-width:1024px){.adrail.homerail{justify-content:center}}
 .hd .ic{width:48px;height:48px;min-width:48px;min-height:48px}
+
+/* ===== Frontend audit post-#962 (2027-01-02, code+computation) =====
+   1) .card.prose is capped at the 70ch reading measure (~716px with
+      padding) but sat at inline-start of an 860-1100px rail column —
+      and of the full 1486px row on data-deletion (no rail, no ads) —
+      leaving a 144-770px dead band on one side only. Centre the
+      reading column so the gutters balance; measure unchanged.
+   2) .mnavp capped at 74vh: mobile Safari's vh includes the area
+      under the URL bar, so the open menu ran under the fixed bottom
+      nav. dvh + a header/bottom-nav allowance keeps it on screen. */
+.card.prose{margin-inline:auto;width:100%}
+.mnavp{max-height:min(74dvh,calc(100dvh - 124px))}
