@@ -465,6 +465,12 @@ export default {
       response = json({ error: "gateway error" }, 502, rateHeaders);
     }
     let success = (response.status >= 200 && response.status < 300) || response.status === 304;
+    // MCP notifications are fire-and-forget protocol traffic: origin
+    // flags them apiNoCharge (202, no body), but the 202 read as a
+    // delivered success here and debited 1 credit per notification —
+    // gateway/origin credit parity break (post-962 audit).
+    if (success && isMcp && typeof mcpBody?.method === "string" &&
+        mcpBody.method.startsWith("notifications/")) success = false;
     if (success && isMcp) {
       try { const j = await response.clone().json(); if (j && j.error) success = false; } catch { /* non-JSON: status decides */ }
     }

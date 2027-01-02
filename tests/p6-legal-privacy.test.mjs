@@ -29,7 +29,7 @@ test("deleteByEmail deletes every email-linked category and unlinks payments", a
     [/DELETE FROM email_subscriptions/, [1]],
   ]);
   const s = await deleteByEmail(sql, "User@Example.com");
-  assert.deepEqual(s, { apiClients: 1, apiUsageDays: 3, legacyApiKeys: 1, priceAlerts: 2, contactMessages: 1, emailSubscriptions: 1, paymentEventsUnlinked: 1, invoicesAnonymized: 0, webhookAlerts: 0, retentionEvents: 0 });
+  assert.deepEqual(s, { apiClients: 1, apiUsageDays: 3, legacyApiKeys: 1, priceAlerts: 2, contactMessages: 1, emailSubscriptions: 1, paymentEventsUnlinked: 1, invoicesAnonymized: 0, webhookAlerts: 0, retentionEvents: 0, privacyRequestsAnonymized: 0, emailSuppressionRetained: true });
   assert.ok(sql.calls.every((c) => !c.q.includes("User@Example.com")), "email is a bound parameter, never interpolated");
 });
 
@@ -65,7 +65,7 @@ test("retention enforces every published category with age predicates", async ()
     "tg_local_alerts", "push_subscriptions", "push_tokens", "api_hits", "privacy_requests"])
     assert.ok(sql.calls.some((c) => c.q.includes(`DELETE FROM ${t}`)), t);
   assert.ok(sql.calls.every((c) => /interval|CURRENT_DATE/.test(c.q)), "no unbounded delete");
-  assert.equal(Object.keys(out).length, 10);
+  assert.equal(Object.keys(out).length, 11); // + webhookDeliveries (post-962)
   assert.equal(RETENTION.alertsDays, 90);
   assert.equal(await runRetention(null), null);
 });

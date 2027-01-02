@@ -125,7 +125,18 @@ export function churnSaveEffect(row, action, now = Date.now()) {
     const base = Math.max(now, new Date(row.expires_at || now).getTime());
     return { ok: true, action, expiresAt: new Date(base + 30 * DAY), note: "churn-save pause +30d" };
   }
-  if (action === "discount") return { ok: true, action, saveDiscountPct: 30, note: "churn-save 30% next period" };
+  if (action === "discount") {
+    // One claim per year, like pause: the discount is cleared when a
+    // payment consumes it, so without a claim stamp the customer could
+    // re-arm 30% after every renewal forever (perpetual discount via
+    // the public churn-save endpoint). An already-armed discount is
+    // likewise not re-claimable (it would only refresh the stamp).
+    if ((row.save_discount_pct || 0) > 0) return { ok: false, error: "discount already active" };
+    const claimed = row.save_discount_claimed_at ? new Date(row.save_discount_claimed_at).getTime() : 0;
+    if (Number.isFinite(claimed) && claimed > 0 && now - claimed < 365 * DAY)
+      return { ok: false, error: "discount already used this year" };
+    return { ok: true, action, saveDiscountPct: 30, note: "churn-save 30% next period" };
+  }
   if (action === "annual") return { ok: true, action, billingPeriod: "annual", note: "churn-save switch to annual" };
   if (action === "downgrade") return { ok: true, action, plan: "free", autoRenew: false, note: "churn-save downgrade to free" };
   return { ok: true, action, autoRenew: false, note: "auto-renew cancelled by customer" };

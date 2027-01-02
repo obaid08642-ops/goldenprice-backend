@@ -18,6 +18,7 @@ import crypto from "node:crypto";
 import { tokenKindFor } from "./fcm-push.js";
 import { isFcmSendable } from "./push-token-kind.js";
 import { canSend } from "./notification-prefs.js";
+import { staleWindowMs } from "./data-quality.js";
 import { attemptDue, recordAttemptFailure, clearAttempts, MAX_SEND_ATTEMPTS } from "./alert-attempts.js";
 
 export { MAX_SEND_ATTEMPTS };
@@ -164,6 +165,19 @@ export async function checkNativeAlerts({ rows, prices, send, markFired, pruneTo
   const isDue = (a) => {
     if (latchedAt(a) !== null) return true;
     const raw = prices?.[a.sym];
+    // A stale price never latches a crossing (post-962 audit): if the
+    // feed died after crossing, a new alert fired immediately on a
+    // days-old price as if it had just crossed. Cadence-aware window
+    // (staleWindowMs) so monthly/manual classes keep their long
+    // honesty bounds. Bare-number prices (test shape) carry no stamp
+    // and keep the legacy behaviour.
+    if (raw && typeof raw === "object") {
+      const t = Number(raw.t);
+      // Only a real stamp can prove staleness; a stampless {price}
+      // entry (the documented injected shape) keeps legacy behaviour.
+      if (Number.isFinite(t) && t > 0 &&
+          (t > nowMs + 5 * 60 * 1000 || nowMs - t > staleWindowMs(raw, a.sym))) return false;
+    }
     return crossed(a.dir, typeof raw === "number" ? raw : raw?.price, a.target);
   };
   // Badge = alerts due for this token in this pass (unread count the
