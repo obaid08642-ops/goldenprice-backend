@@ -355,6 +355,7 @@ if (!infolinksDisabled && !csp.includes("https://resources.infolinks.com"))
 const VERIFY_METAS = [
   '<meta name="clckd" content="60e0622655c1b0e69437a8ccbceceb6e" />',
   '<meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />',
+  '<meta name="c0c4e282e716f40aacd2568979490dac3630c09a" content="c0c4e282e716f40aacd2568979490dac3630c09a" />',
   '<meta name="bitmedia-site-verification" content="9eae2620b8e41ce01eaccd7ab35c3716" />',
   '<meta name="mnd-ver" content="eddcsbkaiclaylvputt0g" />',
 ];
