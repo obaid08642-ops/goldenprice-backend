@@ -72,7 +72,7 @@ const view = (key, v) => ({
   mode: "area", plain: false, intraday: false, lang: "en",
   unitLabel: "", format: String, viewKey: key,
 });
-const box = { clientWidth: 0, clientHeight: 200, style: {}, innerHTML: "", append: () => {} };
+const box = { clientWidth: 0, clientHeight: 200, style: {}, innerHTML: "", append: () => {}, addEventListener: () => {} }; // #938 wheel guard listens on the box
 const last = () => drawn[drawn.length - 1];
 
 // stale retry must not repaint over a newer draw

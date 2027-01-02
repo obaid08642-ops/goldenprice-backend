@@ -1514,3 +1514,30 @@ html[data-rp-ads-consent="denied"] .adpair:not(:has(.adslot[data-ad-filled="1"])
 .tk{background:color-mix(in srgb,var(--accbg) 55%,var(--card));color:var(--fg)}
 .tk .tk-i{color:var(--fg)}
 .tk:not(:has(.tk-i)){display:none}
+/* ===== Deep UI/UX audit post-#941 (2027-01-02, code+HTTP, no browser) =====
+   1) Desktop/tablet nav: the #935 wrap rule and the #936 scroller-fade
+      rule contradicted each other — wrap won, so long languages grew
+      the sticky header to a third row and the fade mask measured a
+      non-scrolling row. One nowrap scroller row (fade = more items),
+      header stays exactly brand row + nav row at >=768px.
+   2) Tablet 768-900px showed BOTH the nav row and the hamburger that
+      duplicates it; hamburger hides there (<=767px bottom-nav More
+      still opens the same panel), header grid drops its empty column.
+   3) Dropdown panels: compact but complete (97 langs / 215 countries
+      verified in the JSON payload on both domains) — search input
+      reaches the 48px touch floor, panel caps at 72dvh so it never
+      runs under the bottom nav / off a short landscape viewport.
+   4) Close/check glyphs are inline SVG now; size them from controls.
+   5) Footer language strip gets its visible label (the six rotating
+      cross-host links were orphan names with only an aria-label). */
+.hd-nav .nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+.hd-nav .nav>*{flex:none}
+@media(min-width:768px) and (max-width:900px){
+  .hd .mnav{display:none}
+  .hd-in{grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"brand country lang theme"}
+}
+@media(min-width:901px){.dd-p{max-height:min(72dvh,520px)}}
+.dd-si{min-height:48px}
+.dd-ck{display:inline-flex;flex:none}.dd-ck svg{width:16px;height:16px;display:block}
+.pw-x svg,.apppop-x svg,.geo-x svg{width:18px;height:18px;display:block;margin:auto}
+.ft-langs-h{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:var(--fg)}
