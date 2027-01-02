@@ -90,6 +90,13 @@ export async function exportByEmail(sql, email) {
     ? await sql`SELECT id, url, sym, dir, target, repeat, active, created_at
         FROM webhook_alerts WHERE client_id = ANY(${clients.map((c) => c.id)}::int[]) ORDER BY id`
     : [];
+  // Email suppression (bounce/complaint/unsubscribe) is email-linked
+  // data too (post-962 audit): it was in neither export nor delete.
+  // Export discloses it; delete RETAINS it deliberately — erasing a
+  // suppression would re-enable mail the address refused/bounced,
+  // which is the opposite of the data subject's instruction.
+  const emailSuppressions = await sql`SELECT email, reason, source, created_at
+    FROM email_suppressions WHERE lower(email) = ${e}`;
   return {
     exportedAt: new Date().toISOString(),
     email: e,
@@ -100,6 +107,7 @@ export async function exportByEmail(sql, email) {
     contactMessages: contact,
     emailSubscriptions: subscriptions,
     invoices,
+    emailSuppressions,
     webhookAlerts: webhookAlerts.map(({ secret, ...w }) => w),
     notEmailLinked:
       "Push tokens, web-push subscriptions and Telegram alert chat ids are not linked to an email address and cannot be exported by email; they contain only a device/chat identifier plus alert settings and language/country.",
@@ -134,9 +142,19 @@ export async function deleteByEmail(sql, email) {
   const alerts = (await sql`DELETE FROM alerts WHERE lower(email) = ${e} RETURNING 1`).length;
   const contact = (await sql`DELETE FROM contact_messages WHERE lower(email) = ${e} RETURNING 1`).length;
   const subscriptions = (await sql`DELETE FROM email_subscriptions WHERE lower(email) = ${e} RETURNING 1`).length;
+  // Other privacy requests for this address still hold the plaintext
+  // email + a live token (post-962 audit): a completed deletion left
+  // them behind. Anonymise + close every non-completed one; the
+  // executing request itself is completed/anonymised by the caller.
+  // email_suppressions is retained on purpose (see exportByEmail).
+  const privacyRequestsAnonymized = (await sql`UPDATE privacy_requests
+    SET email = NULL, token_hash = NULL,
+        status = CASE WHEN status IN ('pending', 'verified') THEN 'rejected' ELSE status END
+    WHERE lower(email) = ${e} AND status <> 'completed' RETURNING 1`).length;
   return { apiClients, apiUsageDays: usage, legacyApiKeys: legacyKeys, priceAlerts: alerts,
     contactMessages: contact, emailSubscriptions: subscriptions, paymentEventsUnlinked: paymentsUnlinked,
-    invoicesAnonymized, webhookAlerts, retentionEvents };
+    invoicesAnonymized, webhookAlerts, retentionEvents, privacyRequestsAnonymized,
+    emailSuppressionRetained: true };
 }
 
 // Identifier-based deletion for data with no email link.
@@ -188,8 +206,15 @@ export async function runRetention(sql, r = RETENTION) {
     WHERE updated_at < now() - (${r.pushTokenIdleDays}::int * interval '1 day') RETURNING 1`).length;
   out.apiUsageDays = (await sql`DELETE FROM api_hits
     WHERE day < CURRENT_DATE - ${r.apiUsageDays}::int RETURNING 1`).length;
+  // Verified-but-never-executed requests too (post-962 audit): their
+  // token expires at 30 days (verifiedRow), but the row — plaintext
+  // email included — was exempt from retention forever.
   out.privacyPending = (await sql`DELETE FROM privacy_requests
-    WHERE status = 'pending' AND created_at < now() - (${r.privacyPendingDays}::int * interval '1 day') RETURNING 1`).length;
+    WHERE status IN ('pending', 'verified') AND created_at < now() - (${r.privacyPendingDays}::int * interval '1 day') RETURNING 1`).length;
+  // Webhook delivery log had no retention at all: one row per delivery
+  // (incl. every test ping) grew unbounded. Same 90-day alert window.
+  out.webhookDeliveries = (await sql`DELETE FROM webhook_deliveries
+    WHERE created_at < now() - (${r.alertsDays}::int * interval '1 day') RETURNING 1`).length;
   return out;
 }
 

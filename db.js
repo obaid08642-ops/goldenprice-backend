@@ -323,6 +323,10 @@ export async function initDb() {
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS subscription_id TEXT`;
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS dunning_since TIMESTAMPTZ`;
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS save_discount_pct INT NOT NULL DEFAULT 0`;
+  // Claim stamp for the churn-save discount (post-962 audit): pct is
+  // cleared on consume, so without this the 30% could be re-armed after
+  // every renewal forever. One claim per year, like save_paused_at.
+  await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS save_discount_claimed_at TIMESTAMPTZ`;
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS save_paused_at TIMESTAMPTZ`;
   // Phase 7 instant free keys: email verification + issuance provenance.
   await sql`ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS verify_code_hash TEXT`;
@@ -348,6 +352,17 @@ export async function initDb() {
   await sql`CREATE UNIQUE INDEX IF NOT EXISTS api_clients_key_hash ON api_clients (api_key_hash) WHERE api_key_hash IS NOT NULL`;
   await sql`CREATE INDEX IF NOT EXISTS api_clients_prev_key_hash ON api_clients (prev_api_key_hash) WHERE prev_api_key_hash IS NOT NULL`;
   await sql`CREATE INDEX IF NOT EXISTS api_clients_canonical_email ON api_clients (canonical_email) WHERE canonical_email IS NOT NULL`;
+  // One ACTIVE free key per canonical inbox, enforced by the database
+  // (post-962 audit): the /api/keys dup check is read-then-insert, so
+  // two parallel requests both created pending rows and both verified
+  // into two free keys (double quota). The verify UPDATE also carries
+  // a NOT EXISTS guard; this partial unique index is the race-proof
+  // backstop. If legacy duplicates already exist the index cannot
+  // build — log and continue (init must not die) rather than fail boot;
+  // the NOT EXISTS guard still stops new duplicates sequentially.
+  try {
+    await sql`CREATE UNIQUE INDEX IF NOT EXISTS api_clients_one_free_per_inbox ON api_clients (canonical_email) WHERE status = 'approved' AND plan = 'free' AND canonical_email IS NOT NULL`;
+  } catch (e) { console.error("one-free-per-inbox index deferred (legacy duplicates?)", e.message || e); }
   await sql`CREATE INDEX IF NOT EXISTS api_clients_email ON api_clients (email)`;
   // Post-956 audit: privacy export/delete and suppression match
   // lower(email) on five tables, and instant-key abuse checks match
@@ -380,6 +395,8 @@ export async function initDb() {
   await sql`CREATE INDEX IF NOT EXISTS webhook_alerts_active ON webhook_alerts (active, sym)`;
   await sql`CREATE INDEX IF NOT EXISTS webhook_alerts_client ON webhook_alerts (client_id)`;
   await sql`CREATE TABLE IF NOT EXISTS webhook_deliveries (id BIGSERIAL PRIMARY KEY, alert_id BIGINT NOT NULL REFERENCES webhook_alerts(id) ON DELETE CASCADE, delivery_id TEXT NOT NULL UNIQUE, ok BOOLEAN NOT NULL, status INT, attempts INT NOT NULL DEFAULT 1, error TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`CREATE INDEX IF NOT EXISTS webhook_deliveries_alert ON webhook_deliveries (alert_id, created_at DESC)`;
+  await sql`CREATE INDEX IF NOT EXISTS webhook_deliveries_created ON webhook_deliveries (created_at)`;
   await sql`CREATE TABLE IF NOT EXISTS email_subscriptions (id SERIAL PRIMARY KEY, email TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'newsletter', lang TEXT NOT NULL DEFAULT 'en', token TEXT NOT NULL UNIQUE, confirmed_at TIMESTAMPTZ, unsubscribed_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (email, kind))`;
   await sql`CREATE INDEX IF NOT EXISTS email_subs_lower_email ON email_subscriptions (lower(email))`;
   // Double opt-in for email price alerts: new alerts carry confirmed_at
@@ -396,6 +413,9 @@ export async function initDb() {
     id SERIAL PRIMARY KEY, provider TEXT NOT NULL, event_ref TEXT NOT NULL,
     client_id INT, kind TEXT NOT NULL, amount NUMERIC, currency TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (provider, event_ref))`;
+  // Refund denominator (latest capture per client) + privacy unlink both
+  // filter by client_id — sequential scan without this (post-962 audit).
+  await sql`CREATE INDEX IF NOT EXISTS payment_events_client ON payment_events (client_id, kind, id DESC)`;
   // History-backfill automation: one row per scheduler/manual pass, so the
   // admin status surface can show what the healer did and when.
   // Invoices (Phase 10, invoices.js): one per provider event, credit

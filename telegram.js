@@ -1568,7 +1568,11 @@ export function mountTelegram(deps) {
       // Crossing latch (twin of push/native/email): a latched alert
       // stays due through a recross; stale latches retire unsent.
       const latchMs = a.crossed_at ? new Date(a.crossed_at).getTime() : NaN;
-      if (!alertCrossed(a.dir, Number(a.target), item?.price) && !Number.isFinite(latchMs)) continue;
+      // A stale price never latches a crossing (post-962 audit, twin
+      // of email/push/native/webhook): the overview item's cadence-
+      // aware stale flag gates the first observation; a latched
+      // crossing stays due.
+      if ((item?.stale || !alertCrossed(a.dir, Number(a.target), item?.price)) && !Number.isFinite(latchMs)) continue;
       if (Number.isFinite(latchMs) && nowMs - latchMs > 7 * 24 * 3600 * 1000) {
         clearAttempts(tgAlertAttempts, a.id);
         await alertStore.markFired(a.id).catch(() => {});

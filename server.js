@@ -3610,6 +3610,19 @@ const pushPath = (lang, cc0, sym) => {
   const meta = BY_SYM[sym], cc = String(cc0 || "").toLowerCase();
   return meta?.tail ? `/${lang}/p/${meta.slug}/` : sym === "GOLD" && cc ? `/${lang}/${cc}/` : cc && meta?.slug ? `/${lang}/${cc}/${meta.slug}/` : `/${lang}/`;
 };
+// A stale price never latches a crossing (post-962 audit, all alert
+// twins): if a feed died after crossing, a newly created alert fired
+// immediately on a days-old cached price as if it had just crossed.
+// Cadence-aware window (staleWindowMs); an already-latched crossing
+// stays due — it was observed while fresh.
+const freshCrossed = (a, nowMs) => {
+  const e = cache.prices[a.sym];
+  if (!e || e.price == null) return false;
+  const t = Number(e.t);
+  if (!Number.isFinite(t) || t <= 0 || t > nowMs + 5 * 60 * 1000 ||
+      nowMs - t > staleWindowMs(e, a.sym)) return false;
+  return a.dir === "above" ? e.price >= a.target : e.price <= a.target;
+};
 const pushAttempts = new Map(); // push alert id -> {count, retryAt} backoff (alert-attempts.js; cap = cooldown, never death)
 async function checkPushAlerts() {
   // No pushReady early-return: crossings latch even while VAPID is
@@ -3618,8 +3631,7 @@ async function checkPushAlerts() {
   let list; try { list = await activePushAlerts(); } catch { return; }
   const nowMs = Date.now();
   for (const a of list) {
-    const p = cache.prices[a.sym]?.price;
-    const crossedNow = p != null && ((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target));
+    const crossedNow = freshCrossed(a, nowMs);
     // Crossing latch: a latched alert stays due even if the price
     // crossed back during quiet hours / backoff (deferral-loss fix,
     // twin of checkNativeAlerts). Stale latches retire unsent.
@@ -3893,8 +3905,7 @@ async function checkPriceAlerts() {
   let list; try { list = await activeAlerts(); } catch { return; }
   const nowMs = Date.now();
   for (const a of list) {
-    const p = cache.prices[a.sym]?.price;
-    const crossedNow = p != null && ((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target));
+    const crossedNow = freshCrossed(a, nowMs);
     const latchMs = a.crossed_at ? new Date(a.crossed_at).getTime() : NaN;
     if (!crossedNow && !Number.isFinite(latchMs)) continue;
     if (Number.isFinite(latchMs) && nowMs - latchMs > LATCH_MAX_AGE_MS) {

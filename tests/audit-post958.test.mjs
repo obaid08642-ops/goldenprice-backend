@@ -62,7 +62,9 @@ test("gateway snapshot: future-dated doc/seq rejected, small skew accepted", () 
 test("source pins: exact-suffix domain cap, discount consume, sweep guards, scopes shape", () => {
   assert.ok(!clientsSrc.includes('email LIKE ${"%@" + domain}'), "no wildcard LIKE domain cap");
   assert.ok(clientsSrc.includes("right(lower(email)"), "exact suffix domain count");
-  assert.ok(clientsSrc.includes("status = 'approved' AND save_discount_pct > 0"),
+  // Post-962: consume clears EVERY same-email row (pre-created awaiting
+  // checkouts each carried a copy), a superset of the approved-source pin.
+  assert.ok(clientsSrc.includes("id <> ${Number(id)} AND save_discount_pct > 0"),
     "discount consumed at source row on payment");
   assert.ok(clientsSrc.includes("webhookSweepRunning") && clientsSrc.includes("retentionSweepRunning"),
     "sweep overlap guards");

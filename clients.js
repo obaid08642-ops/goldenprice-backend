@@ -247,8 +247,21 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
     const decision = issuanceDecision({ ...(await freeCounts()), budget: gatewayBudget(env) });
     if (!decision.ok) return res.status(503).json({ ok: false, error: decision.message, reason: decision.reason });
     const key = newKey();
-    const r = await db`UPDATE api_clients SET status = 'approved', plan = 'free', approved_at = now(), email_verified_at = now(), verify_code_hash = NULL, api_key = NULL, api_key_hash = ${hashApiKey(key)}, api_key_prefix = ${keyPrefix(key)}, key_shown_at = now() WHERE id = ${id} AND status = 'pending_verification' RETURNING email`;
-    if (!r.length) return res.status(409).json({ ok: false, error: "already issued" });
+    // One active free key per canonical inbox (post-962 audit): the
+    // /api/keys dup check is read-then-insert, so parallel requests
+    // created two pending rows for one inbox and both verified into
+    // two free keys. NOT EXISTS stops the sequential second verify;
+    // the partial unique index (db.js) is the concurrency backstop —
+    // its violation lands here as the same honest 409, never a 500.
+    let r;
+    try {
+      r = await db`UPDATE api_clients SET status = 'approved', plan = 'free', approved_at = now(), email_verified_at = now(), verify_code_hash = NULL, api_key = NULL, api_key_hash = ${hashApiKey(key)}, api_key_prefix = ${keyPrefix(key)}, key_shown_at = now() WHERE id = ${id} AND status = 'pending_verification' AND NOT EXISTS (SELECT 1 FROM api_clients o WHERE o.id <> api_clients.id AND o.status = 'approved' AND o.plan = 'free' AND o.canonical_email IS NOT NULL AND o.canonical_email = api_clients.canonical_email) RETURNING email`;
+    } catch (e) {
+      if (/unique|duplicate/i.test(e.message || "")) return res.status(409).json({ ok: false, error: "this email already has an active key" });
+      console.error("keys verify", e.message || e);
+      return res.status(500).json({ ok: false, error: "failed" });
+    }
+    if (!r.length) return res.status(409).json({ ok: false, error: "already issued or this email already has an active key" });
     keyCache.clear(); negCache.clear();
     sendMail(c.email, "Your Radar Price free API key", `Your free API key:\n${key}\n\nBase URL: https://api.radarprice.org\nHeader: x-api-key: ${key}\nDocs: ${SITE}/en/developers/\nKeep it secret. Limits: ${PLANS.free.monthly} credits/month.\n`).catch(() => {});
     if (env.ALERT_EMAIL) sendMail(env.ALERT_EMAIL, "New free API key issued (instant)", `${c.email} verified and received a free key automatically.\nScopes: ${(c.scopes || []).join(", ")}\nSee admin dashboard > API clients for counts/usage; disable there anytime.`).catch(() => {});
@@ -287,18 +300,28 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
     if (!r.length || !statusTokenMatches(token, r[0])) return res.status(404).json({ ok: false, error: "not found" });
     if (r[0].status !== "approved") return res.status(409).json({ ok: false, error: `status is ${r[0].status}` });
     const out = await rotateKey(r[0]);
+    if (!out) return res.status(409).json({ ok: false, error: "key changed concurrently — retry" });
     res.set("Cache-Control", "no-store");
     res.json({ ok: true, key: out.key, keyPrefix: keyPrefix(out.key), prevValidUntil: out.prevValidUntil, message: "Save this key now — shown once here and emailed. The previous key works until prevValidUntil." });
   });
 
+  // Conditional on the row still being approved AND still holding the
+  // key we read (post-962 audit): admin rotate had no status check, so
+  // rotating a revoked/disabled row minted + emailed a fresh key that
+  // silently became valid on any later re-approve; and two parallel
+  // rotations both read the same prev key, so the first new key was
+  // overwritten with no grace window at all. Returns null on conflict.
   async function rotateKey(row) {
     const key = newKey();
     const graceH = Math.max(0, Number(env.KEY_ROTATION_GRACE_HOURS ?? 24) || 0);
     const prevHash = row.api_key_hash || (row.api_key ? hashApiKey(row.api_key) : null);
     const prevValidUntil = prevHash && graceH ? new Date(Date.now() + graceH * 3600 * 1000) : null;
-    await db`UPDATE api_clients SET api_key = NULL, api_key_hash = ${hashApiKey(key)}, api_key_prefix = ${keyPrefix(key)},
+    const done = await db`UPDATE api_clients SET api_key = NULL, api_key_hash = ${hashApiKey(key)}, api_key_prefix = ${keyPrefix(key)},
       prev_api_key_hash = ${prevValidUntil ? prevHash : null}, prev_expires_at = ${prevValidUntil},
-      key_rotated_at = now(), key_shown_at = now() WHERE id = ${row.id}`;
+      key_rotated_at = now(), key_shown_at = now() WHERE id = ${row.id} AND status = 'approved'
+      AND api_key_hash IS NOT DISTINCT FROM ${row.api_key_hash || null}
+      AND api_key IS NOT DISTINCT FROM ${row.api_key || null} RETURNING id`;
+    if (!done.length) return null;
     keyCache.clear(); negCache.clear();
     if (row.email) sendMail(row.email, "Your Radar Price API key was rotated", `Your new API key:\n${key}\n\nThe previous key ${prevValidUntil ? `stays valid until ${prevValidUntil.toISOString()}` : "is now invalid"}.\nDocs: ${SITE}/en/developers/\n`).catch(() => {});
     return { key, prevValidUntil };
@@ -345,7 +368,9 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
   app.post("/api/admin/clients/:id/rotate", admPost(async (req, res) => {
     const row = (await db`SELECT id, email, status, api_key, api_key_hash FROM api_clients WHERE id = ${Number(req.params.id)}`)[0];
     if (!row) return res.status(404).json({ error: "not found" });
+    if (row.status !== "approved") return res.status(409).json({ error: `status is ${row.status} — approve first, then rotate` });
     const out = await rotateKey(row);
+    if (!out) return res.status(409).json({ error: "key changed concurrently — retry" });
     res.json({ ok: true, key: out.key, keyPrefix: keyPrefix(out.key), prevValidUntil: out.prevValidUntil });
   }));
   app.post("/api/admin/clients/:id/reject", admPost(async (req, res) => { await db`UPDATE api_clients SET status = 'rejected', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
@@ -434,6 +459,16 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
       ON CONFLICT (provider, event_ref) DO NOTHING RETURNING id`;
     return r.length > 0;
   }
+  // Release a claim whose apply step failed (post-962 audit): claim-
+  // then-apply was not atomic, so a DB error during activation left
+  // the ledger row claimed, the webhook answered 500, the provider
+  // retried — and the retry read "duplicate" and never activated a
+  // paid plan (same shape lost refunds). Deleting the claim on apply
+  // failure makes the provider retry the real second attempt; a
+  // successful apply keeps the claim, so true replays stay duplicates.
+  async function releaseClaim(provider, eventRef) {
+    await db`DELETE FROM payment_events WHERE provider = ${provider} AND event_ref = ${eventRef}`.catch(() => {});
+  }
   const clientRow = async (id) =>
     (await db`SELECT id, email, status, plan, requested_plan, provider, provider_ref, expires_at, billing_period, auto_renew, subscription_id, save_discount_pct, save_paused_at, dunning_since FROM api_clients WHERE id = ${id}`)[0] || null;
   // Shared activation path for every "money received" signal (PayPal
@@ -455,7 +490,9 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
     if (currency !== "USD" || !(Number(amount) >= due)) return "amount-mismatch";
     if (!(await claimEvent(provider, eventRef, Number(id), "capture", Number(amount), currency))) return "duplicate";
     const base0 = row.expires_at && new Date(row.expires_at) > new Date() ? new Date(row.expires_at) : new Date();
-    await activate(Number(id), plan, new Date(base0.getTime() + periodDays(per) * 864e5), provider, eventRef.replace(/^(capture|sale):/, ""));
+    try {
+      await activate(Number(id), plan, new Date(base0.getTime() + periodDays(per) * 864e5), provider, eventRef.replace(/^(capture|sale):/, ""));
+    } catch (e) { await releaseClaim(provider, eventRef); throw e; }
     // Billing state in a second statement (keeps activate()'s shape):
     // period/subscription recorded, dunning + one-shot save discount cleared.
     await db`UPDATE api_clients SET billing_period = ${per}, subscription_id = COALESCE(${subscriptionId || null}, subscription_id), auto_renew = ${!!(subscriptionId || row.auto_renew)}, dunning_since = NULL, save_discount_pct = 0 WHERE id = ${Number(id)}`.catch(() => {});
@@ -463,8 +500,11 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
     // it from the customer's older approved row into the new row, and
     // clearing only the paying row left the source at 30% forever, so
     // every later checkout inherited the one-time discount again.
+    // Clear EVERY same-email row, not just approved (post-962 audit):
+    // pre-created awaiting_payment checkouts each carried a copy, and
+    // paying them one by one re-spent the one-time discount each time.
     if ((row.save_discount_pct || 0) > 0 && row.email)
-      await db`UPDATE api_clients SET save_discount_pct = 0 WHERE lower(email) = lower(${row.email}) AND id <> ${Number(id)} AND status = 'approved' AND save_discount_pct > 0`.catch(() => {});
+      await db`UPDATE api_clients SET save_discount_pct = 0 WHERE lower(email) = lower(${row.email}) AND id <> ${Number(id)} AND save_discount_pct > 0`.catch(() => {});
     // Phase 10: idempotent invoice per provider event; failure never
     // un-activates a paid plan (owner can re-issue from the ledger).
     const inv = await issueInvoice(db, { provider, eventRef, clientId: Number(id), email: row.email, plan, period: per, amount: Number(amount), currency }, env).catch((e) => { console.error("invoice issue failed", e.message || e); return null; });
@@ -494,19 +534,27 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
     const captured = await db`SELECT amount FROM payment_events WHERE client_id = ${Number(id)} AND kind = 'capture' ORDER BY id DESC LIMIT 1`.catch(() => []);
     const price = Number(captured[0]?.amount) > 0 ? Number(captured[0].amount)
       : periodPrice(refundPlan, row.billing_period);
-    const refunded = Number(amount);
+    // Captures are USD-only (processPayment refuses anything else), so
+    // a refund amount in another currency is incomparable with the
+    // captured denominator — running it through the partial-refund
+    // math treated EUR 10 as USD 10 and left most paid time standing
+    // after a full foreign-currency refund. Fail closed like an
+    // unknown amount (post-962 audit).
+    const refunded = currency && currency !== "USD" ? NaN : Number(amount);
     const now = Date.now();
     const curExp = row.expires_at ? new Date(row.expires_at).getTime() : now;
     let until = curExp;
     if (price > 0 && Number.isFinite(refunded) && refunded > 0) until = curExp - Math.round(periodDays(row.billing_period) * 864e5 * Math.min(1, refunded / price));
-    else until = now; // unknown amount: fail closed, access ends now
-    if (until <= now || (price > 0 && refunded >= price)) {
-      await db`UPDATE api_clients SET status = 'disabled', expires_at = ${new Date(now)}, note = 'payment refunded/chargeback' WHERE id = ${Number(id)}`;
-    } else {
-      await db`UPDATE api_clients SET expires_at = ${new Date(until)}, note = 'partial refund: expiry shortened' WHERE id = ${Number(id)}`;
-    }
-    if (Number.isFinite(refunded) && refunded > 0)
-      await issueInvoice(db, { provider, eventRef, clientId: Number(id), email: row.email, plan: row.plan, period: row.billing_period, amount: refunded, currency: currency || "USD", kind: "credit_note" }, env).catch(() => null);
+    else until = now; // unknown/incomparable amount: fail closed, access ends now
+    try {
+      if (until <= now || (price > 0 && refunded >= price)) {
+        await db`UPDATE api_clients SET status = 'disabled', expires_at = ${new Date(now)}, note = 'payment refunded/chargeback' WHERE id = ${Number(id)}`;
+      } else {
+        await db`UPDATE api_clients SET expires_at = ${new Date(until)}, note = 'partial refund: expiry shortened' WHERE id = ${Number(id)}`;
+      }
+    } catch (e) { await releaseClaim(provider, eventRef); throw e; }
+    if (Number.isFinite(Number(amount)) && Number(amount) > 0)
+      await issueInvoice(db, { provider, eventRef, clientId: Number(id), email: row.email, plan: row.plan, period: row.billing_period, amount: Number(amount), currency: currency || "USD", kind: "credit_note" }, env).catch(() => null);
     keyCache.clear(); negCache.clear();
     return "downgraded";
   }
@@ -520,7 +568,7 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
     if (b.website) return res.json({ ok: true });
     if (!need(res)) return;
     if (limited(clientIp(req), "checkout", 10, 24 * 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
-    const email = clean(b.email, 200), plan = clean(b.plan, 20), provider = b.provider === "crypto" ? "crypto" : "card";
+    const email = clean(b.email, 200).toLowerCase(), plan = clean(b.plan, 20), provider = b.provider === "crypto" ? "crypto" : "card";
     const period = periodOf(clean(b.period, 10)), wantAutoRenew = b.autoRenew === true && provider === "card";
     const paypalPlanId = wantAutoRenew ? env[paypalPlanEnvName(plan, period)] : null;
     const scopes = normalizeScopes((Array.isArray(b.scopes) ? b.scopes : []).map((s) => clean(s, 40)));
@@ -533,7 +581,12 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
     try {
       // Churn-save discount rides on the customer's existing row; a fresh
       // checkout with the same email inherits it (promised in the email).
-      const prior = (await db`SELECT save_discount_pct FROM api_clients WHERE email = ${email} AND save_discount_pct > 0 ORDER BY id DESC LIMIT 1`.catch(() => []))[0];
+      // Post-962 audit: the source must be a live/expired paid row (a
+      // disabled/refunded or rejected row funded discounts), the email
+      // match is case-insensitive like every other lookup, and only ONE
+      // awaiting checkout may carry the one-time discount — pre-creating
+      // N checkouts stacked N discounted orders.
+      const prior = (await db`SELECT save_discount_pct FROM api_clients WHERE lower(email) = lower(${email}) AND save_discount_pct > 0 AND status IN ('approved', 'expired') AND NOT EXISTS (SELECT 1 FROM api_clients w WHERE lower(w.email) = lower(${email}) AND w.status = 'awaiting_payment' AND w.save_discount_pct > 0) ORDER BY id DESC LIMIT 1`.catch(() => []))[0];
       const discountPct = prior?.save_discount_pct || 0;
       const amount = periodPrice(plan, period, discountPct);
       const r = await db`INSERT INTO api_clients (email, requested_plan, requested_scopes, status, status_token_hash, provider, billing_period, auto_renew, save_discount_pct) VALUES (${email}, ${plan}, ${scopes}, 'awaiting_payment', ${hashStatusToken(token)}, ${provider}, ${period}, ${!!paypalPlanId}, ${discountPct}) RETURNING id`;
@@ -696,12 +749,12 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
     if (limited(clientIp(req), "churn-save", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
     if (!need(res)) return;
     const id = Number(req.body?.id), token = clean(req.body?.token, 64), action = clean(req.body?.action, 30);
-    const row = id ? (await db`SELECT id, email, status, plan, expires_at, billing_period, auto_renew, subscription_id, save_discount_pct, save_paused_at FROM api_clients WHERE id = ${id} AND (status_token_hash = ${hashStatusToken(token)} OR status_token = ${token})`.catch(() => []))[0] : null;
+    const row = id ? (await db`SELECT id, email, status, plan, expires_at, billing_period, auto_renew, subscription_id, save_discount_pct, save_discount_claimed_at, save_paused_at FROM api_clients WHERE id = ${id} AND (status_token_hash = ${hashStatusToken(token)} OR status_token = ${token})`.catch(() => []))[0] : null;
     if (!row) return res.status(404).json({ ok: false, error: "not found" });
     const fx = churnSaveEffect(row, action);
     if (!fx.ok) return res.status(400).json({ ok: false, error: fx.error });
     if (action === "pause") await db`UPDATE api_clients SET status = 'approved', expires_at = ${fx.expiresAt}, save_paused_at = now(), note = ${fx.note} WHERE id = ${id}`;
-    else if (action === "discount") await db`UPDATE api_clients SET save_discount_pct = ${fx.saveDiscountPct}, note = ${fx.note} WHERE id = ${id}`;
+    else if (action === "discount") await db`UPDATE api_clients SET save_discount_pct = ${fx.saveDiscountPct}, save_discount_claimed_at = now(), note = ${fx.note} WHERE id = ${id}`;
     else if (action === "annual") await db`UPDATE api_clients SET billing_period = 'annual', note = ${fx.note} WHERE id = ${id}`;
     else if (action === "downgrade") { await db`UPDATE api_clients SET plan = 'free', auto_renew = false, note = ${fx.note} WHERE id = ${id}`; keyCache.clear(); negCache.clear(); }
     else if (action === "cancel-auto-renew") {
@@ -1280,14 +1333,21 @@ export function mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMA
     finally { webhookSweepRunning = false; }
   }
   async function runWebhookSweepInner() {
-    const rows = await db`SELECT * FROM webhook_alerts WHERE active AND (last_fired_at IS NULL OR last_fired_at < now() - interval '1 hour') LIMIT 500`;
+    // Deterministic order (post-962 audit): LIMIT 500 with no ORDER BY
+    // could starve the same tail rows forever once active alerts pass
+    // 500. Never-fired first, then longest-waiting.
+    const rows = await db`SELECT * FROM webhook_alerts WHERE active AND (last_fired_at IS NULL OR last_fired_at < now() - interval '1 hour') ORDER BY last_fired_at ASC NULLS FIRST, id ASC LIMIT 500`;
     if (!rows.length) return 0;
     const body = await getOverview().catch(() => null);
     if (!body?.items) return 0;
     let fired = 0;
     for (const row of rows) {
       const item = body.items[row.sym];
-      if (!item || !crossed(row.dir, item.price, row.target)) continue;
+      // A stale price never fires (post-962 audit): if the feed died
+      // after crossing, a newly created alert "crossed" on a days-old
+      // price and delivered as if it just happened. The alert stays
+      // active and fires on the first fresh crossing instead.
+      if (!item || item.stale || !crossed(row.dir, item.price, row.target)) continue;
       const event = { id: "evt_" + crypto.randomBytes(12).toString("hex"), type: "price.alert",
         createdAt: new Date().toISOString(),
         data: { symbol: row.sym, dir: row.dir, target: row.target, price: item.price, updated: body.updated } };
