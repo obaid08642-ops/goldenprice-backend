@@ -31,6 +31,18 @@ export function isPrivateIp(ip) {
       s.startsWith("fea") || s.startsWith("feb") || s.startsWith("fc") || s.startsWith("fd")) return true;
   const mapped = s.match(/::ffff:(\d+\.\d+\.\d+\.\d+)$/);
   if (mapped) return isPrivateIp(mapped[1]);
+  // Hex-group forms a resolver/rebinding answer can carry: v4-mapped
+  // ::ffff:a00:1 (=10.0.0.1) and NAT64 64:ff9b::a00:1 embedding a
+  // private v4 in the low 32 bits — the dotted regex above missed both.
+  const hexTail = s.match(/^(?:::ffff:|64:ff9b::)([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+  if (hexTail) {
+    const hi = parseInt(hexTail[1], 16), lo = parseInt(hexTail[2], 16);
+    return isPrivateIp(`${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`);
+  }
+  // Multicast ff00::/8, documentation 2001:db8::/32, discard 100::/64:
+  // never a public webhook receiver.
+  if (s.startsWith("ff") || s.startsWith("2001:db8:") || s === "2001:db8::" ||
+      s.startsWith("100::") || s.startsWith("0100:")) return true;
   return false;
 }
 
@@ -40,7 +52,7 @@ export function validateWebhookUrl(u) {
   try { url = new URL(u); } catch { return null; }
   if (url.protocol !== "https:" || url.username || url.password) return null;
   if (url.port && url.port !== "443") return null;
-  const host = url.hostname.toLowerCase();
+  const host = url.hostname.toLowerCase().replace(/\.+$/, ""); // localhost. / x.internal. root-dot forms
   if (!host || IPV4.test(host) || host.includes(":") || host === "localhost" ||
       host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal") ||
       host.endsWith(".lan") || host.endsWith(".home") || !host.includes(".")) return null;

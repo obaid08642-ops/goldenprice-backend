@@ -81,7 +81,7 @@ const updatedMsOf = (v) => {
   if (typeof v === "string" && /^\d+$/.test(v.trim())) return Number(v);
   return Date.parse(v);
 };
-export function validateSnapshot(raw, byteLength) {
+export function validateSnapshot(raw, byteLength, nowMs = Date.now()) {
   if (byteLength != null && byteLength > MAX_SNAPSHOT_BYTES) return null;
   let d = raw;
   if (d && typeof d === "object" && d.snapshot && typeof d.snapshot === "object") d = d.snapshot;
@@ -90,9 +90,16 @@ export function validateSnapshot(raw, byteLength) {
   if (Object.keys(d.items).length > 1000) return null;
   const updatedMs = updatedMsOf(d.updated);
   if (!Number.isFinite(updatedMs)) return null;
+  // A future-dated snapshot (producer clock skew / corrupt R2 object)
+  // would win isNewerSnapshot against every real snapshot and pin
+  // stale prices as current until the isolate recycled. Small skew ok.
+  if (updatedMs > nowMs + 5 * 60 * 1000) return null;
   const seqRaw = d.seq ?? d.sequence ?? null;
   const seq = seqRaw == null ? null : Number(seqRaw);
   if (seq !== null && (!Number.isFinite(seq) || seq < 0)) return null;
+  // Epoch-ms seq (the pusher's shape) far in the future blocks every
+  // later real snapshot the same way; small legacy seqs are untouched.
+  if (seq !== null && seq > 1e11 && seq > nowMs + 5 * 60 * 1000) return null;
   let catalog;
   if (d.catalog != null) {
     if (!Array.isArray(d.catalog) || d.catalog.length > 1000) return null;

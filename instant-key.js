@@ -11,10 +11,16 @@ export const DISPOSABLE_DOMAINS = new Set([
 ]);
 
 export function emailDomain(email) {
-  return String(email || "").toLowerCase().split("@")[1] || "";
+  // Trailing root dot (user@gmail.com.) is the same domain for delivery;
+  // leaving it on bypassed the disposable list, the per-domain cap and
+  // canonical-email dedupe, so one inbox could farm extra free keys.
+  return (String(email || "").toLowerCase().trim().split("@")[1] || "").replace(/\.+$/, "");
 }
 export function isDisposableEmail(email) {
-  return DISPOSABLE_DOMAINS.has(emailDomain(email));
+  const d = emailDomain(email);
+  // Subdomains of a disposable domain are the same throwaway service
+  // (user@x.mailinator.com), not a permanent inbox.
+  return DISPOSABLE_DOMAINS.has(d) || [...DISPOSABLE_DOMAINS].some((x) => d.endsWith("." + x));
 }
 // Canonical identity for dedupe: gmail/googlemail dots+plus-tags collapse,
 // other providers plus-tags collapse. Prevents one inbox farming many keys.
@@ -22,7 +28,7 @@ export function canonicalEmail(email) {
   const [localRaw, domainRaw] = String(email || "").toLowerCase().trim().split("@");
   if (!localRaw || !domainRaw) return "";
   let local = localRaw.split("+")[0];
-  let domain = domainRaw;
+  let domain = domainRaw.replace(/\.+$/, "");
   if (domain === "googlemail.com") domain = "gmail.com";
   if (domain === "gmail.com") local = local.replace(/\./g, "");
   return `${local}@${domain}`;

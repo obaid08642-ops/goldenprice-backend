@@ -201,7 +201,10 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     try {
       const dup = await db`SELECT id, status FROM api_clients WHERE canonical_email = ${canon} AND status IN ('approved','pending','pending_verification') ORDER BY id DESC LIMIT 1`;
       if (dup.length && dup[0].status === "approved") return res.status(409).json({ ok: false, error: "this email already has an active key — check your inbox or contact us to recover it" });
-      const dom = await db`SELECT count(*)::int AS n FROM api_clients WHERE email LIKE ${"%@" + domain} AND created_at > now() - interval '1 day'`;
+      // Exact suffix match, not LIKE: a caller domain carrying % or _
+      // (a@%.com, a@g_ail.com) turned the pattern into a wildcard that
+      // counted other domains' signups against this cap (and vice versa).
+      const dom = await db`SELECT count(*)::int AS n FROM api_clients WHERE right(lower(email), ${domain.length + 1}) = ${"@" + domain} AND created_at > now() - interval '1 day'`;
       if ((dom[0]?.n || 0) >= 20) return res.status(429).json({ ok: false, error: "too many requests from this domain today" });
       const ipc = await db`SELECT count(*)::int AS n FROM api_clients WHERE signup_ip_hash = ${iph} AND created_at > now() - interval '1 day'`;
       if ((ipc[0]?.n || 0) >= 3) return res.status(429).json({ ok: false, error: "too many key requests from this connection today" });
@@ -232,9 +235,13 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const c = rows[0];
     if (c.status !== "pending_verification") return res.status(409).json({ ok: false, error: `status is ${c.status}` });
     if (!c.verify_expires_at || new Date(c.verify_expires_at) < new Date()) return res.status(410).json({ ok: false, error: "code expired — request a new key" });
-    if ((c.verify_attempts || 0) >= 5) return res.status(429).json({ ok: false, error: "too many wrong codes — request a new key" });
+    // Claim the attempt atomically BEFORE checking the code: the old
+    // read-then-increment let N parallel guesses all read attempts<5
+    // and each get a free try at the 6-digit code (the requester holds
+    // id+token even for an inbox they do not own). Max 5 tries total.
+    const claim = await db`UPDATE api_clients SET verify_attempts = verify_attempts + 1 WHERE id = ${id} AND status = 'pending_verification' AND verify_attempts < 5 RETURNING verify_attempts`.catch(() => []);
+    if (!claim.length) return res.status(429).json({ ok: false, error: "too many wrong codes — request a new key" });
     if (!codeMatches(code, id, c.verify_code_hash)) {
-      await db`UPDATE api_clients SET verify_attempts = verify_attempts + 1 WHERE id = ${id}`.catch(() => {});
       return res.status(400).json({ ok: false, error: "wrong code" });
     }
     const decision = issuanceDecision({ ...(await freeCounts()), budget: gatewayBudget(env) });
@@ -447,6 +454,12 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     // Billing state in a second statement (keeps activate()'s shape):
     // period/subscription recorded, dunning + one-shot save discount cleared.
     await db`UPDATE api_clients SET billing_period = ${per}, subscription_id = COALESCE(${subscriptionId || null}, subscription_id), auto_renew = ${!!(subscriptionId || row.auto_renew)}, dunning_since = NULL, save_discount_pct = 0 WHERE id = ${Number(id)}`.catch(() => {});
+    // Consume the churn-save discount at its source too: checkout copies
+    // it from the customer's older approved row into the new row, and
+    // clearing only the paying row left the source at 30% forever, so
+    // every later checkout inherited the one-time discount again.
+    if ((row.save_discount_pct || 0) > 0 && row.email)
+      await db`UPDATE api_clients SET save_discount_pct = 0 WHERE lower(email) = lower(${row.email}) AND id <> ${Number(id)} AND status = 'approved' AND save_discount_pct > 0`.catch(() => {});
     // Phase 10: idempotent invoice per provider event; failure never
     // un-activates a paid plan (owner can re-issue from the ledger).
     const inv = await issueInvoice(db, { provider, eventRef, clientId: Number(id), email: row.email, plan, period: per, amount: Number(amount), currency }, env).catch((e) => { console.error("invoice issue failed", e.message || e); return null; });
@@ -688,10 +701,16 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   // Lifecycle sweep: renewal reminders, dunning escalation, churn-save
   // offer. Dedupe ledger retention_events UNIQUE(client_id, kind, cycle)
   // makes any sweep cadence safe. Exported via mount return for tests/ops.
+  let retentionSweepRunning = false;
   async function runRetentionSweep(now = Date.now()) {
-    if (!db) return { scanned: 0, sent: 0 };
+    if (!db || retentionSweepRunning) return { scanned: 0, sent: 0 };
+    retentionSweepRunning = true;
+    try { return await runRetentionSweepInner(now); }
+    finally { retentionSweepRunning = false; }
+  }
+  async function runRetentionSweepInner(now = Date.now()) {
     await db`CREATE TABLE IF NOT EXISTS retention_events (id SERIAL PRIMARY KEY, client_id INT NOT NULL, kind TEXT NOT NULL, cycle TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (client_id, kind, cycle))`.catch(() => {});
-    const rows = await db`SELECT id, email, status, plan, expires_at, billing_period, auto_renew, dunning_since FROM api_clients WHERE plan <> 'free' AND expires_at IS NOT NULL AND expires_at > now() - interval '21 days' AND expires_at < now() + interval '8 days' LIMIT 500`;
+    const rows = await db`SELECT id, email, status, plan, expires_at, billing_period, auto_renew, dunning_since FROM api_clients WHERE plan <> 'free' AND expires_at IS NOT NULL AND expires_at > now() - interval '21 days' AND expires_at < now() + interval '8 days' ORDER BY expires_at ASC LIMIT 500`;
     let sent = 0;
     for (const row of rows) {
       const action = lifecycleAction(row, now);
@@ -700,6 +719,9 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       if (!claim.length) continue; // already emailed this cycle
       const m = lifecycleEmail(row, action, { site: SITE });
       if (await sendMail(row.email, m.subject, m.text).catch(() => false)) sent++;
+      // A failed send must not burn the dedupe claim: the reminder was
+      // never delivered, so release it for the next sweep to retry.
+      else await db`DELETE FROM retention_events WHERE client_id = ${row.id} AND kind = ${action.kind} AND cycle = ${action.cycle}`.catch(() => {});
     }
     return { scanned: rows.length, sent };
   }
@@ -836,6 +858,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       return c;
     }
     const row = c.row;
+    if (row && !Array.isArray(row.scopes)) row.scopes = []; // corrupt/legacy NULL scopes: deny, never crash handlers on .includes
     if (!row || row.status !== "approved" || (row.expires_at && new Date(row.expires_at) < new Date())) return apiKeyUnauthorized(res, "api_key_not_active", "key not active (pending, expired or disabled)");
     const p = effectiveLimits(row.plan, row.approved_at, creditEffectiveAt);
     // Edge gateway already authenticated + debited this proxied request
@@ -1162,8 +1185,11 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!scopes.includes("all") && !scopes.includes(`cc:${cc}`)) return res.status(403).json({ error: `${cc} is not included in your key scope` });
     const series = ["fuel", "gold_board", "gold_making_range"].includes(req.query.series) ? req.query.series : null;
     const field = /^[a-z0-9_:-]{1,40}$/i.test(String(req.query.field || "")) ? String(req.query.field) : null;
-    const since = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.since || "")) ? String(req.query.since) : null;
-    const limit = Math.min(1000, Math.max(1, Number(req.query.limit) || 200));
+    const sinceRaw = String(req.query.since || "");
+    const since = /^\d{4}-\d{2}-\d{2}$/.test(sinceRaw) &&
+      !Number.isNaN(Date.parse(sinceRaw)) &&
+      new Date(sinceRaw + "T00:00:00Z").toISOString().slice(0, 10) === sinceRaw ? sinceRaw : null;
+    const limit = Math.min(1000, Math.max(1, Math.floor(Number(req.query.limit)) || 200));
     try {
       return await serveSnapshot(snap, req, res, `lh|${cc}|${series}|${field}|${since}|${limit}`, 300000, async () => {
         const rows = await localHistory(db, { country: cc, series, field, since, limit });
@@ -1223,8 +1249,18 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   // Firing sweep: every 60s against the shared overview snapshot.
   // One-shot alerts deactivate on fire; repeat re-arms after 1h.
   // 10 consecutive delivery failures deactivate (dead endpoint hygiene).
+  let webhookSweepRunning = false;
   async function runWebhookSweep() {
-    if (!db) return 0;
+    // Sequential delivery (up to ~34s per failing endpoint with retries)
+    // can outlive the 60s interval; without this guard the next sweep
+    // re-read the same active rows (last_fired_at not yet stamped) and
+    // delivered every crossed alert again, in parallel.
+    if (!db || webhookSweepRunning) return 0;
+    webhookSweepRunning = true;
+    try { return await runWebhookSweepInner(); }
+    finally { webhookSweepRunning = false; }
+  }
+  async function runWebhookSweepInner() {
     const rows = await db`SELECT * FROM webhook_alerts WHERE active AND (last_fired_at IS NULL OR last_fired_at < now() - interval '1 hour') LIMIT 500`;
     if (!rows.length) return 0;
     const body = await getOverview().catch(() => null);
