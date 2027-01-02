@@ -620,8 +620,8 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       {/* Audit 2026-12-17: same crypto dedupe as the mobile menu — explicit /crypto/ link below stays. */}
       {KINDS.filter((k) => k !== "crypto").map((k) => (
         <div class="nvp">
-          <a class="nvt" aria-haspopup="true" aria-expanded="false" href={lh(url(lang, country.code)) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
-          <div class="nvd">
+          <a class="nvt" aria-haspopup="true" aria-expanded="false" aria-controls={"nvd-" + k} href={lh(url(lang, country.code)) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
+          <div class="nvd" id={"nvd-" + k}>
             {ASSETS.filter((a) => a.kind === k && priced(a) && navHref(a)).slice(0, 12).map((a) => <a class="nvi" href={lh(navHref(a)!)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
             <a class="nvi nvall" href={lh(url(lang, country.code)) + "#cat-" + k}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
           </div>
