@@ -191,10 +191,15 @@ async function getSnapshot(env, maxAgeMs) {
 }
 
 // ---------- origin proxy (chart/local/conversions/future) ----------
-async function proxy(env, request, url, { cacheTtlSec = 0, bodyText = null } = {}) {
+async function proxy(env, request, url, { cacheTtlSec = 0, bodyText = null, cacheScope = "" } = {}) {
   const cache = globalThis.caches?.default;
+  // The cache key MUST carry the caller's scope fingerprint: /v1/local
+  // (list) is scope-filtered at origin and /v1/price/:sym?unit= is
+  // scope-checked only at origin, so a pathname-only key replayed one
+  // key's scoped 200 body to another key — including out-of-scope keys
+  // that origin would have answered 403.
   const cacheKey = cacheTtlSec && cache
-    ? new Request(`https://gateway.internal/proxy${url.pathname}${url.search}`) : null;
+    ? new Request(`https://gateway.internal/proxy${url.pathname}${url.search}${url.search ? "&" : "?"}__scopes=${encodeURIComponent(cacheScope)}`) : null;
   if (cacheKey) {
     const hit = await cache.match(cacheKey).catch(() => null);
     if (hit) { const out = new Response(hit.body, hit); for (const [k, v] of Object.entries(CORS)) out.headers.set(k, v); return out; }
@@ -398,6 +403,14 @@ export default {
     // "all" would substring-match .includes() on the local route and
     // grant country scope. Deny-by-default shape, like inScope.
     if (!Array.isArray(rec.scopes)) rec = { ...rec, scopes: [] };
+    // Canonical scope case (mirror of plans.js normalizeScopes): rows
+    // synced before ingestion normalised could carry "cc:eg", which the
+    // cc:EG checks below could never match.
+    rec = { ...rec, scopes: rec.scopes.map((x) => typeof x !== "string" ? x
+      : x.toLowerCase() === "all" ? "all"
+      : /^cc:/i.test(x) ? "cc:" + x.slice(3).toUpperCase()
+      : /^sym:/i.test(x) ? "sym:" + x.slice(4).toUpperCase()
+      : /^kind:/i.test(x) ? "kind:" + x.slice(5).toLowerCase() : x) };
     const priceM = path.match(/^\/v1\/price\/([^/]+)$/);
     const chartM = path.match(/^\/v1\/chart\/([^/]+)$/);
     const sym = (priceM || chartM)?.[1]?.toUpperCase();
@@ -540,7 +553,8 @@ async function serve(env, request, url, { rec, stub, sym, priceM, chartM, rateHe
   // local / unit-currency price / future: edge-authenticated + reserved,
   // origin-answered, edge-cached 300s where the origin snapshot-caches.
   const cacheable = path.startsWith("/v1/local") || plainPrice === false && !!priceM;
-  const r = await proxy(env, request, url, { cacheTtlSec: cacheable ? 300 : 0 });
+  const r = await proxy(env, request, url, { cacheTtlSec: cacheable ? 300 : 0,
+    cacheScope: [...(rec.scopes || [])].sort().join(",") });
   for (const [k, v] of Object.entries(rateHeaders)) r.headers.set(k, v);
   return r;
 }

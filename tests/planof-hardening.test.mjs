@@ -47,7 +47,7 @@ test("clients.js trust boundaries use planOf, not PLANS[...]", () => {
 
 test("gateway-sync uses planOf via the root plans.js path", () => {
   const gw = src("../gateway/backend/gateway-sync.js");
-  assert.match(gw, /import \{ planOf, effectiveLimits, CREDIT_COSTS, PLAN_CREDIT_EFFECTIVE_AT \} from "\.\.\/\.\.\/plans\.js";/);
+  assert.match(gw, /import \{ planOf, effectiveLimits, normalizeScopes, CREDIT_COSTS, PLAN_CREDIT_EFFECTIVE_AT \} from "\.\.\/\.\.\/plans\.js";/);
   assert.match(gw, /const p = effectiveLimits\(r\.plan, r\.approved_at,/);
   assert.ok(!/PLANS\[r\.plan\]/.test(gw));
 });

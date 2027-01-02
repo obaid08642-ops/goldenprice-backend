@@ -3799,11 +3799,11 @@ async function checkNativeDigests() {
     } else recordAttemptFailure(nativeDigestAttempts, key, { category: out.category || "transient", retryAfterMs: out.retryAfterMs });
   }
 }
-mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
+mountClients({ app, okAdmin, okAdminPost, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
 // Phase 6: privacy rights (deletion/export requests + admin execution).
 mountPrivacyRights({ app, sql: dbSql, okAdmin, okAdminPost, limited, clientIp, sendMail, clean, EMAIL_RE });
 mountAdTelemetry({ app, sql: dbSql, okAdmin, limited, clientIp });
-mountEmailSuppression({ app, sql: dbSql, okAdmin, expressText: (req, res, next) => next() }); // raw text parsed above
+mountEmailSuppression({ app, sql: dbSql, okAdmin, okAdminPost, expressText: (req, res, next) => next() }); // raw text parsed above
 // Phase 4: edge gateway internal sync endpoints (keys/snapshot/usage),
 // HMAC-signed, env-gated: without GATEWAY_SECRET nothing is mounted
 // (fail closed) and origin behaviour is unchanged. Rates source is
@@ -3824,7 +3824,9 @@ app.post("/api/alerts", async (req, res) => {
   const email = clean(b.email, 200), sym = clean(b.sym, 20).toUpperCase(), dir = b.dir === "below" ? "below" : "above", target = Number(b.target);
   if (!EMAIL_RE.test(email) || !BY_SYM[sym] || !Number.isFinite(target) || target <= 0) return res.status(400).json({ ok: false, error: "invalid input" });
   const token = crypto.randomBytes(16).toString("hex");
-  try { if (!(await addAlert({ email, sym, dir, target, label: clean(b.label, 60), lang: clean(b.lang, 8), token }))) return res.status(503).json({ ok: false, error: "storage unavailable" }); } catch { return res.status(500).json({ ok: false, error: "failed" }); }
+  try { const added = await addAlert({ email, sym, dir, target, label: clean(b.label, 60), lang: clean(b.lang, 8), token });
+    if (added === "cap") return res.status(400).json({ ok: false, error: "alert limit reached" });
+    if (!added) return res.status(503).json({ ok: false, error: "storage unavailable" }); } catch { return res.status(500).json({ ok: false, error: "failed" }); }
   // Double opt-in: the alert cannot fire until the inbox owner clicks
   // the confirmation link (db activeAlerts filters confirmed_at).
   const confirmUrl = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/alerts/confirm?token=${token}`;
@@ -3843,10 +3845,22 @@ app.post("/api/newsletter/subscribe", async (req, res) => {
   if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "invalid email" });
   if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
   const token = newOptInToken();
+  let active = false;
   try {
-    await dbSql`INSERT INTO email_subscriptions (email, kind, lang, token) VALUES (${email}, 'newsletter', ${lang}, ${token})
-      ON CONFLICT (email, kind) DO UPDATE SET token = EXCLUDED.token`;
+    // A confirmed, not-unsubscribed address keeps its token and gets NO
+    // new confirm mail: unauthenticated re-subscribe used to rotate the
+    // token (breaking the unsubscribe link in every earlier email) and
+    // mail-bomb the inbox at the per-IP limit. Pending/unsubscribed
+    // rows still rotate + re-confirm (lost-mail / resubscribe flows).
+    const rows = await dbSql`INSERT INTO email_subscriptions (email, kind, lang, token) VALUES (${email}, 'newsletter', ${lang}, ${token})
+      ON CONFLICT (email, kind) DO UPDATE SET
+        token = CASE WHEN email_subscriptions.confirmed_at IS NOT NULL AND email_subscriptions.unsubscribed_at IS NULL
+                     THEN email_subscriptions.token ELSE EXCLUDED.token END,
+        lang = EXCLUDED.lang
+      RETURNING (confirmed_at IS NOT NULL AND unsubscribed_at IS NULL) AS active`;
+    active = !!rows[0]?.active;
   } catch { return res.status(500).json({ ok: false, error: "failed" }); }
+  if (active) return res.json({ ok: true, delivery: "already-subscribed" });
   const confirmUrl = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/newsletter/confirm?token=${token}`;
   const m = optInEmail("newsletter", confirmUrl, lang);
   const unsubUrl = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/newsletter/unsubscribe?token=${token}`;

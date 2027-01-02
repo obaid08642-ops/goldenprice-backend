@@ -16,7 +16,7 @@ import crypto from "node:crypto";
 // plans.js is two levels up; planOf is the own-property lookup — a stored
 // plan named "constructor"/"toString" must fall back to free limits, not
 // resolve through Object.prototype into a function with undefined caps.
-import { planOf, effectiveLimits, CREDIT_COSTS, PLAN_CREDIT_EFFECTIVE_AT } from "../../plans.js";
+import { planOf, effectiveLimits, normalizeScopes, CREDIT_COSTS, PLAN_CREDIT_EFFECTIVE_AT } from "../../plans.js";
 
 const hmac = (secret, msg) => crypto.createHmac("sha256", secret).update(msg).digest("hex");
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
@@ -207,7 +207,7 @@ export async function mountGateway({ app, sql, PLANS, getOverview, getRates, CAT
           process.env.PLAN_CREDIT_EFFECTIVE_AT || PLAN_CREDIT_EFFECTIVE_AT);
         const base = {
           id: keyIdFor(secret, r.api_key_hash || apiKeyHashOf(r.api_key)),
-          clientId: r.id, plan: r.plan, planName: p.name, scopes: r.scopes,
+          clientId: r.id, plan: r.plan, planName: p.name, scopes: normalizeScopes(r.scopes),
           status: "approved", expiresAt: r.expires_at,
           freshnessSec: p.freshnessSec || 60,
           limits: { perMin: p.perMin, daily: p.daily, monthly: p.monthly || null,

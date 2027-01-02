@@ -601,7 +601,22 @@ export async function keyActive(key) { if (!sql) return false; const r = await s
 // alert can fire on the next evaluation and a fired/cancelled one cannot
 // fire twice. Only the 90-day expiry boundary can lag by one window.
 const emailAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, email, sym, dir, target, label, lang, token, crossed_at FROM alerts WHERE fired_at IS NULL AND confirmed_at IS NOT NULL AND created_at > now() - interval '90 days'` });
-export async function addAlert(a) { if (!sql) return false; await sql`INSERT INTO alerts (email, sym, dir, target, label, lang, token) VALUES (${a.email}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.token})`; emailAlertsCache.invalidate(); return true; }
+// Per-email cap, the twin of push/native/telegram's 10: email alerts had
+// none, so one address could accumulate unbounded pending rows and each
+// create mailed it a confirmation (mail-bomb + table growth, IP limit
+// only). Counted inside the INSERT so parallel creates cannot race past
+// it; returns "cap" so the route answers a client error, not 503.
+export const MAX_EMAIL_ALERTS_PER_EMAIL = 10;
+export async function addAlert(a) {
+  if (!sql) return false;
+  const r = await sql`INSERT INTO alerts (email, sym, dir, target, label, lang, token)
+    SELECT ${a.email}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.token}
+    WHERE (SELECT count(*) FROM alerts WHERE lower(email) = lower(${a.email}) AND fired_at IS NULL
+      AND created_at > now() - interval '90 days') < ${MAX_EMAIL_ALERTS_PER_EMAIL}
+    RETURNING id`;
+  if (!r.length) return "cap";
+  emailAlertsCache.invalidate(); return true;
+}
 export async function activeAlerts() { if (!sql) return []; return emailAlertsCache.get(); } // alerts expire after 90 days
 export async function markAlertFired(id) { if (!sql) return; await sql`UPDATE alerts SET fired_at = now() WHERE id = ${id}`; emailAlertsCache.removeWhere((a) => a.id === id); }
 export async function markAlertCrossed(id) { if (!sql) return; await sql`UPDATE alerts SET crossed_at = COALESCE(crossed_at, now()) WHERE id = ${id} AND fired_at IS NULL`; emailAlertsCache.invalidate(); }
