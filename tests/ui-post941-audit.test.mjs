@@ -25,6 +25,9 @@ test("tablet 768-900: nav row only, no duplicate hamburger/empty column", () => 
 
 test("mega menu: aria state, category anchor, touch first-tap opens", () => {
   assert.match(base, /class="nvt" aria-haspopup="true" aria-expanded="false"/);
+  // check-a11y: aria-expanded requires aria-controls naming the panel id
+  assert.ok(base.includes('aria-controls={"nvd-" + k}'));
+  assert.ok(base.includes('<div class="nvd" id={"nvd-" + k}>'));
   assert.match(base, /trigger\.setAttribute\("aria-expanded", "true"\)/);
   assert.match(base, /trigger\.setAttribute\("aria-expanded", "false"\)/);
   assert.ok(base.includes('class="nvi nvall" href={lh(url(lang, country.code)) + "#cat-" + k}'));
