@@ -41,26 +41,37 @@ const t9 = lang === "ar" ? {
   sym: `${assetLabel(lang, "gold")} (GOLD)`, date: t(lang, "hist_date"), lookup: t(lang, "search_btn"),
   years: years10, csv: "CSV", coverage: t(lang, "hist_title"),
 };
+// Post-960 frontend audit: this was the only Base template with no .m
+// container, no card and an unclassed form (raw browser-default controls
+// flush to the viewport edge in all 97 languages) and the only content
+// template with no desktop rail. Same V3 shell as every sibling hub.
 const y1 = t(lang, "p_1y"), y5 = t(lang, "p_5y");
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/history/`} alternates={alternates} title={`${t9.title} – ${SITE_NAME}`} description={t9.desc}>
-  <main id="main">
-    <h1>{t9.title}</h1>
-    <p>{t9.desc}</p>
+  <main class="m" id="main" tabindex="-1">
+    <div class="withrail"><div class="railmain">
+    <section class="card prose">
+      <h1>{t9.title}</h1>
+      <p>{t9.desc}</p>
+      <form class="form" id="hist-form">
+        <div class="conv">
+          <label>{t9.sym}<input name="symbol" value="GOLD" required pattern="[A-Za-z0-9_]+" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search" dir="ltr" /></label>
+          <label>{t9.date}<input name="date" type="date" required /></label>
+          <label>{t9.years}
+            <select name="years"><option value="1">{y1}</option><option value="5">{y5}</option><option value="10" selected>{years10}</option></select>
+          </label>
+        </div>
+        <div class="chipsrow">
+          <button class="btn" type="submit">{t9.lookup}</button>
+          <a class="chip2" id="hist-csv" href="#" download>{t9.csv}</a>
+        </div>
+      </form>
+    </section>
     <AdSlot name="mid" lang={lang} />
-    <form id="hist-form">
-      <label>{t9.sym} <input name="symbol" value="GOLD" required pattern="[A-Za-z0-9_]+" /></label>
-      <label>{t9.date} <input name="date" type="date" required /></label>
-      <label>{t9.years}
-        <select name="years"><option value="1">{y1}</option><option value="5">{y5}</option><option value="10" selected>{years10}</option></select>
-      </label>
-      <button type="submit">{t9.lookup}</button>
-      <a id="hist-csv" href="#" download>{t9.csv}</a>
-    </form>
     <AdSlot name="feed" lang={lang} />
-    <section aria-live="polite"><h2>{t9.coverage}</h2><pre id="hist-out"></pre></section>
-    <AdSlot name="small1" lang={lang} />
-    <AdSlot name="bottom" lang={lang} />
+    <section class="card" aria-live="polite"><h2>{t9.coverage}</h2><pre id="hist-out" dir="ltr" hidden style="white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto"></pre></section>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
+    <AdSlot name="sec1" lang={lang} /><AdSlot name="small1" lang={lang} /><AdSlot name="bottom" lang={lang} />
   </main>
   <script define:vars={{ api }}>
     const form = document.getElementById("hist-form");
@@ -75,7 +86,7 @@ const y1 = t(lang, "p_1y"), y5 = t(lang, "p_5y");
       e.preventDefault();
       const d = new FormData(form);
       const sym = encodeURIComponent(String(d.get("symbol") || "").toUpperCase());
-      out.textContent = "…";
+      out.hidden = false; out.textContent = "…";
       try {
         const [on, long] = await Promise.all([
           fetch(`${api}/api/history/${sym}/on/${d.get("date")}`).then((r) => r.json()),

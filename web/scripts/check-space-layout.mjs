@@ -45,6 +45,12 @@ for (const f of ["pages/[lang]/compare/index.astro","pages/[lang]/compare/[cmp].
   need(f, ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="feed"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 12);
 need("pages/[lang]/[legal].astro",
   ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 10);
+// Post-960: history was the only unstyled/no-rail content template and
+// en/developers lacked the localized page's rail; pin both shells.
+need("pages/[lang]/history.astro",
+  ['class="m" id="main"','class="withrail"','class="railmain"','class="adrail"','<AdSlot name="mid"','<AdSlot name="feed"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 7);
+need("pages/en/developers.astro",
+  ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 7);
 need("pages/[lang]/p/index.astro", ['<AdSlot name="wide"','<AdSlot name="bottom"'], 8);
 // AssetPage markers are view-conditional (13 markers; max 6 on any one
 // view: asset side/afterData/feed-or-mid/rail/rail2/bottom, home

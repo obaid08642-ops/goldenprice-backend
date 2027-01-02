@@ -1568,3 +1568,14 @@ html{scroll-padding-top:124px}
 ::selection{background:#e9c766;color:#141d33}
 h1,h2{text-wrap:balance}
 p{text-wrap:pretty}
+
+/* ===== Frontend audit post-#960 (2027-01-02, code+computation) =====
+   1) Home rail (home/crypto/currencies/p-index): the aside is a full-width
+      main-grid row but its tracks are 162+162px at inline-start, leaving
+      ~880px of dead space beside filled units at the 1258px cap. Centre
+      the fixed tracks in the row (tablet 1fr+302 already fills).
+   2) Header icon buttons (theme/menu) were 44px via .hd .ic, below the
+      site 48px touch floor every other control meets; the 58px bar fits
+      a 48px button with 5px breathing room each side. */
+@media(min-width:1024px){.adrail.homerail{justify-content:center}}
+.hd .ic{width:48px;height:48px;min-width:48px;min-height:48px}

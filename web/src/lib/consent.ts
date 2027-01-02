@@ -105,13 +105,13 @@ function showBanner(){
     '<div style="max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center">'+
     '<div style="flex:1 1 320px;min-width:260px"><strong></strong><div data-rp-cbody style="margin-top:4px;font-size:.92em;line-height:1.45"></div>'+
     '<div data-rp-csettings hidden style="margin-top:10px;display:flex;gap:18px;flex-wrap:wrap">'+
-    '<label style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" data-rp-cads> <span data-rp-cads-l></span></label>'+
-    '<label style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" data-rp-can> <span data-rp-can-l></span></label></div></div>'+
+    '<label style="display:flex;gap:6px;align-items:center;min-height:48px"><input type="checkbox" data-rp-cads style="width:24px;height:24px;flex:none"> <span data-rp-cads-l></span></label>'+
+    '<label style="display:flex;gap:6px;align-items:center;min-height:48px"><input type="checkbox" data-rp-can style="width:24px;height:24px;flex:none"> <span data-rp-can-l></span></label></div></div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-    '<button type="button" data-rp-creject style="min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer"></button>'+
-    '<button type="button" data-rp-csettings-btn style="min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer"></button>'+
-    '<button type="button" data-rp-csave hidden style="min-height:44px;padding:10px 16px;border-radius:10px;border:0;background:#141d33;color:#fff;cursor:pointer"></button>'+
-    '<button type="button" data-rp-caccept style="min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#c9a227;color:#141d33;font-weight:700;cursor:pointer"></button>'+
+    '<button type="button" data-rp-creject style="min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer"></button>'+
+    '<button type="button" data-rp-csettings-btn style="min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer"></button>'+
+    '<button type="button" data-rp-csave hidden style="min-height:48px;padding:10px 16px;border-radius:10px;border:0;background:#141d33;color:#fff;cursor:pointer"></button>'+
+    '<button type="button" data-rp-caccept style="min-height:48px;padding:10px 18px;border-radius:10px;border:0;background:#c9a227;color:#141d33;font-weight:700;cursor:pointer"></button>'+
     "</div></div>";
   banner.querySelector("strong").textContent=s.title||"Your privacy choices";
   banner.querySelector("[data-rp-cbody]").textContent=s.body||"We use cookies for ads and analytics only with your consent. You can accept, reject, or choose per purpose, and change your mind any time from Privacy choices in the footer.";
