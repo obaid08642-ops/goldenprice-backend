@@ -944,7 +944,7 @@ if (/OWNER_ZONE_SNIPPETS[\s\S]*?: "[^"]+"/.test(ads.split("OWNER_ZONE_SNIPPETS_M
   for (const host of ["https://app.jubnaadserve.com", "https://b-cdn.jubnaadserve.com", "https://ajax.googleapis.com"])
     if (!headers.includes(host)) bad(`CSP report-only missing ${host}`);
   const swV2 = /const V = "pr-v(\d+)"/.exec(swText);
-  if (!swV2 || Number(swV2[1]) < 13) bad("sw.js below pr-v13 (repeat visitors keep old loader)");
+  if (!swV2 || Number(swV2[1]) < 14) bad("sw.js below pr-v14 (repeat visitors keep old loader)");
 }
 // Post-941 audit contract 2027-01-02: repeat caps count earlier run()
 // assignments (no third banner / second native on partner rerun),

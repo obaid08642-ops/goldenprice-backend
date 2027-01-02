@@ -8,7 +8,7 @@ machine, which expands them into every iOS/Android size):
   app/assets/splash-dark.png same (brand bg is already dark)
 
 Source: web/public/logo.png (1024x1024, transparent corners), flattened
-on the shell backgroundColor from app/capacitor.config.ts (#12131c).
+on the shell backgroundColor from app/capacitor.config.ts (#141d33).
 Re-run after any logo change:  python3 app/scripts/generate-assets.py
 """
 from pathlib import Path

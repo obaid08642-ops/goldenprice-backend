@@ -97,7 +97,10 @@ test("Base wiring: switcher, footer and country dropdown preserve the page", () 
   // Country dropdown on a cities page keeps the cities index (world host).
   assert.ok(base.includes('slug === "cities" && hasCities(c.code) ? HOST_BASE.world + url(hasCityPage(lang, c.code) ? lang : ("en" as Lang), c.code, "cities")'));
   // Search matches English + page-language names, derived client-side.
-  assert.ok(base.includes("/^\\/[a-z-]+\\/[a-z]{2}\\//.test(a.dataset.pref)"), "pref only for country-page targets");
+  // Cross-host pref URLs are origin-stripped first (#946), then the
+  // country-page pattern gates what may be remembered.
+  assert.ok(base.includes("a?.dataset.pref?.replace(/^https:\\/\\/(?:world\\.)?radarprice\\.org(?=\\/)/"), "pref origin stripped");
+  assert.ok(base.includes("/^\\/[a-z-]+\\/[a-z]{2}\\//.test(prefPath)"), "pref only for country-page targets");
   assert.ok(base.includes('dn("language", [cur || "en"])') && base.includes('dn("language", ["en"])') && base.includes('dn("region", ["en"])'));
 });
 

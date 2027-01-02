@@ -34,10 +34,10 @@ const config: CapacitorConfig = {
     errorPath: "index.html",
     allowNavigation: ["radarprice.org", "world.radarprice.org"],
   },
-  backgroundColor: "#12131c",
+  backgroundColor: "#141d33",
   plugins: {
-    SplashScreen: { launchShowDuration: 400, backgroundColor: "#12131c", showSpinner: false },
-    StatusBar: { style: "DARK", backgroundColor: "#12131c" },
+    SplashScreen: { launchShowDuration: 400, backgroundColor: "#141d33", showSpinner: false },
+    StatusBar: { style: "DARK", backgroundColor: "#141d33" },
     PushNotifications: { presentationOptions: ["badge", "sound", "alert"] },
     Keyboard: { resize: "body", resizeOnFullScreen: true },
     // @capgo/capacitor-navigation-bar (Android): launch colour before
