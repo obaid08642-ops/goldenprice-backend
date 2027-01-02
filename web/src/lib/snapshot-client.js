@@ -25,7 +25,19 @@
 // - Validation: a document without plausible items (GOLD price > 0) is
 //   rejected, never painted.
 // - Fallback: fetch failure / invalid / stale snapshot throws, and the
-//   caller falls back to the origin API for that poll. Stale = the
+//   caller falls back to the origin API for that poll — EXCEPT a fetch
+//   failure while a still-fresh (< staleMs) document is held: that
+//   serves the last-good document (degraded:true) instead of throwing,
+//   so a snapshot-host outage (504s) cannot turn every visitor poll
+//   into origin overview+rates requests. The next poll retries the
+//   snapshot as usual; age stays honest via `updated`.
+// - Cache modes (consumption round 2, 2027-01-02): the pointer fetch
+//   uses the default HTTP cache (its max-age=0 still forces
+//   revalidation + ETag 304, but no `cache:"no-cache"` request header
+//   defeating the edge s-maxage window), and the epoch fetch uses
+//   force-cache — epoch URLs are immutable (max-age=1y, immutable),
+//   so repeat tabs/pages/navigation reuse the browser copy instead
+//   of revalidating a document that can never change. Stale = the
 //   snapshot's own `updated` older than staleMs (default 10 min: pushes
 //   land every ~15 s, so 10 min means the push pipeline is down, not a
 //   quiet market — item timestamps may legitimately be old on weekends,
@@ -129,9 +141,25 @@ export function createSnapshotFetcher({
     enabled,
     async fetchSnapshot(signal) {
       if (!enabled) throw new Error("snapshot not configured");
+      try {
+        return await this._fetchOnce(signal);
+      } catch (err) {
+        // Last-good serving on transport/HTTP failure (see header):
+        // only when the held document is still inside the freshness
+        // window; stale/implausible/no-document keep throwing so the
+        // caller falls back to origin exactly as before.
+        if (lastDoc && err?.code !== "SNAPSHOT_STALE") {
+          const norm = normalizeSnapshotDoc(lastDoc, now());
+          if (norm && !isSnapshotStale(norm.updated, now(), staleMs))
+            return { ...norm, ageMs: snapshotAgeMs(norm.updated, now()), notModified: true, stale: false, degraded: true };
+        }
+        throw err;
+      }
+    },
+    async _fetchOnce(signal) {
       const headers = { accept: "application/json" };
       if (etag && lastDoc) headers["if-none-match"] = etag;
-      const res = await fetchImpl(url, { headers, cache: "no-cache", signal });
+      const res = await fetchImpl(url, { headers, cache: "default", signal });
       let doc;
       let notModified = false;
       if (res.status === 304 && lastDoc) {
@@ -150,7 +178,7 @@ export function createSnapshotFetcher({
           } else {
             const pointerSeq = doc.seq;
             const epochRes = await fetchImpl(epochUrl, {
-              headers: { accept: "application/json" }, cache: "no-cache", signal,
+              headers: { accept: "application/json" }, cache: "force-cache", signal,
             });
             if (!epochRes.ok) throw new Error(`snapshot epoch HTTP ${epochRes.status}`);
             doc = await epochRes.json();

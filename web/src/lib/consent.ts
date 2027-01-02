@@ -221,7 +221,7 @@ else{
     boot(region);
   };
   try{
-    fetch("/cdn-cgi/trace",{credentials:"same-origin"}).then(function(r){return r.text()}).then(function(txt){
+    (window.__rpGeoTrace=window.__rpGeoTrace||fetch("/cdn-cgi/trace",{credentials:"same-origin"}).then(function(r){return r.text()})).then(function(txt){
       var m=/^loc=([A-Z]{2})$/m.exec(txt||"");finish(m?m[1]:null);
     }).catch(function(){finish(null)});
   }catch(e){finish(null)}

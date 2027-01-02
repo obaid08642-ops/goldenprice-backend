@@ -61,7 +61,11 @@ if (bootEl) {
   async function detectFromTrace() {
     if (lsGet(LS_CUR)) return;
     try {
-      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 1500); const txt = await fetch("/cdn-cgi/trace", { signal: ctl.signal }).then((r) => r.text()).finally(() => clearTimeout(tm)); // 0300: same 1.5 s trace budget as root/geo
+      // Consumption round 2: reuse consent's session-cached region /
+      // shared trace promise before firing another /cdn-cgi/trace.
+      let cachedLoc = ""; try { const r = sessionStorage.getItem("rp_region"); if (r && /^[A-Z]{2}$/.test(r)) cachedLoc = r; } catch { /* blocked */ }
+      const shared = (window as any).__rpGeoTrace as Promise<string> | undefined;
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 1500); const txt = cachedLoc ? `loc=${cachedLoc}` : shared ? await Promise.race([shared, new Promise<never>((_, rej) => setTimeout(() => rej(new Error("geo trace timeout")), 1500))]).finally(() => clearTimeout(tm)) : await fetch("/cdn-cgi/trace", { signal: ctl.signal }).then((r) => r.text()).finally(() => clearTimeout(tm)); // 0300: same 1.5 s trace budget as root/geo
       const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
       const hit = loc ? boot.countries.find(([c]) => c === loc) : null;
       if (hit && !lsGet(LS_CUR)) { displayCur = hit[1]; syncCurSelect(); render(); }

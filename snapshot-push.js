@@ -297,7 +297,7 @@ export class SnapshotPusher {
       }));
       await this.putWithRetry("snapshot/latest.json", pointer, {
         contentType: "application/json",
-        cacheControl: "public, max-age=0, s-maxage=5, stale-while-revalidate=30",
+        cacheControl: "public, max-age=0, s-maxage=10, stale-while-revalidate=30, stale-if-error=60",
       });
       this.seq = seq;
       this.lastHash = hash;
