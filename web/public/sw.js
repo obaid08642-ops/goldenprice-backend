@@ -10,6 +10,11 @@
 // empty-rail loader fix (verdict budgets, pending rail, Jubna rescan).
 // 2027-01-02 post-941 audit: pr-v12 -> pr-v13 (rerun repeat caps,
 // resize-breakpoint slot retry).
+// 2027-01-02 post-948 audit: pr-v13 -> pr-v14 (pushsubscriptionchange
+// fetched relative /api/push/* on the SITE origin, where no such route
+// exists — only /api/card is proxied — so a rotated web-push
+// subscription was never re-registered and alerts silently died.
+// The API lives on api.radarprice.org, as every page script uses.)
 // 2026-12-23: bumped pr-v7 -> pr-v8 and the offline shell entry is now
 // "/offline", not "/offline.html": the edge 308-redirects the .html
 // path to the extensionless one on both hosts, so cache.addAll stored
@@ -18,7 +23,7 @@
 // is not "follow") — the offline fallback failed exactly when needed.
 // "/offline" answers 200 directly; the bump purges the redirected
 // entry and stale NAV copies.
-const V = "pr-v13", NAV = "pr-nav-v13", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
+const V = "pr-v14", NAV = "pr-nav-v14", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => {
   // 0315: navigation preload — without it every SW-controlled navigation
@@ -50,13 +55,13 @@ self.addEventListener("push", (e) => {
 self.addEventListener("pushsubscriptionchange", (e) => {
   e.waitUntil((async () => {
     try {
-      const keyRes = await fetch("/api/push/key"); if (!keyRes.ok) return;
+      const keyRes = await fetch("https://api.radarprice.org/api/push/key"); if (!keyRes.ok) return;
       const { key } = await keyRes.json(); if (!key) return;
       const pad = "=".repeat((4 - key.length % 4) % 4);
       const raw = atob((key + pad).replace(/-/g, "+").replace(/_/g, "/"));
       const appKey = Uint8Array.from(raw, (c) => c.charCodeAt(0));
       const sub = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey });
-      await fetch("/api/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
+      await fetch("https://api.radarprice.org/api/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ subscription: sub.toJSON(), oldEndpoint: e.oldSubscription?.endpoint || "" }) });
     } catch { /* next settings visit re-subscribes */ }
   })());

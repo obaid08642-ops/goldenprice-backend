@@ -231,12 +231,21 @@ export async function initDb() {
   await sql`CREATE TABLE IF NOT EXISTS push_alerts (id SERIAL PRIMARY KEY, endpoint TEXT NOT NULL, sub_hash TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, currency TEXT, lang TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
   await sql`CREATE INDEX IF NOT EXISTS push_alerts_active ON push_alerts (sym) WHERE active`;
   await sql`CREATE INDEX IF NOT EXISTS push_alerts_sub ON push_alerts (sub_hash) WHERE active`;
+  // Post-948 audit: lookup columns with no index (seq scan per call as
+  // tables grow) — pushAlertSyms/deletePushSubscription key on
+  // endpoint, confirm/cancel email alerts key on token, token rotation
+  // rewrites native_alerts by raw token, API-client dedupe/billing
+  // key on canonical_email/email/subscription_id, invoices and
+  // webhook alerts list by client_id.
+  await sql`CREATE INDEX IF NOT EXISTS push_alerts_endpoint ON push_alerts (endpoint)`;
+  await sql`CREATE INDEX IF NOT EXISTS alerts_token ON alerts (token) WHERE fired_at IS NULL`;
   // Personal price alerts bound to a native app token (native-price-alerts.js
   // holds the same DDL as one string for its unit test; executed here as
   // separate statements because the sql tag does not run multi-statements).
   // CASCADE from push_tokens: pruning a dead token deletes its alerts.
   await sql`CREATE TABLE IF NOT EXISTS native_alerts (id BIGSERIAL PRIMARY KEY, token TEXT NOT NULL REFERENCES push_tokens(token) ON DELETE CASCADE, token_hash TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL CHECK (dir IN ('above','below')), target DOUBLE PRECISION NOT NULL CHECK (target > 0), label TEXT NOT NULL DEFAULT '', currency TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT 'en', cc TEXT NOT NULL DEFAULT '', fired_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
   await sql`CREATE INDEX IF NOT EXISTS native_alerts_token_hash_idx ON native_alerts (token_hash)`;
+  await sql`CREATE INDEX IF NOT EXISTS native_alerts_token_idx ON native_alerts (token)`;
   await sql`CREATE INDEX IF NOT EXISTS native_alerts_active_idx ON native_alerts (sym) WHERE fired_at IS NULL`;
   await sql`CREATE TABLE IF NOT EXISTS tg_alerts (id SERIAL PRIMARY KEY, chat_id BIGINT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, lang TEXT, cc TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
   await sql`CREATE INDEX IF NOT EXISTS tg_alerts_active ON tg_alerts (sym) WHERE active`;
@@ -330,6 +339,9 @@ export async function initDb() {
   await sql`ALTER TABLE api_clients ALTER COLUMN status_token DROP NOT NULL`;
   await sql`CREATE UNIQUE INDEX IF NOT EXISTS api_clients_key_hash ON api_clients (api_key_hash) WHERE api_key_hash IS NOT NULL`;
   await sql`CREATE INDEX IF NOT EXISTS api_clients_prev_key_hash ON api_clients (prev_api_key_hash) WHERE prev_api_key_hash IS NOT NULL`;
+  await sql`CREATE INDEX IF NOT EXISTS api_clients_canonical_email ON api_clients (canonical_email) WHERE canonical_email IS NOT NULL`;
+  await sql`CREATE INDEX IF NOT EXISTS api_clients_email ON api_clients (email)`;
+  await sql`CREATE INDEX IF NOT EXISTS api_clients_subscription ON api_clients (subscription_id) WHERE subscription_id IS NOT NULL`;
   const legacyKeys = await sql`SELECT id, api_key, status_token FROM api_clients WHERE api_key IS NOT NULL OR status_token IS NOT NULL`;
   for (const r of legacyKeys)
     await sql`UPDATE api_clients SET api_key_hash = COALESCE(api_key_hash, ${r.api_key ? hashApiKey(r.api_key) : null}),
@@ -349,6 +361,7 @@ export async function initDb() {
   // Webhook price alerts (Phase 7): subscriber-owned, secret shown once.
   await sql`CREATE TABLE IF NOT EXISTS webhook_alerts (id BIGSERIAL PRIMARY KEY, client_id INT NOT NULL REFERENCES api_clients(id) ON DELETE CASCADE, url TEXT NOT NULL, secret TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL CHECK (dir IN ('above','below')), target DOUBLE PRECISION NOT NULL CHECK (target > 0), repeat BOOLEAN NOT NULL DEFAULT false, active BOOLEAN NOT NULL DEFAULT true, last_fired_at TIMESTAMPTZ, fail_count INT NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
   await sql`CREATE INDEX IF NOT EXISTS webhook_alerts_active ON webhook_alerts (active, sym)`;
+  await sql`CREATE INDEX IF NOT EXISTS webhook_alerts_client ON webhook_alerts (client_id)`;
   await sql`CREATE TABLE IF NOT EXISTS webhook_deliveries (id BIGSERIAL PRIMARY KEY, alert_id BIGINT NOT NULL REFERENCES webhook_alerts(id) ON DELETE CASCADE, delivery_id TEXT NOT NULL UNIQUE, ok BOOLEAN NOT NULL, status INT, attempts INT NOT NULL DEFAULT 1, error TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
   await sql`CREATE TABLE IF NOT EXISTS email_subscriptions (id SERIAL PRIMARY KEY, email TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'newsletter', lang TEXT NOT NULL DEFAULT 'en', token TEXT NOT NULL UNIQUE, confirmed_at TIMESTAMPTZ, unsubscribed_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (email, kind))`;
   // Double opt-in for email price alerts: new alerts carry confirmed_at
@@ -376,6 +389,7 @@ export async function initDb() {
     net NUMERIC NOT NULL, vat NUMERIC NOT NULL DEFAULT 0, vat_rate_pct NUMERIC NOT NULL DEFAULT 0,
     vat_mode TEXT NOT NULL DEFAULT 'none', seller_name TEXT, tax_id TEXT,
     issued_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (provider, event_ref, kind))`;
+  await sql`CREATE INDEX IF NOT EXISTS invoices_client ON invoices (client_id)`;
   await sql`CREATE TABLE IF NOT EXISTS backfill_runs (
     id SERIAL PRIMARY KEY, ts TIMESTAMPTZ NOT NULL DEFAULT now(), trigger TEXT NOT NULL, summary JSONB NOT NULL DEFAULT '{}')`;
   // Admin passkeys (WebAuthn): only PUBLIC keys are stored (as JWK) plus

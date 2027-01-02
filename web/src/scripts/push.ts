@@ -39,7 +39,22 @@ export function readNotifPrefs(): NotifPrefs | null {
     if (!raw) return null;
     const p = JSON.parse(raw);
     if (!p || typeof p !== "object" || typeof p.enabled !== "boolean") return null;
-    return p as NotifPrefs;
+    // Normalize, never trust the stored shape: a partial/legacy/corrupt
+    // value (enabled only, types/quiet missing or mistyped) used to be
+    // cast as-is and crashed the settings render on prefs.types.alerts,
+    // taking the whole notifications screen down. Mirror the server
+    // contract defaults (notification-prefs.js) field by field.
+    const types = p.types && typeof p.types === "object" ? p.types : {};
+    const quiet = p.quiet && typeof p.quiet === "object" ? p.quiet : {};
+    const hhmm = (v: unknown, fb: string) => (typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : fb);
+    const tz = Number(p.tzOffsetMinutes);
+    return {
+      enabled: p.enabled,
+      types: { alerts: types.alerts === true, daily: types.daily === true, news: types.news === true },
+      quiet: { enabled: quiet.enabled === true, start: hhmm(quiet.start, "22:00"), end: hhmm(quiet.end, "07:00") },
+      tzOffsetMinutes: Number.isFinite(tz) ? Math.max(-720, Math.min(840, Math.round(tz))) : -new Date().getTimezoneOffset(),
+      favorites: Array.isArray(p.favorites) ? p.favorites.filter((x: unknown) => typeof x === "string").slice(0, 20) : [],
+    };
   } catch { return null; }
 }
 

@@ -76,6 +76,18 @@ if (sec) {
     return out;
   };
 
+  // Bounded fetch: the API host sleeps on the free tier, so an unbounded
+  // fetch left the master toggle spinning forever with no error and no
+  // rollback (push.ts already bounds its register POST at 15s; these
+  // four calls did not). AbortController, not AbortSignal.timeout, for
+  // older WebViews.
+  const fetchT = async (url: string, init: RequestInit = {}): Promise<Response> => {
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), 15000);
+    try { return await fetch(url, { ...init, signal: ctl.signal }); }
+    finally { clearTimeout(tm); }
+  };
+
   // Web subscription handle (hash only leaves the device, as elsewhere).
   let subHash = "";
   const webSub = async (create: boolean): Promise<string> => {
@@ -84,15 +96,24 @@ if (sec) {
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
     if (!sub && create) {
-      const r = await fetch(`${api}/api/push/key`);
+      const r = await fetchT(`${api}/api/push/key`);
       if (r.status !== 200) return ""; // VAPID not configured: feature dark
       const j = await r.json();
       if (!j.key) return "";
       sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidBytes(j.key) });
-      await fetch(`${api}/api/push/subscribe`, {
+    }
+    if (sub && create) {
+      // A failed subscribe POST must not look like success: the browser
+      // subscription existed but the server never stored it, so prefs
+      // then 404ed as "unknown subscription" while the toggle showed ON.
+      // Posted on every explicit enable (server upserts), so a retry
+      // after a failed first POST heals instead of reusing the orphan
+      // browser subscription forever.
+      const sr = await fetchT(`${api}/api/push/subscribe`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ subscription: sub.toJSON(), lang, cc }),
-      }).catch(() => {});
+      }).catch(() => null);
+      if (!sr?.ok) return "";
     }
     if (sub) subHash = await sha256Hex(sub.endpoint);
     return subHash;
@@ -102,7 +123,7 @@ if (sec) {
     const sub = await webSub(false);
     if (!sub) return true; // no subscription yet: local prefs ARE the confirmed state
     try {
-      const r = await fetch(`${api}/api/push/preferences`, {
+      const r = await fetchT(`${api}/api/push/preferences`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sub, prefs }),
       });
@@ -164,7 +185,14 @@ if (sec) {
           await refreshPermission();
           return;
         }
-        if (!(await postWebPrefs())) { render(); setStatus(txt("pushErr", ""), false); return; }
+        if (!(await postWebPrefs())) {
+          // Roll back like every other master-on failure: leaving
+          // enabled:true saved locally showed ON for a choice the
+          // server never stored (and senders never honored).
+          prefs = { ...prefs, enabled: false };
+          saveNotifPrefs(prefs);
+          render(); setStatus(txt("pushErr", ""), false); return;
+        }
       }
       render();
       await refreshPermission();
@@ -238,9 +266,15 @@ if (sec) {
       const sub = await webSub(false).catch(() => "");
       if (sub) {
         try {
-          const r = await fetch(`${api}/api/push/alerts?sub=${sub}`);
+          const r = await fetchT(`${api}/api/push/alerts?sub=${sub}`);
           const j = await r.json();
-          if (j?.prefs) { prefs = { ...j.prefs, favorites: watchlist() }; saveNotifPrefs(prefs); render(); }
+          if (j?.prefs) {
+            // Normalize through readNotifPrefs: a partial server shape
+            // spread as-is crashed render() on prefs.types/quiet.
+            saveNotifPrefs(j.prefs);
+            prefs = { ...(readNotifPrefs() || prefs), favorites: watchlist() };
+            saveNotifPrefs(prefs); render();
+          }
           else if (j?.digest) { prefs = { ...prefs, enabled: true, types: { ...prefs.types, daily: true } }; render(); }
         } catch { /* local defaults stand */ }
       }

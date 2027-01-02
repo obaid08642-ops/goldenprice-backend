@@ -20,9 +20,7 @@ export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPl
 
   // --- Status bar + Android navigation bar follow light/dark theme ---
   const paintBars = () => {
-    const dark = document.documentElement.getAttribute("data-theme") === "dark"
-      || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-    const bg = dark ? "#12131c" : "#141d33"; // header navy in both themes
+    const bg = "#141d33"; // header navy (--hd) in both themes; was #12131c in dark, a visible seam against the header
     try { plugin("StatusBar")?.setStyle?.({ style: "DARK" } as never); } catch { /* optional */ }
     try { plugin("StatusBar")?.setBackgroundColor?.({ color: bg } as never); } catch { /* iOS: no-op */ }
     try { plugin("NavigationBar")?.setNavigationBarColor?.({ color: bg, darkButtons: false } as never); } catch { /* Android-only plugin */ }
