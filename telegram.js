@@ -122,6 +122,28 @@ export function recordAlertAttempt(attempts, id, max = MAX_ALERT_ATTEMPTS) {
   return count;
 }
 
+// Webhook delivery is at-least-once: Telegram retries an update whose
+// ack was lost, and every command here has side effects (an /alert
+// replay created a duplicate alert, /start re-sent the keyboard).
+// update_id is unique per bot and monotonic, so a bounded seen-set
+// drops replays; 4096 ids cover far more than Telegram's retry window
+// at this bot's volume. Junk/missing ids are never deduped (fail open
+// to handling, exactly as before).
+export function createUpdateDeduper(max = 4096) {
+  const cap = Number.isInteger(max) && max >= 1 ? max : 4096;
+  const seenIds = new Set();
+  return {
+    seen(id) {
+      if (!Number.isInteger(id) || id < 0) return false;
+      if (seenIds.has(id)) return true;
+      seenIds.add(id);
+      while (seenIds.size > cap) seenIds.delete(seenIds.values().next().value);
+      return false;
+    },
+    size: () => seenIds.size,
+  };
+}
+
 // ---------- webhook secret ----------
 // Telegram's secret_token is max 256 chars of [A-Za-z0-9_-]; a sha256 hex
 // prefix of the token is deterministic, so every boot registers the same
@@ -1409,9 +1431,13 @@ export function mountTelegram(deps) {
     });
   }
 
+  const updateDeduper = createUpdateDeduper();
   app.post("/api/telegram/webhook", (req, res) => {
     const secret = req.headers["x-telegram-bot-api-secret-token"];
     if (!secret || !safeEq(secret, SECRET)) return res.status(403).json({ error: "forbidden" });
+    // At-least-once replay: ack + drop before it can re-run a command
+    // or burn the chat's hourly budget a second time.
+    if (updateDeduper.seen(req.body?.update_id)) return res.json({ ok: true });
     if (limited(clientIp(req), "telegram", 1200, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
     // Per-chat bound too: the IP above is Telegram's shared egress, so
     // one abusive chat could burn the whole hourly budget (and drive

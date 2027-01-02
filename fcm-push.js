@@ -50,6 +50,11 @@ export function radarPushUrl(raw) {
   try { u = new URL(raw); } catch { return null; }
   if (u.protocol !== "https:") return null;
   if (u.hostname !== "radarprice.org" && u.hostname !== "world.radarprice.org") return null;
+  // Credentials / non-default ports are never a real Radar deep link:
+  // https://user:pass@radarprice.org would carry secrets into the app
+  // and logs, and :8443 is not the site the allow-list means.
+  if (u.username || u.password) return null;
+  if (u.port && u.port !== "443") return null;
   return u.href;
 }
 
@@ -86,7 +91,9 @@ export function buildFcmMessage({ token, title, body, url, badge, type, sym } = 
   if (!ttl || !bdy) return null;
   const target = radarPushUrl(url);
   if (!target) return null;
-  const badgeN = Number.isFinite(Number(badge)) ? Math.max(0, Math.min(99, Math.round(Number(badge)))) : null;
+  // Number(null) is 0: an absent badge used to clear the app badge.
+  const badgeN = badge != null && badge !== "" && Number.isFinite(Number(badge))
+    ? Math.max(0, Math.min(99, Math.round(Number(badge)))) : null;
   const data = { url: target };
   if (typeof type === "string" && /^[a-z-]{1,20}$/.test(type)) data.type = type;
   if (typeof sym === "string" && /^[A-Z0-9._-]{1,20}$/.test(sym)) data.sym = sym;
@@ -132,12 +139,24 @@ export function serviceAccountJwt(sa, nowSec = Math.floor(Date.now() / 1000)) {
 }
 
 let tokenCache = { key: "", accessToken: "", expiresAt: 0 };
+let tokenInflight = null; // { key, promise } — one exchange per account
 
 export async function fcmAccessToken(sa, fetchImpl = fetch, nowMs = Date.now()) {
   const key = `${sa.projectId}:${sa.clientEmail}`;
   if (tokenCache.key === key && tokenCache.accessToken && tokenCache.expiresAt > nowMs + 60_000) {
     return tokenCache.accessToken;
   }
+  // Broadcasts send in parallel: without single-flight every concurrent
+  // send past expiry ran its own JWT exchange (quota + latency stampede,
+  // last writer wins). Join the in-flight exchange for this account.
+  if (tokenInflight?.key === key) return tokenInflight.promise;
+  const promise = exchangeFcmToken(sa, key, fetchImpl, nowMs);
+  tokenInflight = { key, promise };
+  try { return await promise; }
+  finally { if (tokenInflight?.promise === promise) tokenInflight = null; }
+}
+
+async function exchangeFcmToken(sa, key, fetchImpl, nowMs) {
   const jwt = serviceAccountJwt(sa, Math.floor(nowMs / 1000));
   const r = await fetchImpl(TOKEN_URL, {
     method: "POST",
@@ -156,7 +175,10 @@ export async function fcmAccessToken(sa, fetchImpl = fetch, nowMs = Date.now()) 
   const data = await r.json();
   const accessToken = typeof data?.access_token === "string" ? data.access_token : "";
   if (!accessToken) throw new Error("fcm token exchange returned no access_token");
-  const ttlSec = Number.isFinite(Number(data.expires_in)) ? Number(data.expires_in) : 3600;
+  // Clamp: a bogus expires_in (1e12) pinned a dead token in cache for
+  // years, failing every send as config/transient until restart.
+  const ttlSec = Number.isFinite(Number(data.expires_in))
+    ? Math.min(3600, Math.max(60, Number(data.expires_in))) : 3600;
   tokenCache = { key, accessToken, expiresAt: nowMs + ttlSec * 1000 };
   return accessToken;
 }

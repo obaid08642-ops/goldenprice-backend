@@ -43,7 +43,45 @@ export function isPrivateIp(ip) {
   // never a public webhook receiver.
   if (s.startsWith("ff") || s.startsWith("2001:db8:") || s === "2001:db8::" ||
       s.startsWith("100::") || s.startsWith("0100:")) return true;
+  // Expanded forms the prefix/regex checks above miss: a resolver answer
+  // may spell ::ffff:10.0.0.1 as 0:0:0:0:0:ffff:a00:1, NAT64 as
+  // 64:ff9b:0:0:0:0:a00:1, and 6to4 (2002::/16) embeds the v4 in
+  // groups 1-2. Expand to 8 groups and re-check the embedded v4.
+  const groups = expandIpv6(s);
+  if (groups) {
+    const v4 = (hi, lo) => `${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`;
+    const head = groups.slice(0, 5).every((g) => g === 0);
+    if (head && groups[5] === 0xffff) return isPrivateIp(v4(groups[6], groups[7]));
+    if (groups[0] === 0x64 && groups[1] === 0xff9b && groups.slice(2, 6).every((g) => g === 0))
+      return isPrivateIp(v4(groups[6], groups[7]));
+    if (groups[0] === 0x2002) return isPrivateIp(v4(groups[1], groups[2]));
+    if (groups.every((g) => g === 0)) return true; // :: expanded
+    if (groups.slice(0, 7).every((g) => g === 0) && groups[7] === 1) return true; // ::1 expanded
+  }
   return false;
+}
+
+function expandIpv6(s) {
+  if (!s.includes(":")) return null;
+  let rest = s;
+  const dotted = rest.match(/(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (dotted) {
+    const [a, b, c, d] = dotted.slice(1).map(Number);
+    if ([a, b, c, d].some((n) => n > 255)) return null;
+    rest = rest.slice(0, dotted.index) +
+      ((a << 8) | b).toString(16) + ":" + ((c << 8) | d).toString(16);
+  }
+  const halves = rest.split("::");
+  if (halves.length > 2) return null;
+  const parse = (part) => part === "" ? [] :
+    part.split(":").map((g) => (/^[0-9a-f]{1,4}$/.test(g) ? parseInt(g, 16) : NaN));
+  const left = parse(halves[0]);
+  const right = halves.length === 2 ? parse(halves[1]) : [];
+  if ([...left, ...right].some((g) => !Number.isFinite(g))) return null;
+  if (halves.length === 1) return left.length === 8 ? left : null;
+  const fill = 8 - left.length - right.length;
+  if (fill < 1) return null;
+  return [...left, ...Array(fill).fill(0), ...right];
 }
 
 export function validateWebhookUrl(u) {

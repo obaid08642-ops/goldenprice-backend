@@ -16,7 +16,12 @@ const SECRET_KEY = /token|secret|password|key|auth|cookie|credential/i;
 
 export function redactBodyKeys(body) {
   if (!body || typeof body !== "object") return [];
-  return Object.keys(body).map((k) => (SECRET_KEY.test(k) ? "[redacted]" : k)).slice(0, 32);
+  // Cap key LENGTH too: failed (anon) admin posts are audited, and one
+  // 200 KB key name was persisted verbatim and held in the 1000-entry
+  // ring — the audit log itself became the memory/DB bloat vector.
+  return Object.keys(body)
+    .map((k) => (SECRET_KEY.test(k) ? "[redacted]" : k.slice(0, 64)))
+    .slice(0, 32);
 }
 
 export function createAuditLog({ persist = null, now = () => Date.now() } = {}) {
@@ -26,11 +31,11 @@ export function createAuditLog({ persist = null, now = () => Date.now() } = {}) 
   function record({ actor, method, path, status, ip, body }) {
     const entry = {
       ts: new Date(now()).toISOString(),
-      actor: String(actor || "anon"),
-      method: String(method || ""),
-      path: String(path || ""),
+      actor: String(actor || "anon").slice(0, 64),
+      method: String(method || "").slice(0, 16),
+      path: String(path || "").slice(0, 256),
       status: Number(status) || 0,
-      ip: String(ip || ""),
+      ip: String(ip || "").slice(0, 64),
       bodyKeys: redactBodyKeys(body),
       symbol: typeof body?.symbol === "string" ? body.symbol.slice(0, 24) : null,
       prevHash,

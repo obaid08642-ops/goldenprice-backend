@@ -58,6 +58,7 @@ export function createErrorTracker({ env = process.env, fetchImpl = globalThis.f
           context: redact(context) }),
         signal: AbortSignal.timeout(5000),
       });
+      try { r.body?.cancel?.()?.catch?.(() => {}); } catch { /* dispose */ }
       if (r.ok) { sent++; return { sent: true }; }
       failed++; return { sent: false, reason: `http-${r.status}` };
     } catch { failed++; return { sent: false, reason: "network" }; }
@@ -92,7 +93,14 @@ export function createAlerter({ env = process.env, fetchImpl = globalThis.fetch,
       const r = await fetchImpl(url, { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ts: new Date(now()).toISOString(), key, text: String(text).slice(0, 1000) }),
         signal: AbortSignal.timeout(5000) });
-      if (r.ok) { last.set(key, now()); return { sent: true }; }
+      try { r.body?.cancel?.()?.catch?.(() => {}); } catch { /* dispose */ }
+      if (r.ok) {
+        last.set(key, now());
+        // Bounded: keys are internal today, but an unbounded cooldown
+        // map is a leak waiting for a caller-controlled key.
+        while (last.size > 1000) last.delete(last.keys().next().value);
+        return { sent: true };
+      }
       return { sent: false, reason: `http-${r.status}` };
     } catch { return { sent: false, reason: "network" }; }
   }
@@ -126,7 +134,9 @@ export function aggregateAdTelemetry(records = []) {
     const key = `${r.net || "?"}|${r.slot || "?"}|${r.page || "?"}`;
     const row = by.get(key) || { network: r.net || "?", slot: r.slot || "?", page: r.page || "?",
       assigned: 0, filled: 0, viewable: 0, collapse: 0 };
-    if (row[r.ev] != null) row[r.ev]++;
+    // Allowlist, not row[ev] != null: ev="network" turned the label into
+    // NaN and "__proto__"/"constructor" resolved through the prototype.
+    if (["assigned", "filled", "viewable", "collapse"].includes(r.ev)) row[r.ev]++;
     by.set(key, row);
   }
   return [...by.values()].map((r) => ({ ...r,
