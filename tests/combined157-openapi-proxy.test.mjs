@@ -33,17 +33,17 @@ const isFallback = async (r) => r.headers.get("x-fallback") === "1" && (await r.
 fetchCalls = []; upstream = up();
 let r = await onRequest(ctx());
 ok("normal 200 byte-identical", r.status === 200 && (await r.text()) === SPEC);
-ok("cache pinned 300", r.headers.get("cache-control") === "public, max-age=300");
+ok("cache pinned 300", r.headers.get("cache-control") === "public, max-age=300, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400");
 ok("content-length actual", r.headers.get("content-length") === String(SPEC.length));
 ok("upstream target fixed", fetchCalls[0].target === "https://goldenprice-backend.onrender.com/openapi.json");
 
 // 2: upstream cache policy never widens (or narrows) the documented pin.
 upstream = up(SPEC, { "cache-control": "public, max-age=31536000, immutable" });
 r = await onRequest(ctx());
-ok("immutable year clamped to pin", r.headers.get("cache-control") === "public, max-age=300" && (await r.text()) === SPEC);
+ok("immutable year clamped to pin", r.headers.get("cache-control") === "public, max-age=300, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400" && (await r.text()) === SPEC);
 upstream = up(SPEC, { "cache-control": "private, no-store", expires: "Wed, 01 Jan 2031 00:00:00 GMT", age: "999999" });
 r = await onRequest(ctx());
-ok("private/no-store replaced by pin", r.headers.get("cache-control") === "public, max-age=300");
+ok("private/no-store replaced by pin", r.headers.get("cache-control") === "public, max-age=300, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400");
 ok("expires/age stripped", !r.headers.has("expires") && !r.headers.has("age"));
 
 // 3: encoding/length/vary from upstream do not survive the buffered body.
@@ -104,7 +104,7 @@ upstream = up();
 r = await onRequest(ctx("HEAD"));
 ok("HEAD null body + length", r.status === 200 && (await r.text()) === "" &&
   r.headers.get("content-length") === String(SPEC.length) &&
-  r.headers.get("cache-control") === "public, max-age=300");
+  r.headers.get("cache-control") === "public, max-age=300, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400");
 
 // 8: existing gates unchanged — method, status, content-type, strips.
 fetchCalls = []; upstream = up();

@@ -9,6 +9,8 @@
 // CORS grant are re-emitted, so set-cookie/refresh/HSTS/CORP/framing/
 // isolation/cache-metadata headers from the backend origin can never
 // ride this response under the site domain.
+import { SHARED_CACHE_CONTROL, edgeCacheLookup, edgeCacheStore } from "./_lib/edge-cache.js";
+
 export async function onRequest(context) {
   if (context.request.method !== "GET" && context.request.method !== "HEAD")
     return new Response(JSON.stringify({ error: "method not allowed" }),
@@ -33,6 +35,12 @@ export async function onRequest(context) {
     if (v != null && v !== "") q.set(k, v);
   }
   const qs = q.toString();
+  // Edge cache (see _lib/edge-cache.js): repeat canonical URLs answer
+  // from caches.default instead of re-fetching Render. Only the JSON
+  // 200 below is ever stored; errors keep their no-store discipline.
+  const edge = await edgeCacheLookup(context, `/oembed${qs ? `?${qs}` : ""}`,
+    (r) => /^(?:application|text)\/(?:[\w.+-]+\+)?json\s*(?:;|$)/i.test((r.headers.get("content-type") || "").trim()));
+  if (edge.hit) return edge.hit;
   const target = "https://goldenprice-backend.onrender.com/oembed" + (qs ? `?${qs}` : "");
   let res;
   try {
@@ -61,7 +69,7 @@ export async function onRequest(context) {
     // Success is cacheable for the card's own TTL; errors never ride
     // the public cache (a cached 404 would break discovery for a
     // page that later becomes embeddable).
-    "cache-control": res.status === 200 ? "public, max-age=300" : "no-store",
+    "cache-control": res.status === 200 ? SHARED_CACHE_CONTROL : "no-store",
   });
   const etag = res.headers.get("etag");
   if (etag) headers.set("etag", etag);
@@ -94,5 +102,5 @@ export async function onRequest(context) {
   const body = new Uint8Array(total);
   let off = 0;
   for (const c of chunks) { body.set(c, off); off += c.byteLength; }
-  return new Response(body, { status: res.status, headers });
+  return edgeCacheStore(context, edge, new Response(body, { status: res.status, headers }));
 }

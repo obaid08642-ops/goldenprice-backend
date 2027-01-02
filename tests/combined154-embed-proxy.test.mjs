@@ -25,7 +25,7 @@ const B = "https://goldenprice-backend.onrender.com";
 fetchCalls = []; upstream = html();
 let r = await onRequest(req());
 ok("normal 200", r.status === 200 && (await r.text()) === "<html>card</html>");
-ok("default cache", r.headers.get("cache-control") === "public, max-age=300");
+ok("default cache", r.headers.get("cache-control") === "public, max-age=300, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400");
 ok("bare target", fetchCalls[0].target === `${B}/embed/GOLD`);
 
 // 2: invented query on the legacy card is stripped (cache key canonical).

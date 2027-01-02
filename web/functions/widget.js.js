@@ -7,6 +7,8 @@
 // handling a path that itself ends in .js: this file serves /widget.js.
 // (No static asset named widget.js exists in web/public, so nothing
 // competes for the path.)
+import { SHARED_CACHE_CONTROL, sharedCacheControl, edgeCacheLookup, edgeCacheStore } from "./_lib/edge-cache.js";
+
 export async function onRequest(context) {
   // A script embed is read-only: never forward a body-less POST/PUT to the
   // backend and never let an error (or a backend Set-Cookie) ride the
@@ -28,6 +30,12 @@ export async function onRequest(context) {
   // query rode along verbatim. The canonical script URL is the bare
   // path; drop the query (the fragment never reaches a server).
   const target = "https://goldenprice-backend.onrender.com" + url.pathname;
+  // Edge cache (see _lib/edge-cache.js): the canonical bare path is
+  // the whole key; only the validated JS 200 below is ever stored,
+  // and conditional/auth requests bypass lookup inside the helper.
+  const edge = await edgeCacheLookup(context, "/widget.js",
+    (r) => /^(?:application|text)\/(?:x-)?(?:java|ecma)script\s*(?:;|$)/i.test((r.headers.get("content-type") || "").trim()));
+  if (edge.hit) return edge.hit;
   let res;
   try {
     // 0305: bounded wait (15 s, client-read parity) — see embed/[symbol].js.
@@ -194,13 +202,20 @@ export async function onRequest(context) {
   headers.delete("age");
   headers.delete("vary");
   headers.delete("content-encoding");
-  if (res.status === 200) { if (!headers.has("cache-control")) headers.set("cache-control", "public, max-age=300"); }
+  if (res.status === 200) {
+    // Shared-cache policy: pinned when upstream sent none, upstream
+    // max-age respected (as s-maxage too) when it did, untouched when
+    // upstream forbade shared caching (private/no-store/no-cache —
+    // edgeCacheStore then stores nothing either).
+    const shared = sharedCacheControl(headers.get("cache-control"));
+    if (shared) headers.set("cache-control", shared);
+  }
   // 0315: force no-store on errors — an upstream error carrying its own
   // public cache-control used to ride it (the absent-only set above
   // never fired), pinning a broken embed/script in shared caches.
   // 0320: a 304 is not an error — it refreshes the client's stored copy,
   // so it keeps the upstream cache-control (or the same 300 s default).
-  else if (res.status === 304) { if (!headers.has("cache-control")) headers.set("cache-control", "public, max-age=300"); }
+  else if (res.status === 304) { if (!headers.has("cache-control")) headers.set("cache-control", SHARED_CACHE_CONTROL); }
   else headers.set("cache-control", "no-store");
   // 0305: null-body statuses throw on the proxied stream (0218 class).
   const nullBody = res.status === 204 || res.status === 205 || res.status === 304;
@@ -243,5 +258,5 @@ export async function onRequest(context) {
   let off = 0;
   for (const c of chunks) { body.set(c, off); off += c.byteLength; }
   headers.set("content-length", String(total));
-  return new Response(body, { status: res.status, headers });
+  return edgeCacheStore(context, edge, new Response(body, { status: res.status, headers }));
 }

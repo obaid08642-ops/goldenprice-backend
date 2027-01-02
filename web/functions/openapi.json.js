@@ -12,8 +12,16 @@
 // covers /v1/* only); the backend now serves GET /openapi.json from the
 // shared builder (/openapi-spec.js), so the API domain answers the same
 // document and this proxy picks it up on the site domains too.
+import { SHARED_CACHE_CONTROL, edgeCacheLookup, edgeCacheStore } from "./_lib/edge-cache.js";
+
 export async function onRequest(context) {
   if (context.request.method !== "GET" && context.request.method !== "HEAD") return context.next();
+  // Edge cache (see _lib/edge-cache.js): a repeat GET answers the
+  // validated backend spec from caches.default instead of re-fetching
+  // Render; the site-generated fallback (context.next) is never stored.
+  const edge = await edgeCacheLookup(context, "/openapi.json",
+    (r) => /^(?:application|text)\/(?:[\w.+-]+\+)?json\s*(?:;|$)/i.test((r.headers.get("content-type") || "").trim()));
+  if (edge.hit) return edge.hit;
   let res;
   try {
     // 0245: bounded wait. The site-generated spec is the documented
@@ -202,12 +210,13 @@ export async function onRequest(context) {
   // site spec's cache policy; Expires/Age/Vary rode along with it. The
   // buffered body is decoded, so upstream content-encoding no longer
   // describes it and content-length is reset to the actual length.
-  headers.set("cache-control", "public, max-age=300");
+  headers.set("cache-control", SHARED_CACHE_CONTROL);
   headers.delete("expires");
   headers.delete("age");
   headers.delete("vary");
   headers.delete("content-encoding");
   headers.set("content-length", String(specBytes.byteLength));
-  return new Response(context.request.method === "HEAD" ? null : specBytes,
-    { status: res.status, headers });
+  return edgeCacheStore(context, edge, new Response(
+    context.request.method === "HEAD" ? null : specBytes,
+    { status: res.status, headers }));
 }
