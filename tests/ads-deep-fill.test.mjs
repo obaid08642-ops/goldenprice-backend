@@ -123,7 +123,8 @@ test("AdSense no-fill passback + prune/density inclusion (dormant 0/29)", () => 
   assert.ok(loader.includes('tele(el,"adsense-nofill")'));
   assert.ok(loader.includes("altPick(el,{adsense:1})"));
   // AdSense slots go through prune+densityCap like every network now.
-  assert.ok(loader.includes('.adslot[data-ad-network="adsense"]:not([data-ad-done]):not([data-ad-deferred])'));
+  // Post-958: assigned exclusion too (IO-pending units not re-collected).
+  assert.ok(loader.includes('.adslot[data-ad-network="adsense"]:not([data-ad-done]):not([data-ad-assigned]):not([data-ad-deferred])'));
   const adslot = read("web/src/components/AdSlot.astro");
   assert.ok(adslot.includes("data-ad-sizes={pb.sizes}"));
   // footWide renders above bottom for AdSense too (was after).

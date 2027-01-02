@@ -59,7 +59,7 @@ test("app-feel: pending deeplink validated, visits NaN-proof, SW bumped", () => 
   assert.match(src, /routeDeepLink\(pending/);
   assert.ok(!src.includes("window.location.href = pending"), "no unvalidated navigation");
   assert.match(src, /Number\.isFinite\(prevVisits\)/);
-  assert.match(read("web/public/sw.js"), /const V = "pr-v17", NAV = "pr-nav-v17"/);
+  assert.match(read("web/public/sw.js"), /const V = "pr-v18", NAV = "pr-nav-v18"/);
 });
 
 test("db: lower(email) + signup-ip indexes, created after their tables", () => {

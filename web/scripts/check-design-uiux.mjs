@@ -13,9 +13,10 @@ let fails = 0;
 const pin = (name, ok) => { if (!ok) { console.error("FAIL", name); fails++; } };
 
 // Anchor targets clear the sticky header (58px brand + 57px nav row
-// desktop; 58px single row <=900px where the nav row hides).
+// desktop AND tablet 768-900px, where the nav row re-shows; 58px
+// single row only <=767px).
 pin("anchor scroll-padding desktop", css.includes("html{scroll-padding-top:124px}"));
-pin("anchor scroll-padding mobile", css.includes("@media(max-width:900px){html{scroll-padding-top:66px}}"));
+pin("anchor scroll-padding mobile", css.includes("@media(max-width:767px){html{scroll-padding-top:66px}}") && !css.includes("@media(max-width:900px){html{scroll-padding-top:66px}}"));
 
 // iOS Safari focus-zoom floor: web-mobile fields render at 16px even
 // though calculator/form labels (their font:inherit source) are 13px
