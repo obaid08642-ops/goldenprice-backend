@@ -1120,8 +1120,17 @@ const boot = JSON.stringify({ retail: bootRetail, fuel, gp, basis: GOLD_ESTIMATE
         // consent caches the region in sessionStorage (rp_region) and
         // live.ts reuses it; only prefetch when unknown this session.
         var __rpRegion = null; try { __rpRegion = sessionStorage.getItem("rp_region"); } catch (e) {}
-        if (!(__rpRegion && /^[A-Z]{2}$/.test(__rpRegion)) && !window.__rpGeoTrace)
-          window.__rpGeoTrace = fetch("/cdn-cgi/trace").then(function (r) { return r.text(); });
+        if (!(__rpRegion && /^[A-Z]{2}$/.test(__rpRegion)) && !window.__rpGeoTrace) {
+          // Bounded like consent's copy (2.5s): a hung trace held the
+          // shared promise pending all session, so consent/live/mygold
+          // raced a dead promise on every page. Clear on failure so a
+          // later consumer can retry.
+          var __rpCtl = ("AbortController" in window) ? new AbortController() : null;
+          var __rpTm = __rpCtl ? setTimeout(function () { __rpCtl.abort(); }, 2500) : 0;
+          window.__rpGeoTrace = fetch("/cdn-cgi/trace", __rpCtl ? { signal: __rpCtl.signal } : undefined)
+            .then(function (r) { clearTimeout(__rpTm); return r.text(); })
+            .catch(function (e) { clearTimeout(__rpTm); window.__rpGeoTrace = null; throw e; });
+        }
         if (window.__rpGeoTrace) window.__rpGeoTrace.catch(function () {});
       } catch (e) { /* storage/fetch unavailable: live.ts falls back to its own fetch; card stays hidden on failure */ }
     </script>

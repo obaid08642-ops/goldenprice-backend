@@ -182,7 +182,10 @@ app.use((req, res, next) => {
   res.set(securityHeadersFor(req.path || "", { secure: !!req.secure }));
   next();
 });
-app.use(express.urlencoded({ extended: true }));
+// Explicit bounds (defaults were 100kb / 1000 params): no form surface
+// here needs more — one-click unsubscribe and admin forms are tiny,
+// payment webhooks are JSON. qs parsing cost stays capped per request.
+app.use(express.urlencoded({ extended: true, limit: "64kb", parameterLimit: 100 }));
 // Origin gate for the public data endpoints: when a browser does send an
 // Origin that is not ours, the call did not come from our site, app or
 // widget — refuse it. Requests without an Origin (servers, curl, health

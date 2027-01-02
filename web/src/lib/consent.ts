@@ -221,7 +221,14 @@ else{
     boot(region);
   };
   try{
-    (window.__rpGeoTrace=window.__rpGeoTrace||fetch("/cdn-cgi/trace",{credentials:"same-origin"}).then(function(r){return r.text()})).then(function(txt){
+    // Abort at the same 2.5s budget as the unknown-region boot: a hung
+    // trace left the shared promise pending forever (connection held,
+    // region never session-cached, every page re-waiting the full 2.5s
+    // with ads held). Clearing the shared slot lets a later consumer
+    // retry instead of racing a dead promise.
+    var ctl=("AbortController" in window)?new AbortController():null;
+    var tm=ctl?setTimeout(function(){ctl.abort()},2500):0;
+    (window.__rpGeoTrace=window.__rpGeoTrace||fetch("/cdn-cgi/trace",{credentials:"same-origin",signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(tm);return r.text()}).catch(function(e){clearTimeout(tm);window.__rpGeoTrace=null;throw e})).then(function(txt){
       var m=/^loc=([A-Z]{2})$/m.exec(txt||"");finish(m?m[1]:null);
     }).catch(function(){finish(null)});
   }catch(e){finish(null)}

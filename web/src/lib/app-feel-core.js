@@ -13,8 +13,15 @@ export function routeDeepLink(raw, lang = "en", country = "us") {
   }
   if (u.protocol !== "radarprice:") return null;
   // radarprice://gold | radarprice://gold/eg | radarprice://rates | radarprice://calc
-  const parts = [u.hostname, ...u.pathname.split("/")].filter(Boolean)
-    .map((p) => decodeURIComponent(p).toLowerCase());
+  // Malformed percent-encoding (radarprice://gold/%E0%A4%A) made
+  // decodeURIComponent throw URIError out of the deep-link / push-tap
+  // handler: the tap did nothing and the error was uncaught. A link we
+  // cannot decode is simply not a route.
+  let parts;
+  try {
+    parts = [u.hostname, ...u.pathname.split("/")].filter(Boolean)
+      .map((p) => decodeURIComponent(p).toLowerCase());
+  } catch { return null; }
   if (!parts.length || parts.some((p) => !/^[a-z0-9][a-z0-9-]*$/.test(p))) return null;
   const l = /^[a-z]{2,3}$/.test(lang) ? lang : "en";
   const c = /^[a-z]{2}$/.test(country) ? country : "us";
