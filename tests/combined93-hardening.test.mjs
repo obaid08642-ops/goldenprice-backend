@@ -96,6 +96,8 @@ test("93c public partner placements reject prototype-poisoned ids", () => {
   assert.deepEqual(Object.keys(pub.partners), ["tradingview"]);
   assert.equal(pub.placements.gold.primary, "");
   assert.equal(pub.placements.gold.secondary, "");
-  assert.equal(pub.placements.fx.primary, "");
-  assert.equal(pub.placements.fx.secondary, "tradingview"); // real id still works
+  // Poisoned primary is unavailable, so the real secondary is promoted
+  // to the top slot (2027-01-02) and cleared from secondary.
+  assert.equal(pub.placements.fx.primary, "tradingview");
+  assert.equal(pub.placements.fx.secondary, "");
 });

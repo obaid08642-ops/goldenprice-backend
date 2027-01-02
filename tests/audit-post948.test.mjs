@@ -28,7 +28,7 @@ test("sw: push resubscribe targets the API origin, version bumped", () => {
   assert.ok(sw.includes('fetch("https://api.radarprice.org/api/push/key")'));
   assert.ok(sw.includes('fetch("https://api.radarprice.org/api/push/subscribe"'));
   assert.ok(!sw.includes('fetch("/api/push/'), "no relative /api/push fetch on site origin");
-  assert.ok(sw.includes('const V = "pr-v14", NAV = "pr-nav-v14"'));
+  assert.ok(sw.includes('const V = "pr-v15", NAV = "pr-nav-v15"'));
 });
 
 test("notifications: bounded fetches, subscribe checked, rollback, normalize", async () => {

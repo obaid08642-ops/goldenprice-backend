@@ -170,10 +170,21 @@ export function publicPartnerConfig(cfg) {
     // hasOwn, not truthiness: a poisoned stored config naming
     // "constructor"/"__proto__" would otherwise resolve through
     // Object.prototype and be served as a placement with no partner.
-    placements[pt] = {
-      primary: Object.hasOwn(partners, pl.primary) ? pl.primary : "",
-      secondary: Object.hasOwn(partners, pl.secondary) && pl.secondary !== pl.primary ? pl.secondary : "",
-    };
+    const primary = Object.hasOwn(partners, pl.primary) ? pl.primary : "";
+    const secondary = Object.hasOwn(partners, pl.secondary) ? pl.secondary : "";
+    // Promotion (owner 2027-01-02: TradingView card at the top, under
+    // the chart): when the configured primary partner is unavailable
+    // (disabled, empty/invalid link, or unset — e.g. gold primary
+    // BullionVault and fx primary Wise ship off with no link, and the
+    // stored config had gold/fx/stock primary=""), the secondary is
+    // promoted into the primary slot under the chart instead of
+    // rendering only as the small lower button. The promoted partner
+    // is cleared from secondary so it never renders twice. When the
+    // primary IS available it keeps the top slot and the secondary
+    // stays secondary, exactly as configured.
+    placements[pt] = primary
+      ? { primary, secondary: secondary !== primary ? secondary : "" }
+      : { primary: secondary, secondary: "" };
   }
   return { enabled: Object.keys(partners).length > 0, placements, partners, disclosure: cfg.disclosure };
 }

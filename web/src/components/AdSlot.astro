@@ -16,11 +16,16 @@ import {
 interface Props { name: AdSlotName; lang: string; strip?: boolean; deferred?: boolean }
 const { name, lang, strip: stripProp = true, deferred = false } = Astro.props;
 const pb = adsensePassback(name);
-const net = pickNetwork(name, lang, Astro.url.pathname);
+// Balanced per-page assignment (lib/ads.ts): slots are picked in DOM
+// order under the page pathname. The deferred partner-fallback slot
+// gets its own bucket so a usually-hidden fallback never consumes a
+// real slot's network/widget attempt.
+const pageKey = deferred ? `${Astro.url.pathname}#partner-fallback` : Astro.url.pathname;
+const net = pickNetwork(name, lang, pageKey);
 const rotatedRaw =
   net === "adsterra" ? adsterraSlotHtml(name, lang)
   : net === "adcash" ? adcashSlotHtml(name, lang)
-  : net && isOwnerSnippetNetwork(net) ? ownerSlotHtml(net, name, lang)
+  : net && isOwnerSnippetNetwork(net) ? ownerSlotHtml(net, name, lang, pageKey)
   : "";
 // Deferred slots (partner fallback) stay out of loader assignment
 // until the partner verdict unhides them and re-runs the loader.
@@ -48,7 +53,7 @@ const strip = name === "rail2" && stripProp
       const sn = pickNetwork(n, lang, Astro.url.pathname);
       return sn === "adsterra" ? adsterraSlotHtml(n, lang)
         : sn === "adcash" ? adcashSlotHtml(n, lang)
-        : sn && isOwnerSnippetNetwork(sn) ? ownerSlotHtml(sn, n, lang) : "";
+        : sn && isOwnerSnippetNetwork(sn) ? ownerSlotHtml(sn, n, lang, Astro.url.pathname) : "";
     }).join("")
   : "";
 // Recursion (pair1->pair2, bottom->footWide) must go through
