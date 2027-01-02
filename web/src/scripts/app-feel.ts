@@ -4,7 +4,7 @@
 // prompt, in-app review, offline banner + deep-link replay. Every
 // plugin is reached via registerPlugin and guarded: an older store
 // build without a plugin degrades to today's behaviour, never breaks.
-import { activeTab, resumeAction, reviewDue, storeUpdateUrl, updateDecision } from "../lib/app-feel-core.js";
+import { activeTab, resumeAction, reviewDue, routeDeepLink, storeUpdateUrl, updateDecision } from "../lib/app-feel-core.js";
 
 type Plugin = Record<string, ((...a: never[]) => unknown) | undefined>;
 const store = {
@@ -70,7 +70,12 @@ export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPl
   window.addEventListener("online", () => {
     banner();
     const pending = store.get("rp_pending_deeplink");
-    if (pending) { store.set("rp_pending_deeplink", ""); if (window.location.href !== pending) window.location.href = pending; }
+    // Validate like app-shell's replay: writers allow-list the target,
+    // but this reader navigated to whatever string storage held
+    // (foreign https trapped in the shell, javascript: in the WebView).
+    const target = pending ? routeDeepLink(pending, document.documentElement?.lang || "en") : null;
+    if (pending) { try { localStorage.removeItem("rp_pending_deeplink"); } catch { store.set("rp_pending_deeplink", ""); } }
+    if (target && window.location.href !== target) window.location.href = target;
     else document.dispatchEvent(new CustomEvent("rp:pull-refresh", { cancelable: true }));
   });
   banner();
@@ -151,7 +156,8 @@ export function initAppFeel(cap: { registerPlugin?: (n: string) => Plugin; getPl
     } catch { /* update check is best-effort */ }
     try {
       const now = Date.now();
-      const visits = Number(store.get("rp_visits") || 0) + 1;
+      const prevVisits = Number(store.get("rp_visits") || 0);
+      const visits = (Number.isFinite(prevVisits) && prevVisits > 0 ? Math.floor(prevVisits) : 0) + 1; // corrupt value stored NaN forever, review never due
       store.set("rp_visits", String(visits));
       if (!store.get("rp_first_seen")) store.set("rp_first_seen", String(now));
       if (reviewDue({ visits, firstSeenAt: Number(store.get("rp_first_seen")), lastPromptAt: Number(store.get("rp_review_at") || 0), now })) {

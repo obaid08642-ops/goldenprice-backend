@@ -23,7 +23,10 @@
 // is not "follow") — the offline fallback failed exactly when needed.
 // "/offline" answers 200 directly; the bump purges the redirected
 // entry and stale NAV copies.
-const V = "pr-v16", NAV = "pr-nav-v16", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
+// 2027-01-02 post-956 audit: pr-v16 -> pr-v17 (cached NAV referenced
+// the pre-validation app-feel chunk; purge so pending-deeplink replay
+// validates its target).
+const V = "pr-v17", NAV = "pr-nav-v17", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => {
   // 0315: navigation preload — without it every SW-controlled navigation

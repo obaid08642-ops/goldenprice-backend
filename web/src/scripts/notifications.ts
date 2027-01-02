@@ -12,6 +12,7 @@
 // strings from the template, English fallback elsewhere — no invented
 // translations in the other 95 dictionaries.
 import { readNotifPrefs, saveNotifPrefs, pushPermissionState, enablePush, syncPushPrefs, type NotifPrefs } from "./push";
+import { cleanWatchlist } from "../lib/watchlist-sync";
 
 const sec = document.getElementById("notifications") as HTMLElement | null;
 if (sec) {
@@ -27,7 +28,7 @@ if (sec) {
   const isNative = !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
 
   const watchlist = (): string[] => {
-    try { const v = JSON.parse(localStorage.getItem("rp_watch") || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch { return []; }
+    try { return cleanWatchlist(JSON.parse(localStorage.getItem("rp_watch") || "[]")); } catch { return []; } // dedupe/cap/shape, as live.ts
   };
   const defaultPrefs = (): NotifPrefs => ({
     enabled: false,

@@ -76,6 +76,11 @@ export async function exportByEmail(sql, email) {
     FROM alerts WHERE lower(email) = ${e} ORDER BY id`;
   const contact = await sql`SELECT id, ts, name, email, message, ip
     FROM contact_messages WHERE lower(email) = ${e} ORDER BY id`;
+  // Newsletter subscriptions are email-linked too (post-956 audit: they
+  // were in neither export nor delete, so a completed deletion left the
+  // address subscribed). Token is a credential: never exported.
+  const subscriptions = await sql`SELECT id, email, kind, lang, confirmed_at, unsubscribed_at, created_at
+    FROM email_subscriptions WHERE lower(email) = ${e} ORDER BY id`;
   return {
     exportedAt: new Date().toISOString(),
     email: e,
@@ -84,6 +89,7 @@ export async function exportByEmail(sql, email) {
     legacyApiKeys: legacyKeys.map(({ key, key_hash, ...k }) => ({ ...k, keyMasked: maskKey(key) || (k.has_key ? '…' : null) })), // hashed at rest
     priceAlerts: alerts,
     contactMessages: contact,
+    emailSubscriptions: subscriptions,
     notEmailLinked:
       "Push tokens, web-push subscriptions and Telegram alert chat ids are not linked to an email address and cannot be exported by email; they contain only a device/chat identifier plus alert settings and language/country.",
   };
@@ -106,8 +112,9 @@ export async function deleteByEmail(sql, email) {
   const legacyKeys = (await sql`DELETE FROM api_keys WHERE lower(email) = ${e} RETURNING 1`).length;
   const alerts = (await sql`DELETE FROM alerts WHERE lower(email) = ${e} RETURNING 1`).length;
   const contact = (await sql`DELETE FROM contact_messages WHERE lower(email) = ${e} RETURNING 1`).length;
+  const subscriptions = (await sql`DELETE FROM email_subscriptions WHERE lower(email) = ${e} RETURNING 1`).length;
   return { apiClients, apiUsageDays: usage, legacyApiKeys: legacyKeys, priceAlerts: alerts,
-    contactMessages: contact, paymentEventsUnlinked: paymentsUnlinked };
+    contactMessages: contact, emailSubscriptions: subscriptions, paymentEventsUnlinked: paymentsUnlinked };
 }
 
 // Identifier-based deletion for data with no email link.

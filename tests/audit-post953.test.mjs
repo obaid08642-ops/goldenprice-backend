@@ -97,7 +97,7 @@ test("geo trace: both creators abort at 2.5s and clear the shared slot", () => {
     assert.match(src, /__rpGeoTrace\s*=\s*null/, `${p} clears dead shared promise`);
   }
   const sw = read("web/public/sw.js");
-  assert.match(sw, /const V = "pr-v16", NAV = "pr-nav-v16"/, "cached NAV (old inline consent) purged");
+  assert.match(sw, /const V = "pr-v17", NAV = "pr-nav-v17"/, "cached NAV (old inline consent) purged");
 });
 
 test("urlencoded body parser explicitly bounded", () => {

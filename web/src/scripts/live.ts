@@ -6,7 +6,7 @@ import { registerDict, t, assetLabel } from "../i18n/ui";
 import { countryName, fmt, pct } from "../lib/format";
 import { absStamp, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderBeforeYouBuy, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief, videoEligibleFor } from "../lib/render";
 import { assetHref } from "../lib/paths-core";
-import { encodeWatchlist, decodeWatchlist, mergeWatchlist } from "../lib/watchlist-sync";
+import { cleanWatchlist, encodeWatchlist, decodeWatchlist, mergeWatchlist } from "../lib/watchlist-sync";
 import { calcMaking, defaultMakingPerGram, karatGramPrice, makingBoundsPerGram } from "../lib/making-calc";
 import { track, trackOnce } from "./analytics";
 import { haptic, optimistic, skeletonRows, skeletonTiles } from "./ux-motion";
@@ -382,7 +382,9 @@ if (page) {
   // ---- watchlist (F3): localStorage rp_watch = array of symbols. The star
   // lives on the asset hero; the home strip renders tiles from live data.
   const wlRead = (): string[] => {
-    try { const v = JSON.parse(localStorage.getItem("rp_watch") || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch { return []; }
+    // cleanWatchlist: dedupe + cap 100 + symbol shape (a duplicated or
+    // bloated stored list rendered duplicate tiles every paint).
+    try { return cleanWatchlist(JSON.parse(localStorage.getItem("rp_watch") || "[]")); } catch { return []; }
   };
   const wlWrite = (list: string[]): boolean => { try { localStorage.setItem("rp_watch", JSON.stringify(list)); return wlRead().join() === list.join(); } catch { return false; } };
   function renderWlStrip() {

@@ -349,6 +349,15 @@ export async function initDb() {
   await sql`CREATE INDEX IF NOT EXISTS api_clients_prev_key_hash ON api_clients (prev_api_key_hash) WHERE prev_api_key_hash IS NOT NULL`;
   await sql`CREATE INDEX IF NOT EXISTS api_clients_canonical_email ON api_clients (canonical_email) WHERE canonical_email IS NOT NULL`;
   await sql`CREATE INDEX IF NOT EXISTS api_clients_email ON api_clients (email)`;
+  // Post-956 audit: privacy export/delete and suppression match
+  // lower(email) on five tables, and instant-key abuse checks match
+  // signup_ip_hash + recency — all sequential scans without these.
+  await sql`CREATE INDEX IF NOT EXISTS api_clients_lower_email ON api_clients (lower(email))`;
+  await sql`CREATE INDEX IF NOT EXISTS api_clients_signup_ip ON api_clients (signup_ip_hash, created_at DESC) WHERE signup_ip_hash IS NOT NULL`;
+  await sql`CREATE INDEX IF NOT EXISTS api_keys_lower_email ON api_keys (lower(email))`;
+  await sql`CREATE INDEX IF NOT EXISTS alerts_lower_email ON alerts (lower(email))`;
+  await sql`CREATE INDEX IF NOT EXISTS contact_lower_email ON contact_messages (lower(email))`;
+  await sql`CREATE INDEX IF NOT EXISTS push_tokens_updated ON push_tokens (updated_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS api_clients_subscription ON api_clients (subscription_id) WHERE subscription_id IS NOT NULL`;
   const legacyKeys = await sql`SELECT id, api_key, status_token FROM api_clients WHERE api_key IS NOT NULL OR status_token IS NOT NULL`;
   for (const r of legacyKeys)
@@ -372,6 +381,7 @@ export async function initDb() {
   await sql`CREATE INDEX IF NOT EXISTS webhook_alerts_client ON webhook_alerts (client_id)`;
   await sql`CREATE TABLE IF NOT EXISTS webhook_deliveries (id BIGSERIAL PRIMARY KEY, alert_id BIGINT NOT NULL REFERENCES webhook_alerts(id) ON DELETE CASCADE, delivery_id TEXT NOT NULL UNIQUE, ok BOOLEAN NOT NULL, status INT, attempts INT NOT NULL DEFAULT 1, error TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
   await sql`CREATE TABLE IF NOT EXISTS email_subscriptions (id SERIAL PRIMARY KEY, email TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'newsletter', lang TEXT NOT NULL DEFAULT 'en', token TEXT NOT NULL UNIQUE, confirmed_at TIMESTAMPTZ, unsubscribed_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (email, kind))`;
+  await sql`CREATE INDEX IF NOT EXISTS email_subs_lower_email ON email_subscriptions (lower(email))`;
   // Double opt-in for email price alerts: new alerts carry confirmed_at
   // NULL and never fire until the owner clicks the confirmation link.
   // Legacy rows (created before this column) are grandfathered confirmed.
