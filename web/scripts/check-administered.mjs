@@ -78,7 +78,8 @@ const seen = new Set();
 
 // Coins JSON-LD pin (header note). Reads only the built page itself:
 // canonical and <title> are the ground truth the nodes must mirror.
-const decodeEntities = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const cp = (n, m) => Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : m;
+const decodeEntities = (s) => s.replace(/&#x([0-9a-f]+);/gi, (m, h) => cp(parseInt(h, 16), m)).replace(/&#(\d+);/g, (m, d) => cp(Number(d), m)).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const checkCoins = (rel, html, lang, cc) => {
   const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (!canon) { fail(rel, "coins page has no canonical link"); return; }

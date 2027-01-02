@@ -26,9 +26,10 @@ test("deleteByEmail deletes every email-linked category and unlinks payments", a
     [/DELETE FROM api_keys/, [1]],
     [/DELETE FROM alerts/, [1, 1]],
     [/DELETE FROM contact_messages/, [1]],
+    [/DELETE FROM email_subscriptions/, [1]],
   ]);
   const s = await deleteByEmail(sql, "User@Example.com");
-  assert.deepEqual(s, { apiClients: 1, apiUsageDays: 3, legacyApiKeys: 1, priceAlerts: 2, contactMessages: 1, paymentEventsUnlinked: 1 });
+  assert.deepEqual(s, { apiClients: 1, apiUsageDays: 3, legacyApiKeys: 1, priceAlerts: 2, contactMessages: 1, emailSubscriptions: 1, paymentEventsUnlinked: 1 });
   assert.ok(sql.calls.every((c) => !c.q.includes("User@Example.com")), "email is a bound parameter, never interpolated");
 });
 

@@ -13,7 +13,10 @@ export const decodeEntities = (s) =>
     if (ENT[e] != null) return ENT[e];
     if (e[0] === "#") {
       const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
-      return Number.isFinite(n) ? String.fromCodePoint(n) : m;
+      // Bounded like news.js/edge-fresh.js: an out-of-range entity in a
+      // page (&#999999999;) threw RangeError and 500'd the whole twin.
+      return Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff)
+        ? String.fromCodePoint(n) : m;
     }
     return m;
   });

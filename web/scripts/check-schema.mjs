@@ -29,7 +29,7 @@ function decodeEntities(s) {
     if (g === "amp") return "&"; if (g === "lt") return "<"; if (g === "gt") return ">";
     if (g === "quot") return '"'; if (g === "apos") return "'"; if (g === "nbsp") return " ";
     const code = g[1] === "x" || g[1] === "X" ? parseInt(g.slice(2), 16) : parseInt(g.slice(1), 10);
-    return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+    return Number.isInteger(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : m; // out-of-range entity must not crash the guard
   });
 }
 const norm = (s) => decodeEntities(String(s ?? "")).replace(/\s+/g, " ").trim();
