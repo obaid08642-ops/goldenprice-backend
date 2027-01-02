@@ -53,24 +53,30 @@ import { fileURLToPath } from "node:url";
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-// Original relative order of the read-only guards in the old chain.
+// Longest-first order (speed, 2027-01-02): the pool below starts
+// guards in list order, so the dist-scanning guards that dominate
+// wall time (check-a11y alone was 458s of 462s on the apex build
+// that exceeded the Pages time limit) must start first, not wait
+// behind quick source-level guards. Same guards, same arguments;
+// only start order changes. Report order was already completion
+// order, so no output contract changes.
 const PARALLEL_GUARDS = [
-  "check-fallback.mjs",
-  "check-card-domain.mjs",
+  "check-a11y.mjs",
+  "check-links.mjs",
+  "check-pages.mjs",
   "check-schema.mjs",
+  "check-card-domain.mjs",
+  "check-administered.mjs",
+  "check-ka-staged-noindex.mjs",
+  "check-visibility-surfaces.mjs",
+  "check-duplicate-similarity.mjs",
+  "check-fallback.mjs",
   // Synthetic contract test for check-schema Dataset distribution
   // (list vs single form); self-contained, no dist reads. Wired here
   // because the closure below counts every check-*.mjs on disk —
   // unwired, it blocked the 2026-12-24 apex publish build.
   "check-schema-distribution.test.mjs",
-  "check-pages.mjs",
-  "check-a11y.mjs",
   "check-copy-truth.mjs",
-  "check-administered.mjs",
-  "check-links.mjs",
-  // ka staged-noindex census (2026-12-25): noindex/sitemap/hreflang
-  // consistency for the ka non-Georgia cluster, both builds.
-  "check-ka-staged-noindex.mjs",
   // Synthetic sitemap-count contract for the ka census above (index
   // chunk <loc>s vs page <loc>s); self-contained, builds its own
   // synthetic dist. Wired here because the closure below counts every
@@ -87,11 +93,6 @@ const PARALLEL_GUARDS = [
   // and costs meta-description lengthening. No dist reads.
   "check-404-i18n.mjs",
   "check-costs-meta.mjs",
-  // Visibility surfaces (2026-12-26): llms.txt staged-noindex/foreign
-  // links, robots sitemap host, manifest scope/package, on dist.
-  "check-visibility-surfaces.mjs",
-  // Phase 9 re-audit: was unwired (closure failure); synthetic+dist similarity.
-  "check-duplicate-similarity.mjs",
 ];
 
 // Guard-wiring closure: every scripts/check-*.mjs must be accounted for

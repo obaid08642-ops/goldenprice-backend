@@ -105,9 +105,19 @@ const urlOf = (file) => {
   if (rel.endsWith("/index.html")) return "/" + rel.slice(0, -"index.html".length);
   return "/" + rel;
 };
+// Cached (speed, 2027-01-02): dist is static while this guard runs and
+// link targets repeat across ~19.9k pages (nav/footer/hreflang), so
+// three stat syscalls per checked link were millions of redundant
+// stats. Same candidates, same verdict, memoized per target path.
+const existsCache = new Map();
 const exists = (p) => {
-  const c = [path.join(DIST, p), path.join(DIST, p, "index.html"), path.join(DIST, p + ".html")];
-  return c.some((x) => fs.existsSync(x) && fs.statSync(x).isFile());
+  let v = existsCache.get(p);
+  if (v === undefined) {
+    const c = [path.join(DIST, p), path.join(DIST, p, "index.html"), path.join(DIST, p + ".html")];
+    v = c.some((x) => fs.existsSync(x) && fs.statSync(x).isFile());
+    existsCache.set(p, v);
+  }
+  return v;
 };
 
 // File-cap singletons (2027-01-01): neither target is reachable by the
@@ -152,19 +162,16 @@ for (const file of walk(DIST)) {
   // the same path/DYNAMIC/cross-host rules as anchors below; external
   // hosts (fonts, ad loaders) are skipped by that logic. Tag-attribute
   // extraction only: src=/href= inside script bodies stays unscanned.
-  for (const m of rawHtml.matchAll(/<script\b[^>]*?(?<![-\w])src\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
-  for (const m of rawHtml.matchAll(/<script\b[^>]*?(?<![-\w])src\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<img\b[^>]*?(?<![-\w])src\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<img\b[^>]*?(?<![-\w])src\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
-  // Both quote styles; (?<![-\w]) keeps data-href= out of the scan.
-  for (const m of html.matchAll(/<a\b[^>]*?(?<![-\w])href\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<a\b[^>]*?(?<![-\w])href\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])rel\s*=\s*["']alternate["'][^>]*?(?<![-\w])href\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])rel\s*=\s*["']alternate["'][^>]*?(?<![-\w])href\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*"([^"]*)"[^>]*?(?<![-\w])rel\s*=\s*["']alternate["']/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*'([^']*)'[^>]*?(?<![-\w])rel\s*=\s*["']alternate["']/gi)) hrefs.push(m[1]);
+  // Both quote styles in one scan each (speed, 2027-01-02: twelve
+  // full-page scans became six; same matches, href order within a
+  // page is now document order instead of quote-style order).
+  // (?<![-\w]) keeps data-href= out of the scan.
+  for (const m of rawHtml.matchAll(/<script\b[^>]*?(?<![-\w])src\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) hrefs.push(m[1] ?? m[2]);
+  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) hrefs.push(m[1] ?? m[2]);
+  for (const m of html.matchAll(/<img\b[^>]*?(?<![-\w])src\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) hrefs.push(m[1] ?? m[2]);
+  for (const m of html.matchAll(/<a\b[^>]*?(?<![-\w])href\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) hrefs.push(m[1] ?? m[2]);
+  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])rel\s*=\s*["']alternate["'][^>]*?(?<![-\w])href\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) hrefs.push(m[1] ?? m[2]);
+  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*?(?<![-\w])rel\s*=\s*["']alternate["']/gi)) hrefs.push(m[1] ?? m[2]);
   for (let h of hrefs) {
     h = h.trim().replace(/&amp;/gi, "&");
     links++;
